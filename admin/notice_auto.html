@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>알림톡 템플릿 - 이지워크 ERP</title>
+<title>자동 안내 규칙 - 이지워크 ERP</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="../assets/css/reset.css">
 <link rel="stylesheet" href="../assets/css/admin.css">
@@ -21,11 +21,12 @@
 		<li class="sep"></li>
 		<li><a href="customer_list.html">회원관리</a></li>
 		<li class="sep"></li>
+		<li class="on"><a href="notice_send.html">안내</a></li>
 		<li><a href="approval_list.html">결재</a></li>
 		<li><a href="business_list.html">지원사업</a></li>
 		<li><a href="tax_list.html">장부</a></li>
 		<li><a href="site_default.html">사이트설정</a></li>
-		<li class="on"><a href="config_default.html">시스템설정</a></li>
+		<li><a href="config_default.html">시스템설정</a></li>
 	</ul>
 	<ul class="util">
 		<li class="panel-btn"><button type="button" data-panel-toggle="lpanel" title="좌측 패널"><i class="fa-regular fa-table-columns"></i></button></li>
@@ -112,94 +113,140 @@
 </aside>
 <!-- #content : 본문 -->
 <main id="content">
-	<div class="page-head"><h2>시스템설정<small>알림톡 템플릿</small></h2><div class="actions"></div></div>
-<div class="settings">
-	<ul class="settings-menu">
-		<li class="menu-tit">기본</li>
-		<li><a href="config_default.html">기본설정</a></li>
-		<li><a href="config_company.html">사업자 관리</a></li>
-		<li><a href="config_staff.html">직원 관리</a></li>
-		<li><a href="config_dept.html">부서·직급 관리</a></li>
-		<li><a href="config_auth.html">권한 관리</a></li>
-		<li class="menu-tit">업무</li>
-		<li><a href="config_personnel.html">인사·연차 설정</a></li>
-		<li><a href="config_work.html">업무 설정</a></li>
-		<li><a href="config_doc.html">서류 설정</a></li>
-		<li><a href="config_expire.html">만료 알림 설정</a></li>
-		<li><a href="config_board.html">사내게시판 설정</a></li>
-		<li class="menu-tit">연동</li>
-		<li><a href="config_tax.html">팝빌 (계산서·알림톡·SMS)</a></li>
-		<li class="on"><a href="config_talk_template.html">알림톡 템플릿</a></li>
-		<li><a href="config_sms.html">메일 설정</a></li>
-		<li><a href="config_pay.html">결제 설정</a></li>
-		<li><a href="config_public.html">공공데이터 API</a></li>
-		<li class="menu-tit">시스템</li>
-		<li><a href="config_security.html">보안·파일</a></li>
-		<li><a href="config_backup.html">백업</a></li>
-		<li><a href="config_log.html">로그</a></li>
-		<li><a href="config_system.html">시스템 정보</a></li>
+	<div class="page-head"><h2>자동 안내 규칙<small></small></h2><div class="actions"></div></div>
+	<ul class="sub-tab">
+		<li><a href="notice_send.html">안내 발송</a></li>
+		<li><a href="notice_template.html">안내 템플릿</a></li>
+		<li class="on"><a href="notice_auto.html">자동 안내 규칙</a></li>
+		<li><a href="notice_log.html">발송 이력</a></li>
 	</ul>
-<div>
+<form data-demo>
 	<div class="box">
-		<div class="box-head"><h3>템플릿</h3><div class="inline"></div></div>
+		<div class="box-head"><h3>자동 안내 규칙<small>모듈 이벤트 → 템플릿 → 채널</small></h3><div class="inline"></div></div>
 		<div class="box-body nopad">
 	<table class="table-list">
 		<thead><tr>
-			<th>코드</th>
-			<th>템플릿명</th>
-			<th>용도</th>
-			<th>심사</th>
+			<th>이벤트</th>
+			<th>모듈</th>
+			<th>시점</th>
+			<th>템플릿</th>
+			<th>채널</th>
+			<th>실행</th>
 			<th>사용</th>
 			<th></th>
 		</tr></thead>
 		<tbody>
 		<tr>
-			<td data-th="코드">EW_001</td>
-			<td data-th="템플릿명" class="l">견적문의 접수 안내</td>
-			<td data-th="용도">견적문의</td>
-			<td data-th="심사"><span class="badge green">승인</span></td>
+			<td data-th="이벤트" class="l">호스팅·도메인·SSL 만료</td>
+			<td data-th="모듈"><span class="badge line">서버관리</span></td>
+			<td data-th="시점">만료 30일 전 · 7일 전 · 만료일</td>
+			<td data-th="템플릿">호스팅·도메인 만료 안내</td>
+			<td data-th="채널"><span class="badge navy">알림톡</span> <span class="badge navy">SMS</span> <span class="badge navy">메일</span> <span class="badge navy">푸시</span> </td>
+			<td data-th="실행">매일 09:00</td>
 			<td data-th="사용"><span class="badge green">사용</span></td>
-			<td data-th=""><a href="#" class="btn-white mini" >보기</a></td>
+			<td data-th=""><a href="#" class="btn-white mini" >편집</a></td>
 		</tr>
 		<tr>
-			<td data-th="코드">EW_002</td>
-			<td data-th="템플릿명" class="l">호스팅·도메인 만료 안내</td>
-			<td data-th="용도">만료</td>
-			<td data-th="심사"><span class="badge green">승인</span></td>
+			<td data-th="이벤트" class="l">유지보수 계약 만료</td>
+			<td data-th="모듈"><span class="badge line">유지보수</span></td>
+			<td data-th="시점">만료 30일 전</td>
+			<td data-th="템플릿">유지보수 갱신 안내</td>
+			<td data-th="채널"><span class="badge navy">알림톡</span> <span class="badge gray">SMS</span> <span class="badge navy">메일</span> <span class="badge gray">푸시</span> </td>
+			<td data-th="실행">매일 09:00</td>
 			<td data-th="사용"><span class="badge green">사용</span></td>
-			<td data-th=""><a href="#" class="btn-white mini" >보기</a></td>
+			<td data-th=""><a href="#" class="btn-white mini" >편집</a></td>
 		</tr>
 		<tr>
-			<td data-th="코드">EW_003</td>
-			<td data-th="템플릿명" class="l">세금계산서 발행 안내</td>
-			<td data-th="용도">계산서</td>
-			<td data-th="심사"><span class="badge green">승인</span></td>
+			<td data-th="이벤트" class="l">세금계산서 발행</td>
+			<td data-th="모듈"><span class="badge line">장부</span></td>
+			<td data-th="시점">발행 직후</td>
+			<td data-th="템플릿">세금계산서 발행 안내</td>
+			<td data-th="채널"><span class="badge navy">알림톡</span> <span class="badge navy">SMS</span> <span class="badge navy">메일</span> <span class="badge gray">푸시</span> </td>
+			<td data-th="실행">즉시</td>
 			<td data-th="사용"><span class="badge green">사용</span></td>
-			<td data-th=""><a href="#" class="btn-white mini" >보기</a></td>
+			<td data-th=""><a href="#" class="btn-white mini" >편집</a></td>
 		</tr>
 		<tr>
-			<td data-th="코드">EW_004</td>
-			<td data-th="템플릿명" class="l">AS 처리 완료 안내</td>
-			<td data-th="용도">AS</td>
-			<td data-th="심사"><span class="badge orange">심사중</span></td>
-			<td data-th="사용"><span class="badge gray">중지</span></td>
-			<td data-th=""><a href="#" class="btn-white mini" >보기</a></td>
+			<td data-th="이벤트" class="l">입금 확인</td>
+			<td data-th="모듈"><span class="badge line">장부</span></td>
+			<td data-th="시점">자동 매칭 직후</td>
+			<td data-th="템플릿">입금 확인 안내</td>
+			<td data-th="채널"><span class="badge navy">알림톡</span> <span class="badge gray">SMS</span> <span class="badge navy">메일</span> <span class="badge navy">푸시</span> </td>
+			<td data-th="실행">즉시</td>
+			<td data-th="사용"><span class="badge green">사용</span></td>
+			<td data-th=""><a href="#" class="btn-white mini" >편집</a></td>
 		</tr>
 		<tr>
-			<td data-th="코드">EW_005</td>
-			<td data-th="템플릿명" class="l">시안 확인 요청</td>
-			<td data-th="용도">프로젝트</td>
-			<td data-th="심사"><span class="badge green">승인</span></td>
+			<td data-th="이벤트" class="l">미수금 독촉</td>
+			<td data-th="모듈"><span class="badge line">장부</span></td>
+			<td data-th="시점">발행 후 15일 · 30일 미입금</td>
+			<td data-th="템플릿">잔금 입금 요청</td>
+			<td data-th="채널"><span class="badge navy">알림톡</span> <span class="badge navy">SMS</span> <span class="badge navy">메일</span> <span class="badge gray">푸시</span> </td>
+			<td data-th="실행">매일 10:00</td>
 			<td data-th="사용"><span class="badge green">사용</span></td>
-			<td data-th=""><a href="#" class="btn-white mini" >보기</a></td>
+			<td data-th=""><a href="#" class="btn-white mini" >편집</a></td>
+		</tr>
+		<tr>
+			<td data-th="이벤트" class="l">AS 접수·배정·완료</td>
+			<td data-th="모듈"><span class="badge line">유지보수</span></td>
+			<td data-th="시점">상태 변경 시</td>
+			<td data-th="템플릿">AS 처리 완료 안내 외</td>
+			<td data-th="채널"><span class="badge navy">알림톡</span> <span class="badge gray">SMS</span> <span class="badge gray">메일</span> <span class="badge navy">푸시</span> </td>
+			<td data-th="실행">즉시</td>
+			<td data-th="사용"><span class="badge green">사용</span></td>
+			<td data-th=""><a href="#" class="btn-white mini" >편집</a></td>
+		</tr>
+		<tr>
+			<td data-th="이벤트" class="l">견적문의 접수</td>
+			<td data-th="모듈"><span class="badge line">견적관리</span></td>
+			<td data-th="시점">접수 직후</td>
+			<td data-th="템플릿">견적문의 접수 안내</td>
+			<td data-th="채널"><span class="badge navy">알림톡</span> <span class="badge navy">SMS</span> <span class="badge navy">메일</span> <span class="badge gray">푸시</span> </td>
+			<td data-th="실행">즉시</td>
+			<td data-th="사용"><span class="badge green">사용</span></td>
+			<td data-th=""><a href="#" class="btn-white mini" >편집</a></td>
+		</tr>
+		<tr>
+			<td data-th="이벤트" class="l">계약서 서명 요청·완료</td>
+			<td data-th="모듈"><span class="badge line">공통</span></td>
+			<td data-th="시점">요청 시 · 완료 시 · 만료 24h 전</td>
+			<td data-th="템플릿">계약서 서명 요청</td>
+			<td data-th="채널"><span class="badge navy">알림톡</span> <span class="badge navy">SMS</span> <span class="badge navy">메일</span> <span class="badge gray">푸시</span> </td>
+			<td data-th="실행">즉시</td>
+			<td data-th="사용"><span class="badge green">사용</span></td>
+			<td data-th=""><a href="#" class="btn-white mini" >편집</a></td>
+		</tr>
+		<tr>
+			<td data-th="이벤트" class="l">결재 요청·결과</td>
+			<td data-th="모듈"><span class="badge line">결재</span></td>
+			<td data-th="시점">상신·승인·반려 시 (직원)</td>
+			<td data-th="템플릿">-</td>
+			<td data-th="채널"><span class="badge navy">알림톡</span> <span class="badge gray">SMS</span> <span class="badge gray">메일</span> <span class="badge navy">푸시</span> </td>
+			<td data-th="실행">즉시</td>
+			<td data-th="사용"><span class="badge green">사용</span></td>
+			<td data-th=""><a href="#" class="btn-white mini" >편집</a></td>
 		</tr>
 		</tbody>
 	</table>
-		<div class="list-btn"><div class="left"></div><div class="right"><a href="#" class="btn-main small" >템플릿 등록 (심사 요청)</a></div></div>
+		<div class="list-btn"><div class="left"></div><div class="right"><span class="fs-xs fc-gray">규칙은 모듈이 등록하고 여기서 켜고 끔 · 시점·채널·템플릿만 바꿀 수 있음</span></div></div>
 		</div>
 	</div>
-</div>
-</div>
+	<div class="box">
+		<div class="box-head"><h3>공통 규칙</h3><div class="inline"></div></div>
+		<div class="box-body nopad">
+	<table class="table-form">
+		<colgroup><col style="width:160px"><col></colgroup>
+		<tbody>
+		<tr><th>발송 시간대</th><td><div class="inline"><input type="text" name="" value="09:00" class="sm" placeholder=""><span>~</span><input type="text" name="" value="18:00" class="sm" placeholder=""><span>· 밖이면 다음 영업일 09:00으로 미룸 (즉시 발송 제외)</span></div></td></tr>
+		<tr><th>휴일</th><td><div class="chk-group"><label><input type="checkbox" checked> 주말·공휴일 자동 발송 안 함 (공공데이터 휴일 기준)</label></div></td></tr>
+		<tr><th>중복 방지</th><td><div class="inline"><span>같은 대상에 같은 템플릿</span><input type="text" name="" value="7" class="sm" placeholder=""><span>일 내 재발송 안 함</span></div></td></tr>
+		<tr><th>실패 처리</th><td><div class="chk-group"><label><input type="checkbox" checked> 알림톡 실패 → SMS 대체</label><label><input type="checkbox" checked> 3회 실패 시 담당자 알림</label></div></td></tr>
+		</tbody>
+	</table>
+		</div>
+	</div>
+<div class="btn-group"><button type="submit" class="btn-main">저장</button></div>
+</form>
 </main>
 <!-- #rpanel : 개인 패널 (우) -->
 <aside id="rpanel">

@@ -17,6 +17,7 @@ GNB2 = [
     ('member',      '회원관리',     'customer_list.html'),
 ]
 GNB3 = [
+    ('notice',      '안내',         'notice_send.html'),
     ('approval',    '결재',         'approval_list.html'),
     ('business',    '지원사업',     'business_list.html'),
     ('tax',         '장부',         'tax_list.html'),
@@ -29,7 +30,8 @@ SUBTABS = {
     'inquiry':     [('견적문의','inquiry_list.html'),('ERP·솔루션 문의','erp_list.html'),('긴급 문의','flash_list.html'),('문의 상세','inquiry_view.html'),('견적서','estimate_list.html'),('견적서 작성','estimate_form.html')],
     'estimate':    [('제안서 목록','proposal_list.html'),('제안서 작성','estimate_form.html')],
     'maintenance': [('정액 계약','maintenance_list.html'),('건별 요청 (AS·수정)','as_list.html'),('요청 상세','as_view.html'),('요청 등록','as_form.html'),('만료 예정','maintenance_expire.html'),('유지보수 설정','as_config.html')],
-    'hosting':     [('호스팅','hosting_list.html'),('도메인','domain_list.html'),('SSL','ssl_list.html'),('앱','app_list.html'),('만료 안내 발송','hosting_notice.html')],
+    'hosting':     [('호스팅','hosting_list.html'),('도메인','domain_list.html'),('SSL','ssl_list.html'),('앱','app_list.html'),('만료 안내 발송','notice_send.html')],
+    'notice':      [('안내 발송','notice_send.html'),('안내 템플릿','notice_template.html'),('자동 안내 규칙','notice_auto.html'),('발송 이력','notice_log.html')],
     'approval':    [('결재함','approval_list.html'),('기안 작성','approval_form.html'),('기안 보기','approval_view.html'),('양식 관리','approval_template.html'),('결재선 관리','approval_line.html'),('결재 설정','approval_config.html')],
     'member':      [('회원(고객) 목록','customer_list.html'),('회원 등록','customer_form.html'),('회원 상세','customer_view.html'),('회원 등급','member_level.html'),('탈퇴·휴면','member_leave.html')],
     'business':    [('지원사업 목록','business_list.html'),('지원사업 등록','business_form.html')],
@@ -43,8 +45,8 @@ SUBTABS = {
 
 CONFIG_MENU = [
     ('기본', [('기본설정','config_default.html'),('사업자 관리','config_company.html'),('직원 관리','config_staff.html'),('부서·직급 관리','config_dept.html'),('권한 관리','config_auth.html')]),
-    ('업무', [('인사·연차 설정','config_personnel.html'),('업무 설정','config_work.html'),('서류 설정','config_doc.html'),('만료 알림 설정','config_expire.html'),('사내게시판 설정','config_board.html')]),
-    ('연동', [('팝빌 (계산서·알림톡·SMS)','config_tax.html'),('알림톡 템플릿','config_talk_template.html'),('메일 설정','config_sms.html'),('결제 설정','config_pay.html'),('공공데이터 API','config_public.html')]),
+    ('업무', [('인사·연차 설정','config_personnel.html'),('업무 설정','config_work.html'),('서류 설정','config_doc.html'),('사내게시판 설정','config_board.html')]),
+    ('연동', [('팝빌 (계산서·알림톡·SMS)','config_tax.html'),('메일 설정','config_sms.html'),('결제 설정','config_pay.html'),('공공데이터 API','config_public.html')]),
     ('시스템', [('보안·파일','config_security.html'),('백업','config_backup.html'),('로그','config_log.html'),('시스템 정보','config_system.html')]),
 ]
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>만료 알림 설정 - 이지워크 ERP</title>
+<title>발송 이력 - 이지워크 ERP</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="../assets/css/reset.css">
 <link rel="stylesheet" href="../assets/css/admin.css">
@@ -21,11 +21,12 @@
 		<li class="sep"></li>
 		<li><a href="customer_list.html">회원관리</a></li>
 		<li class="sep"></li>
+		<li class="on"><a href="notice_send.html">안내</a></li>
 		<li><a href="approval_list.html">결재</a></li>
 		<li><a href="business_list.html">지원사업</a></li>
 		<li><a href="tax_list.html">장부</a></li>
 		<li><a href="site_default.html">사이트설정</a></li>
-		<li class="on"><a href="config_default.html">시스템설정</a></li>
+		<li><a href="config_default.html">시스템설정</a></li>
 	</ul>
 	<ul class="util">
 		<li class="panel-btn"><button type="button" data-panel-toggle="lpanel" title="좌측 패널"><i class="fa-regular fa-table-columns"></i></button></li>
@@ -112,51 +113,120 @@
 </aside>
 <!-- #content : 본문 -->
 <main id="content">
-	<div class="page-head"><h2>시스템설정<small>만료 알림 설정</small></h2><div class="actions"></div></div>
-<div class="settings">
-	<ul class="settings-menu">
-		<li class="menu-tit">기본</li>
-		<li><a href="config_default.html">기본설정</a></li>
-		<li><a href="config_company.html">사업자 관리</a></li>
-		<li><a href="config_staff.html">직원 관리</a></li>
-		<li><a href="config_dept.html">부서·직급 관리</a></li>
-		<li><a href="config_auth.html">권한 관리</a></li>
-		<li class="menu-tit">업무</li>
-		<li><a href="config_personnel.html">인사·연차 설정</a></li>
-		<li><a href="config_work.html">업무 설정</a></li>
-		<li><a href="config_doc.html">서류 설정</a></li>
-		<li class="on"><a href="config_expire.html">만료 알림 설정</a></li>
-		<li><a href="config_board.html">사내게시판 설정</a></li>
-		<li class="menu-tit">연동</li>
-		<li><a href="config_tax.html">팝빌 (계산서·알림톡·SMS)</a></li>
-		<li><a href="config_talk_template.html">알림톡 템플릿</a></li>
-		<li><a href="config_sms.html">메일 설정</a></li>
-		<li><a href="config_pay.html">결제 설정</a></li>
-		<li><a href="config_public.html">공공데이터 API</a></li>
-		<li class="menu-tit">시스템</li>
-		<li><a href="config_security.html">보안·파일</a></li>
-		<li><a href="config_backup.html">백업</a></li>
-		<li><a href="config_log.html">로그</a></li>
-		<li><a href="config_system.html">시스템 정보</a></li>
+	<div class="page-head"><h2>발송 이력<small></small></h2><div class="actions"></div></div>
+	<ul class="sub-tab">
+		<li><a href="notice_send.html">안내 발송</a></li>
+		<li><a href="notice_template.html">안내 템플릿</a></li>
+		<li><a href="notice_auto.html">자동 안내 규칙</a></li>
+		<li class="on"><a href="notice_log.html">발송 이력</a></li>
 	</ul>
-<div>
-<form data-demo>
+	<div class="stat-grid">
+		<div class="stat main"><span>이달 알림톡</span><strong>312<small>건</small></strong></div>
+		<div class="stat"><span>SMS·LMS</span><strong>41<small>건</small></strong></div>
+		<div class="stat"><span>메일</span><strong>1,204<small>건</small></strong></div>
+		<div class="stat"><span>이달 비용</span><strong>3,316<small>원</small></strong></div>
+	</div>
 	<div class="box">
-		<div class="box-head"><h3>만료 알림</h3><div class="inline"></div></div>
+		<div class="box-head"><h3>발송 이력</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
-	<table class="table-form">
-		<colgroup><col style="width:160px"><col></colgroup>
+		<form class="search-bar" data-demo>
+			<select class="sm"><option>채널 전체</option><option>알림톡</option><option>SMS</option><option>LMS</option><option>메일</option><option>푸시</option></select>
+			<select class="sm"><option>결과 전체</option><option>성공</option><option>실패</option><option>대체 발송</option><option>열람</option></select>
+			<select class="sm"><option>구분</option><option>자동</option><option>수동</option></select>
+			<select class="sm"><option>템플릿 전체</option><option>만료 안내</option><option>계산서 발행</option><option>AS 완료</option></select>
+			<span class="sep"></span>
+			<input type="date" name="" value="2026-12-01" class="sm" placeholder="">
+			<span>~</span>
+			<input type="date" name="" value="2026-12-31" class="sm" placeholder="">
+			<input type="text" class="grow" placeholder="회원명, 연락처, 내용">
+			<button type="submit" class="btn-navy small"><i class="fa-regular fa-magnifying-glass"></i> 검색</button>
+		</form>
+		<div class="list-info"><span>총 <b>1557</b>건</span><span>비용은 발송 시점 단가로 기록 · 사업자별 집계는 장부 > 매출 현황</span></div>
+	<table class="table-list">
+		<thead><tr>
+			<th>일시</th>
+			<th>구분</th>
+			<th>템플릿</th>
+			<th>수신 회원</th>
+			<th>채널</th>
+			<th>수신처</th>
+			<th>결과</th>
+			<th>비용(원)</th>
+			<th>발송자</th>
+		</tr></thead>
 		<tbody>
-		<tr><th>안내 시점</th><td><div class="chk-group"><label><input type="checkbox" checked> 30일 전</label><label><input type="checkbox" checked> 7일 전</label><label><input type="checkbox" checked> 만료일</label><label><input type="checkbox"> 만료 후 7일</label></div></td></tr>
-		<tr><th>자동 발송</th><td><div class="chk-group"><label><input type="checkbox" checked> 이메일</label><label><input type="checkbox" checked> 알림톡</label><label><input type="checkbox"> 마이페이지 알림</label></div></td></tr>
+		<tr>
+			<td data-th="일시">12-13 10:40</td>
+			<td data-th="구분"><span class="badge gray">자동</span></td>
+			<td data-th="템플릿" class="l">호스팅·도메인 만료 안내</td>
+			<td data-th="수신 회원" class="l">대한학원 · 박OO</td>
+			<td data-th="채널">알림톡</td>
+			<td data-th="수신처">010-4444-****</td>
+			<td data-th="결과"><span class="badge green">성공</span></td>
+			<td data-th="비용(원)">8</td>
+			<td data-th="발송자">유양희</td>
+		</tr>
+		<tr>
+			<td data-th="일시">12-13 10:40</td>
+			<td data-th="구분"><span class="badge gray">자동</span></td>
+			<td data-th="템플릿" class="l">호스팅·도메인 만료 안내</td>
+			<td data-th="수신 회원" class="l">케미코무역 · 한OO</td>
+			<td data-th="채널">알림톡</td>
+			<td data-th="수신처">010-1111-****</td>
+			<td data-th="결과"><span class="badge green">성공</span></td>
+			<td data-th="비용(원)">8</td>
+			<td data-th="발송자">-</td>
+		</tr>
+		<tr>
+			<td data-th="일시">12-13 10:40</td>
+			<td data-th="구분"><span class="badge gray">자동</span></td>
+			<td data-th="템플릿" class="l">호스팅·도메인 만료 안내</td>
+			<td data-th="수신 회원" class="l">소망스터드 · 강OO</td>
+			<td data-th="채널">알림톡→SMS</td>
+			<td data-th="수신처">010-3131-****</td>
+			<td data-th="결과"><span class="badge orange">대체 발송</span></td>
+			<td data-th="비용(원)">20</td>
+			<td data-th="발송자">-</td>
+		</tr>
+		<tr>
+			<td data-th="일시">12-12 09:30</td>
+			<td data-th="구분"><span class="badge gray">자동</span></td>
+			<td data-th="템플릿" class="l">세금계산서 발행 안내</td>
+			<td data-th="수신 회원" class="l">한빛교육(주) · 박지영</td>
+			<td data-th="채널">알림톡·메일</td>
+			<td data-th="수신처">tax@hanbit.co.kr</td>
+			<td data-th="결과"><span class="badge green">성공</span></td>
+			<td data-th="비용(원)">8</td>
+			<td data-th="발송자">-</td>
+		</tr>
+		<tr>
+			<td data-th="일시">12-11 14:05</td>
+			<td data-th="구분"><span class="badge blue">수동</span></td>
+			<td data-th="템플릿" class="l">AS 처리 완료 안내</td>
+			<td data-th="수신 회원" class="l">대한학원 · 박OO</td>
+			<td data-th="채널">푸시</td>
+			<td data-th="수신처">-</td>
+			<td data-th="결과"><span class="badge green">열람 14:20</span></td>
+			<td data-th="비용(원)">0</td>
+			<td data-th="발송자">김기태</td>
+		</tr>
+		<tr>
+			<td data-th="일시">12-10 18:00</td>
+			<td data-th="구분"><span class="badge blue">수동</span></td>
+			<td data-th="템플릿" class="l">휴무 안내</td>
+			<td data-th="수신 회원" class="l">전체 회원 312명</td>
+			<td data-th="채널">메일</td>
+			<td data-th="수신처">-</td>
+			<td data-th="결과"><span class="badge orange">성공 309 · 실패 3</span></td>
+			<td data-th="비용(원)">0</td>
+			<td data-th="발송자">유양희</td>
+		</tr>
 		</tbody>
 	</table>
+		<div class="list-btn"><div class="left"><a href="#" class="btn-white small" >엑셀</a><a href="#" class="btn-white small" >실패 건 재발송</a></div><div class="right"></div></div>
+		<div class="pg-wrap"><a href="#">&laquo;</a><strong>1</strong><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#">5</a><a href="#">&raquo;</a></div>
 		</div>
 	</div>
-<div class="btn-group"><button type="submit" class="btn-main">저장</button></div>
-</form>
-</div>
-</div>
 </main>
 <!-- #rpanel : 개인 패널 (우) -->
 <aside id="rpanel">
