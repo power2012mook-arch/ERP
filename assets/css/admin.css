@@ -121,6 +121,8 @@ input[readonly],input:disabled{background:var(--light);color:var(--gray);}
 input.sm,select.sm{width:120px;}
 input.md,select.md{width:200px;}
 input.lg,select.lg{width:320px;}
+input.xs,select.xs{width:64px;}
+.table-list td input.full,.table-list td select.full{width:100%;min-width:120px;}
 .inline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
 .inline > span{color:var(--gray);font-size:var(--fs-sm);}
 .chk-group{display:flex;flex-wrap:wrap;gap:4px 16px;min-height:34px;align-items:center;}
@@ -296,6 +298,12 @@ body.help-on .help{display:block;}
 /* 프로젝트 라벨 (아이콘명·글자색·배경색·이미지) */
 .plabel{display:inline-block;vertical-align:middle;padding:1px 6px;font-size:11px;font-weight:700;line-height:16px;border-radius:2px;white-space:nowrap;}
 .plabel img{height:16px;vertical-align:top;}
+
+/* 서비스 견적서 */
+.est-total{display:flex;justify-content:flex-end;gap:24px;padding:12px 16px;border-top:1px solid var(--line);font-size:var(--fs-sm);}
+.est-total .final b{font-size:18px;color:var(--main);}
+.mail-frame{border:1px solid var(--line);padding:12px;background:var(--light);line-height:1.7;font-size:var(--fs-sm);}
+.mail-frame textarea{margin:8px 0;background:#fff;}
 
 /* ---------- 제안관리 ---------- */
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:start;}

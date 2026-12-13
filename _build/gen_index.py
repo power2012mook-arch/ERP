@@ -61,7 +61,7 @@ html += '</div>\n<h2>고객 마이페이지 (client/)</h2>\n<div class="grid">\n
 for n, h in client:
     html += f'<li><a href="client/{h}">{n}<code>{h}</code></a></li>'
 html += '''</ul></div>
-<div class="grp"><h3>제안서 열람 (proposal/)</h3><ul><li><a href="proposal/index.html">타겟 업체가 링크로 보는 HTML 제안서 (열람 기록·PDF·문의)<code>proposal/index.html</code></a></li></ul></div>
+<div class="grp"><h3>제안서 열람 (proposal/)</h3><ul><li><a href="proposal/index.html">타겟 업체가 링크로 보는 HTML 제안서 (열람 기록·PDF·문의)<code>proposal/index.html</code></a></li><li><a href="proposal/estimate.html">고객이 링크로 보는 서비스 견적서 (카드결제·PDF·사업자등록증·통장사본)<code>proposal/estimate.html</code></a></li></ul></div>
 <div class="grp"><h3>전자서명 (sign/)</h3><ul><li><a href="sign/index.html">근로계약서 서명 페이지 (직원·고객 공용 엔진)<code>sign/index.html</code></a></li></ul></div>
 </div>
 <h2>폴더 구조</h2>
