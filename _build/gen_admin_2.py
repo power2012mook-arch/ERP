@@ -59,7 +59,11 @@ cmt = '''\t<ul class="comment-list">
 \t</ul>
 \t<form class="comment-write" data-demo><textarea placeholder="상담 메모"></textarea><button type="submit" class="btn-navy">등록</button></form>
 '''
-side = box('견적서', table(['번호', '금액', '발송', '열람', ''], [['E2026-0088', '4,400,000', '-', '-', btn('작성', 'btn-main mini', 'estimate_form.html')]]), '한 문의에 견적서 여러 번 가능 (수정 견적)')
+side = box('견적·제안서 <small>버전</small>', table(['버전', '금액', '변동', '발송', '열람', '상태'], [
+    [('<b>v3</b>', 'class="l"'), ('4,840,000', 'class="r"'), ('<span class="fc-red">−330,000</span>', 'class="r fs-xs"'), '12-13', badge('열람 2회', 'green'), badge('최신', 'navy')],
+    [('v2', 'class="l"'), ('5,170,000', 'class="r"'), ('<span class="fc-main">+770,000</span>', 'class="r fs-xs"'), '12-11', badge('열람 3회', 'green'), badge('대체됨', 'gray')],
+    [('v1', 'class="l"'), ('4,400,000', 'class="r"'), '-', '12-09', badge('열람 1회', 'green'), badge('대체됨', 'gray')],
+]) + '<div style="padding:10px 16px;display:grid;gap:6px">' + btn('수정 견적서 작성 (v4 · v3 복사)', 'btn-main', 'estimate_form.html') + btn('v3 보기', 'btn-white', '../proposal/index.html') + '</div>', '발송한 버전은 고정(고객이 본 그대로) · 수정은 새 버전으로 · 옛 링크엔 "최신 버전 보기" 안내', nopad=True)
 side += box('첨부파일', '<ul style="padding:12px 16px" class="fs-sm"><li><a href="#" class="fc-main"><i class="ti ti-paperclip"></i> 회사소개서.pdf</a> <small class="fc-gray">2.1MB</small></li><li class="mt10"><a href="#" class="fc-main"><i class="ti ti-paperclip"></i> 참고사이트.txt</a> <small class="fc-gray">1KB</small></li></ul>', nopad=True)
 side += box('빠른 처리', '<div style="padding:12px 16px;display:grid;gap:6px">' + btn('견적서 작성', 'btn-main', 'estimate_form.html') + btn('프로젝트로 전환', 'btn-navy', 'project_form.html') + btn('회원(고객) 등록', 'btn-white', 'customer_form.html') + btn('상담 안내 발송', 'btn-white', 'notice_send.html') + '</div>', nopad=True)
 body = vh + '<form data-demo>\n<div class="grid-side">\n<div>\n' + box('문의 정보', left) + box('상담 이력', cmt) + '</div>\n<div>\n' + side + '</div>\n</div>\n<div class="btn-group">' + btn('목록', 'btn-white', 'inquiry_list.html') + '<button type="submit" class="btn-main">저장</button>' + btn('삭제', 'btn-red-line') + '</div>\n</form>\n'
@@ -67,12 +71,12 @@ page('inquiry_view.html', '문의 상세', 'inquiry', body)
 
 # ---------------- 견적서 ----------------
 rows = [
-    ['E2026-0088', (f'<a href="estimate_form.html" class="tit">케미코무역 홈페이지 제작</a><span class="sub">I2026-0192</span>', 'class="l"'), '케미코무역', ('4,400,000', 'class="r"'), '유양희', '2026-12-13', badge('작성중', 'gray'), '-', btn('수정', 'btn-white mini', 'estimate_form.html') + ' ' + btn('PDF', 'btn-white mini')],
+    ['E2026-0088', (f'<a href="estimate_form.html" class="tit">케미코무역 홈페이지 제작</a> ' + badge('v3', 'navy') + '<span class="sub">I2026-0192 · v1 4,400,000 → v2 5,170,000 → v3</span>', 'class="l"'), '케미코무역', ('4,840,000', 'class="r"'), '유양희', '2026-12-13', badge('발송', 'blue'), badge('열람 12-13', 'green'), btn('수정', 'btn-white mini', 'estimate_form.html') + ' ' + btn('PDF', 'btn-white mini')],
     ['E2026-0087', (f'<a href="estimate_form.html" class="tit">덕산종합개발 쇼핑몰 리뉴얼</a><span class="sub">I2026-0191</span>', 'class="l"'), '덕산종합개발', ('7,700,000', 'class="r"'), '유양희', '2026-12-11', badge('발송', 'blue'), badge('열람 12-12', 'green'), btn('수정', 'btn-white mini', 'estimate_form.html') + ' ' + btn('PDF', 'btn-white mini')],
     ['E2026-0086', (f'<a href="estimate_form.html" class="tit">니즈앤 3종 사이트</a><span class="sub">P2026-0012 (제안관리에서 전환)</span>', 'class="l"'), '니즈앤', ('18,700,000', 'class="r"'), '유양희', '2026-12-07', badge('발송', 'blue'), badge('미열람', 'orange'), btn('수정', 'btn-white mini', 'estimate_form.html') + ' ' + btn('PDF', 'btn-white mini')],
     ['E2026-0085', (f'<a href="estimate_form.html" class="tit">한빛교육그룹 홈페이지</a><span class="sub">I2026-0188</span>', 'class="l"'), '한빛교육그룹', ('8,800,000', 'class="r"'), '유양희', '2026-12-08', badge('계약', 'green'), badge('열람 12-08', 'green'), btn('보기', 'btn-white mini', 'estimate_form.html') + ' ' + btn('PDF', 'btn-white mini')],
 ]
-inner = search_bar([['상태 전체', '작성중', '발송', '열람', '계약', '취소'], ['담당 전체', '유양희', '김기태']], '업체명, 제목') + list_info(88) + table(['번호', '제목 / 연결 문의', '업체', '금액(VAT별도)', '담당', '작성일', '상태', '열람', '관리'], rows, check=True) + list_btn(btn('선택 삭제', 'btn-red-line small'), btn('견적서 작성', 'btn-main small', 'estimate_form.html')) + paging()
+inner = search_bar([['상태 전체', '작성중', '발송', '열람', '계약', '취소'], ['담당 전체', '유양희', '김기태']], '업체명, 제목') + list_info(88) + table(['번호', '제목 / 연결 문의', '업체', '금액(VAT 포함)', '담당', '작성일', '상태', '열람', '관리'], rows, check=True) + list_btn(btn('선택 삭제', 'btn-red-line small'), btn('견적서 작성', 'btn-main small', 'estimate_form.html')) + paging()
 page('estimate_list.html', '견적서', 'inquiry', box('견적·제안서 목록', inner, '문의에 연결된 견적·제안서 — 간단 견적서와 상세 제안서는 같은 문서(섹션 구성만 다름) · 링크 발송·열람 기록·PDF · 계약 시 금액이 프로젝트로 이관'), actions=btn('견적서 작성', 'btn-main', 'estimate_form.html'))
 
 items = '''\t<table class="table-list">
