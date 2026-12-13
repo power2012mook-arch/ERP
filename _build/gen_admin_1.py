@@ -8,14 +8,14 @@ def plabel(n, fc, bg):
 # ---------------- 로그인 ----------------
 login = head('로그인') + '''<div id="login">
 	<div class="login-box">
-		<h1>EasyWork<span>이그리프 ERP 관리자</span></h1>
+		<h1>EasyWork<span>이지워크 ERP 관리자</span></h1>
 		<form class="login-form" data-demo>
 			<input type="text" placeholder="아이디" autocomplete="username">
 			<input type="password" placeholder="비밀번호" autocomplete="current-password">
 			<div class="opt"><label><input type="checkbox"> 아이디 저장</label><a href="#">비밀번호 찾기</a></div>
 			<button type="submit" class="btn-navy large block">로그인</button>
 		</form>
-		<p class="copy">© (주)이그리프 · 직원 전용 시스템입니다.</p>
+		<p class="copy">© (주)이지워크 · 직원 전용 시스템입니다.</p>
 	</div>
 </div>
 <script src="../assets/js/ui.js"></script>
@@ -139,19 +139,19 @@ price = form_table([
     ('합계', '<b class="fc-main" style="font-size:16px">9,680,000원</b> <span class="fc-gray fs-xs">(VAT 포함 · 공급가 8,800,000 · 세액 880,000)</span>'),
 ], )
 hosting = form_table([
-    ('호스팅', '<div class="chk-group"><label><input type="radio" name="ho" checked> 이그리프 호스팅</label><label><input type="radio" name="ho"> 고객 자체</label><label><input type="radio" name="ho"> 없음</label></div>'),
+    ('호스팅', '<div class="chk-group"><label><input type="radio" name="ho" checked> 이지워크 호스팅</label><label><input type="radio" name="ho"> 고객 자체</label><label><input type="radio" name="ho"> 없음</label></div>'),
     ('상품 · 서버', '<div class="inline">' + sel(['이지워크 호스팅 1G (132,000)', '2G (198,000)', '3G (264,000)', '5G (396,000)', '10G (660,000)', '카페24 대행'], 'md') + sel(['디딤 2번', '디딤 1번', '카페24'], 'sm') + inp('', '/home/hanbit', 'sm', '경로') + '</div>'),
     ('기간', '<div class="inline">' + inp(typ='date', cls='sm', val='2026-12-01') + '<span>~</span>' + inp(typ='date', cls='sm', val='2027-11-30') + '<span class="fs-xs fc-gray">잔여 352일 · 만료 30일 전 안내 자동</span></div>'),
     ('FTP', '<div class="inline">' + inp('', 'ftp.hanbit.co.kr', 'md', '호스트') + inp('', 'hanbit', 'sm', '아이디') + inp('', '', 'sm', '비밀번호', 'password') + inp('', '21', 'xs', '포트') + '</div>'),
     ('DB', '<div class="inline">' + inp('', 'localhost', 'md', '호스트') + inp('', 'hanbit', 'sm', '아이디') + inp('', '', 'sm', '비밀번호', 'password') + inp('', 'hanbit_db', 'sm', 'DB명') + '</div>'),
-    ('이전 이력', '<span class="fs-xs fc-gray">2021-02 디딤 1번 → 2026-06 디딤 2번 (KT 장애 복구)</span> ' + btn('+ 이전 기록', 'btn-white mini')),
+    ('이전 이력', '<span class="fs-xs fc-gray">2021-02 디딤 1번 → 2026-06 디딤 2번 (서버 장애 복구)</span> ' + btn('+ 이전 기록', 'btn-white mini')),
     ('메모', '<textarea style="height:50px"></textarea>'),
 ])
 def multi_tbl(hdr, rows_, add_label, note=''):
     return table(hdr, rows_) + list_btn(btn('+ ' + add_label, 'btn-white small'), f'<span class="fs-xs fc-gray">{note}</span>')
 domain = multi_tbl(['#', '도메인', '등록기관', '명의', '기관 계정', '시작일', '만료일', '금액(원/년)', ''], [
-    ['1', inp('', 'hanbit.co.kr', 'md'), sel(['가비아', '후이즈', '카페24', '고객 자체'], 'sm'), sel(['이그리프 대행', '고객 명의'], 'sm'), '<div class="inline">' + inp('', 'hanbit', 'xs', '아이디') + inp('', '', 'xs', '비밀번호', 'password') + '</div>', inp(typ='date', cls='sm', val='2026-12-01'), inp(typ='date', cls='sm', val='2027-11-30'), inp('', '22,000', 'xs'), btn('삭제', 'btn-red-line mini')],
-    ['2', inp('', 'hanbit.com', 'md'), sel(['가비아', '후이즈', '카페24', '고객 자체'], 'sm'), sel(['고객 명의', '이그리프 대행'], 'sm'), '<div class="inline">' + inp('', '', 'xs', '아이디') + inp('', '', 'xs', '비밀번호', 'password') + '</div>', inp(typ='date', cls='sm'), inp(typ='date', cls='sm'), inp('', '', 'xs'), btn('삭제', 'btn-red-line mini')],
+    ['1', inp('', 'hanbit.co.kr', 'md'), sel(['가비아', '후이즈', '카페24', '고객 자체'], 'sm'), sel(['이지워크 대행', '고객 명의'], 'sm'), '<div class="inline">' + inp('', 'hanbit', 'xs', '아이디') + inp('', '', 'xs', '비밀번호', 'password') + '</div>', inp(typ='date', cls='sm', val='2026-12-01'), inp(typ='date', cls='sm', val='2027-11-30'), inp('', '22,000', 'xs'), btn('삭제', 'btn-red-line mini')],
+    ['2', inp('', 'hanbit.com', 'md'), sel(['가비아', '후이즈', '카페24', '고객 자체'], 'sm'), sel(['고객 명의', '이지워크 대행'], 'sm'), '<div class="inline">' + inp('', '', 'xs', '아이디') + inp('', '', 'xs', '비밀번호', 'password') + '</div>', inp(typ='date', cls='sm'), inp(typ='date', cls='sm'), inp('', '', 'xs'), btn('삭제', 'btn-red-line mini')],
 ], '도메인 추가', '개수 제한 없음')
 ssl = multi_tbl(['#', '도메인', '종류', '발급처', '시작일', '만료일', '금액(원/년)', '자동갱신', ''], [
     ['1', sel(['hanbit.co.kr', 'hanbit.com'], 'md'), sel(['유서트 DV', '유서트 OV', '와일드카드', "Let's Encrypt"], 'sm'), inp('', 'UC-2026-87990', 'sm', '주문번호'), inp(typ='date', cls='sm', val='2026-12-01'), inp(typ='date', cls='sm', val='2027-11-30'), inp('', '110,000', 'xs'), '<input type="checkbox" checked>', btn('삭제', 'btn-red-line mini')],
@@ -207,7 +207,7 @@ info = form_table([
 ], col2=True)
 svc = table(['서비스', '내용', '기간', '잔여', '금액', '상태', ''], [
     [badge('호스팅', 'navy'), '디딤 2번 · 이지워크 1G · /home/hanbit', '2026-12-01 ~ 2027-11-30', '352일', '132,000/년', badge('이용중', 'green'), btn('FTP', 'btn-white mini') + ' ' + btn('견적', 'btn-white mini', 'service_estimate_form.html')],
-    [badge('도메인', 'blue'), 'hanbit.co.kr (가비아 · 이그리프 대행)', '2026-12-01 ~ 2027-11-30', '352일', '22,000/년', badge('이용중', 'green'), btn('견적', 'btn-white mini', 'service_estimate_form.html')],
+    [badge('도메인', 'blue'), 'hanbit.co.kr (가비아 · 이지워크 대행)', '2026-12-01 ~ 2027-11-30', '352일', '22,000/년', badge('이용중', 'green'), btn('견적', 'btn-white mini', 'service_estimate_form.html')],
     [badge('도메인', 'blue'), 'hanbit.com (고객 명의)', '-', '-', '-', badge('고객 관리', 'gray'), ''],
     [badge('SSL', 'line'), 'hanbit.co.kr · 유서트 DV', '2026-12-01 ~ 2027-11-30', '352일', '110,000/년', badge('이용중', 'green'), btn('재발급', 'btn-white mini', 'ssl_list.html')],
     [badge('SSL', 'line'), "hanbit.com · Let's Encrypt", '자동 갱신', '-', '0', badge('이용중', 'green'), ''],
@@ -267,7 +267,7 @@ files = table(['파일명', '구분', '용량', '등록자', '등록일', ''], [
     [('main_v2.jpg', 'class="l"'), '디자인', '2.1MB', '김기태', '2026-12-12', btn('다운', 'btn-white mini')],
 ])
 # 계정(고객) 이력
-acct = stats([('이 고객의 프로젝트', '2', '건', True), ('누적 입금', '18,260,000', '원'), ('미수금', '3,872,000', '원'), ('거래 기간', '5', '년')]) + box('프로젝트', table(['번호', '프로젝트', '구분', '기간', '금액', '상태'], [[('<b>P2026-0031</b> (현재)', 'class="l"'), ('한빛교육그룹 홈페이지 리뉴얼', 'class="l"'), '리뉴얼', '2026-11 ~ 2027-01', ('9,680,000', 'class="r"'), badge('디자인', 'blue')], [('<a href="project_view.html">P2024-0102</a>', 'class="l"'), ('한빛교육 입학상담 앱', 'class="l"'), '앱', '2024-03 ~ 2024-05', ('3,300,000', 'class="r"'), badge('완료', 'green')], [('<a href="project_view.html">P2021-0008</a>', 'class="l"'), ('한빛교육그룹 홈페이지 (신규)', 'class="l"'), '신규', '2021-02 ~ 2021-04', ('5,280,000', 'class="r"'), badge('완료', 'green')]])) + box('입금 내역', table(['일자', '내용', '금액', '출처', '계산서'], [['2026-12-05', ('중도금 (P2026-0031)', 'class="l"'), ('2,904,000', 'class="r"'), '계좌', badge('발행', 'green')], ['2026-11-20', ('계약금 (P2026-0031)', 'class="l"'), ('2,904,000', 'class="r"'), '계좌', badge('발행', 'green')], ['2026-12-01', ('호스팅·도메인·SSL 1년', 'class="l"'), ('264,000', 'class="r"'), '카드', badge('카드전표', 'gray')], ['2024-05-30', ('앱 잔금 (P2024-0102)', 'class="l"'), ('1,650,000', 'class="r"'), '계좌', badge('발행', 'green')]]) + list_btn(btn('입금 장부에서 보기', 'btn-white small', 'books_list.html'), '')) + box('요청 · 코멘트', table(['일자', '구분', '내용', '처리'], [['2026-12-13', badge('코멘트', 'red'), ('1차 시안 색상 진하게 (고객)', 'class="l"'), '미확인'], ['2026-10-02', badge('건별 요청', 'line'), ('팝업 교체 (무료 처리)', 'class="l"'), '완료'], ['2026-06-15', badge('장애', 'orange'), ('KT 장애 복구 · 디딤 2번 이전', 'class="l"'), '완료']]))
+acct = stats([('이 고객의 프로젝트', '2', '건', True), ('누적 입금', '18,260,000', '원'), ('미수금', '3,872,000', '원'), ('거래 기간', '5', '년')]) + box('프로젝트', table(['번호', '프로젝트', '구분', '기간', '금액', '상태'], [[('<b>P2026-0031</b> (현재)', 'class="l"'), ('한빛교육그룹 홈페이지 리뉴얼', 'class="l"'), '리뉴얼', '2026-11 ~ 2027-01', ('9,680,000', 'class="r"'), badge('디자인', 'blue')], [('<a href="project_view.html">P2024-0102</a>', 'class="l"'), ('한빛교육 입학상담 앱', 'class="l"'), '앱', '2024-03 ~ 2024-05', ('3,300,000', 'class="r"'), badge('완료', 'green')], [('<a href="project_view.html">P2021-0008</a>', 'class="l"'), ('한빛교육그룹 홈페이지 (신규)', 'class="l"'), '신규', '2021-02 ~ 2021-04', ('5,280,000', 'class="r"'), badge('완료', 'green')]])) + box('입금 내역', table(['일자', '내용', '금액', '출처', '계산서'], [['2026-12-05', ('중도금 (P2026-0031)', 'class="l"'), ('2,904,000', 'class="r"'), '계좌', badge('발행', 'green')], ['2026-11-20', ('계약금 (P2026-0031)', 'class="l"'), ('2,904,000', 'class="r"'), '계좌', badge('발행', 'green')], ['2026-12-01', ('호스팅·도메인·SSL 1년', 'class="l"'), ('264,000', 'class="r"'), '카드', badge('카드전표', 'gray')], ['2024-05-30', ('앱 잔금 (P2024-0102)', 'class="l"'), ('1,650,000', 'class="r"'), '계좌', badge('발행', 'green')]]) + list_btn(btn('입금 장부에서 보기', 'btn-white small', 'books_list.html'), '')) + box('요청 · 코멘트', table(['일자', '구분', '내용', '처리'], [['2026-12-13', badge('코멘트', 'red'), ('1차 시안 색상 진하게 (고객)', 'class="l"'), '미확인'], ['2026-10-02', badge('건별 요청', 'line'), ('팝업 교체 (무료 처리)', 'class="l"'), '완료'], ['2026-06-15', badge('장애', 'orange'), ('서버 이전 · 디딤 2번 이전', 'class="l"'), '완료']]))
 hist = table(['일시', '구분', '내용', '처리자'], [
     ['12-13 09:40', badge('코멘트', 'red'), ('고객 코멘트 등록 (마이페이지)', 'class="l"'), '박지영'],
     ['12-12 17:20', badge('코멘트', 'gray'), ('2차 시안 업로드 · 알림톡 발송', 'class="l"'), '김기태'],
@@ -294,7 +294,7 @@ page('project_view.html', '프로젝트 상세', 'project', body, actions=btn('�
          ('템플릿', sel(['프로젝트 이용방법 안내', 'FTP 정보 안내', '호스팅 이용안내', '시안 확인 요청', '잔금 입금 안내'], 'md')),
          ('수신자', '<div class="chk-group"><label><input type="checkbox" checked> 박지영 (대표담당)</label><label><input type="checkbox"> 기술담당</label></div>'),
          ('채널', '<div class="chk-group"><label><input type="checkbox" checked> 이메일</label><label><input type="checkbox" checked> 알림톡</label><label><input type="checkbox"> 마이페이지 알림</label></div>'),
-         ('내용', '<textarea>[이그리프] 한빛교육그룹 홈페이지 2차 시안이 등록되었습니다. 마이페이지에서 확인해 주세요.</textarea>'),
+         ('내용', '<textarea>[이지워크] 한빛교육그룹 홈페이지 2차 시안이 등록되었습니다. 마이페이지에서 확인해 주세요.</textarea>'),
      ]), foot='<button type="button" class="btn-white" data-pop-close>취소</button><button type="button" class="btn-main">발송</button>'))
 
 # ---------------- 일정표 ----------------

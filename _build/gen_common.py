@@ -82,7 +82,7 @@ def header(active):
     gnb = '\n'.join(lis)
     return f'''<!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
 <header id="header">
-	<a href="index.html" class="logo">EasyWork<span>이그리프 ERP</span></a>
+	<a href="index.html" class="logo">EasyWork<span>이지워크 ERP</span></a>
 	<ul class="gnb">
 {gnb}
 	</ul>
@@ -99,7 +99,7 @@ def header(active):
 			</ul></div>
 			<div class="gs-grp"><h4>서버·도메인 <small>2</small></h4><ul>
 				<li><a href="hosting_list.html"><i class="ti ti-server"></i><b>hanbit.co.kr</b><span>디딤 2번 · 호스팅 1G · 2027-11-30 만료</span></a></li>
-				<li><a href="domain_list.html"><i class="ti ti-world"></i><b>hanbit.co.kr</b><span>도메인 · 이그리프 대행 · 2027-11-30 만료</span></a></li>
+				<li><a href="domain_list.html"><i class="ti ti-world"></i><b>hanbit.co.kr</b><span>도메인 · 이지워크 대행 · 2027-11-30 만료</span></a></li>
 			</ul></div>
 			<div class="gs-grp"><h4>요청·문의·문서 <small>4</small></h4><ul>
 				<li><a href="as_view.html"><i class="ti ti-tool"></i><b>한빛교육 메인 배너 교체</b><span>R2026-0412 · 처리중 · 김기태</span></a></li>
@@ -272,7 +272,7 @@ POP_WIDGET = '''<!-- 패널·위젯 설정 팝업 (개인별 저장) -->
 </div>
 '''
 
-FOOT = '''<footer id="footer">© (주)이그리프 · EasyWork ERP v0.1 (프론트 데모)</footer>
+FOOT = '''<footer id="footer">© (주)이지워크 · EasyWork ERP v0.1 (프론트 데모)</footer>
 <script src="../assets/js/ui.js"></script>
 </body>
 </html>

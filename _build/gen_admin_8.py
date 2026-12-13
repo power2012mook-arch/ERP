@@ -34,7 +34,7 @@ for fn, act in [('service_estimate_list.html', 'hosting'), ('maintenance_estimat
 head_tbl = form_table([
     ('문서', '<div class="chk-group"><label><input type="radio" name="doc" checked> 견적서</label><label><input type="radio" name="doc"> 거래명세서 (청구)</label><label><input type="radio" name="doc"> 거래명세서 (영수)</label></div>', '번호', '<span class="readonly">SE2026-0212 (자동)</span>'),
     ('종류', sel(['호스팅·도메인', 'SSL', '앱', '유지보수 정액', '건별 AS', '기타'], 'md') + '<span class="help">종류를 고르면 프로젝트의 만료 정보와 요금표에서 항목이 자동으로 채워집니다</span>', '담당', sel(['김기태', '유양희', '묵'])),
-    ('프로젝트<span class="req">*</span>', '<div class="inline">' + inp('', 'P2026-0026 케미코무역 · chemiko.co.kr', 'md') + btn('검색', 'btn-white small') + '</div><span class="fs-xs fc-gray">호스팅 1G 2026-12-25 만료 (D-12) · 도메인 chemiko.co.kr 2026-12-25 만료 · 이그리프 대행</span>', '수신', '<div class="inline">' + inp('', '한OO · chemiko@naver.com', 'md') + inp('', '010-1111-2222', 'sm') + '</div>'),
+    ('프로젝트<span class="req">*</span>', '<div class="inline">' + inp('', 'P2026-0026 케미코무역 · chemiko.co.kr', 'md') + btn('검색', 'btn-white small') + '</div><span class="fs-xs fc-gray">호스팅 1G 2026-12-25 만료 (D-12) · 도메인 chemiko.co.kr 2026-12-25 만료 · 이지워크 대행</span>', '수신', '<div class="inline">' + inp('', '한OO · chemiko@naver.com', 'md') + inp('', '010-1111-2222', 'sm') + '</div>'),
     ('제목', inp('', '케미코무역 웹호스팅 & 도메인 연장 견적서', 'lg'), '공급일자', inp(typ='date', cls='sm', val='2026-12-26') + '<span class="fs-xs fc-gray ml10">명세서·계산서에 사용</span>'),
 ], col2=True)
 
@@ -51,8 +51,8 @@ items += '''\t\t</tbody>
 '''
 mail = form_table([
     ('템플릿', sel(['웹호스팅 & 도메인 견적서', 'SSL 견적서', '앱 관리 견적서', '유지보수 견적서', '건별 작업 견적서', '거래명세서'], 'md') + ' ' + btn('불러오기', 'btn-white small')),
-    ('내용', '<div class="mail-frame"><p>안녕하세요. (주)이그리프입니다.<br>요청하신 웹호스팅 &amp; 도메인 견적서를 보내드립니다.</p><textarea style="height:90px">호스팅과 도메인 모두 12월 25일 만료 예정이라 함께 연장 견적을 드립니다. 입금 확인 후 바로 연장 처리되며, 카드 결제도 가능합니다.</textarea><p>검토 후 궁금한 점이 있으시면 담당자에게 연락 부탁드립니다.<br>감사합니다.</p></div><span class="fs-xs fc-gray">앞뒤 문장은 템플릿 고정 · 가운데만 입력</span>'),
-    ('안내 문구', '<div class="chk-group"><label><input type="checkbox" checked> 입금 계좌 (국민은행 ••••-••-•••••• (주)이그리프)</label><label><input type="checkbox" checked> 부가세 포함 금액입니다</label><label><input type="checkbox" checked> 100만원 미만은 전액 선불</label><label><input type="checkbox" checked> 만료일 안내</label></div>'),
+    ('내용', '<div class="mail-frame"><p>안녕하세요. (주)이지워크입니다.<br>요청하신 웹호스팅 &amp; 도메인 견적서를 보내드립니다.</p><textarea style="height:90px">호스팅과 도메인 모두 12월 25일 만료 예정이라 함께 연장 견적을 드립니다. 입금 확인 후 바로 연장 처리되며, 카드 결제도 가능합니다.</textarea><p>검토 후 궁금한 점이 있으시면 담당자에게 연락 부탁드립니다.<br>감사합니다.</p></div><span class="fs-xs fc-gray">앞뒤 문장은 템플릿 고정 · 가운데만 입력</span>'),
+    ('안내 문구', '<div class="chk-group"><label><input type="checkbox" checked> 입금 계좌 (국민은행 ••••-••-•••••• (주)이지워크)</label><label><input type="checkbox" checked> 부가세 포함 금액입니다</label><label><input type="checkbox" checked> 100만원 미만은 전액 선불</label><label><input type="checkbox" checked> 만료일 안내</label></div>'),
     ('자동 첨부', '<div class="chk-group"><label><input type="checkbox" checked> 견적서 PDF</label><label><input type="checkbox" checked> 사업자등록증</label><label><input type="checkbox" checked> 통장사본</label></div><span class="fs-xs fc-gray">사업자 관리 > 서류함에서 자동</span>'),
     ('추가 첨부', '<div class="filebox"><input type="text" class="upload-name" readonly><label class="btn-white" for="se-f">파일 선택</label><input type="file" id="se-f" multiple></div>'),
     ('버튼', '<div class="chk-group"><label><input type="checkbox" checked> 카드결제 (PG · 만료 15일 이내 자동 표시)</label><label><input type="checkbox" checked> 견적서 열람 (HTML)</label><label><input type="checkbox" checked> PDF 다운로드</label><label><input type="checkbox"> 마이페이지</label></div>'),

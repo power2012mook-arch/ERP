@@ -34,7 +34,7 @@ page('approval_list.html', '결재함', 'approval', body, actions=btn('기안 �
 head = form_table([
     ('양식<span class="req">*</span>', '<div class="inline">' + sel(['지출결의서', '일반 기안', '휴가 신청서', '구매 요청서', '출장 신청서'], 'md') + btn('최근 기안 불러오기', 'btn-white small') + '</div><span class="help">양식을 고르면 아래 항목과 기본 결재선이 바뀝니다 (양식 관리)</span>', '긴급', '<div class="chk-group"><label><input type="radio" name="ug" checked> 보통</label><label><input type="radio" name="ug"> 긴급</label></div>'),
     ('제목<span class="req">*</span>', inp('', '서버 SSD 추가 구매', 'lg')),
-    ('기안자', '<span class="readonly">김기태 · 개발팀 과장 · 2026-12-13</span>', '사업자', sel(['(주)이그리프', '이그리프 디자인'], 'sm')),
+    ('기안자', '<span class="readonly">김기태 · 개발팀 과장 · 2026-12-13</span>', '사업자', sel(['(주)이지워크', '이지워크 디자인'], 'sm')),
 ], col2=True)
 lines = '''\t<table class="table-list">
 \t\t<thead><tr><th style="width:50px">순서</th><th>결재자</th><th>구분</th><th>직급 · 부서</th><th>대결자</th><th></th></tr></thead>
@@ -59,7 +59,7 @@ items = '''\t<table class="table-list">
 \t\t</tbody>
 \t</table>
 \t<div class="list-btn"><div class="left">''' + btn('+ 항목 추가', 'btn-white small') + '''</div><div class="right"><span class="fs-sm">공급가 <b>344,000</b> · 부가세 <b>34,400</b> · 합계 <b class="fc-main" style="font-size:16px">378,400원</b></span></div></div>
-''' + form_table([('지출 계좌', sel(['국민은행 000-000-000000 (주)이그리프'], 'lg')), ('지급 예정일', inp(typ='date', cls='sm', val='2026-12-20')), ('증빙', '<div class="chk-group"><label><input type="radio" name="ev" checked> 세금계산서</label><label><input type="radio" name="ev"> 카드</label><label><input type="radio" name="ev"> 현금영수증</label><label><input type="radio" name="ev"> 없음</label></div>')])
+''' + form_table([('지출 계좌', sel(['국민은행 000-000-000000 (주)이지워크'], 'lg')), ('지급 예정일', inp(typ='date', cls='sm', val='2026-12-20')), ('증빙', '<div class="chk-group"><label><input type="radio" name="ev" checked> 세금계산서</label><label><input type="radio" name="ev"> 카드</label><label><input type="radio" name="ev"> 현금영수증</label><label><input type="radio" name="ev"> 없음</label></div>')])
 body = '<form data-demo>\n' + box('기안 정보', head) + box('결재선', lines, '양식 기본값 → 수정 가능', badge('지출결의 기본 결재선', 'line')) + box('양식 항목 · 지출결의서', items, '양식별로 다름 (휴가: 기간·구분 / 구매: 품목 / 출장: 일정·경비)') + box('본문 · 첨부', content) + '<div class="btn-group">' + btn('목록', 'btn-white', 'approval_list.html') + '<button type="submit" class="btn-white">임시 저장</button><button type="submit" class="btn-main">상신</button></div>\n</form>\n'
 staff_pop = popup('pop-staff', '직원 찾기', search_bar([['부서 전체', '대표', '기획팀', '디자인팀', '개발팀']], '이름, 아이디') + table(['이름', '부서', '직급', '직책', '상태', ''], [['유양희', '대표', '대표이사', '-', badge('재직', 'green'), btn('선택', 'btn-main mini')], ['묵', '개발팀', '수석', '팀장', badge('재직', 'green'), btn('선택', 'btn-main mini')], ['김기태', '개발팀', '과장', '-', badge('재직', 'green'), btn('선택', 'btn-main mini')]]), foot='<button type="button" class="btn-white" data-pop-close>닫기</button>', size='sm')
 page('approval_form.html', '기안 작성', 'approval', body, extra_pop=staff_pop)
@@ -67,7 +67,7 @@ page('approval_form.html', '기안 작성', 'approval', body, extra_pop=staff_po
 # ---------------- 기안 보기 ----------------
 vh = '''\t<div class="box">
 \t\t<div class="view-head">
-\t\t\t<div class="inline mb10">''' + badge('진행', 'blue') + badge('지출결의', 'orange') + badge('긴급', 'red') + '''<span class="fc-gray fs-xs">A2026-0187 · 기안 2026-12-11 10:20 · (주)이그리프</span></div>
+\t\t\t<div class="inline mb10">''' + badge('진행', 'blue') + badge('지출결의', 'orange') + badge('긴급', 'red') + '''<span class="fc-gray fs-xs">A2026-0187 · 기안 2026-12-11 10:20 · (주)이지워크</span></div>
 \t\t\t<h3>서버 SSD 추가 구매 (380,000원)</h3>
 \t\t\t<div class="meta"><span><b>기안자</b> 묵 · 개발팀 수석</span><span><b>참조</b> 김기태</span><span><b>경과</b> 2일 (기한 3일)</span></div>
 \t\t</div>
@@ -78,7 +78,7 @@ doc = '<div class="view-content"><p>개발 서버 디스크 부족으로 SSD 1TB
 hist = '<ul class="timeline" style="padding:16px"><li><span class="date">12-11 10:20</span><span class="dot"><i></i></span><span class="txt"><b>묵 — 기안 상신</b><small>알림톡 발송: 김기태</small></span></li><li><span class="date">12-11 10:35</span><span class="dot"><i></i></span><span class="txt"><b>김기태 — 열람</b></span></li><li><span class="date">-</span><span class="dot"><i></i></span><span class="txt"><b class="fc-gray">유양희 — 승인 대기</b></span></li></ul>'
 act = box('결재 처리', form_table([('의견', '<textarea style="height:70px" placeholder="승인·반려 의견 (반려 시 필수)"></textarea>'), ('자주 쓰는 의견', '<div class="inline">' + sel(['선택', '확인했습니다', '검토 후 승인합니다', '증빙 보완 후 재상신 바랍니다'], 'md') + '</div>'), ('처리', '<div class="inline">' + btn('승인', 'btn-green') + btn('반려', 'btn-red') + btn('보류', 'btn-white') + btn('대결 지정', 'btn-white') + '</div><span class="help">보류는 기한을 멈추고, 반려는 기안자에게 돌아갑니다. 대결은 부재 시 다른 결재자에게 넘깁니다.</span>')]), '김기태 · 검토 차례')
 cmt = box('코멘트', '<ul class="comment-list"><li><span class="who">묵<small>기안자</small></span><span>백업 서버도 같이 교체하려고 2개로 잡았습니다.</span><span class="date">12-11 10:22</span></li></ul><form class="comment-write" data-demo><textarea placeholder="코멘트"></textarea><button type="submit" class="btn-navy">등록</button></form>')
-body = vh + '<div class="grid-side"><div>' + box('기안 내용', doc) + act + cmt + '</div><div>' + box('진행 이력', hist) + box('문서 정보', form_table([('문서번호', 'A2026-0187'), ('양식', '지출결의서 v2'), ('결재 기한', '2026-12-14 (D-1)'), ('사업자', '(주)이그리프'), ('연결', '-'), ('출력', btn('PDF', 'btn-white mini') + ' ' + btn('인쇄', 'btn-white mini'))])) + '</div></div><div class="btn-group">' + btn('목록', 'btn-white', 'approval_list.html') + btn('수정 (기안자, 대기 중만)', 'btn-white', 'approval_form.html') + btn('상신 취소', 'btn-red-line') + '</div>\n'
+body = vh + '<div class="grid-side"><div>' + box('기안 내용', doc) + act + cmt + '</div><div>' + box('진행 이력', hist) + box('문서 정보', form_table([('문서번호', 'A2026-0187'), ('양식', '지출결의서 v2'), ('결재 기한', '2026-12-14 (D-1)'), ('사업자', '(주)이지워크'), ('연결', '-'), ('출력', btn('PDF', 'btn-white mini') + ' ' + btn('인쇄', 'btn-white mini'))])) + '</div></div><div class="btn-group">' + btn('목록', 'btn-white', 'approval_list.html') + btn('수정 (기안자, 대기 중만)', 'btn-white', 'approval_form.html') + btn('상신 취소', 'btn-red-line') + '</div>\n'
 page('approval_view.html', '기안 보기', 'approval', body)
 
 # ---------------- 양식 관리 ----------------

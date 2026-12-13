@@ -114,11 +114,11 @@ ref = '''\t<div class="ref-pick">
 '''
 send = form_table([
     ('알림 방법', '<div class="chk-group"><label><input type="checkbox" checked> 이메일</label><label><input type="checkbox" checked> 알림톡</label><label><input type="checkbox"> 문자</label></div>'),
-    ('메일 제목', '<div class="inline">' + inp('', '[이그리프] 니즈앤 3종 사이트 제안서를 보내드립니다', 'lg') + ai_btn() + '</div>'),
+    ('메일 제목', '<div class="inline">' + inp('', '[이지워크] 니즈앤 3종 사이트 제안서를 보내드립니다', 'lg') + ai_btn() + '</div>'),
     ('메일 내용', '<textarea style="height:90px">안녕하세요, 니즈앤 담당자님. 지난 통화에서 말씀 주신 글로벌 세일즈·굿즈·커머스 3종 사이트 제안서를 아래 링크로 보내드립니다. 링크를 열면 제안 내용과 포트폴리오를 바로 보실 수 있고 PDF로도 받으실 수 있습니다.\n{제안서 링크}</textarea>'),
-    ('알림톡 내용', '<textarea style="height:60px">[이그리프] 니즈앤님께 홈페이지 제안서를 보내드립니다. {제안서 링크}</textarea>'),
-    ('문자 내용', '<textarea style="height:50px">[이그리프] 제안서 {제안서 링크}</textarea>'),
-    ('제안서 링크', '<span class="readonly">https://erp.egreef.com/p/aB3kZ9 (발송 시 생성 · 열람 시 수신 기록 · 유효 30일)</span>'),
+    ('알림톡 내용', '<textarea style="height:60px">[이지워크] 니즈앤님께 홈페이지 제안서를 보내드립니다. {제안서 링크}</textarea>'),
+    ('문자 내용', '<textarea style="height:50px">[이지워크] 제안서 {제안서 링크}</textarea>'),
+    ('제안서 링크', '<span class="readonly">https://erp.easywork.kr/p/aB3kZ9 (발송 시 생성 · 열람 시 수신 기록 · 유효 30일)</span>'),
 ])
 def doc_compose(mode):
     """문서 구성 체크 — 간단 견적이면 메뉴·금액만, 제안서면 전부"""
@@ -158,7 +158,7 @@ vh = '''\t<div class="box">
 \t\t<div class="view-head">
 \t\t\t<div class="inline mb10">''' + badge('발송완료', 'blue') + badge('수신완료', 'green') + '''<span class="fc-gray fs-xs">PR2026-0029 · 발송 2026-12-10 09:12 · 유양희</span></div>
 \t\t\t<h3>대한금속 제조업 홈페이지 제작 제안</h3>
-\t\t\t<div class="meta"><span><b>수신</b> 박OO 부장 · 010-2222-3333 · park@daehanmetal.co.kr</span><span><b>제안금액</b> 5,500,000원</span><span><b>링크</b> <a href="../proposal/index.html" class="fc-main">erp.egreef.com/p/Qx72Lm</a></span></div>
+\t\t\t<div class="meta"><span><b>수신</b> 박OO 부장 · 010-2222-3333 · park@daehanmetal.co.kr</span><span><b>제안금액</b> 5,500,000원</span><span><b>링크</b> <a href="../proposal/index.html" class="fc-main">erp.easywork.kr/p/Qx72Lm</a></span></div>
 \t\t</div>
 \t</div>
 '''
@@ -191,7 +191,7 @@ pop = popup('pop-promo', '홍보 등록', '<form data-demo>' + form_table([
     ('안내 방법', '<div class="chk-group"><label><input type="checkbox" checked> 이메일</label><label><input type="checkbox"> 알림톡</label><label><input type="checkbox"> 문자</label></div>', '제안서 종류', sel(['홈페이지 리뉴얼 제안서', '홈페이지 제작 제안서', '쇼핑몰 구축 제안서', 'ERP 도입 제안서', '회사소개서', '병원 홈페이지 제안서'], 'md')),
     ('제목', inp('', '12월 제조업 리뉴얼 홍보', 'lg')),
     ('타겟', '<div class="inline">' + sel(['타겟 그룹 선택', '제조업 (비반응형) · 48곳', '병원·의원 · 32곳', '학원·교육 · 60곳', '유지보수 고객 · 86곳'], 'md') + btn('타겟 관리', 'btn-white small', 'proposal_list.html') + '</div><textarea style="height:60px;margin-top:6px" placeholder="직접 입력 — 이메일 또는 휴대전화, 줄바꿈 구분"></textarea><p class="fs-xs fc-gray mt10">수신 <b>48</b>곳 · 중복·수신거부 자동 제외</p>'),
-    ('내용', '<div class="inline mb10">' + ai_btn('AI 초안 (타겟 업종 기준)') + '</div><textarea style="height:100px">제조업 홈페이지, 아직 모바일에서 깨지나요? 이그리프가 30일 안에 반응형으로 새로 만들어 드립니다. 아래 제안서를 확인해 보세요.\n{제안서 링크}</textarea>'),
+    ('내용', '<div class="inline mb10">' + ai_btn('AI 초안 (타겟 업종 기준)') + '</div><textarea style="height:100px">제조업 홈페이지, 아직 모바일에서 깨지나요? 이지워크가 30일 안에 반응형으로 새로 만들어 드립니다. 아래 제안서를 확인해 보세요.\n{제안서 링크}</textarea>'),
     ('메모', inp('', '', 'lg')),
 ], col2=True) + '</form>', foot='<button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-white">임시저장</button><button type="button" class="btn-main">보내기</button>', size='md')
 body = stats([('홍보 캠페인', '12', '건', True), ('이달 발송', '2', '건'), ('누적 수신처', '640', '곳'), ('문의 전환율', '3.2', '%')])
@@ -213,7 +213,7 @@ pop = popup('pop-tpl', '템플릿 · 홈페이지 리뉴얼 제안서', '<form d
     ('tp1', '기본', form_table([('코드', inp('', 'tpl_web_renew', 'sm'), '템플릿명', inp('', '홈페이지 리뉴얼 제안서', 'md')), ('대상 업종', '<div class="chk-group"><label><input type="checkbox" checked> 전 업종</label><label><input type="checkbox"> 제조</label><label><input type="checkbox"> 병원</label><label><input type="checkbox"> 교육</label><label><input type="checkbox"> 유통</label></div>', '사용', '<div class="chk-group"><label><input type="checkbox" checked> 사용</label></div>'), ('섹션 구성', '<div class="chk-group"><label><input type="checkbox" checked> 회사소개</label><label><input type="checkbox" checked> 현 사이트 진단</label><label><input type="checkbox" checked> 기획·디자인·프로그램 제안</label><label><input type="checkbox" checked> 메뉴 구성·금액</label><label><input type="checkbox" checked> 서버·부가</label><label><input type="checkbox" checked> 포트폴리오</label><label><input type="checkbox" checked> 연혁·납품사례</label><label><input type="checkbox" checked> 문의 폼</label></div>')], col2=True)),
     ('tp2', '기본 문구', form_table([('기획', '<textarea style="height:70px">현재 사이트는 {진단 요약}. {업체명}의 {업종} 특성에 맞춰 …</textarea>'), ('디자인', '<textarea style="height:70px">…</textarea>'), ('프로그램', '<textarea style="height:70px">이지워크 CMS 기반 …</textarea>'), ('AI 지시문', '<textarea style="height:70px">타겟 업체의 업종·현 사이트 상태·요구사항과 회사정보, 선택된 레퍼런스를 참고해 각 섹션을 존댓말 3~5문장으로 작성. 과장 금지, 숫자는 입력값만 사용.</textarea>')])),
     ('tp3', '메뉴 템플릿', '<textarea style="height:160px;font-family:monospace">회사소개\n- 인사말\n- 연혁\n- 오시는길\n제품소개 | | 프로그램 | | 카테고리·검색\n고객지원\n- 공지사항 | | 프로그램\n- 문의하기 | | 프로그램</textarea>'),
-    ('tp4', '발송 문구', form_table([('메일 제목', inp('', '[이그리프] {업체명} 홈페이지 리뉴얼 제안서', 'lg')), ('메일 내용', '<textarea style="height:80px">안녕하세요, {업체명} {담당자명}님. …\n{제안서 링크}</textarea>'), ('알림톡', '<textarea style="height:50px">[이그리프] {업체명}님께 제안서를 보내드립니다. {제안서 링크}</textarea>'), ('문자', '<textarea style="height:40px">[이그리프] 제안서 {제안서 링크}</textarea>')])),
+    ('tp4', '발송 문구', form_table([('메일 제목', inp('', '[이지워크] {업체명} 홈페이지 리뉴얼 제안서', 'lg')), ('메일 내용', '<textarea style="height:80px">안녕하세요, {업체명} {담당자명}님. …\n{제안서 링크}</textarea>'), ('알림톡', '<textarea style="height:50px">[이지워크] {업체명}님께 제안서를 보내드립니다. {제안서 링크}</textarea>'), ('문자', '<textarea style="height:40px">[이지워크] 제안서 {제안서 링크}</textarea>')])),
 ]) + '</form>', size='lg')
 body = box('제안서 템플릿', inner, '템플릿 = 섹션 구성 + 기본 문구 + 메뉴 템플릿 + 발송 문구 · 치환자 {업체명} {담당자명} {제안서 링크}') + box('치환자', table(['치환자', '내용', '출처'], [['{업체명} {담당자명} {담당자이메일}', '타겟 업체 정보', '제안 업체'], ['{진단 요약} {현재사이트}', '현 사이트 상태', '제안 업체'], ['{회사명} {대표자} {설립연도} {납품건수}', '회사 정보', '회사 정보'], ['{제안서 링크} {PDF 링크}', '발송 시 생성', '시스템'], ['{최종금액} {개발기간}', '제안서 입력값', '제안서']]))
 page('proposal_template.html', '템플릿', 'estimate', body, extra_pop=pop)
@@ -233,24 +233,24 @@ pop = popup('pop-pf', '포트폴리오 등록', '<form data-demo>' + form_table(
     ('설명', '<div class="inline mb10">' + ai_btn('AI 설명 작성') + '</div><textarea style="height:70px">엔터테인먼트 소속 아티스트 프로필·영상 중심의 풀스크린 인트로 사이트. 반응형, 그누보드 기반.</textarea>'),
     ('대표 이미지', '<div class="filebox"><input type="text" class="upload-name" readonly value="horangigul_main.jpg"><label class="btn-white" for="pf-img">파일 선택</label><input type="file" id="pf-img"></div><span class="help">PC 캡처 1200×800 권장 · 모바일 캡처 추가 가능</span>'),
     ('작업 범위', '<div class="chk-group"><label><input type="checkbox" checked> 기획</label><label><input type="checkbox" checked> 디자인</label><label><input type="checkbox" checked> 퍼블리싱</label><label><input type="checkbox" checked> 프로그램</label><label><input type="checkbox"> 앱</label></div>', '오픈', inp(typ='date', cls='sm', val='2026-12-01')),
-    ('노출', '<div class="chk-group"><label><input type="checkbox" checked> 제안서 레퍼런스</label><label><input type="checkbox" checked> 이그리프 홈페이지 포트폴리오</label><label><input type="checkbox"> 고객사 동의 받음</label></div>'),
+    ('노출', '<div class="chk-group"><label><input type="checkbox" checked> 제안서 레퍼런스</label><label><input type="checkbox" checked> 이지워크 홈페이지 포트폴리오</label><label><input type="checkbox"> 고객사 동의 받음</label></div>'),
 ], col2=True) + '</form>', size='md')
 body = stats([('포트폴리오', '142', '건', True), ('홈페이지 노출', '118', '건'), ('업종', '14', '종'), ('이달 추가', '4', '건')])
-body += box('포트폴리오 (레퍼런스)', inner, '제안서의 "레퍼런스 제안"과 이그리프 홈페이지 포트폴리오가 같은 DB')
+body += box('포트폴리오 (레퍼런스)', inner, '제안서의 "레퍼런스 제안"과 이지워크 홈페이지 포트폴리오가 같은 DB')
 page('portfolio_list.html', '포트폴리오', 'estimate', body, actions=btn('포트폴리오 등록', 'btn-main', attrs='data-pop="#pop-pf"'), extra_pop=pop)
 
 # ---------------- 회사 정보 (제안서 머리에 들어가는 우리 회사) ----------------
 t1 = form_table([
-    ('회사명', inp('', '(주)이그리프', 'md'), '대표자', inp('', '유양희', 'sm')),
+    ('회사명', inp('', '(주)이지워크', 'md'), '대표자', inp('', '유양희', 'sm')),
     ('설립', inp('', '2008', 'sm'), '직원 수', inp('', '3', 'sm')),
     ('주소', inp('', '서울시 금천구 가산디지털1로 168 우림라이온스밸리 A-1311', 'lg')),
-    ('전화 / 이메일', '<div class="inline">' + inp('', '02-000-0000', 'sm') + inp('', 'info@egreef.com', 'md') + '</div>', '홈페이지', inp('', 'https://egreef.com', 'md')),
+    ('전화 / 이메일', '<div class="inline">' + inp('', '02-000-0000', 'sm') + inp('', 'info@easywork.kr', 'md') + '</div>', '홈페이지', inp('', 'https://easywork.kr', 'md')),
     ('한 줄 소개', '<div class="inline">' + inp('', '700여 고객사의 홈페이지·호스팅·유지보수를 책임지는 웹에이전시', 'lg') + ai_btn() + '</div>'),
-    ('회사 소개', '<textarea style="height:120px">(주)이그리프는 2008년부터 중소기업·병원·교육기관의 홈페이지를 기획부터 운영까지 책임져 왔습니다. 제작 후 호스팅·도메인·유지보수를 한 곳에서 관리하며, 자체 CMS 이지워크로 …</textarea>'),
+    ('회사 소개', '<textarea style="height:120px">(주)이지워크는 2008년부터 중소기업·병원·교육기관의 홈페이지를 기획부터 운영까지 책임져 왔습니다. 제작 후 호스팅·도메인·유지보수를 한 곳에서 관리하며, 자체 CMS 이지워크로 …</textarea>'),
     ('강점 (제안서 노출)', '<textarea style="height:70px">제작 + 호스팅 + 유지보수 원스톱 · 700여 고객사 운영 경험 · 자체 CMS · 30일 제작</textarea>'),
     ('로고 / 직인', '<div class="inline"><div class="filebox"><input type="text" class="upload-name" readonly value="logo.png"><label class="btn-white" for="c-logo">로고</label><input type="file" id="c-logo"></div><span class="fs-xs fc-gray">사업자 관리의 로고를 그대로 쓰려면 비워두기</span></div>'),
 ])
-t2 = table(['연도', '월', '내용', '노출', ''], [[inp('', y, 'sm'), inp('', m, 'sm'), inp('', c, 'lg'), '<input type="checkbox" checked>', btn('삭제', 'btn-red-line mini')] for y, m, c in [('2026', '12', '이지워크 ERP 출시 준비'), ('2026', '06', 'KT 클라우드 장애 복구 — 고객사 300곳 서버 이전'), ('2024', '03', '유지보수 고객 500곳 돌파'), ('2020', '01', '자체 CMS 개발 시작'), ('2008', '05', '(주)이그리프 설립')]]) + list_btn(btn('+ 연혁 추가', 'btn-white small'), '')
+t2 = table(['연도', '월', '내용', '노출', ''], [[inp('', y, 'sm'), inp('', m, 'sm'), inp('', c, 'lg'), '<input type="checkbox" checked>', btn('삭제', 'btn-red-line mini')] for y, m, c in [('2026', '12', '이지워크 ERP 출시 준비'), ('2026', '06', '서버 장애 복구 — 고객사 300곳 서버 이전'), ('2024', '03', '유지보수 고객 500곳 돌파'), ('2020', '01', '자체 CMS 개발 시작'), ('2008', '05', '(주)이지워크 설립')]]) + list_btn(btn('+ 연혁 추가', 'btn-white small'), '')
 t3 = form_table([('조직', '<textarea style="height:80px">대표 1 · 기획/디자인 1 · 개발 1 (협력 개발사 2)</textarea>'), ('담당 업무', '<textarea style="height:60px">기획·디자인·퍼블리싱·프로그램·호스팅 운영·유지보수</textarea>'), ('조직도 이미지', '<div class="filebox"><input type="text" class="upload-name" readonly><label class="btn-white" for="c-org">파일 선택</label><input type="file" id="c-org"></div>')])
 t4 = table(['연도', '고객사', '내용', '업종', '노출', ''], [[inp('', y, 'sm'), inp('', c, 'md'), inp('', d, 'lg'), sel(['병원', '교육', '제조', '엔터·콘텐츠', '공공·협회'], 'sm'), '<input type="checkbox" checked>', btn('삭제', 'btn-red-line mini')] for y, c, d in [('2026', '국립예술단체연합회', '홈페이지 + 공연일정 시스템 · 연간 유지보수'), ('2026', '한국드라마제작사협회', '협회 홈페이지 · 회원사 관리'), ('2025', '새하늘병원', '병원 홈페이지 · 진료예약'), ('2025', '상록호텔조리직업전문학교', '학교 홈페이지 · 입학상담')]]) + list_btn(btn('+ 납품사례 추가', 'btn-white small') + btn('프로젝트에서 가져오기', 'btn-white small', 'project_list.html'), '')
 t5 = table(['구분', '명칭', '발급기관', '일자', '파일', '노출', ''], [[sel(['인증', '수상', '특허', '등록'], 'sm'), inp('', n, 'md'), inp('', o, 'md'), inp(typ='date', cls='sm', val=d), btn('첨부', 'btn-white mini'), '<input type="checkbox" checked>', btn('삭제', 'btn-red-line mini')] for n, o, d in [('제안관리 시스템 특허', '특허청', '2023-01-01'), ('소프트웨어사업자 신고', '한국소프트웨어산업협회', '2015-03-01'), ('벤처기업 확인', '벤처기업협회', '2022-06-01')]]) + list_btn(btn('+ 추가', 'btn-white small'), '')

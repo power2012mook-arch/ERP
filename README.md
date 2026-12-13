@@ -1,6 +1,6 @@
 # EasyWork ERP — 프론트 (정적 HTML)
 
-(주)이그리프 이지워크 ERP 관리자 + 고객 마이페이지 프론트엔드. 외부 라이브러리 없음 (Pretendard 폰트, Font Awesome 아이콘 CDN만 사용).
+(주)이지워크 이지워크 ERP 관리자 + 고객 마이페이지 프론트엔드. 외부 라이브러리 없음 (Pretendard 폰트, Font Awesome 아이콘 CDN만 사용).
 
 - `index.html` — 전체 화면 목록
 - `assets/css/reset.css` — 리셋 + :root 변수

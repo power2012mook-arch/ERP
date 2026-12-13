@@ -379,7 +379,7 @@
 	function renderMemo(){
 		var list = $('#memo-list'); if(!list) return;
 		var memos = store.get('memo', [
-			{ t:'KT 손해배상 자료 정리', d:'12-10' },
+			{ t:'손해배상 자료 정리', d:'12-10' },
 			{ t:'국립예술연합회 PHP 8 전환 일정 확인', d:'12-09' }
 		]);
 		list.innerHTML = memos.map(function(m, i){

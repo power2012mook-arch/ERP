@@ -13,7 +13,7 @@ def cpage(fn, title, active, body, h2=None, small='', extra_pop=''):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{title} - 이그리프 고객센터</title>
+<title>{title} - 이지워크 고객센터</title>
 {FA}
 <link rel="stylesheet" href="../assets/css/reset.css">
 <link rel="stylesheet" href="../assets/css/client.css">
@@ -32,7 +32,7 @@ def cpage(fn, title, active, body, h2=None, small='', extra_pop=''):
 <main id="container">
 	<div class="page-head"><h2>{h2 or title}<small>{small}</small></h2></div>
 {body}</main>
-<footer id="footer">(주)이그리프 고객센터 · 02-000-0000 · 평일 09:00~18:00</footer>
+<footer id="footer">(주)이지워크 고객센터 · 02-000-0000 · 평일 09:00~18:00</footer>
 <nav id="tabbar"><ul>{tab}</ul></nav>
 {extra_pop}<script src="../assets/js/ui.js"></script>
 </body>
@@ -85,7 +85,7 @@ login = f'''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>로그인 - 이그리프 고객센터</title>
+<title>로그인 - 이지워크 고객센터</title>
 {FA}
 <link rel="stylesheet" href="../assets/css/reset.css">
 <link rel="stylesheet" href="../assets/css/client.css">
@@ -93,14 +93,14 @@ login = f'''<!DOCTYPE html>
 <body>
 <div id="login">
 	<div class="login-box">
-		<h1>EasyWork<span>이그리프 고객센터</span></h1>
+		<h1>EasyWork<span>이지워크 고객센터</span></h1>
 		<form class="login-form" data-demo>
 			<input type="text" placeholder="고객 아이디" autocomplete="username">
 			<input type="password" placeholder="비밀번호" autocomplete="current-password">
 			<div class="opt"><label><input type="checkbox"> 로그인 유지</label><a href="#">비밀번호 찾기</a></div>
 			<button type="submit" class="btn-navy large block">로그인</button>
 		</form>
-		<p class="copy">아이디는 계약 시 안내드린 고객 ID입니다.<br>문의 02-000-0000 · help@egreef.com</p>
+		<p class="copy">아이디는 계약 시 안내드린 고객 ID입니다.<br>문의 02-000-0000 · help@easywork.kr</p>
 	</div>
 </div>
 <script src="../assets/js/ui.js"></script>
@@ -134,8 +134,8 @@ body += box('최근 요청', cards([
 ]), ('전체', 'request_list.html'))
 body += '</div>\n'
 body += box('공지·안내', cards([
-    card('notice_view.html', badge('공지', 'red'), '연말 휴무 안내 (12/25, 1/1)', ['이그리프', '12-10']),
-    card('notice_view.html', badge('안내', 'gray'), '호스팅 서버 정기 점검 (12/23 23:00~)', ['이그리프', '12-08']),
+    card('notice_view.html', badge('공지', 'red'), '연말 휴무 안내 (12/25, 1/1)', ['이지워크', '12-10']),
+    card('notice_view.html', badge('안내', 'gray'), '호스팅 서버 정기 점검 (12/23 23:00~)', ['이지워크', '12-08']),
 ]), ('전체', 'notice_list.html'))
 cpage('index.html', '홈', 'home', body, h2='마이페이지', small='한빛교육그룹')
 
@@ -163,8 +163,8 @@ body += '<div class="tab-con" id="pv-2">' + cards([
     card('#', badge('시안', 'blue'), '1차 시안', ['12-05', 'main_v1.jpg'], '', '확인 완료'),
     card('#', badge('문서', 'gray'), '기획안 v3 (사이트맵)', ['11-28', 'hwp · 3.4MB'], '', ''),
 ]) + '<div class="btn-group col2" style="padding:12px 16px"><button type="button" class="btn-main" data-pop="#pop-confirm">2차 시안 승인</button><a href="request_form.html" class="btn-white">수정 의견 보내기</a></div></div>\n'
-body += '<div class="tab-con" id="pv-3">' + info([('계약금액', '8,800,000원 (VAT 별도)'), ('계약금', '2,640,000 ' + badge('입금 완료', 'green')), ('중도금', '2,640,000 ' + badge('입금 완료', 'green')), ('잔금', '3,520,000 ' + badge('오픈 시', 'gray')), ('세금계산서', '2건 발행 · <a href="payment_list.html" class="fc-main">보기</a>'), ('입금 계좌', '국민은행 000-000-000000 (주)이그리프')]) + '</div>\n'
-body += '<div class="tab-con" id="pv-4"><ul class="comment-list"><li><div class="who"><b>김기태 (이그리프)</b>12-12 17:20</div>2차 시안 업로드했습니다. 메인 비주얼 2안 중 선택 부탁드립니다.</li><li class="me"><div class="who"><b>박지영 (나)</b>12-08 15:40</div>1차 시안 확인했습니다. 색상은 조금 더 진하게 가주세요.</li></ul><form class="comment-write" data-demo><textarea placeholder="메시지"></textarea><button type="submit" class="btn-navy">전송</button></form></div>\n'
+body += '<div class="tab-con" id="pv-3">' + info([('계약금액', '8,800,000원 (VAT 별도)'), ('계약금', '2,640,000 ' + badge('입금 완료', 'green')), ('중도금', '2,640,000 ' + badge('입금 완료', 'green')), ('잔금', '3,520,000 ' + badge('오픈 시', 'gray')), ('세금계산서', '2건 발행 · <a href="payment_list.html" class="fc-main">보기</a>'), ('입금 계좌', '국민은행 000-000-000000 (주)이지워크')]) + '</div>\n'
+body += '<div class="tab-con" id="pv-4"><ul class="comment-list"><li><div class="who"><b>김기태 (이지워크)</b>12-12 17:20</div>2차 시안 업로드했습니다. 메인 비주얼 2안 중 선택 부탁드립니다.</li><li class="me"><div class="who"><b>박지영 (나)</b>12-08 15:40</div>1차 시안 확인했습니다. 색상은 조금 더 진하게 가주세요.</li></ul><form class="comment-write" data-demo><textarea placeholder="메시지"></textarea><button type="submit" class="btn-navy">전송</button></form></div>\n'
 body += '</div>\n'
 cpage('project_view.html', '프로젝트 상세', 'project', body, extra_pop=popup('pop-confirm', '시안 승인', '<p class="fs-sm">2차 시안을 승인하면 퍼블리싱 단계로 진행됩니다. 승인 후 디자인 수정은 추가 비용이 발생할 수 있습니다.</p><ul class="form-list mt10"><li><label class="tit">선택</label>' + sel(['A안 (블루 톤)', 'B안 (네이비 톤)']) + '</li><li><label class="tit">메모</label><textarea style="height:80px"></textarea></li></ul>', '<button type="button" class="btn-white" data-pop-close>취소</button><button type="button" class="btn-main">승인</button>'))
 
@@ -192,7 +192,7 @@ cpage('request_form.html', '수정·AS 요청', 'request', body)
 
 body = '<div class="box"><div class="box-body"><div class="card-top"><div>' + badge('고객 확인', 'orange') + badge('텍스트', 'line') + '</div><small class="fc-gray fs-xs">R2026-0405</small></div><div class="card-tit" style="font-size:17px;margin-bottom:10px">푸터 사업자 정보 변경</div>' + steps(['접수', '담당 배정', '작업중', '고객 확인', '완료'], 3) + '</div>'
 body += info([('대상', '한빛교육그룹 홈페이지'), ('접수', '2026-12-11 10:20'), ('담당', '김기태'), ('처리 구분', '무상 (유지보수)')]) + '<div class="view-content">푸터의 사업자번호가 구 번호로 되어 있습니다. 123-45-67890으로 변경 부탁드립니다. 대표자명도 "박대표"로 수정해 주세요.</div><div class="view-file"><b>첨부</b> <a href="#">사업자등록증.pdf</a></div></div>\n'
-body += '<div class="box"><div class="box-head"><h3>처리 내용</h3></div><ul class="comment-list"><li><div class="who"><b>김기태 (이그리프)</b>12-11 14:05</div>푸터 사업자번호·대표자명 변경 완료했습니다. 확인 후 완료 처리 부탁드립니다. (캐시 때문에 새로고침이 필요할 수 있습니다)</li><li class="me"><div class="who"><b>박지영 (나)</b>12-11 10:20</div>요청 등록</li></ul><form class="comment-write" data-demo><textarea placeholder="추가 의견"></textarea><button type="submit" class="btn-navy">전송</button></form></div>\n'
+body += '<div class="box"><div class="box-head"><h3>처리 내용</h3></div><ul class="comment-list"><li><div class="who"><b>김기태 (이지워크)</b>12-11 14:05</div>푸터 사업자번호·대표자명 변경 완료했습니다. 확인 후 완료 처리 부탁드립니다. (캐시 때문에 새로고침이 필요할 수 있습니다)</li><li class="me"><div class="who"><b>박지영 (나)</b>12-11 10:20</div>요청 등록</li></ul><form class="comment-write" data-demo><textarea placeholder="추가 의견"></textarea><button type="submit" class="btn-navy">전송</button></form></div>\n'
 body += '<div class="btn-group col2"><button type="button" class="btn-white">추가 수정 요청</button><button type="button" class="btn-green">확인 · 완료 처리</button></div>\n'
 cpage('request_view.html', '요청 상세', 'request', body)
 
@@ -238,12 +238,12 @@ body += '<div class="tab-con on" id="n-1">' + cards([
     card('payment_list.html', badge('계산서', 'gray'), '세금계산서가 발행되었습니다. (T2026-0401)', ['12-05 11:02']),
 ]) + '</div>\n'
 body += '<div class="tab-con" id="n-2">' + cards([
-    card('notice_view.html', badge('공지', 'red'), '연말 휴무 안내 (12/25, 1/1)', ['이그리프', '12-10']),
-    card('notice_view.html', badge('안내', 'gray'), '호스팅 서버 정기 점검 (12/23 23:00~01:00)', ['이그리프', '12-08']),
-    card('notice_view.html', badge('안내', 'gray'), '고객센터(마이페이지) 오픈 안내', ['이그리프', '11-25']),
+    card('notice_view.html', badge('공지', 'red'), '연말 휴무 안내 (12/25, 1/1)', ['이지워크', '12-10']),
+    card('notice_view.html', badge('안내', 'gray'), '호스팅 서버 정기 점검 (12/23 23:00~01:00)', ['이지워크', '12-08']),
+    card('notice_view.html', badge('안내', 'gray'), '고객센터(마이페이지) 오픈 안내', ['이지워크', '11-25']),
 ]) + '</div></div>\n'
 cpage('notice_list.html', '알림·공지', 'home', body)
-cpage('notice_view.html', '공지', 'home', '<div class="box"><div class="box-body"><div class="card-top"><div>' + badge('공지', 'red') + '</div><small class="fc-gray fs-xs">2026-12-10</small></div><div class="card-tit" style="font-size:17px">연말 휴무 안내 (12/25, 1/1)</div></div><div class="view-content">12월 25일(목)과 1월 1일(목)은 휴무입니다.<br>휴무일 장애 신고는 마이페이지 요청사항에 등록해 주시면 다음 영업일에 우선 처리됩니다.<br><br>감사합니다.<br>(주)이그리프</div></div><div class="btn-group"><a href="notice_list.html" class="btn-white">목록</a></div>')
+cpage('notice_view.html', '공지', 'home', '<div class="box"><div class="box-body"><div class="card-top"><div>' + badge('공지', 'red') + '</div><small class="fc-gray fs-xs">2026-12-10</small></div><div class="card-tit" style="font-size:17px">연말 휴무 안내 (12/25, 1/1)</div></div><div class="view-content">12월 25일(목)과 1월 1일(목)은 휴무입니다.<br>휴무일 장애 신고는 마이페이지 요청사항에 등록해 주시면 다음 영업일에 우선 처리됩니다.<br><br>감사합니다.<br>(주)이지워크</div></div><div class="btn-group"><a href="notice_list.html" class="btn-white">목록</a></div>')
 
 # 내 정보
 body = '<form data-demo>\n<div class="box"><div class="box-head"><h3>고객 계정</h3></div>' + form([('아이디', inp('hanbit01', ro=True)), ('고객명', inp('한빛교육그룹', ro=True)), ('비밀번호 변경', inp('', '새 비밀번호', 'password')), ('비밀번호 확인', inp('', '', 'password'))]) + '</div>\n'

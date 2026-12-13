@@ -13,16 +13,16 @@ page('member_leave.html', '탈퇴·휴면', 'member', '<form data-demo>\n' + box
 
 # ---------------- 사이트 기본정보 (탭) ----------------
 t_basic = form_table([
-    ('사이트명', inp('', '(주)이그리프', 'md'), '도메인', inp('', 'https://egreef.com', 'md')),
-    ('회사명 (법인명)', inp('', '주식회사 이그리프', 'md'), '영문명', inp('', 'eGreef Co., Ltd.', 'md')),
+    ('사이트명', inp('', '(주)이지워크', 'md'), '도메인', inp('', 'https://easywork.kr', 'md')),
+    ('회사명 (법인명)', inp('', '주식회사 이지워크', 'md'), '영문명', inp('', 'EasyWork Co., Ltd.', 'md')),
     ('대표자', inp('', '유양희', 'sm'), '사업자번호', '<span class="readonly">123-45-67890 (사업자 관리에서)</span>'),
-    ('통신판매업', inp('', '제2020-서울금천-0000호', 'md'), '개인정보책임자', '<div class="inline">' + inp('', '김기태', 'sm') + inp('', 'privacy@egreef.com', 'md') + '</div>'),
-    ('푸터 문구', '<textarea style="height:60px">Copyright © eGreef Co., Ltd. All rights reserved.</textarea>'),
+    ('통신판매업', inp('', '제2020-서울금천-0000호', 'md'), '개인정보책임자', '<div class="inline">' + inp('', '김기태', 'sm') + inp('', 'privacy@easywork.kr', 'md') + '</div>'),
+    ('푸터 문구', '<textarea style="height:60px">Copyright © EasyWork Co., Ltd. All rights reserved.</textarea>'),
     ('본사 주소', '<span class="readonly">지점·연락처 탭에서 "본사"로 지정된 곳이 기본 노출</span>'),
 ], col2=True)
 t_branch = table(['순서', '지점명', '주소', '전화', '팩스', '이메일', '홈페이지', '본사', '노출', ''], [
     [inp('', str(i), 'xs'), inp('', n, 'sm'), '<div class="inline">' + inp('', ad, 'lg') + btn('검색', 'btn-white mini') + '</div>', inp('', t, 'sm'), inp('', f, 'sm'), inp('', e, 'md'), inp('', h, 'md'), '<input type="radio" name="hq"' + (' checked' if i == 1 else '') + '>', '<input type="checkbox" checked>', btn('삭제', 'btn-red-line mini')]
-    for i, (n, ad, t, f, e, h) in enumerate([('본사 (서울)', '서울시 금천구 가산디지털1로 168 우림라이온스밸리 A-1311', '1544-6826', '02-6941-3990', 'help@egreef.com', 'https://egreef.com'), ('서울공장', '서울시 OO구 OO로 00', '02-000-0000', '', 'factory@egreef.com', ''), ('청주공장', '충북 청주시 OO구 OO로 00', '043-000-0000', '', '', '')], 1)
+    for i, (n, ad, t, f, e, h) in enumerate([('본사 (서울)', '서울시 금천구 가산디지털1로 168 우림라이온스밸리 A-1311', '1544-6826', '02-6941-3990', 'help@easywork.kr', 'https://easywork.kr'), ('서울공장', '서울시 OO구 OO로 00', '02-000-0000', '', 'factory@easywork.kr', ''), ('청주공장', '충북 청주시 OO구 OO로 00', '043-000-0000', '', '', '')], 1)
 ]) + list_btn(btn('+ 지점 추가', 'btn-white small'), '<span class="fs-xs fc-gray">오시는길·푸터·문의 폼의 지점 선택에 그대로 사용 · 지도 좌표는 주소 검색 시 자동</span>')
 t_hours = form_table([
     ('운영시간', table(['요일', '운영', '시작', '종료', '점심'], [[d, '<input type="checkbox"' + (' checked' if d in '월화수목금' else '') + '>', inp('', '09:00', 'xs'), inp('', '18:00', 'xs'), inp('', '12:00~13:00', 'sm')] for d in '월화수목금토일'])),
@@ -39,14 +39,14 @@ t_lang = form_table([
     ('AI 번역', '<div class="chk-group"><label><input type="checkbox" checked> 페이지 저장 시 영문 초안 자동 생성 (시스템설정 > AI API)</label></div>'),
 ], col2=True)
 t_seo = form_table([
-    ('타이틀 규칙', inp('', '{페이지명} | {사이트명}', 'md') + '<span class="help">메인은 {사이트명} - {슬로건}</span>', '기본 설명', inp('', '프리미엄 홈페이지, 쇼핑몰, 모바일웹, ERP를 제작하는 (주)이그리프', 'lg')),
+    ('타이틀 규칙', inp('', '{페이지명} | {사이트명}', 'md') + '<span class="help">메인은 {사이트명} - {슬로건}</span>', '기본 설명', inp('', '프리미엄 홈페이지, 쇼핑몰, 모바일웹, ERP를 제작하는 (주)이지워크', 'lg')),
     ('기본 키워드', inp('', '홈페이지제작, 쇼핑몰제작, 유지보수, 웹호스팅', 'lg'), 'OG 이미지', '<div class="filebox"><input type="text" class="upload-name" readonly value="og.jpg"><label class="btn-white" for="og1">파일</label><input type="file" id="og1"></div>'),
     ('검색엔진 인증', '<div class="inline">' + inp('', '', 'md', '네이버 서치어드바이저') + inp('', '', 'md', '구글 서치콘솔') + '</div>'),
     ('분석 코드', '<div class="inline">' + inp('', '', 'md', 'GA4 측정 ID (G-…)') + inp('', '', 'md', '네이버 애널리틱스') + '</div>', '로봇', '<div class="chk-group"><label><input type="checkbox" checked> 색인 허용</label><label><input type="checkbox" checked> sitemap.xml 자동 생성</label><label><input type="checkbox" checked> robots.txt 자동</label></div>'),
     ('페이지별 SEO', '<span class="readonly">메뉴 관리의 각 메뉴에서 타이틀·설명·OG 개별 입력 (비우면 위 규칙)</span>'),
     ('추가 head 코드', '<textarea style="height:70px" placeholder="&lt;meta&gt; 등 추가 태그"></textarea>'),
 ], col2=True)
-body = '<form data-demo data-autosave>\n' + tabs([('sd1', '기본정보', t_basic), ('sd2', '지점·연락처', t_branch), ('sd3', '운영시간·휴무일', t_hours), ('sd4', '이용약관', legal('이용약관', 'v1.2', '제1조 (목적) 이 약관은 …')), ('sd5', '개인정보처리방침', legal('개인정보처리방침', 'v1.3', '(주)이그리프는 개인정보보호법에 따라 …')), ('sd6', '이메일수집거부', legal('이메일무단수집거부', 'v1.0', '본 웹사이트에 게시된 이메일 주소가 전자우편 수집 프로그램이나 그 밖의 기술적 장치를 이용하여 무단으로 수집되는 것을 거부하며 …')), ('sd7', '다국어', t_lang), ('sd8', 'SEO', t_seo)]) + '<p class="autosave fs-xs fc-gray"><i class="ti ti-circle-check"></i> 변경하면 바로 저장됩니다</p>\n</form>\n'
+body = '<form data-demo data-autosave>\n' + tabs([('sd1', '기본정보', t_basic), ('sd2', '지점·연락처', t_branch), ('sd3', '운영시간·휴무일', t_hours), ('sd4', '이용약관', legal('이용약관', 'v1.2', '제1조 (목적) 이 약관은 …')), ('sd5', '개인정보처리방침', legal('개인정보처리방침', 'v1.3', '(주)이지워크는 개인정보보호법에 따라 …')), ('sd6', '이메일수집거부', legal('이메일무단수집거부', 'v1.0', '본 웹사이트에 게시된 이메일 주소가 전자우편 수집 프로그램이나 그 밖의 기술적 장치를 이용하여 무단으로 수집되는 것을 거부하며 …')), ('sd7', '다국어', t_lang), ('sd8', 'SEO', t_seo)]) + '<p class="autosave fs-xs fc-gray"><i class="ti ti-circle-check"></i> 변경하면 바로 저장됩니다</p>\n</form>\n'
 page('site_default.html', '사이트 기본정보', 'site', body)
 
 
@@ -57,7 +57,7 @@ banner_pop = popup('pop-banner', '배너 등록·수정', '<form data-demo>' + f
     ('배너 위치', sel(['메인 비주얼 (슬라이드)', '메인 중단', '서브 상단', '사이드', '푸터'], 'md'), '순서', inp('', '1', 'xs')),
     ('배너명', inp('', '2027 신년 프로모션', 'md'), '사용', '<div class="chk-group"><label><input type="checkbox" checked> 사용</label><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> 모바일</label></div>'),
     ('이미지 (PC)', '<div class="filebox"><input type="text" class="upload-name" readonly value="main_01.jpg"><label class="btn-white" for="bn1">파일</label><input type="file" id="bn1"></div><span class="help">1920×800 권장 · 영상(mp4·유튜브 URL)도 가능</span>', '이미지 (모바일)', '<div class="filebox"><input type="text" class="upload-name" readonly><label class="btn-white" for="bn2">파일</label><input type="file" id="bn2"></div>'),
-    ('문구', '<div class="inline">' + inp('', '홈페이지 제작 30일', 'md', '제목') + inp('', '이그리프와 함께', 'md', '부제') + '</div>', '버튼', '<div class="inline">' + inp('', '견적 문의', 'sm', '버튼명') + inp('', '/support/contact', 'md', '링크') + '</div>'),
+    ('문구', '<div class="inline">' + inp('', '홈페이지 제작 30일', 'md', '제목') + inp('', '이지워크와 함께', 'md', '부제') + '</div>', '버튼', '<div class="inline">' + inp('', '견적 문의', 'sm', '버튼명') + inp('', '/support/contact', 'md', '링크') + '</div>'),
     ('링크', '<div class="inline">' + inp('', 'https://', 'md') + '<div class="chk-group"><label><input type="radio" name="bw" checked> 본창</label><label><input type="radio" name="bw"> 새창</label></div></div>', '노출 기간', '<div class="inline">' + inp(typ='date', cls='sm') + '<span>~</span>' + inp(typ='date', cls='sm') + '<span class="fs-xs fc-gray">비우면 상시</span></div>'),
     ('언어', '<div class="chk-group"><label><input type="checkbox" checked> 국문</label><label><input type="checkbox"> 영문 (별도 이미지)</label></div>'),
 ], col2=True) + '</form>', size='md')
@@ -97,7 +97,7 @@ m_basic = form_table([
 ], col2=True)
 m_design = form_table([
     ('편집 방식', '<div class="chk-group"><label><input type="radio" name="dm" checked> HTML 코드</label><label><input type="radio" name="dm"> 에디터</label><label><input type="radio" name="dm"> 파일 직접 (skin/page/company/greeting.php)</label></div>'),
-    ('HTML', '<textarea style="height:220px;font-family:monospace">&lt;section class="sec1"&gt;\n  &lt;div class="inner"&gt;\n    &lt;h2 class="sec-tit"&gt;인사말&lt;/h2&gt;\n    &lt;div class="sec-con"&gt;\n      &lt;img src="{img:ceo}" alt=""&gt;\n      &lt;p&gt;안녕하세요. (주)이그리프 대표 유양희입니다.&lt;/p&gt;\n    &lt;/div&gt;\n  &lt;/div&gt;\n&lt;/section&gt;</textarea><span class="help">{img:코드} 로 아래 이미지 삽입 · {site:tel} {branch:서울공장:address} 같은 사이트 정보 치환자 사용 가능 · 공통 CSS(.sec1 .inner .sec-tit .sec-con) 적용</span>'),
+    ('HTML', '<textarea style="height:220px;font-family:monospace">&lt;section class="sec1"&gt;\n  &lt;div class="inner"&gt;\n    &lt;h2 class="sec-tit"&gt;인사말&lt;/h2&gt;\n    &lt;div class="sec-con"&gt;\n      &lt;img src="{img:ceo}" alt=""&gt;\n      &lt;p&gt;안녕하세요. (주)이지워크 대표 유양희입니다.&lt;/p&gt;\n    &lt;/div&gt;\n  &lt;/div&gt;\n&lt;/section&gt;</textarea><span class="help">{img:코드} 로 아래 이미지 삽입 · {site:tel} {branch:서울공장:address} 같은 사이트 정보 치환자 사용 가능 · 공통 CSS(.sec1 .inner .sec-tit .sec-con) 적용</span>'),
     ('이미지', table(['코드', '파일', '대체 텍스트', ''], [[inp('', 'ceo', 'xs'), '<div class="filebox"><input type="text" class="upload-name" readonly value="ceo.jpg"><label class="btn-white mini" for="mi1">파일</label><input type="file" id="mi1"></div>', inp('', '대표 사진', 'md'), btn('삭제', 'btn-red-line mini')], [inp('', 'office', 'xs'), '<div class="filebox"><input type="text" class="upload-name" readonly><label class="btn-white mini" for="mi2">파일</label><input type="file" id="mi2"></div>', inp('', '', 'md'), btn('삭제', 'btn-red-line mini')]]) + list_btn(btn('+ 이미지 추가', 'btn-white small'), '')),
     ('영문 콘텐츠', '<div class="inline">' + btn('영문 탭 열기', 'btn-white small') + '<span class="fs-xs fc-gray">언어별로 HTML 따로 · 비우면 국문 표시</span>' + ai_btn('AI 영문 초안') + '</div>'),
 ])
