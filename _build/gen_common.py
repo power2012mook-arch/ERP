@@ -43,7 +43,7 @@ SUBTABS = {
 CONFIG_MENU = [
     ('기본', [('기본설정','config_default.html'),('사업자 관리','config_company.html'),('직원 관리','config_staff.html'),('권한 관리','config_auth.html')]),
     ('업무', [('인사·연차 설정','config_personnel.html'),('업무 설정','config_work.html'),('게시판 설정','config_board.html')]),
-    ('연동', [('계산서 설정','config_tax.html'),('알림톡 설정','config_talk.html'),('알림톡 템플릿','config_talk_template.html'),('SMS·메일 설정','config_sms.html'),('결제 설정','config_pay.html')]),
+    ('연동', [('팝빌 (계산서·알림톡·SMS)','config_tax.html'),('알림톡 템플릿','config_talk_template.html'),('메일 설정','config_sms.html'),('결제 설정','config_pay.html'),('공공데이터 API','config_public.html')]),
     ('시스템', [('보안·파일','config_security.html'),('백업','config_backup.html'),('로그','config_log.html'),('시스템 정보','config_system.html')]),
 ]
 

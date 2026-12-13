@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>알림톡 설정 - 이지워크 ERP</title>
+<title>공공데이터 API - 이지워크 ERP</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="../assets/css/reset.css">
 <link rel="stylesheet" href="../assets/css/admin.css">
@@ -111,7 +111,7 @@
 </aside>
 <!-- #content : 본문 -->
 <main id="content">
-	<div class="page-head"><h2>설정<small>알림톡 설정</small></h2><div class="actions"></div></div>
+	<div class="page-head"><h2>설정<small>공공데이터 API</small></h2><div class="actions"></div></div>
 <div class="settings">
 	<ul class="settings-menu">
 		<li class="menu-tit">기본</li>
@@ -124,11 +124,11 @@
 		<li><a href="config_work.html">업무 설정</a></li>
 		<li><a href="config_board.html">게시판 설정</a></li>
 		<li class="menu-tit">연동</li>
-		<li><a href="config_tax.html">계산서 설정</a></li>
-		<li class="on"><a href="config_talk.html">알림톡 설정</a></li>
+		<li><a href="config_tax.html">팝빌 (계산서·알림톡·SMS)</a></li>
 		<li><a href="config_talk_template.html">알림톡 템플릿</a></li>
-		<li><a href="config_sms.html">SMS·메일 설정</a></li>
+		<li><a href="config_sms.html">메일 설정</a></li>
 		<li><a href="config_pay.html">결제 설정</a></li>
+		<li class="on"><a href="config_public.html">공공데이터 API</a></li>
 		<li class="menu-tit">시스템</li>
 		<li><a href="config_security.html">보안·파일</a></li>
 		<li><a href="config_backup.html">백업</a></li>
@@ -138,16 +138,83 @@
 <div>
 <form data-demo>
 	<div class="box">
-		<div class="box-head"><h3>카카오 알림톡 (엠지지)</h3><div class="inline"></div></div>
+		<div class="box-head"><h3>공공데이터포털 (data.go.kr)</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
 	<table class="table-form">
 		<colgroup><col style="width:160px"><col></colgroup>
 		<tbody>
-		<tr><th>API 키</th><td><input type="password" name="" value="" class="md" placeholder=""></td></tr>
-		<tr><th>발신 프로필</th><td><span class="readonly">사업자별로 설정 > 사업자 관리에서 입력</span></td></tr>
-		<tr><th>발신번호</th><td><input type="text" name="" value="02-000-0000" class="sm" placeholder=""></td></tr>
-		<tr><th>상태</th><td><span class="dot-st"></span>연결됨 · 이달 발송 312건</td></tr>
-		<tr><th>실패 시</th><td><div class="chk-group"><label><input type="checkbox" checked> SMS 대체 발송</label></div></td></tr>
+		<tr><th>인증키</th><td><div class="inline"><input type="password" name="" value="" class="lg" placeholder="일반 인증키 (Decoding)"><a href="#" class="btn-white small" >확인</a></div><span class="help">계정 하나의 인증키로 아래 서비스 전부 호출. 각 서비스는 포털에서 활용신청(즉시 승인)이 필요합니다.</span></td></tr>
+		<tr><th>상태</th><td><span class="dot-st"></span>정상 · 오늘 호출 12건</td></tr>
+		</tbody>
+	</table>
+		</div>
+	</div>
+	<div class="box">
+		<div class="box-head"><h3>사용 서비스</h3><div class="inline"></div></div>
+		<div class="box-body nopad">
+	<table class="table-list">
+		<thead><tr>
+			<th>서비스</th>
+			<th>용도</th>
+			<th>활용신청</th>
+			<th>사용</th>
+			<th>주기</th>
+			<th></th>
+		</tr></thead>
+		<tbody>
+		<tr>
+			<td data-th="서비스" class="l">국세청 사업자등록 상태조회</td>
+			<td data-th="용도" class="l">계산서 발행 전 폐업 확인 · 사업자 등록 검증</td>
+			<td data-th="활용신청"><span class="badge green">승인</span></td>
+			<td data-th="사용"><input type="checkbox" checked></td>
+			<td data-th="주기">호출 시</td>
+			<td data-th=""><a href="#" class="btn-white mini" >테스트</a></td>
+		</tr>
+		<tr>
+			<td data-th="서비스" class="l">공휴일 정보 (특일정보)</td>
+			<td data-th="용도" class="l">결재 기한·연차·만료 알림의 영업일 계산 → 휴일 테이블 저장</td>
+			<td data-th="활용신청"><span class="badge green">승인</span></td>
+			<td data-th="사용"><input type="checkbox" checked></td>
+			<td data-th="주기">연 1회 (12월)</td>
+			<td data-th=""><a href="#" class="btn-white mini" >지금 수집</a></td>
+		</tr>
+		<tr>
+			<td data-th="서비스" class="l">도로명주소 검색 (행안부)</td>
+			<td data-th="용도" class="l">서버 주소 검증·일괄 정규화 (폼 검색은 카카오 우편번호 위젯)</td>
+			<td data-th="활용신청"><span class="badge green">승인</span></td>
+			<td data-th="사용"><input type="checkbox"></td>
+			<td data-th="주기">호출 시</td>
+			<td data-th=""><a href="#" class="btn-white mini" >테스트</a></td>
+		</tr>
+		<tr>
+			<td data-th="서비스" class="l">기업마당 지원사업 공고</td>
+			<td data-th="용도" class="l">지원사업 모듈에 공고 자동 수집</td>
+			<td data-th="활용신청"><span class="badge gray">미신청</span></td>
+			<td data-th="사용"><input type="checkbox"></td>
+			<td data-th="주기">매일 07:00</td>
+			<td data-th=""></td>
+		</tr>
+		<tr>
+			<td data-th="서비스" class="l">나라장터 입찰공고</td>
+			<td data-th="용도" class="l">홈페이지·시스템 구축 입찰 모니터링 (키워드)</td>
+			<td data-th="활용신청"><span class="badge gray">미신청</span></td>
+			<td data-th="사용"><input type="checkbox"></td>
+			<td data-th="주기">매일 07:00</td>
+			<td data-th=""></td>
+		</tr>
+		</tbody>
+	</table>
+		<div class="list-btn"><div class="left"></div><div class="right"><span class="fs-xs fc-gray">서비스 추가는 팝빌 플러그인처럼 plugin/datagokr/ 안에 서비스 파일을 넣으면 목록에 나타납니다</span></div></div>
+		</div>
+	</div>
+	<div class="box">
+		<div class="box-head"><h3>기타 외부 API</h3><div class="inline"></div></div>
+		<div class="box-body nopad">
+	<table class="table-form">
+		<colgroup><col style="width:160px"><col></colgroup>
+		<tbody>
+		<tr><th>카카오 (지도·우편번호)</th><td><div class="inline"><input type="text" name="" value="" class="md" placeholder="JavaScript 키"></div><span class="help">주소 검색 위젯·지도 표시용. 서버 호출 없음.</span></td></tr>
+		<tr><th>Cloudflare Turnstile</th><td><div class="inline"><input type="text" name="" value="" class="md" placeholder="Site Key"><input type="password" name="" value="" class="md" placeholder="Secret Key"></div><span class="help">고객 마이페이지·문의폼 스팸 방지</span></td></tr>
 		</tbody>
 	</table>
 		</div>

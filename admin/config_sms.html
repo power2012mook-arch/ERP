@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SMS·메일 설정 - 이지워크 ERP</title>
+<title>메일 설정 - 이지워크 ERP</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="../assets/css/reset.css">
 <link rel="stylesheet" href="../assets/css/admin.css">
@@ -111,7 +111,7 @@
 </aside>
 <!-- #content : 본문 -->
 <main id="content">
-	<div class="page-head"><h2>설정<small>SMS·메일 설정</small></h2><div class="actions"></div></div>
+	<div class="page-head"><h2>설정<small>메일 설정</small></h2><div class="actions"></div></div>
 <div class="settings">
 	<ul class="settings-menu">
 		<li class="menu-tit">기본</li>
@@ -124,11 +124,11 @@
 		<li><a href="config_work.html">업무 설정</a></li>
 		<li><a href="config_board.html">게시판 설정</a></li>
 		<li class="menu-tit">연동</li>
-		<li><a href="config_tax.html">계산서 설정</a></li>
-		<li><a href="config_talk.html">알림톡 설정</a></li>
+		<li><a href="config_tax.html">팝빌 (계산서·알림톡·SMS)</a></li>
 		<li><a href="config_talk_template.html">알림톡 템플릿</a></li>
-		<li class="on"><a href="config_sms.html">SMS·메일 설정</a></li>
+		<li class="on"><a href="config_sms.html">메일 설정</a></li>
 		<li><a href="config_pay.html">결제 설정</a></li>
+		<li><a href="config_public.html">공공데이터 API</a></li>
 		<li class="menu-tit">시스템</li>
 		<li><a href="config_security.html">보안·파일</a></li>
 		<li><a href="config_backup.html">백업</a></li>
@@ -138,27 +138,14 @@
 <div>
 <form data-demo>
 	<div class="box">
-		<div class="box-head"><h3>SMS (아이코드)</h3><div class="inline"></div></div>
-		<div class="box-body nopad">
-	<table class="table-form">
-		<colgroup><col style="width:160px"><col></colgroup>
-		<tbody>
-		<tr><th>아이디 / 비밀번호</th><td><div class="inline"><input type="text" name="" value="egreef" class="sm" placeholder=""><input type="password" name="" value="" class="sm" placeholder=""></div></td></tr>
-		<tr><th>발신번호</th><td><input type="text" name="" value="02-000-0000" class="sm" placeholder=""></td></tr>
-		<tr><th>잔여</th><td><span class="dot-st"></span>1,240건</td></tr>
-		</tbody>
-	</table>
-		</div>
-	</div>
-	<div class="box">
-		<div class="box-head"><h3>메일 (SMTP)</h3><div class="inline"></div></div>
+		<div class="box-head"><h3>메일 (SMTP, 공통)</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
 	<table class="table-form">
 		<colgroup><col style="width:160px"><col></colgroup>
 		<tbody>
 		<tr><th>SMTP 서버</th><td><div class="inline"><input type="text" name="" value="smtp.gmail.com" class="md" placeholder=""><input type="text" name="" value="587" class="sm" placeholder=""><select name="" class="sm"><option>TLS</option><option>SSL</option><option>없음</option></select></div></td></tr>
 		<tr><th>계정</th><td><div class="inline"><input type="text" name="" value="noreply@egreef.com" class="md" placeholder=""><input type="password" name="" value="" class="sm" placeholder=""></div></td></tr>
-		<tr><th>발신자명</th><td><input type="text" name="" value="(주)이그리프" class="sm" placeholder=""></td></tr>
+		<tr><th>발신자명·주소</th><td><span class="readonly">사업자별로 설정 > 사업자 관리에서 입력 (비우면 위 계정)</span></td></tr>
 		<tr><th>테스트</th><td><div class="inline"><input type="text" name="" value="" class="md" placeholder="수신 이메일"><a href="#" class="btn-white small" >테스트 발송</a></div></td></tr>
 		</tbody>
 	</table>
