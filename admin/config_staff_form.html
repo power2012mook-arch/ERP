@@ -118,7 +118,7 @@
 		<li class="menu-tit">기본</li>
 		<li><a href="config_default.html">기본설정</a></li>
 		<li><a href="config_company.html">사업자 관리</a></li>
-		<li><a href="config_staff.html">직원 관리</a></li>
+		<li class="on"><a href="config_staff.html">직원 관리</a></li>
 		<li><a href="config_dept.html">부서·직급 관리</a></li>
 		<li><a href="config_auth.html">권한 관리</a></li>
 		<li class="menu-tit">업무</li>
@@ -142,19 +142,48 @@
 <div>
 <form data-demo>
 	<div class="box">
-		<div class="box-head"><h3>직원 정보</h3><div class="inline"></div></div>
-		<div class="box-body nopad">
+	<ul class="tab">
+		<li class="on"><a href="#" data-tab="#s-basic">기본정보</a></li>
+		<li><a href="#" data-tab="#s-auth">역할·권한</a></li>
+		<li><a href="#" data-tab="#s-record">인사기록</a></li>
+		<li><a href="#" data-tab="#s-contract">계약·급여</a></li>
+		<li><a href="#" data-tab="#s-attend">근태·연차</a></li>
+		<li><a href="#" data-tab="#s-interview">면담 기록 (2)</a></li>
+		<li><a href="#" data-tab="#s-doc">서류함 (3)</a></li>
+	</ul>
+	<div class="tab-con on" id="s-basic">
 	<table class="table-form col2">
 		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
 		<tbody>
-		<tr><th>아이디<span class="req">*</span></th><td><input type="text" name="" value="kimkt" class="sm" placeholder=""></td><th>비밀번호</th><td><input type="password" name="" value="" class="sm" placeholder=""></td></tr>
-		<tr><th>이름<span class="req">*</span></th><td><input type="text" name="" value="김기태" class="sm" placeholder=""></td><th>상태</th><td><select name="" class="sm"><option>재직</option><option>휴직</option><option>퇴사</option></select></td></tr>
-		<tr><th>부서</th><td><select name="" class="sm"><option>대표</option><option>기획</option><option>디자인</option><option>개발</option></select></td><th>직급 / 직책</th><td><div class="inline"><select name="" class="sm"><option>사원</option><option>대리</option><option>과장</option><option>차장</option><option>부장</option><option>수석</option><option>대표이사</option></select><input type="text" name="" value="팀장" class="sm" placeholder=""></div></td></tr>
-		<tr><th>고용형태</th><td><select name="" class="sm"><option>정규직</option><option>계약직</option><option>프리랜서</option></select></td><th>입사일 / 퇴사일</th><td><div class="inline"><input type="date" name="" value="2023-03-02" class="sm" placeholder=""><input type="date" name="" value="" class="sm" placeholder=""></div></td></tr>
-		<tr><th>이메일</th><td><input type="text" name="" value="kimkt@egreef.com" class="md" placeholder=""></td><th>휴대전화</th><td><input type="text" name="" value="010-0000-0000" class="sm" placeholder=""></td></tr>
-		<tr><th>담당 업무</th><td colspan="3"><div class="chk-group"><label><input type="checkbox"> 기획</label><label><input type="checkbox" checked> 디자인</label><label><input type="checkbox" checked> 퍼블리싱</label><label><input type="checkbox"> 개발</label><label><input type="checkbox"> 영상</label></div><span class="help">목록은 설정 > 업무 설정 > 담당 업무 코드에서 관리. 프로젝트 담당 배정에 같은 목록이 쓰입니다.</span></td></tr>
-		<tr><th>역할</th><td colspan="3"><div class="inline"><select name="" class="sm"><option>관리자</option><option>최고관리자</option><option>직원</option><option>외주</option></select><span>역할을 고르면 아래 모듈 권한이 기본값으로 채워집니다 (설정 > 권한 관리)</span></div></td></tr>
-		<tr><th>모듈 권한</th><td colspan="3">	<table class="table-list">
+		<tr><th>사진</th><td><div class="filebox" style="width:320px"><input type="text" class="upload-name" readonly><label class="btn-white" for="fs1">파일 선택</label><input type="file" id="fs1"></div></td><th>사번</th><td><div class="inline"><input type="text" name="" value="E2023-003" class="sm" placeholder=""><span class="fs-xs fc-gray">자동 부여</span></div></td></tr>
+		<tr><th>아이디<span class="req">*</span></th><td><input type="text" name="" value="kimkt" class="sm" placeholder=""></td><th>비밀번호</th><td><input type="password" name="" value="" class="sm" placeholder="변경 시 입력"></td></tr>
+		<tr><th>이름<span class="req">*</span></th><td><input type="text" name="" value="김기태" class="sm" placeholder=""></td><th>상태</th><td><div class="chk-group"><label><input type="radio" name="st" checked> 재직</label><label><input type="radio" name="st"> 휴직</label><label><input type="radio" name="st"> 퇴직</label></div></td></tr>
+		<tr><th>성별 / 생년월일</th><td><div class="inline"><select name="" class="sm"><option>남</option><option>여</option></select><input type="date" name="" value="" class="sm" placeholder=""></div></td><th>이메일</th><td><input type="text" name="" value="kimkt@egreef.com" class="md" placeholder=""></td></tr>
+		<tr><th>휴대전화</th><td><input type="text" name="" value="010-0000-0000" class="sm" placeholder=""></td><th>직통 / 내선</th><td><div class="inline"><input type="text" name="" value="070-0000-0000" class="sm" placeholder=""><input type="text" name="" value="5405" class="sm" placeholder=""></div></td></tr>
+		<tr><th>주소</th><td colspan="3"><div class="inline"><input type="text" name="" value="" class="sm" placeholder="우편번호"><a href="#" class="btn-white small" >주소 검색</a></div><div class="inline mt10"><input type="text" name="" value="" class="lg" placeholder=""><input type="text" name="" value="" class="md" placeholder="상세"></div></td></tr>
+		<tr><th>사업자 / 부서</th><td><div class="inline"><select name="" class="sm"><option>(주)이그리프</option><option>이그리프 디자인</option></select><select name="" class="sm"><option>개발팀</option><option>대표</option><option>기획팀</option><option>디자인팀</option></select></div></td><th>직급 / 직책</th><td><div class="inline"><select name="" class="sm"><option>과장</option><option>사원</option><option>대리</option><option>차장</option><option>부장</option><option>수석</option><option>이사</option><option>대표이사</option></select><select name="" class="sm"><option>팀장</option><option>없음</option><option>실장</option><option>본부장</option></select></div></td></tr>
+		<tr><th>고용형태</th><td><select name="" class="sm"><option>정규직</option><option>계약직</option><option>아르바이트</option><option>프리랜서</option></select></td><th>입사일</th><td><input type="date" name="" value="2023-03-02" class="sm" placeholder=""></td></tr>
+		<tr><th>담당 업무</th><td colspan="3"><div class="chk-group"><label><input type="checkbox"> 기획</label><label><input type="checkbox" checked> 디자인</label><label><input type="checkbox" checked> 퍼블리싱</label><label><input type="checkbox"> 개발</label><label><input type="checkbox"> 영상</label></div><span class="help">목록은 설정 > 업무 설정에서 관리. 프로젝트 담당 배정에 같은 목록이 쓰입니다.</span></td></tr>
+		<tr><th>기본 출근일</th><td><div class="chk-group"><label><input type="checkbox" checked> 월</label><label><input type="checkbox" checked> 화</label><label><input type="checkbox" checked> 수</label><label><input type="checkbox" checked> 목</label><label><input type="checkbox" checked> 금</label><label><input type="checkbox"> 토</label><label><input type="checkbox"> 일</label></div></td><th>출퇴근 시간</th><td><div class="inline"><input type="text" name="" value="09:00" class="sm" placeholder=""><span>~</span><input type="text" name="" value="18:00" class="sm" placeholder=""></div></td></tr>
+		<tr><th>연차 기준</th><td colspan="3"><div class="chk-group"><label><input type="radio" name="an" checked> 입사일 기준</label><label><input type="radio" name="an"> 회계연도 기준</label></div><span class="help">기본값은 설정 > 인사·연차 설정. 직원별로 다르게 둘 때만 변경</span></td></tr>
+		<tr><th>메모</th><td colspan="3"><textarea style="height:60px"></textarea></td></tr>
+		</tbody>
+	</table>
+<div class="box-head" style="border-top:1px solid var(--line)"><h3>퇴사 정보 <small>상태가 퇴직일 때</small></h3></div>	<table class="table-form col2">
+		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
+		<tbody>
+		<tr><th>퇴사일</th><td><input type="date" name="" value="" class="sm" placeholder=""></td><th>퇴사 구분</th><td><select name="" class="sm"><option>개인 사직</option><option>권고 사직</option><option>계약 만료</option><option>해고</option></select></td></tr>
+		<tr><th>퇴사 사유</th><td colspan="3"><input type="text" name="" value="" class="lg" placeholder=""></td></tr>
+		<tr><th>계정 처리</th><td colspan="3"><div class="chk-group"><label><input type="checkbox" checked> 로그인 차단</label><label><input type="checkbox" checked> 담당 프로젝트 재배정 알림</label><label><input type="checkbox"> 기록 보관 3년 후 파기 (설정 > 보안)</label></div></td></tr>
+		</tbody>
+	</table>
+	</div>
+	<div class="tab-con" id="s-auth">
+	<table class="table-form">
+		<colgroup><col style="width:160px"><col></colgroup>
+		<tbody>
+		<tr><th>역할</th><td><div class="inline"><select name="" class="sm"><option>관리자</option><option>최고관리자</option><option>직원</option><option>외주</option></select><span>역할을 고르면 아래 모듈 권한이 기본값으로 채워집니다 (설정 > 권한 관리)</span></div></td></tr>
+		<tr><th>모듈 권한</th><td>	<table class="table-list">
 		<thead><tr>
 			<th>모듈</th>
 			<th>권한</th>
@@ -192,9 +221,14 @@
 			<td data-th="비고" class="l fc-gray fs-xs">역할 기본: 읽기</td>
 		</tr>
 		<tr>
-			<td data-th="모듈" class="l">AI글쓰기·SEO</td>
-			<td data-th="권한"><select name="" class="sm"><option>전체</option><option>읽기</option><option>없음</option></select></td>
-			<td data-th="비고" class="l fc-gray fs-xs">역할 기본: 전체</td>
+			<td data-th="모듈" class="l">직원 관리</td>
+			<td data-th="권한"><select name="" class="sm"><option>읽기</option><option>전체</option><option>없음</option></select></td>
+			<td data-th="비고" class="l fc-gray fs-xs">역할 기본: 읽기</td>
+		</tr>
+		<tr>
+			<td data-th="모듈" class="l">직원 계약·급여 열람</td>
+			<td data-th="권한"><select name="" class="sm"><option>없음</option><option>전체</option></select></td>
+			<td data-th="비고" class="l fs-xs"><b>최고관리자 외 기본 없음</b></td>
 		</tr>
 		<tr>
 			<td data-th="모듈" class="l">사내게시판</td>
@@ -208,15 +242,260 @@
 		</tr>
 		</tbody>
 	</table>
-<span class="help">모듈 목록은 설치된 모듈이 스스로 등록합니다. 협회·병원 모듈을 설치하면 여기에 자동으로 줄이 생깁니다.</span></td></tr>
-		<tr><th>파일</th><td colspan="3"><div class="filebox"><input type="text" class="upload-name" readonly placeholder="이력서, 계약서"><label class="btn-white" for="f6">파일 선택</label><input type="file" id="f6" multiple></div></td></tr>
-		<tr><th>메모</th><td colspan="3"><textarea style="height:60px"></textarea></td></tr>
+<span class="help">모듈 목록은 설치된 모듈이 스스로 등록합니다.</span></td></tr>
 		</tbody>
 	</table>
-		</div>
+	</div>
+	<div class="tab-con" id="s-record">
+<div class="box-head"><h3>학력</h3></div>	<table class="table-list">
+		<thead><tr>
+			<th>기간</th>
+			<th>상태</th>
+			<th>학교명</th>
+			<th>전공</th>
+			<th>증명서</th>
+			<th></th>
+		</tr></thead>
+		<tbody>
+		<tr>
+			<td data-th="기간"><div class="inline"><input type="date" name="" value="2015-03-01" class="sm" placeholder=""><span>~</span><input type="date" name="" value="2019-02-20" class="sm" placeholder=""></div></td>
+			<td data-th="상태"><select name="" class="sm"><option>졸업</option><option>재학</option><option>휴학</option><option>중퇴</option><option>수료</option></select></td>
+			<td data-th="학교명"><input type="text" name="" value="OO대학교" class="md" placeholder=""></td>
+			<td data-th="전공"><input type="text" name="" value="컴퓨터공학" class="sm" placeholder=""></td>
+			<td data-th="증명서"><a href="#" class="fc-main">졸업증명서.pdf</a></td>
+			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+		</tr>
+		</tbody>
+	</table>
+		<div class="list-btn"><div class="left"><a href="#" class="btn-white small" >+ 학력 추가</a></div><div class="right"></div></div>
+<div class="box-head"><h3>경력 <small>인턴·대외활동 포함</small></h3></div>	<table class="table-list">
+		<thead><tr>
+			<th>기간</th>
+			<th>상태</th>
+			<th>회사명</th>
+			<th>부서·업무</th>
+			<th>증명서</th>
+			<th></th>
+		</tr></thead>
+		<tbody>
+		<tr>
+			<td data-th="기간"><div class="inline"><input type="date" name="" value="2019-05-01" class="sm" placeholder=""><span>~</span><input type="date" name="" value="2023-02-28" class="sm" placeholder=""></div></td>
+			<td data-th="상태"><select name="" class="sm"><option>퇴사</option><option>재직중</option><option>인턴</option><option>프리랜서</option></select></td>
+			<td data-th="회사명"><input type="text" name="" value="OO에이전시" class="md" placeholder=""></td>
+			<td data-th="부서·업무"><input type="text" name="" value="디자인팀 · 웹디자인" class="md" placeholder=""></td>
+			<td data-th="증명서"><a href="#" class="fc-main">경력증명서.pdf</a></td>
+			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+		</tr>
+		</tbody>
+	</table>
+		<div class="list-btn"><div class="left"><a href="#" class="btn-white small" >+ 경력 추가</a></div><div class="right"></div></div>
+<div class="box-head"><h3>자격증</h3></div>	<table class="table-list">
+		<thead><tr>
+			<th>취득일</th>
+			<th>자격증명</th>
+			<th>발행처</th>
+			<th>만료일</th>
+			<th>증명서</th>
+			<th></th>
+		</tr></thead>
+		<tbody>
+		<tr>
+			<td data-th="취득일"><input type="date" name="" value="2018-11-20" class="sm" placeholder=""></td>
+			<td data-th="자격증명"><input type="text" name="" value="웹디자인기능사" class="md" placeholder=""></td>
+			<td data-th="발행처"><input type="text" name="" value="한국산업인력공단" class="md" placeholder=""></td>
+			<td data-th="만료일"><input type="date" name="" value="" class="sm" placeholder=""></td>
+			<td data-th="증명서"><a href="#" class="fc-main">자격증.jpg</a></td>
+			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+		</tr>
+		</tbody>
+	</table>
+		<div class="list-btn"><div class="left"><a href="#" class="btn-white small" >+ 자격증 추가</a></div><div class="right"></div></div>
+<div class="box-head"><h3>교육 · 수상</h3></div>	<table class="table-list">
+		<thead><tr>
+			<th>일자</th>
+			<th>구분</th>
+			<th>명칭</th>
+			<th>기관</th>
+			<th>증명서</th>
+			<th></th>
+		</tr></thead>
+		<tbody>
+		<tr>
+			<td data-th="일자"><input type="date" name="" value="2025-06-10" class="sm" placeholder=""></td>
+			<td data-th="구분"><select name="" class="sm"><option>교육</option><option>수상</option></select></td>
+			<td data-th="명칭"><input type="text" name="" value="PHP 8 보안 코딩" class="md" placeholder=""></td>
+			<td data-th="기관"><input type="text" name="" value="OO교육원" class="md" placeholder=""></td>
+			<td data-th="증명서"><a href="#" class="fc-main">수료증.pdf</a></td>
+			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+		</tr>
+		</tbody>
+	</table>
+		<div class="list-btn"><div class="left"><a href="#" class="btn-white small" >+ 추가</a></div><div class="right"></div></div>
+	</div>
+	<div class="tab-con" id="s-contract">
+<p class="notice-box warn" style="margin:12px 16px">계약·급여 탭은 <b>직원 계약·급여 열람</b> 권한이 있는 사람만 볼 수 있습니다 (기본: 최고관리자). 연봉·계좌·주민번호는 암호화 저장.</p>	<table class="table-list">
+		<thead><tr>
+			<th>계약기간</th>
+			<th>형태</th>
+			<th>연봉</th>
+			<th>국민</th>
+			<th>건강</th>
+			<th>고용</th>
+			<th>산재</th>
+			<th>근로계약서</th>
+			<th>메모</th>
+			<th></th>
+		</tr></thead>
+		<tbody>
+		<tr>
+			<td data-th="계약기간">2025-03-01 ~ 2026-02-28</td>
+			<td data-th="형태"><span class="badge navy">정규직</span></td>
+			<td data-th="연봉" class="r">42,000,000</td>
+			<td data-th="국민">V</td>
+			<td data-th="건강">V</td>
+			<td data-th="고용">V</td>
+			<td data-th="산재">V</td>
+			<td data-th="근로계약서"><a href="#" class="fc-main">근로계약서_2025.pdf</a></td>
+			<td data-th="메모" class="l">연봉 조정</td>
+			<td data-th=""><a href="#" class="btn-white mini" >수정</a></td>
+		</tr>
+		<tr>
+			<td data-th="계약기간">2023-03-02 ~ 2025-02-28</td>
+			<td data-th="형태"><span class="badge navy">정규직</span></td>
+			<td data-th="연봉" class="r">38,000,000</td>
+			<td data-th="국민">V</td>
+			<td data-th="건강">V</td>
+			<td data-th="고용">V</td>
+			<td data-th="산재">V</td>
+			<td data-th="근로계약서"><a href="#" class="fc-main">근로계약서_2023.pdf</a></td>
+			<td data-th="메모" class="l">입사</td>
+			<td data-th=""><a href="#" class="btn-white mini" >수정</a></td>
+		</tr>
+		</tbody>
+	</table>
+		<div class="list-btn"><div class="left"><a href="#" class="btn-main small" data-pop="#pop-contract">+ 계약 등록</a></div><div class="right"><span class="fs-xs fc-gray">연봉이 바뀌면 새 계약을 등록합니다 (이력 보존)</span></div></div>
+	<table class="table-form">
+		<colgroup><col style="width:160px"><col></colgroup>
+		<tbody>
+		<tr><th>급여 계좌</th><td><div class="inline"><select name="" class="sm"><option>국민은행</option><option>기업은행</option><option>신한은행</option></select><input type="text" name="" value="" class="md" placeholder="계좌번호"><input type="text" name="" value="김기태" class="sm" placeholder="예금주"></div></td></tr>
+		<tr><th>주민등록번호</th><td><div class="inline"><input type="password" name="" value="" class="sm" placeholder="4대보험 신고용"><span class="fs-xs fc-gray">암호화 저장 · 화면 표시 안 함</span></div></td></tr>
+		<tr><th>급여일</th><td><select name="" class="sm"><option>매월 25일</option><option>매월 10일</option><option>매월 말일</option></select></td></tr>
+		</tbody>
+	</table>
+	</div>
+	<div class="tab-con" id="s-attend">
+	<div class="stat-grid">
+		<div class="stat"><span>이달 근무일</span><strong>9<small>일</small></strong></div>
+		<div class="stat main"><span>잔여 연차</span><strong>8.5<small>일</small></strong></div>
+		<div class="stat"><span>사용 연차</span><strong>6.5<small>일</small></strong></div>
+		<div class="stat"><span>지각</span><strong>0<small>회</small></strong></div>
+	</div>
+	<table class="table-list">
+		<thead><tr>
+			<th>일자</th>
+			<th>출근</th>
+			<th>퇴근</th>
+			<th>근무</th>
+			<th>구분</th>
+			<th>비고</th>
+		</tr></thead>
+		<tbody>
+		<tr>
+			<td data-th="일자">12-12</td>
+			<td data-th="출근">09:00</td>
+			<td data-th="퇴근">18:30</td>
+			<td data-th="근무">8.5h</td>
+			<td data-th="구분">정상</td>
+			<td data-th="비고"></td>
+		</tr>
+		<tr>
+			<td data-th="일자">12-11</td>
+			<td data-th="출근">08:55</td>
+			<td data-th="퇴근">19:10</td>
+			<td data-th="근무">9.2h</td>
+			<td data-th="구분">정상</td>
+			<td data-th="비고"></td>
+		</tr>
+		<tr>
+			<td data-th="일자">12-10</td>
+			<td data-th="출근">09:10</td>
+			<td data-th="퇴근">18:00</td>
+			<td data-th="근무">7.8h</td>
+			<td data-th="구분"><span class="badge orange">지각</span></td>
+			<td data-th="비고">면제</td>
+		</tr>
+		</tbody>
+	</table>
+		<div class="list-btn"><div class="left"><a href="#" class="btn-white small" >연차 조정</a><a href="#" class="btn-white small" >근태 수정</a></div><div class="right"><span class="fs-xs fc-gray">본인 화면(출퇴근·연차)과 같은 데이터 · 관리자는 수정 가능 · 2027 근태 모듈</span></div></div>
+	</div>
+	<div class="tab-con" id="s-interview">
+<p class="notice-box info" style="margin:12px 16px">면담 기록은 작성자와 최고관리자만 봅니다. 본인에게는 보이지 않습니다.</p><ul class="comment-list"><li><span class="who">유양희<small>대표</small></span><span>연말 면담. 내년 이지워크 개발 전담 희망. 야근 잦아 피로 호소 — 1월부터 유지보수 배정 줄이기로.</span><span class="date">2026-12-05</span></li><li><span class="who">유양희<small>대표</small></span><span>상반기 평가 면담. 디자인 → 개발 비중 확대 요청.</span><span class="date">2026-06-20</span></li></ul><form class="comment-write" data-demo><textarea placeholder="면담 내용 (첨부 가능)"></textarea><div><button type="submit" class="btn-navy block">등록</button><div class="filebox mt10"><input type="text" class="upload-name" readonly placeholder="첨부"><label class="btn-white small" for="fs2">파일</label><input type="file" id="fs2"></div></div></form>	</div>
+	<div class="tab-con" id="s-doc">
+	<table class="table-list">
+		<thead><tr>
+			<th>종류</th>
+			<th>제목</th>
+			<th>파일</th>
+			<th>발급일</th>
+			<th>유효기간</th>
+			<th>상태</th>
+			<th></th>
+		</tr></thead>
+		<tbody>
+		<tr>
+			<td data-th="종류"><select name="" class="md"><option>이력서</option><option>자기소개서</option><option>경력기술서</option><option>학력증명서</option><option>경력증명서</option><option>자격증 사본</option><option>근로계약서</option><option>주민등록등본</option><option>통장사본</option><option>보안서약서</option><option>사직서</option><option>직접 입력</option></select></td>
+			<td data-th="제목"><input type="text" name="" value="이력서" class="md" placeholder=""></td>
+			<td data-th="파일"><a href="#" class="fc-main">이력서_김기태.hwp</a></td>
+			<td data-th="발급일"><input type="date" name="" value="2023-02-15" class="sm" placeholder=""></td>
+			<td data-th="유효기간"><input type="date" name="" value="" class="sm" placeholder=""></td>
+			<td data-th="상태"><span class="badge green">유효</span></td>
+			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+		</tr>
+		<tr>
+			<td data-th="종류"><select name="" class="md"><option>보안서약서</option><option>이력서</option><option>자기소개서</option><option>경력기술서</option><option>학력증명서</option><option>경력증명서</option><option>자격증 사본</option><option>근로계약서</option><option>주민등록등본</option><option>통장사본</option><option>사직서</option><option>직접 입력</option></select></td>
+			<td data-th="제목"><input type="text" name="" value="보안서약서" class="md" placeholder=""></td>
+			<td data-th="파일"><a href="#" class="fc-main">보안서약서_20230302.pdf</a></td>
+			<td data-th="발급일"><input type="date" name="" value="2023-03-02" class="sm" placeholder=""></td>
+			<td data-th="유효기간"><input type="date" name="" value="" class="sm" placeholder=""></td>
+			<td data-th="상태"><span class="badge green">유효</span></td>
+			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+		</tr>
+		<tr>
+			<td data-th="종류"><select name="" class="md"><option>주민등록등본</option><option>이력서</option><option>자기소개서</option><option>경력기술서</option><option>학력증명서</option><option>경력증명서</option><option>자격증 사본</option><option>근로계약서</option><option>통장사본</option><option>보안서약서</option><option>사직서</option><option>직접 입력</option></select></td>
+			<td data-th="제목"><input type="text" name="" value="등본 (4대보험 신고)" class="md" placeholder=""></td>
+			<td data-th="파일"><a href="#" class="fc-main">등본_202303.pdf</a></td>
+			<td data-th="발급일"><input type="date" name="" value="2023-03-01" class="sm" placeholder=""></td>
+			<td data-th="유효기간"><input type="date" name="" value="2023-06-01" class="sm" placeholder=""></td>
+			<td data-th="상태"><span class="badge red">만료</span></td>
+			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+		</tr>
+		</tbody>
+	</table>
+		<div class="list-btn"><div class="left"><a href="#" class="btn-white small" >+ 서류 추가</a><div class="filebox" style="width:320px"><input type="text" class="upload-name" readonly placeholder="파일 선택 후 행이 추가됩니다"><label class="btn-navy small" for="fs3">파일 선택</label><input type="file" id="fs3" multiple></div></div><div class="right"><span class="fs-xs fc-gray">종류 목록은 설정 > 서류 설정 (용도: 직원)</span></div></div>
+	</div>
 	</div>
 <div class="btn-group"><a href="config_staff.html" class="btn-white" >목록</a><button type="submit" class="btn-main">저장</button></div>
 </form>
+<div class="popup-wrap" id="pop-contract">
+	<div class="popup-bg"></div>
+	<div class="popup-box sm">
+		<div class="pop-head"><h3>계약 등록</h3><button type="button" class="pop-close">&times;</button></div>
+		<div class="pop-content">
+	<table class="table-form">
+		<colgroup><col style="width:160px"><col></colgroup>
+		<tbody>
+		<tr><th>계약기간</th><td><div class="inline"><input type="date" name="" value="" class="sm" placeholder=""><span>~</span><input type="date" name="" value="" class="sm" placeholder=""></div></td></tr>
+		<tr><th>계약형태</th><td><select name="" class="sm"><option>정규직</option><option>계약직</option><option>아르바이트</option><option>프리랜서</option></select></td></tr>
+		<tr><th>연봉</th><td><div class="inline"><input type="text" name="" value="" class="sm" placeholder=""><span>원</span></div></td></tr>
+		<tr><th>4대보험</th><td><div class="chk-group"><label><input type="checkbox" checked> 국민연금</label><label><input type="checkbox" checked> 건강보험</label><label><input type="checkbox" checked> 고용보험</label><label><input type="checkbox" checked> 산재보험</label></div></td></tr>
+		<tr><th>근로계약서</th><td><div class="filebox"><input type="text" class="upload-name" readonly><label class="btn-white" for="fs4">파일</label><input type="file" id="fs4"></div></td></tr>
+		<tr><th>메모</th><td><input type="text" name="" value="" class="lg" placeholder=""></td></tr>
+		</tbody>
+	</table>
+		</div>
+		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main">저장</button></div>
+	</div>
+</div>
 </div>
 </div>
 </main>
