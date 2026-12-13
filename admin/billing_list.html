@@ -25,7 +25,7 @@
 		<li><a href="approval_list.html">결재</a></li>
 		<li><a href="business_list.html">지원사업</a></li>
 		<li><a href="partner_list.html">협력사</a></li>
-		<li class="on"><a href="billing_list.html">장부</a></li>
+		<li class="on"><a href="books_list.html">장부</a></li>
 		<li><a href="site_default.html">사이트설정</a></li>
 		<li><a href="config_default.html">시스템설정</a></li>
 	</ul>
@@ -139,11 +139,9 @@
 <main id="content">
 	<div class="page-head"><h2>청구 관리<small></small></h2><div class="actions"><a href="billing_form.html" class="btn-main" >청구 등록</a></div></div>
 	<ul class="sub-tab">
-		<li class="on"><a href="billing_list.html">청구 관리</a></li>
-		<li><a href="billing_form.html">청구 등록</a></li>
 		<li><a href="books_list.html">입금 장부</a></li>
-		<li><a href="tax_list.html">세금계산서</a></li>
-		<li><a href="tax_form.html">계산서 발행</a></li>
+		<li class="on"><a href="billing_list.html">청구 관리</a></li>
+		<li><a href="tax_list.html">세금계산서 이력</a></li>
 		<li><a href="sales_list.html">매출 현황</a></li>
 	</ul>
 	<div class="stat-grid">
@@ -194,7 +192,7 @@
 			<td data-th="등록"><span class="badge navy">고객 요청</span></td>
 			<td data-th="입금 기록 (금액 · 일시 · 입금자)" class="l fs-xs">-</td>
 			<td data-th="발송">이메일·알림톡</td>
-			<td data-th="계산서">청구 시</td>
+			<td data-th="계산서"><span class="badge green">발행</span></td>
 			<td data-th="관리"><a href="billing_form.html" class="btn-white mini" >보기</a> <a href="#" class="btn-navy mini" data-pop="#pop-deposit">입금 등록</a></td>
 		</tr>
 		<tr>
@@ -208,7 +206,7 @@
 			<td data-th="등록"><span class="badge line">관리자</span></td>
 			<td data-th="입금 기록 (금액 · 일시 · 입금자)" class="l fs-xs">-</td>
 			<td data-th="발송">이메일</td>
-			<td data-th="계산서">입금 시</td>
+			<td data-th="계산서"><a href="tax_form.html" class="btn-white mini" >청구 계산서 발행</a></td>
 			<td data-th="관리"><a href="billing_form.html" class="btn-white mini" >보기</a> <a href="#" class="btn-navy mini" data-pop="#pop-deposit">입금 등록</a></td>
 		</tr>
 		<tr>
@@ -222,7 +220,7 @@
 			<td data-th="등록"><span class="badge line">만료 자동</span></td>
 			<td data-th="입금 기록 (금액 · 일시 · 입금자)" class="l fs-xs">132,000 · 12-13 09:12 · 홍길동</td>
 			<td data-th="발송">알림톡</td>
-			<td data-th="계산서">입금 시</td>
+			<td data-th="계산서"><a href="tax_form.html" class="btn-white mini" >청구 계산서 발행</a></td>
 			<td data-th="관리"><a href="billing_form.html" class="btn-white mini" >보기</a> <a href="#" class="btn-navy mini" data-pop="#pop-deposit">입금 등록</a></td>
 		</tr>
 		<tr>
@@ -236,8 +234,8 @@
 			<td data-th="등록"><span class="badge line">관리자</span></td>
 			<td data-th="입금 기록 (금액 · 일시 · 입금자)" class="l fs-xs">2,904,000 · 12-13 10:40 · 한빛교육(주)</td>
 			<td data-th="발송">이메일·알림톡</td>
-			<td data-th="계산서">청구 시</td>
-			<td data-th="관리"><a href="billing_form.html" class="btn-white mini" >보기</a> <a href="tax_form.html" class="btn-white mini" >계산서</a></td>
+			<td data-th="계산서"><span class="badge green">발행</span></td>
+			<td data-th="관리"><a href="billing_form.html" class="btn-white mini" >보기</a> </td>
 		</tr>
 		<tr>
 			<td class="chk-cell"><input type="checkbox" name="chk"></td>
@@ -250,8 +248,8 @@
 			<td data-th="등록"><span class="badge line">만료 자동</span></td>
 			<td data-th="입금 기록 (금액 · 일시 · 입금자)" class="l fs-xs">264,000 · 12-10 15:22 · 토스 (카드)</td>
 			<td data-th="발송">알림톡</td>
-			<td data-th="계산서">결제 시 자동</td>
-			<td data-th="관리"><a href="billing_form.html" class="btn-white mini" >보기</a> <a href="tax_form.html" class="btn-white mini" >계산서</a></td>
+			<td data-th="계산서"><span class="badge gray">카드전표</span></td>
+			<td data-th="관리"><a href="billing_form.html" class="btn-white mini" >보기</a> </td>
 		</tr>
 		<tr>
 			<td class="chk-cell"><input type="checkbox" name="chk"></td>
@@ -264,7 +262,7 @@
 			<td data-th="등록"><span class="badge navy">고객 요청</span></td>
 			<td data-th="입금 기록 (금액 · 일시 · 입금자)" class="l fs-xs">-</td>
 			<td data-th="발송">이메일</td>
-			<td data-th="계산서">입금 시</td>
+			<td data-th="계산서"><a href="tax_form.html" class="btn-white mini" >청구 계산서 발행</a></td>
 			<td data-th="관리"><a href="billing_form.html" class="btn-white mini" >보기</a> <a href="#" class="btn-navy mini" data-pop="#pop-deposit">입금 등록</a></td>
 		</tr>
 		</tbody>

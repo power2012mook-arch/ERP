@@ -21,7 +21,7 @@ GNB3 = [
     ('approval',    '결재',         'approval_list.html'),
     ('business',    '지원사업',     'business_list.html'),
     ('partner',     '협력사',       'partner_list.html'),
-    ('tax',         '장부',         'billing_list.html'),
+    ('tax',         '장부',         'books_list.html'),
     ('site',        '사이트설정',   'site_default.html'),
     ('config',      '시스템설정',   'config_default.html'),
 ]
@@ -29,16 +29,16 @@ GNB3 = [
 SUBTABS = {
     'project':     [('프로젝트 목록','project_list.html'),('신규등록','project_form.html'),('프로젝트 상세','project_view.html'),('일정표','project_schedule.html'),('프로젝트 설정','project_config.html')],
     'inquiry':     [('견적문의','inquiry_list.html'),('문의 상세','inquiry_view.html'),('견적서','estimate_list.html'),('견적서 작성','estimate_form.html')],
-    'estimate':    [('타겟 업체','proposal_list.html'),('타겟 상세','proposal_form.html'),('제안서','proposal_doc_list.html'),('제안서 작성','proposal_doc_form.html'),('리포트','proposal_report.html'),('홍보 발송','proposal_promo.html'),('템플릿','proposal_template.html'),('포트폴리오','portfolio_list.html'),('회사 정보','company_profile.html'),('영업 통계','proposal_stats.html')],
+    'estimate':    [('타겟 업체','proposal_list.html'),('제안서','proposal_doc_list.html'),('홍보 발송','proposal_promo.html'),('템플릿','proposal_template.html'),('포트폴리오','portfolio_list.html'),('회사 정보','company_profile.html'),('영업 통계','proposal_stats.html')],
     'maintenance': [('정액 계약','maintenance_list.html'),('건별 요청 (AS·수정)','as_list.html'),('요청 상세','as_view.html'),('요청 등록','as_form.html'),('만료 예정','maintenance_expire.html'),('견적·명세서','maintenance_estimate_list.html'),('요금표','maintenance_price.html'),('유지보수 설정','as_config.html')],
-    'hosting':     [('서버','server_list.html'),('호스팅','hosting_list.html'),('도메인','domain_list.html'),('SSL','ssl_list.html'),('앱','app_list.html'),('견적·명세서','service_estimate_list.html'),('견적서 작성','service_estimate_form.html'),('요금표','hosting_price.html'),('만료 안내 발송','notice_send.html')],
+    'hosting':     [('서버','server_list.html'),('호스팅','hosting_list.html'),('도메인','domain_list.html'),('SSL','ssl_list.html'),('앱','app_list.html'),('견적·명세서','service_estimate_list.html'),('요금표','hosting_price.html'),('만료 안내 발송','notice_send.html')],
     'notice':      [('안내 발송','notice_send.html'),('안내 템플릿','notice_template.html'),('자동 안내 규칙','notice_auto.html'),('발송 이력','notice_log.html')],
     'approval':    [('결재함','approval_list.html'),('기안 작성','approval_form.html'),('기안 보기','approval_view.html'),('양식 관리','approval_template.html'),('결재선 관리','approval_line.html'),('결재 설정','approval_config.html')],
     'member':      [('회원(고객) 목록','customer_list.html'),('회원 등록','customer_form.html'),('회원 상세','customer_view.html'),('회원 등급','member_level.html'),('탈퇴·휴면','member_leave.html')],
     'business':    [('지원사업 목록','business_list.html'),('지원사업 등록','business_form.html')],
     'partner':     [('협력사 목록','partner_list.html'),('협력사 등록','partner_form.html')],
-    'tax':         [('청구 관리','billing_list.html'),('청구 등록','billing_form.html'),('입금 장부','books_list.html'),('세금계산서','tax_list.html'),('계산서 발행','tax_form.html'),('매출 현황','sales_list.html')],
-    'site':        [('기본정보','site_default.html'),('디자인 관리','site_design.html'),('메뉴·콘텐츠','site_menu.html'),('게시판 목록','site_board.html'),('게시판 설정','site_board_form.html'),('스팸·차단','site_spam.html')],
+    'tax':         [('입금 장부','books_list.html'),('청구 관리','billing_list.html'),('세금계산서 이력','tax_list.html'),('매출 현황','sales_list.html')],
+    'site':        [('기본정보','site_default.html'),('디자인 관리','site_design.html'),('메뉴·콘텐츠','site_menu.html'),('게시판 목록','site_board.html'),('스팸·차단','site_spam.html')],
     'config':      [],
     'board':       [('공지사항','board_list.html'),('업무규정','board_list.html?ca=rule'),('기획','board_list.html?ca=plan'),('디자인','board_list.html?ca=design'),('퍼블리싱','board_list.html?ca=publishing'),('프로그램','board_list.html?ca=program'),('마케팅','board_list.html?ca=marketing'),('텍스트','board_list.html?ca=text'),('회사자료','board_list.html?ca=company'),('일정','board_list.html?ca=schedule')],
     'my':          [('나의 업무','my_work.html'),('나의 프로젝트','my_project.html'),('나의 메모','my_memo.html'),('나의 일정','my_schedule.html')],
@@ -283,8 +283,10 @@ def subtab(active, current_file):
     if not tabs:
         return ''
     lis = []
+    PARENT = {'billing_form.html': 'billing_list.html', 'tax_form.html': 'books_list.html', 'service_estimate_form.html': 'service_estimate_list.html', 'proposal_doc_form.html': 'proposal_doc_list.html', 'proposal_report.html': 'proposal_doc_list.html', 'proposal_form.html': 'proposal_list.html', 'site_board_form.html': 'site_board.html'}
+    cur = PARENT.get(current_file, current_file)
     for name, href in tabs:
-        on = ' class="on"' if href.split('?')[0] == current_file else ''
+        on = ' class="on"' if href.split('?')[0] == cur else ''
         lis.append(f'\t\t<li{on}><a href="{href}">{name}</a></li>')
     return '\t<ul class="sub-tab">\n' + '\n'.join(lis) + '\n\t</ul>\n'
 
