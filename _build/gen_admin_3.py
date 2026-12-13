@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """관리자 3부 : 고객 / 계산서·장부·매출 / 지원사업 / AI글쓰기 / SEO / 사내게시판 / 나의업무 / 설정"""
 from gen_common import *
+import re
 
 # ---------------- 고객 ----------------
 rows = [
@@ -207,6 +208,8 @@ page('my_commute.html', '출퇴근 · 연차', 'my', stats([('이달 근무일',
 
 # ---------------- 설정 ----------------
 def config_page(fn, title, inner, small='', menu_on=None):
+    inner = inner.replace('<form data-demo>', '<form data-demo data-autosave>')
+    inner = re.sub(r'<div class="btn-group">(?:<button type="submit" class="btn-main">저장</button>|<button type="submit" class="btn-main">발행</button>)</div>', '<p class="autosave fs-xs fc-gray"><i class="ti ti-circle-check"></i> 변경하면 바로 저장됩니다</p>', inner)
     menu = '\t<ul class="settings-menu">\n'
     for grp, items in CONFIG_MENU:
         menu += f'\t\t<li class="menu-tit">{grp}</li>\n'

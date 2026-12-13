@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """공통 템플릿 헬퍼 (관리자용)"""
-import os
+import os, re
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -292,8 +292,27 @@ def subtab(active, current_file):
     return '\t<ul class="sub-tab">\n' + '\n'.join(lis) + '\n\t</ul>\n'
 
 
+COMMENT_BOX = """	<div class="cmt-box" data-cmt-box>
+		<div class="cmt-top"><select class="md"><option>코멘트 템플릿</option><option>시안 확인 요청</option><option>원고 요청</option><option>검수 요청</option><option>오픈 안내</option><option>잔금 입금 안내</option><option>수정 완료 안내</option></select><span class="fs-xs fc-gray" data-cmt-count>0 바이트 · SMS 90바이트 초과 시 LMS</span></div>
+		<div class="cmt-drop" data-cmt-drop>
+			<textarea placeholder="코멘트 입력 — 이미지·파일은 여기로 드래그하거나 붙여넣기 (Ctrl+V)"></textarea>
+			<ul class="cmt-files" data-cmt-files></ul>
+			<label class="cmt-attach"><i class="ti ti-paperclip"></i> 파일 선택<input type="file" multiple hidden data-cmt-input></label>
+		</div>
+		<div class="cmt-btns">
+			<button type="button" class="btn-navy" data-cmt-send="mail"><i class="ti ti-mail"></i> 코멘트 + 이메일</button>
+			<button type="button" class="btn-navy" data-cmt-send="talk"><i class="ti ti-message-circle"></i> 코멘트 + 알림톡</button>
+			<button type="button" class="btn-navy" data-cmt-send="sms"><i class="ti ti-device-mobile-message"></i> 코멘트 + SMS</button>
+			<button type="button" class="btn-main" data-cmt-send="open"><i class="ti ti-send"></i> 코멘트</button>
+			<button type="button" class="btn-white" data-cmt-send="private"><i class="ti ti-lock"></i> 비공개 (직원만)</button>
+		</div>
+		<p class="cmt-note fs-xs fc-gray">코멘트 = 고객 마이페이지 공개 · "+ 이메일/알림톡/SMS"는 같은 내용을 그 채널로도 발송 · 비공개는 직원만 봄 · 수신자는 이 건의 고객 담당자</p>
+	</div>
+"""
+
 def page(filename, title, active, body, h2=None, h2_small='', actions='', extra_pop='', no_subtab=False):
     h2 = h2 or title
+    body = re.sub(r'<form class="comment-write" data-demo>.*?</form>', COMMENT_BOX.replace('\\', '\\\\'), body, flags=re.S)
     sub = '' if no_subtab else subtab(active, filename)
     html = head(title) + header(active)
     html += '<div id="container">\n' + LPANEL

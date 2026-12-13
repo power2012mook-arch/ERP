@@ -169,7 +169,7 @@ tax = form_table([
     ('사업자', '<div class="inline">' + sel(['한빛교육(주) 123-45-67890', '+ 새 사업자'], 'md') + btn('회원관리에서 편집', 'btn-white small', 'customer_form.html') + '</div><span class="help">사업자 정보는 회원(고객)에 붙어 있고 프로젝트는 선택만 · 계산서 이메일은 위 이메일 중 "세금계산서" 구분</span>'),
 ])
 memo = form_table([('내부 메모', '<textarea></textarea><span class="help">고객에게 노출되지 않는 내부용 메모입니다.</span>'), ('첨부파일', '<div class="filebox"><input type="text" class="upload-name" readonly placeholder="계약서, 기획서 등"><label class="btn-white" for="f1">파일 선택</label><input type="file" id="f1" multiple></div>')])
-body = '<form data-demo>\n' + tabs([
+body = '<form data-demo>\n<div class="tabs-more">\n' + tabs([
     ('t-basic', '기본정보', basic),
     ('t-sched', '일정', sched),
     ('t-price', '계약금액', price),
@@ -180,7 +180,7 @@ body = '<form data-demo>\n' + tabs([
     ('t-maint', '유지보수·부가', maint),
     ('t-tax', '세금계산서', tax),
     ('t-memo', '메모·파일', memo),
-]) + '\t<div class="btn-group">' + btn('목록', 'btn-white', 'project_list.html') + '<button type="submit" class="btn-main">저장</button></div>\n</form>\n'
+]) + '</div>\n\t<div class="btn-group">' + btn('목록', 'btn-white', 'project_list.html') + '<button type="submit" class="btn-main">저장</button></div>\n</form>\n'
 cus_pop = popup('pop-cus', '고객 검색', search_bar([], '업체명, 사업자번호, 담당자, 연락처') + table(['업체명', '담당자', '연락처', '프로젝트', ''], [
     ['한빛교육그룹', '박지영', '010-1234-5678', '6', btn('선택', 'btn-main mini')],
     ['ABC산업', '김민수', '010-2222-3333', '3', btn('선택', 'btn-main mini')],

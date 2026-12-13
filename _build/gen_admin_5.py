@@ -46,7 +46,7 @@ t_seo = form_table([
     ('페이지별 SEO', '<span class="readonly">메뉴 관리의 각 메뉴에서 타이틀·설명·OG 개별 입력 (비우면 위 규칙)</span>'),
     ('추가 head 코드', '<textarea style="height:70px" placeholder="&lt;meta&gt; 등 추가 태그"></textarea>'),
 ], col2=True)
-body = '<form data-demo>\n' + tabs([('sd1', '기본정보', t_basic), ('sd2', '지점·연락처', t_branch), ('sd3', '운영시간·휴무일', t_hours), ('sd4', '이용약관', legal('이용약관', 'v1.2', '제1조 (목적) 이 약관은 …')), ('sd5', '개인정보처리방침', legal('개인정보처리방침', 'v1.3', '(주)이그리프는 개인정보보호법에 따라 …')), ('sd6', '이메일수집거부', legal('이메일무단수집거부', 'v1.0', '본 웹사이트에 게시된 이메일 주소가 전자우편 수집 프로그램이나 그 밖의 기술적 장치를 이용하여 무단으로 수집되는 것을 거부하며 …')), ('sd7', '다국어', t_lang), ('sd8', 'SEO', t_seo)]) + '<div class="btn-group"><button type="submit" class="btn-main">저장</button></div>\n</form>\n'
+body = '<form data-demo data-autosave>\n' + tabs([('sd1', '기본정보', t_basic), ('sd2', '지점·연락처', t_branch), ('sd3', '운영시간·휴무일', t_hours), ('sd4', '이용약관', legal('이용약관', 'v1.2', '제1조 (목적) 이 약관은 …')), ('sd5', '개인정보처리방침', legal('개인정보처리방침', 'v1.3', '(주)이그리프는 개인정보보호법에 따라 …')), ('sd6', '이메일수집거부', legal('이메일무단수집거부', 'v1.0', '본 웹사이트에 게시된 이메일 주소가 전자우편 수집 프로그램이나 그 밖의 기술적 장치를 이용하여 무단으로 수집되는 것을 거부하며 …')), ('sd7', '다국어', t_lang), ('sd8', 'SEO', t_seo)]) + '<p class="autosave fs-xs fc-gray"><i class="ti ti-circle-check"></i> 변경하면 바로 저장됩니다</p>\n</form>\n'
 page('site_default.html', '사이트 기본정보', 'site', body)
 
 

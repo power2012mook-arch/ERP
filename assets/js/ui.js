@@ -294,6 +294,57 @@
 	document.addEventListener('dragend', function(){ dragRow = null; });
 	renderFav();
 
+	/* ---------- 코멘트 박스 : 드래그·붙여넣기 첨부, 바이트 수, 발송 버튼 (데모) ---------- */
+	function cmtAddFiles(box, files){
+		var ul = box.querySelector('[data-cmt-files]');
+		Array.prototype.forEach.call(files, function(f){
+			var li = document.createElement('li');
+			if(/^image\//.test(f.type)){ var img = document.createElement('img'); img.src = URL.createObjectURL(f); li.appendChild(img); }
+			li.insertAdjacentHTML('beforeend', '<b>' + f.name + '</b><small class="fc-gray">' + Math.round(f.size / 1024) + 'KB</small><button type="button" title="제거">×</button>');
+			ul.appendChild(li);
+		});
+	}
+	$$('[data-cmt-box]').forEach(function(box){
+		var drop = box.querySelector('[data-cmt-drop]'), ta = box.querySelector('textarea'), cnt = box.querySelector('[data-cmt-count]');
+		['dragenter','dragover'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add('over'); }); });
+		['dragleave','drop'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove('over'); }); });
+		drop.addEventListener('drop', function(e){ if(e.dataTransfer && e.dataTransfer.files.length) cmtAddFiles(box, e.dataTransfer.files); });
+		ta.addEventListener('paste', function(e){ var fs = []; Array.prototype.forEach.call(e.clipboardData.items, function(it){ if(it.kind === 'file') fs.push(it.getAsFile()); }); if(fs.length){ e.preventDefault(); cmtAddFiles(box, fs); } });
+		ta.addEventListener('input', function(){ var b = new Blob([ta.value]).size; cnt.textContent = b + ' 바이트' + (b > 90 ? ' · LMS 발송' : ' · SMS 90바이트 초과 시 LMS'); });
+		box.querySelector('[data-cmt-input]').addEventListener('change', function(){ cmtAddFiles(box, this.files); this.value = ''; });
+		box.addEventListener('click', function(e){
+			if(e.target.closest('.cmt-files button')){ e.target.closest('li').remove(); return; }
+			var b = e.target.closest('[data-cmt-send]'); if(!b) return;
+			if(!ta.value.trim()){ ta.focus(); return; }
+			var kind = b.getAttribute('data-cmt-send'), label = {mail:'코멘트 등록 · 이메일 발송', talk:'코멘트 등록 · 알림톡 발송', sms:'코멘트 등록 · SMS 발송', open:'코멘트 등록 (고객 공개)', private:'비공개 코멘트 등록'}[kind];
+			var list = box.parentNode.querySelector('.comment-list');
+			if(list){
+				var li = document.createElement('li'); if(kind === 'private') li.className = 'private';
+				var files = $$('.cmt-files li b', box).map(function(x){ return ' <a href="#" class="fc-main">' + x.textContent + '</a>'; }).join('');
+				li.innerHTML = '<span class="who">나<small>' + (kind === 'private' ? '비공개' : '공개') + (kind === 'mail' ? ' · 이메일' : kind === 'talk' ? ' · 알림톡' : kind === 'sms' ? ' · SMS' : '') + '</small></span><span>' + ta.value.replace(/</g, '&lt;').replace(/\n/g, '<br>') + files + '</span><span class="date">방금</span>';
+				list.appendChild(li);
+			}
+			ta.value = ''; box.querySelector('[data-cmt-files]').innerHTML = ''; cnt.textContent = '0 바이트'; showToast(label + ' (데모)');
+		});
+	});
+
+	/* ---------- 저장 토스트 + 설정 즉시 저장 (데모) ---------- */
+	function showToast(msg){
+		var t = document.querySelector('.saved-toast'); if(!t){ t = document.createElement('div'); t.className = 'saved-toast'; document.body.appendChild(t); }
+		t.textContent = msg; t.classList.add('on'); clearTimeout(t._tm); t._tm = setTimeout(function(){ t.classList.remove('on'); }, 1600);
+	}
+	document.addEventListener('change', function(e){
+		if(e.target.closest('form[data-autosave]')) showToast('저장됨 ✓');
+	});
+
+	/* ---------- 등록 폼 "더 입력" : .tabs-more (필수 탭만 먼저) ---------- */
+	$$('.tabs-more').forEach(function(w){
+		var lis = $$('.tab > li', w).slice(1); lis.forEach(function(li){ li.classList.add('more-hidden'); });
+		var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn-white small tab-more-btn'; btn.innerHTML = '더 입력 ▼ <small class="fc-gray">(일정·금액·호스팅·도메인 …)</small>';
+		w.insertBefore(btn, w.firstChild);
+		btn.addEventListener('click', function(){ var hidden = lis[0].classList.contains('more-hidden'); lis.forEach(function(li){ li.classList.toggle('more-hidden', !hidden); }); btn.innerHTML = hidden ? '접기 ▲' : '더 입력 ▼ <small class="fc-gray">(일정·금액·호스팅·도메인 …)</small>'; });
+	});
+
 	/* ---------- 비고 인라인 수정 (.memo-edit) ---------- */
 	document.addEventListener('click', function(e){
 		var m = e.target.closest('.memo-edit'); if(!m || m.isContentEditable) return;
