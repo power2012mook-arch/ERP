@@ -99,7 +99,7 @@ page('project_list.html', '프로젝트', 'project', box('프로젝트 목록', 
 basic = form_table([
     ('고객사<span class="req">*</span>', '<div class="inline">' + inp('cm_id', '한빛교육그룹', 'md') + btn('고객 검색', 'btn-navy small', attrs='data-pop="#pop-cus"') + btn('신규 고객', 'btn-white small', 'customer_form.html') + '</div>'),
     ('프로젝트명<span class="req">*</span>', inp('ip_name', '한빛교육그룹 홈페이지', 'lg')),
-    ('구분', '<div class="chk-group"><label><input type="radio" name="ip_ca" checked> 홈페이지</label><label><input type="radio" name="ip_ca"> 쇼핑몰</label><label><input type="radio" name="ip_ca"> ERP·솔루션</label><label><input type="radio" name="ip_ca"> 앱</label><label><input type="radio" name="ip_ca"> 유지보수</label><label><input type="radio" name="ip_ca"> 기타</label></div>'),
+    ('구분', '<div class="chk-group"><label><input type="radio" name="ip_ca" checked> 홈페이지</label><label><input type="radio" name="ip_ca"> 쇼핑몰</label><label><input type="radio" name="ip_ca"> ERP·솔루션</label><label><input type="radio" name="ip_ca"> 앱</label><label><input type="radio" name="ip_ca"> 이전·호스팅만</label><label><input type="radio" name="ip_ca"> 기타</label></div>'),
     ('진행단계', sel(['계약', '기획', '디자인', '퍼블리싱', '개발', '검수', '완료', '보류'], 'md')),
     ('사이트 주소', inp('ip_site', 'https://hanbit.co.kr', 'lg')),
     ('고객 담당자', '<div class="inline">' + inp('ip_charge', '박지영', 'sm', '이름') + inp('ip_hp', '010-1234-5678', 'sm', '휴대전화') + inp('ip_tel', '02-123-4567', 'sm', '일반전화') + inp('ip_email', 'pjy@hanbit.co.kr', 'md', '이메일') + '</div>'),
@@ -220,6 +220,10 @@ hist = table(['일시', '구분', '내용', '처리자'], [
 ])
 body = summary + tabs([
     ('v-info', '기본정보', info),
+    ('v-jobs', '계약 건 (2)', table(['건', '구분', '기간', '계약금액', '단계', '담당', '계산서', ''], [
+        ['2', badge('리뉴얼', 'blue'), '2026-11-20 ~ 2027-01-15', ('8,800,000', 'class="r"'), badge('디자인', 'blue'), '김기태', '2 / 3건', btn('상세', 'btn-white mini')],
+        ['1', badge('신규 제작', 'navy'), '2021-02-01 ~ 2021-04-30', ('5,500,000', 'class="r"'), badge('완료', 'green'), '유양희', '3 / 3건', btn('상세', 'btn-white mini')],
+    ]) + list_btn(btn('+ 건 추가 (리뉴얼·추가 개발·이전)', 'btn-main small'), '<span class="fs-xs fc-gray">프로젝트 = 홈페이지 1개 · 제작·리뉴얼·이전은 "건"으로 쌓임 · 호스팅·도메인·유지보수는 프로젝트에 붙음</span>')),
     ('v-svc', '부가서비스', svc),
     ('v-sch', '일정', sch),
     ('v-cmt', '코멘트 (3)', cmt),
