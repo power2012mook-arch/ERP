@@ -2,12 +2,12 @@
 """고객 마이페이지 (client/) — 웹앱형"""
 from gen_common import OUT, FA, badge, steps, os
 
-NAV = [('home', '홈', 'index.html', 'fa-house'), ('project', '내 프로젝트', 'project_list.html', 'fa-folder-open'), ('request', '요청사항', 'request_list.html', 'fa-screwdriver-wrench'), ('service', '서비스·만료', 'service_list.html', 'fa-server'), ('payment', '결제·계산서', 'payment_list.html', 'fa-file-invoice')]
+NAV = [('home', '홈', 'index.html', 'ti-home'), ('project', '내 프로젝트', 'project_list.html', 'ti-folder-open'), ('request', '요청사항', 'request_list.html', 'ti-tools'), ('service', '서비스·만료', 'service_list.html', 'ti-server'), ('payment', '결제·계산서', 'payment_list.html', 'ti-file-invoice')]
 
 
 def cpage(fn, title, active, body, h2=None, small='', extra_pop=''):
     gnb = ''.join(f'<li{" class=\"on\"" if k == active else ""}><a href="{h}">{n}</a></li>' for k, n, h, i in NAV)
-    tab = ''.join(f'<li{" class=\"on\"" if k == active else ""}><a href="{h}"><i class="fa-regular {i}"></i>{n}</a></li>' for k, n, h, i in NAV)
+    tab = ''.join(f'<li{" class=\"on\"" if k == active else ""}><a href="{h}"><i class="ti {i}"></i>{n}</a></li>' for k, n, h, i in NAV)
     html = f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -24,8 +24,8 @@ def cpage(fn, title, active, body, h2=None, small='', extra_pop=''):
 		<a href="index.html" class="logo">EasyWork<span>고객센터</span></a>
 		<ul class="gnb">{gnb}</ul>
 		<ul class="util">
-			<li><a href="notice_list.html" title="알림"><i class="fa-regular fa-bell"></i><span class="badge-cnt">2</span></a></li>
-			<li><a href="profile.html" title="내 정보"><i class="fa-regular fa-user"></i></a></li>
+			<li><a href="notice_list.html" title="알림"><i class="ti ti-bell"></i><span class="badge-cnt">2</span></a></li>
+			<li><a href="profile.html" title="내 정보"><i class="ti ti-user"></i></a></li>
 		</ul>
 	</div>
 </header>
@@ -113,12 +113,12 @@ print('  client/login.html')
 # 홈
 body = '''\t<div class="welcome"><b>한빛교육그룹 박지영님, 안녕하세요.</b><small>진행 중인 프로젝트 1건 · 만료 예정 서비스 0건 · 미납 0원</small>
 \t\t<div class="quick">
-\t\t\t<a href="request_form.html"><i class="fa-regular fa-pen-to-square"></i>수정 요청</a>
-\t\t\t<a href="project_view.html"><i class="fa-regular fa-image"></i>시안 확인</a>
-\t\t\t<a href="service_list.html"><i class="fa-regular fa-rotate"></i>기간 연장</a>
-\t\t\t<a href="payment_list.html"><i class="fa-regular fa-file-invoice"></i>계산서</a>
-\t\t\t<a href="guide.html"><i class="fa-regular fa-circle-question"></i>이용안내</a>
-\t\t\t<a href="profile.html"><i class="fa-regular fa-user"></i>내 정보</a>
+\t\t\t<a href="request_form.html"><i class="ti ti-edit"></i>수정 요청</a>
+\t\t\t<a href="project_view.html"><i class="ti ti-photo"></i>시안 확인</a>
+\t\t\t<a href="service_list.html"><i class="ti ti-refresh"></i>기간 연장</a>
+\t\t\t<a href="payment_list.html"><i class="ti ti-file-invoice"></i>계산서</a>
+\t\t\t<a href="guide.html"><i class="ti ti-help-circle"></i>이용안내</a>
+\t\t\t<a href="profile.html"><i class="ti ti-user"></i>내 정보</a>
 \t\t</div>
 \t</div>
 '''

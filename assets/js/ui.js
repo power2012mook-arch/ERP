@@ -219,14 +219,30 @@
 		}
 		saveLayout();
 	});
+	document.addEventListener('click', function(e){
+		var b = e.target.closest('[data-widget-up],[data-widget-down],[data-widget-swap]'); if(!b) return;
+		e.preventDefault();
+		var w = b.closest('.widget'), panel = w.closest('#lpanel,#rpanel'); if(!panel) return;
+		if(b.hasAttribute('data-widget-swap')){
+			var other = document.getElementById(panel.id === 'lpanel' ? 'rpanel' : 'lpanel');
+			if(other){ other.appendChild(w); var cfg = store.get('panel', { lpanel:true, rpanel:true, widgets:{} }); if(!cfg[other.id]){ cfg[other.id] = true; store.set('panel', cfg); applyPanels(); } }
+		}else if(b.hasAttribute('data-widget-up')){
+			var prev = w.previousElementSibling; while(prev && !prev.classList.contains('widget')) prev = prev.previousElementSibling;
+			if(prev) panel.insertBefore(w, prev);
+		}else{
+			var next = w.nextElementSibling; while(next && !next.classList.contains('widget')) next = next.nextElementSibling;
+			if(next) panel.insertBefore(next, w);
+		}
+		saveLayout();
+	});
 	applyLayout();
 
 	/* ---------- 즐겨찾기 위젯 + 편집 팝업 (데모 : localStorage) ---------- */
 	var FAV_DEFAULT = [
-		{ n:'프로젝트 등록', u:'project_form.html', i:'fa-folder-plus' },
-		{ n:'계산서 발행',   u:'tax_form.html',     i:'fa-file-invoice' },
-		{ n:'호스팅 만료',   u:'hosting_list.html', i:'fa-server' },
-		{ n:'입금 장부',     u:'books_list.html',   i:'fa-won-sign' }
+		{ n:'프로젝트 등록', u:'project_form.html', i:'ti-folder-plus' },
+		{ n:'계산서 발행',   u:'tax_form.html',     i:'ti-file-invoice' },
+		{ n:'호스팅 만료',   u:'hosting_list.html', i:'ti-server' },
+		{ n:'입금 장부',     u:'books_list.html',   i:'ti-currency-won' }
 	];
 	var FAV_MENU = [
 		['프로젝트 목록','project_list.html'],['프로젝트 등록','project_form.html'],['견적문의','inquiry_list.html'],['견적서 작성','estimate_form.html'],
@@ -239,12 +255,12 @@
 	function renderFav(){
 		var box = $('#fav-list'); if(!box) return;
 		box.innerHTML = getFav().map(function(f){
-			return '<a href="' + f.u + '"><i class="fa-regular ' + (f.i || 'fa-star') + '"></i>' + f.n + '</a>';
+			return '<a href="' + f.u + '"><i class="fa-regular ' + (f.i || 'ti-star') + '"></i>' + f.n + '</a>';
 		}).join('') || '<span class="fs-xs fc-gray" style="grid-column:span 2;padding:6px">편집에서 추가하세요</span>';
 	}
 	function favRow(f){
-		return '<tr draggable="true"><td class="drag"><i class="fa-regular fa-grip-lines fc-gray"></i></td>' +
-			'<td><input type="text" value="' + (f.i || 'fa-star') + '" class="fav-i" style="width:100%"></td>' +
+		return '<tr draggable="true"><td class="drag"><i class="ti ti-grip-vertical fc-gray"></i></td>' +
+			'<td><input type="text" value="' + (f.i || 'ti-star') + '" class="fav-i" style="width:100%"></td>' +
 			'<td><input type="text" value="' + f.n + '" class="fav-n" style="width:100%"></td>' +
 			'<td><input type="text" value="' + f.u + '" class="fav-u" style="width:100%"></td>' +
 			'<td><button type="button" class="btn-red-line mini" data-fav-del>삭제</button></td></tr>';
@@ -257,7 +273,7 @@
 	}
 	function readFavPop(){
 		return $$('#fav-edit tbody tr').map(function(tr){
-			return { n: tr.querySelector('.fav-n').value.trim() || '이름 없음', u: tr.querySelector('.fav-u').value.trim() || '#', i: tr.querySelector('.fav-i').value.trim() || 'fa-star' };
+			return { n: tr.querySelector('.fav-n').value.trim() || '이름 없음', u: tr.querySelector('.fav-u').value.trim() || '#', i: tr.querySelector('.fav-i').value.trim() || 'ti-star' };
 		}).slice(0, 12);
 	}
 	document.addEventListener('click', function(e){
@@ -265,11 +281,11 @@
 		var tb = $('#fav-edit tbody');
 		if(e.target.closest('[data-fav-add-menu]')){
 			var selm = $('#fav-menu'); if(!selm.value) return;
-			tb.insertAdjacentHTML('beforeend', favRow({ n: selm.options[selm.selectedIndex].text, u: selm.value, i: 'fa-star' })); selm.value = '';
+			tb.insertAdjacentHTML('beforeend', favRow({ n: selm.options[selm.selectedIndex].text, u: selm.value, i: 'ti-star' })); selm.value = '';
 		}
 		if(e.target.closest('[data-fav-add-current]')){
 			var h2 = $('.page-head h2'); var name = h2 ? h2.childNodes[0].textContent.trim() : document.title;
-			tb.insertAdjacentHTML('beforeend', favRow({ n: name, u: location.pathname.split('/').pop() || 'index.html', i: 'fa-star' }));
+			tb.insertAdjacentHTML('beforeend', favRow({ n: name, u: location.pathname.split('/').pop() || 'index.html', i: 'ti-star' }));
 		}
 		if(e.target.closest('[data-fav-del]')){ e.target.closest('tr').remove(); }
 		if(e.target.closest('[data-fav-save]')){ store.set('fav', readFavPop()); renderFav(); closePop($('#pop-fav')); }

@@ -63,12 +63,12 @@ proj = table(['프로젝트', '단계', '담당', '오픈예정', '진행률'], 
 body += '\t<div class="grid2">\n' + box('만료 예정 (30일)', exp, '', btn('만료 안내 발송', 'btn-navy small', 'hosting_notice.html')) + box('진행 프로젝트', proj, '', btn('전체', href='project_list.html')) + '\t</div>\n'
 page('index.html', '대시보드', 'dashboard', body, h2_small='2026-12-13 (일) · 김기태님 안녕하세요', actions=btn('빠른 등록', 'btn-main', attrs='data-pop="#pop-quick"'),
      extra_pop=popup('pop-quick', '빠른 등록', '''\t\t\t<div class="fav-list" style="grid-template-columns:repeat(3,1fr)">
-\t\t\t\t<a href="project_form.html"><i class="fa-regular fa-folder-plus"></i>프로젝트</a>
-\t\t\t\t<a href="inquiry_view.html"><i class="fa-regular fa-envelope-open-text"></i>견적문의</a>
-\t\t\t\t<a href="as_form.html"><i class="fa-regular fa-screwdriver-wrench"></i>AS·수정요청</a>
-\t\t\t\t<a href="customer_form.html"><i class="fa-regular fa-building"></i>고객</a>
-\t\t\t\t<a href="tax_form.html"><i class="fa-regular fa-file-invoice"></i>세금계산서</a>
-\t\t\t\t<a href="board_form.html"><i class="fa-regular fa-pen-to-square"></i>게시글</a>
+\t\t\t\t<a href="project_form.html"><i class="ti ti-folder-plus"></i>프로젝트</a>
+\t\t\t\t<a href="inquiry_view.html"><i class="ti ti-mail-opened"></i>견적문의</a>
+\t\t\t\t<a href="as_form.html"><i class="ti ti-tools"></i>AS·수정요청</a>
+\t\t\t\t<a href="customer_form.html"><i class="ti ti-building"></i>고객</a>
+\t\t\t\t<a href="tax_form.html"><i class="ti ti-file-invoice"></i>세금계산서</a>
+\t\t\t\t<a href="board_form.html"><i class="ti ti-edit"></i>게시글</a>
 \t\t\t</div>
 ''', foot='<button type="button" class="btn-white" data-pop-close>닫기</button>', size='sm'))
 
@@ -179,7 +179,7 @@ page('project_form.html', '프로젝트 등록', 'project', body, h2_small='P202
 summary = '''\t<div class="box">
 \t\t<div class="view-head">
 \t\t\t<div class="inline mb10">''' + badge('홈페이지', 'navy') + badge('디자인', 'blue') + '''<span class="fc-gray fs-xs">P2026-0031 · 등록 2026-11-20 · 유양희</span></div>
-\t\t\t<h3>한빛교육그룹 홈페이지 <span class="plabel" style="color:#fff;background:#1d4ed8">중소성장서비스</span> <a href="https://hanbit.co.kr" target="_blank" class="fs-sm fc-main"><i class="fa-regular fa-arrow-up-right-from-square"></i> hanbit.co.kr</a></h3>
+\t\t\t<h3>한빛교육그룹 홈페이지 <span class="plabel" style="color:#fff;background:#1d4ed8">중소성장서비스</span> <a href="https://hanbit.co.kr" target="_blank" class="fs-sm fc-main"><i class="ti ti-external-link"></i> hanbit.co.kr</a></h3>
 \t\t\t<div class="meta"><span><b>고객</b> 한빛교육그룹 (박지영 · 010-1234-5678)</span><span><b>계약금액</b> 8,800,000원 (VAT별도)</span><span><b>오픈예정</b> 2027-01-15</span><span><b>담당</b> 기획 유양희 · 디자인 김기태 · 개발 묵</span></div>
 \t\t</div>
 \t\t<div class="box-body">''' + steps(['계약', '기획', '디자인', '퍼블리싱', '개발', '검수', '완료'], 2) + '''</div>

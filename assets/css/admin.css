@@ -76,6 +76,9 @@ body.lpanel-off #lpanel,body.rpanel-off #rpanel{display:none;}
 .widget .widget-tit[draggable]{cursor:grab;user-select:none;}
 .widget .widget-tit[draggable]::before{content:'';display:inline-block;width:8px;height:12px;margin-right:6px;background:radial-gradient(circle,#b8c2cc 1.2px,transparent 1.4px) 0 0/4px 4px;vertical-align:-1px;}
 .widget .widget-tit[draggable]:active{cursor:grabbing;}
+.widget .widget-tit .w-move{display:flex;gap:2px;margin-left:auto;}
+.widget .widget-tit .w-move button{width:18px;height:18px;border:1px solid var(--line);background:#fff;color:var(--gray);font-size:9px;line-height:16px;padding:0;cursor:pointer;}
+.widget .widget-tit > a{margin-left:6px;margin-right:6px;}
 .widget.dragging{opacity:.4;}
 .widget.drop-before{box-shadow:none;border-top:3px solid var(--main);}
 .widget.drop-after{border-bottom:3px solid var(--main);}

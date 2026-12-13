@@ -5,7 +5,7 @@ from gen_common import *
 THUMB = '<span class="thumb"></span>'
 
 def ai_btn(txt='AI 초안'):
-    return btn('<i class="fa-regular fa-wand-magic-sparkles"></i> ' + txt, 'btn-navy mini')
+    return btn('<i class="ti ti-wand"></i> ' + txt, 'btn-navy mini')
 
 # ---------------- 제안서 목록 ----------------
 pst = {'임시저장': 'gray', '발송대기': 'orange', '발송완료': 'blue', '취소': 'red'}

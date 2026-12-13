@@ -8,7 +8,7 @@ def line(names):
     for i, (n, st, c) in enumerate(names):
         out += f'<span class="{c}">{n}<small style="display:block;font-size:10px;font-weight:400">{st}</small></span>'
         if i < len(names) - 1:
-            out += '<i class="fa-regular fa-chevron-right"></i>'
+            out += '<i class="ti ti-chevron-right"></i>'
     return out + '</div>'
 
 # ---------------- 결재함 ----------------
@@ -74,7 +74,7 @@ vh = '''\t<div class="box">
 \t\t<div class="box-body">''' + line([('묵', '기안 12-11 10:20', 'done'), ('김기태', '검토 대기', 'on'), ('유양희', '승인', '')]) + '''</div>
 \t</div>
 '''
-doc = '<div class="view-content"><p>개발 서버 디스크 부족으로 SSD 1TB 추가 구매 요청드립니다. 견적서 첨부.</p></div>' + table(['#', '품명', '수량', '단가', '공급가', '부가세', '비고'], [['1', ('SSD 1TB (삼성 990)', 'class="l"'), '2', ('172,000', 'class="r"'), ('344,000', 'class="r"'), ('34,400', 'class="r"'), ('개발서버·백업서버', 'class="l"')]]) + '<div class="list-btn"><div class="left"></div><div class="right"><span class="fs-sm">합계 <b class="fc-main" style="font-size:16px">378,400원</b> · 지급 예정 12-20 · 세금계산서</span></div></div><div class="view-file"><b>첨부</b> <a href="#"><i class="fa-regular fa-file"></i> SSD_견적서.pdf</a></div>'
+doc = '<div class="view-content"><p>개발 서버 디스크 부족으로 SSD 1TB 추가 구매 요청드립니다. 견적서 첨부.</p></div>' + table(['#', '품명', '수량', '단가', '공급가', '부가세', '비고'], [['1', ('SSD 1TB (삼성 990)', 'class="l"'), '2', ('172,000', 'class="r"'), ('344,000', 'class="r"'), ('34,400', 'class="r"'), ('개발서버·백업서버', 'class="l"')]]) + '<div class="list-btn"><div class="left"></div><div class="right"><span class="fs-sm">합계 <b class="fc-main" style="font-size:16px">378,400원</b> · 지급 예정 12-20 · 세금계산서</span></div></div><div class="view-file"><b>첨부</b> <a href="#"><i class="ti ti-file"></i> SSD_견적서.pdf</a></div>'
 hist = '<ul class="timeline" style="padding:16px"><li><span class="date">12-11 10:20</span><span class="dot"><i></i></span><span class="txt"><b>묵 — 기안 상신</b><small>알림톡 발송: 김기태</small></span></li><li><span class="date">12-11 10:35</span><span class="dot"><i></i></span><span class="txt"><b>김기태 — 열람</b></span></li><li><span class="date">-</span><span class="dot"><i></i></span><span class="txt"><b class="fc-gray">유양희 — 승인 대기</b></span></li></ul>'
 act = box('결재 처리', form_table([('의견', '<textarea style="height:70px" placeholder="승인·반려 의견 (반려 시 필수)"></textarea>'), ('자주 쓰는 의견', '<div class="inline">' + sel(['선택', '확인했습니다', '검토 후 승인합니다', '증빙 보완 후 재상신 바랍니다'], 'md') + '</div>'), ('처리', '<div class="inline">' + btn('승인', 'btn-green') + btn('반려', 'btn-red') + btn('보류', 'btn-white') + btn('대결 지정', 'btn-white') + '</div><span class="help">보류는 기한을 멈추고, 반려는 기안자에게 돌아갑니다. 대결은 부재 시 다른 결재자에게 넘깁니다.</span>')]), '김기태 · 검토 차례')
 cmt = box('코멘트', '<ul class="comment-list"><li><span class="who">묵<small>기안자</small></span><span>백업 서버도 같이 교체하려고 2개로 잡았습니다.</span><span class="date">12-11 10:22</span></li></ul><form class="comment-write" data-demo><textarea placeholder="코멘트"></textarea><button type="submit" class="btn-navy">등록</button></form>')
