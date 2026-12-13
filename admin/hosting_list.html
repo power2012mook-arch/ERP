@@ -115,6 +115,7 @@
 <main id="content">
 	<div class="page-head"><h2>호스팅<small></small></h2><div class="actions"></div></div>
 	<ul class="sub-tab">
+		<li><a href="server_list.html">서버</a></li>
 		<li class="on"><a href="hosting_list.html">호스팅</a></li>
 		<li><a href="domain_list.html">도메인</a></li>
 		<li><a href="ssl_list.html">SSL</a></li>
@@ -129,7 +130,7 @@
 		<div class="stat"><span>만료 임박 30일</span><strong>11<small>건</small></strong></div>
 	</div>
 	<div class="box">
-		<div class="box-head"><h3>호스팅 목록<small>등록·수정은 프로젝트 > 호스팅 탭</small></h3><div class="inline"></div></div>
+		<div class="box-head"><h3>호스팅 목록<small>등록·수정은 프로젝트 > 호스팅 탭 · 원가는 서버 탭의 서버별 단가에서 자동</small></h3><div class="inline"></div></div>
 		<div class="box-body nopad">
 		<form class="search-bar" data-demo>
 			<select class="sm"><option>서버 전체</option><option>디딤 1번</option><option>디딤 2번</option><option>카페24</option><option>고객 자체</option></select>
@@ -150,7 +151,8 @@
 			<th>용량</th>
 			<th>기간</th>
 			<th>잔여</th>
-			<th>금액(원/년)</th>
+			<th>판매가(원/년)</th>
+			<th>원가</th>
 			<th>상태</th>
 			<th>관리</th>
 		</tr></thead>
@@ -165,7 +167,8 @@
 			<td data-th="용량">1G</td>
 			<td data-th="기간">2026-12-01 ~ 2027-11-30</td>
 			<td data-th="잔여">D-352</td>
-			<td data-th="금액(원/년)" class="r">165,000</td>
+			<td data-th="판매가(원/년)" class="r">165,000</td>
+			<td data-th="원가" class="r fc-gray">60,000</td>
 			<td data-th="상태"><span class="badge green">이용중</span></td>
 			<td data-th="관리"><a href="#" class="btn-white mini" >안내</a> <a href="#" class="btn-white mini" data-pop="#pop-ftp">FTP</a></td>
 		</tr>
@@ -179,7 +182,8 @@
 			<td data-th="용량">1G</td>
 			<td data-th="기간">2025-12-26 ~ 2026-12-25</td>
 			<td data-th="잔여"><b class="fc-red">D-12</b></td>
-			<td data-th="금액(원/년)" class="r">165,000</td>
+			<td data-th="판매가(원/년)" class="r">165,000</td>
+			<td data-th="원가" class="r fc-gray">60,000</td>
 			<td data-th="상태"><span class="badge orange">만료임박</span></td>
 			<td data-th="관리"><a href="#" class="btn-white mini" >안내</a> <a href="#" class="btn-white mini" data-pop="#pop-ftp">FTP</a></td>
 		</tr>
@@ -193,7 +197,8 @@
 			<td data-th="용량">비즈니스</td>
 			<td data-th="기간">2026-03-01 ~ 2027-02-28</td>
 			<td data-th="잔여">D-77</td>
-			<td data-th="금액(원/년)" class="r">198,000</td>
+			<td data-th="판매가(원/년)" class="r">198,000</td>
+			<td data-th="원가" class="r fc-gray">99,000</td>
 			<td data-th="상태"><span class="badge green">이용중</span></td>
 			<td data-th="관리"><a href="#" class="btn-white mini" >안내</a> <a href="#" class="btn-white mini" data-pop="#pop-ftp">FTP</a></td>
 		</tr>
@@ -207,7 +212,8 @@
 			<td data-th="용량">500M</td>
 			<td data-th="기간">2026-10-30 ~ 2027-10-29</td>
 			<td data-th="잔여">D-320</td>
-			<td data-th="금액(원/년)" class="r">110,000</td>
+			<td data-th="판매가(원/년)" class="r">110,000</td>
+			<td data-th="원가" class="r fc-gray">40,000</td>
 			<td data-th="상태"><span class="badge green">이용중</span></td>
 			<td data-th="관리"><a href="#" class="btn-white mini" >안내</a> <a href="#" class="btn-white mini" data-pop="#pop-ftp">FTP</a></td>
 		</tr>
@@ -221,7 +227,8 @@
 			<td data-th="용량">3G</td>
 			<td data-th="기간">2026-01-10 ~ 2027-01-09</td>
 			<td data-th="잔여"><b class="fc-red">D-27</b></td>
-			<td data-th="금액(원/년)" class="r">330,000</td>
+			<td data-th="판매가(원/년)" class="r">330,000</td>
+			<td data-th="원가" class="r fc-gray">120,000</td>
 			<td data-th="상태"><span class="badge orange">만료임박</span></td>
 			<td data-th="관리"><a href="#" class="btn-white mini" >안내</a> <a href="#" class="btn-white mini" data-pop="#pop-ftp">FTP</a></td>
 		</tr>
@@ -235,7 +242,8 @@
 			<td data-th="용량">프리미엄</td>
 			<td data-th="기간">2026-06-01 ~ 2027-05-31</td>
 			<td data-th="잔여">D-169</td>
-			<td data-th="금액(원/년)" class="r">396,000</td>
+			<td data-th="판매가(원/년)" class="r">396,000</td>
+			<td data-th="원가" class="r fc-gray">198,000</td>
 			<td data-th="상태"><span class="badge green">이용중</span></td>
 			<td data-th="관리"><a href="#" class="btn-white mini" >안내</a> <a href="#" class="btn-white mini" data-pop="#pop-ftp">FTP</a></td>
 		</tr>
@@ -249,7 +257,8 @@
 			<td data-th="용량">-</td>
 			<td data-th="기간">-</td>
 			<td data-th="잔여">-</td>
-			<td data-th="금액(원/년)" class="r">-</td>
+			<td data-th="판매가(원/년)" class="r">-</td>
+			<td data-th="원가" class="r fc-gray">-</td>
 			<td data-th="상태"><span class="badge gray">자체</span></td>
 			<td data-th="관리"><a href="#" class="btn-white mini" >안내</a> <a href="#" class="btn-white mini" data-pop="#pop-ftp">FTP</a></td>
 		</tr>
@@ -320,20 +329,23 @@
 </div>
 <div class="popup-wrap" id="pop-ftp">
 	<div class="popup-bg"></div>
-	<div class="popup-box sm">
-		<div class="pop-head"><h3>접속 정보 · 한빛교육그룹</h3><button type="button" class="pop-close">&times;</button></div>
+	<div class="popup-box md">
+		<div class="pop-head"><h3>접속 정보 · 한빛교육그룹 (hanbit.co.kr)</h3><button type="button" class="pop-close">&times;</button></div>
 		<div class="pop-content">
-	<table class="table-form">
+<form data-demo>	<table class="table-form">
 		<colgroup><col style="width:160px"><col></colgroup>
 		<tbody>
-		<tr><th>FTP</th><td>ftp.hanbit.co.kr : 21 / hanbit / <span class="fc-gray">••••••••</span> <a href="#" class="btn-white mini" >복사</a></td></tr>
-		<tr><th>DB</th><td>localhost / hanbit / hanbit_db <a href="#" class="btn-white mini" >복사</a></td></tr>
-		<tr><th>호스팅 계정</th><td>디딤 2번 · hanbit <a href="#" class="btn-white mini" >복사</a></td></tr>
-		<tr><th>관리자</th><td>https://hanbit.co.kr/admin <a href="#" class="btn-white mini" >열기</a></td></tr>
+		<tr><th>서버</th><td><select name="" class="sm"><option>디딤 2번</option><option>디딤 1번</option><option>카페24</option><option>고객 자체</option></select><input type="text" name="" value="/home/hanbit/public_html" class="md" placeholder="경로"></td></tr>
+		<tr><th>FTP</th><td><div class="inline"><input type="text" name="" value="ftp.hanbit.co.kr" class="md" placeholder=""><input type="text" name="" value="21" class="sm" placeholder="포트"><input type="text" name="" value="hanbit" class="sm" placeholder="아이디"><input type="text" name="" value="••••••••" class="sm" placeholder="비밀번호"><a href="#" class="btn-white mini" >복사</a></div></td></tr>
+		<tr><th>DB</th><td><div class="inline"><input type="text" name="" value="localhost" class="sm" placeholder=""><input type="text" name="" value="hanbit_db" class="sm" placeholder="DB명"><input type="text" name="" value="hanbit" class="sm" placeholder="아이디"><input type="text" name="" value="••••••••" class="sm" placeholder="비밀번호"><a href="#" class="btn-white mini" >복사</a></div></td></tr>
+		<tr><th>관리자</th><td><div class="inline"><input type="text" name="" value="https://hanbit.co.kr/admin" class="md" placeholder=""><input type="text" name="" value="admin" class="sm" placeholder="아이디"><input type="text" name="" value="••••••••" class="sm" placeholder="비밀번호"><a href="#" class="btn-white mini" >열기</a></div></td></tr>
+		<tr><th>PHP / 솔루션</th><td><div class="inline"><select name="" class="sm"><option>7.4</option><option>8.1</option><option>8.3</option></select><select name="" class="sm"><option>그누보드5</option><option>영카트5</option><option>이지워크</option><option>워드프레스</option><option>기타</option></select></div></td></tr>
+		<tr><th>메모</th><td><input type="text" name="" value="SSH 불가, 파일매니저로 업로드" class="lg" placeholder=""></td></tr>
+		<tr><th>열람 권한</th><td><div class="chk-group"><label><input type="checkbox" checked> 비밀번호는 권한 있는 직원만 표시 · 열람 시 로그 기록</label></div></td></tr>
 		</tbody>
 	</table>
-		</div>
-		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button></div>
+</form>		</div>
+		<div class="pop-foot"><button type="button" class="btn-main">저장</button><button type="button" class="btn-white" data-pop-close>닫기</button></div>
 	</div>
 </div>
 <div class="popup-wrap" id="pop-extend">

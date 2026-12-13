@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서버 - 이지워크 ERP</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../assets/css/reset.css">
+<link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+<!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
+<header id="header">
+	<a href="index.html" class="logo">EasyWork<span>이그리프 ERP</span></a>
+	<ul class="gnb">
+		<li><a href="project_list.html">프로젝트</a></li>
+		<li><a href="inquiry_list.html">견적관리</a></li>
+		<li><a href="proposal_list.html">제안관리</a></li>
+		<li><a href="maintenance_list.html">유지보수</a></li>
+		<li class="on"><a href="hosting_list.html">서버관리</a></li>
+		<li class="sep"></li>
+		<li><a href="customer_list.html">회원관리</a></li>
+		<li class="sep"></li>
+		<li><a href="notice_send.html">안내</a></li>
+		<li><a href="approval_list.html">결재</a></li>
+		<li><a href="business_list.html">지원사업</a></li>
+		<li><a href="tax_list.html">장부</a></li>
+		<li><a href="site_default.html">사이트설정</a></li>
+		<li><a href="config_default.html">시스템설정</a></li>
+	</ul>
+	<ul class="util">
+		<li class="panel-btn"><button type="button" data-panel-toggle="lpanel" title="좌측 패널"><i class="fa-regular fa-table-columns"></i></button></li>
+		<li><button type="button" data-help-toggle title="입력 도움말 보기/숨기기"><i class="fa-regular fa-circle-question"></i></button></li>
+		<li><button type="button" data-dropdown><i class="fa-regular fa-bell"></i><span class="badge-cnt">5</span></button>
+			<div class="dropdown">
+				<div class="dd-tit">알림 5건</div>
+				<a href="as_view.html"><b>AS요청</b> 대한학원 게시판 첨부 오류 <small class="fc-gray">10분 전</small></a>
+				<a href="project_view.html"><b>결재</b> 한빛교육 2차 시안 승인 요청</a>
+				<a href="hosting_list.html"><b>만료</b> abc-academy.co.kr 도메인 7일 전</a>
+				<a href="books_list.html"><b>입금</b> 3,300,000원 미분류 입금</a>
+				<div class="divider"></div>
+				<a href="my_work.html">알림 전체보기</a>
+			</div>
+		</li>
+		<li><button type="button" data-dropdown><i class="fa-regular fa-comments"></i><span>커뮤니티</span></button>
+			<div class="dropdown">
+				<div class="dd-tit">사내 게시판</div>
+				<a href="board_list.html">공지사항</a>
+				<a href="board_list.html?ca=rule">업무규정</a>
+				<a href="board_list.html?ca=schedule">회사 일정</a>
+				<a href="board_list.html?ca=company">회사자료</a>
+				<div class="divider"></div>
+				<div class="dd-tit">업무 자료실</div>
+				<a href="board_list.html?ca=plan">기획</a>
+				<a href="board_list.html?ca=design">디자인</a>
+				<a href="board_list.html?ca=publishing">퍼블리싱</a>
+				<a href="board_list.html?ca=program">프로그램</a>
+				<a href="board_list.html?ca=marketing">마케팅</a>
+				<a href="board_list.html?ca=text">텍스트</a>
+			</div>
+		</li>
+		<li><a href="my_work.html"><i class="fa-regular fa-list-check"></i><span>나의 업무</span></a></li>
+		<li><button type="button" class="profile" data-dropdown><img src="../assets/img/user.svg" alt=""><span>김기태</span></button>
+			<div class="dropdown">
+				<div class="dd-tit">개발팀 · 과장</div>
+				<a href="my_info.html">내 정보 수정</a>
+				<a href="my_commute.html">출퇴근 · 연차</a>
+				<a href="#" data-pop="#pop-widget">패널 · 위젯 설정</a>
+				<div class="divider"></div>
+				<a href="login.html">로그아웃</a>
+			</div>
+		</li>
+		<li class="panel-btn"><button type="button" data-panel-toggle="rpanel" title="우측 패널"><i class="fa-regular fa-table-columns fa-flip-horizontal"></i></button></li>
+	</ul>
+	<button type="button" class="m-toggle"><i></i></button>
+</header>
+<div id="container">
+<!-- #lpanel : 개인 패널 (좌) -->
+<aside id="lpanel">
+	<div class="panel-head">나의 현황 <button type="button" data-pop="#pop-widget"><i class="fa-regular fa-sliders"></i></button></div>
+	<div class="widget" data-widget="my-project">
+		<div class="widget-tit">나의 프로젝트 <a href="my_project.html">전체</a></div>
+		<div class="widget-con">
+			<ul class="item-list">
+				<li class="on"><a href="project_view.html">한빛교육그룹 홈페이지<small>디자인</small></a></li>
+				<li><a href="project_view.html">ABC산업 리뉴얼<small>개발</small></a></li>
+				<li><a href="project_view.html">새하늘병원<small>퍼블리싱</small></a></li>
+				<li><a href="project_view.html">국립예술단체연합회<small>기획</small></a></li>
+				<li><a href="project_view.html">호랑이굴 엔터테인먼트<small>디자인</small></a></li>
+			</ul>
+		</div>
+	</div>
+	<div class="widget" data-widget="my-maintenance">
+		<div class="widget-tit">나의 유지보수 <a href="maintenance_list.html">전체</a></div>
+		<div class="widget-con">
+			<ul class="item-list">
+				<li><a href="as_view.html">대한학원 첨부파일 오류<span class="d-day">D-1</span></a></li>
+				<li><a href="as_view.html">케미코 메인 문구 수정<span class="d-day">D-3</span></a></li>
+				<li><a href="as_view.html">넥스필 제품페이지 추가<small>작업중</small></a></li>
+			</ul>
+		</div>
+	</div>
+	<div class="widget" data-widget="my-work">
+		<div class="widget-tit">나의 업무 <a href="my_work.html">전체</a></div>
+		<div class="widget-con">
+			<ul class="item-list">
+				<li><a href="my_work.html">결재 대기<b class="fc-red">2</b></a></li>
+				<li><a href="my_work.html">배정된 요청<b class="fc-main">4</b></a></li>
+				<li><a href="my_work.html">오늘 일정<b>3</b></a></li>
+			</ul>
+		</div>
+	</div>
+</aside>
+<!-- #content : 본문 -->
+<main id="content">
+	<div class="page-head"><h2>서버<small></small></h2><div class="actions"></div></div>
+	<ul class="sub-tab">
+		<li class="on"><a href="server_list.html">서버</a></li>
+		<li><a href="hosting_list.html">호스팅</a></li>
+		<li><a href="domain_list.html">도메인</a></li>
+		<li><a href="ssl_list.html">SSL</a></li>
+		<li><a href="app_list.html">앱</a></li>
+		<li><a href="hosting_price.html">요금표</a></li>
+		<li><a href="notice_send.html">만료 안내 발송</a></li>
+	</ul>
+	<div class="stat-grid">
+		<div class="stat main"><span>서버</span><strong>3<small>대</small></strong></div>
+		<div class="stat"><span>수용 사이트</span><strong>342<small>개</small></strong></div>
+		<div class="stat"><span>서버 원가</span><strong>540,000<small>원/월</small></strong></div>
+		<div class="stat"><span>PHP 7.4 잔여</span><strong>61<small>개</small></strong></div>
+	</div>
+	<div class="box">
+		<div class="box-head"><h3>서버 목록<small>어느 서버에 어느 사이트가 있는지 — 서버 원가 합계와 호스팅 판매 합계 비교</small></h3><div class="inline"></div></div>
+		<div class="box-body nopad">
+	<table class="table-list">
+		<thead><tr>
+			<th>서버</th>
+			<th>종류</th>
+			<th>제공사</th>
+			<th>사이트 수</th>
+			<th>원가</th>
+			<th>단위</th>
+			<th>메모</th>
+			<th>상태</th>
+			<th>관리</th>
+		</tr></thead>
+		<tbody>
+		<tr>
+			<td data-th="서버" class="l"><a href="#" class="tit">디딤 1번</a><span class="sub">didim1 · 211.xx.xx.11</span></td>
+			<td data-th="종류"><span class="badge line">웹호스팅</span></td>
+			<td data-th="제공사">디딤365</td>
+			<td data-th="사이트 수" class="r">48</td>
+			<td data-th="원가" class="r">210,000</td>
+			<td data-th="단위">월</td>
+			<td data-th="메모">KT 장애 후 잔여 사이트 — 2번으로 이전 중</td>
+			<td data-th="상태"><span class="badge orange">정리중</span></td>
+			<td data-th="관리"><a href="hosting_list.html" class="btn-white mini" >사이트</a> <a href="#" class="btn-white mini" data-pop="#pop-server">접속</a></td>
+		</tr>
+		<tr>
+			<td data-th="서버" class="l"><a href="#" class="tit">디딤 2번</a><span class="sub">didim2 · 211.xx.xx.22</span></td>
+			<td data-th="종류"><span class="badge line">웹호스팅</span></td>
+			<td data-th="제공사">디딤365</td>
+			<td data-th="사이트 수" class="r">198</td>
+			<td data-th="원가" class="r">330,000</td>
+			<td data-th="단위">월</td>
+			<td data-th="메모">PHP 7.4 / 8.1 · 메인 서버</td>
+			<td data-th="상태"><span class="badge green">운영</span></td>
+			<td data-th="관리"><a href="hosting_list.html" class="btn-white mini" >사이트</a> <a href="#" class="btn-white mini" data-pop="#pop-server">접속</a></td>
+		</tr>
+		<tr>
+			<td data-th="서버" class="l"><a href="#" class="tit">카페24</a><span class="sub">cafe24 · 개별 계정</span></td>
+			<td data-th="종류"><span class="badge line">계정형</span></td>
+			<td data-th="제공사">카페24</td>
+			<td data-th="사이트 수" class="r">96</td>
+			<td data-th="원가" class="r">사이트별</td>
+			<td data-th="단위">년</td>
+			<td data-th="메모">사이트마다 별도 계정 · 원가는 호스팅 건별 입력</td>
+			<td data-th="상태"><span class="badge green">운영</span></td>
+			<td data-th="관리"><a href="hosting_list.html" class="btn-white mini" >사이트</a> <a href="#" class="btn-white mini" data-pop="#pop-server">접속</a></td>
+		</tr>
+		<tr>
+			<td data-th="서버" class="l"><a href="#" class="tit">고객 자체</a><span class="sub">AWS · 가비아 등 고객 서버</span></td>
+			<td data-th="종류"><span class="badge gray">외부</span></td>
+			<td data-th="제공사">-</td>
+			<td data-th="사이트 수" class="r">14</td>
+			<td data-th="원가" class="r">-</td>
+			<td data-th="단위">-</td>
+			<td data-th="메모">접속 정보만 보관</td>
+			<td data-th="상태"><span class="badge gray">외부</span></td>
+			<td data-th="관리"><a href="hosting_list.html" class="btn-white mini" >사이트</a></td>
+		</tr>
+		</tbody>
+	</table>
+		<div class="list-btn"><div class="left"><a href="#" class="btn-white small" data-pop="#pop-server">+ 서버 추가</a></div><div class="right"><span class="fs-xs fc-gray">원가 합계 월 <b>540,000</b> · 호스팅 판매 합계 월환산 <b>4,120,000</b></span></div></div>
+		</div>
+	</div>
+	<div class="box">
+		<div class="box-head"><h3>디딤 2번 · 수용 사이트<small>서버 클릭 시 해당 서버 사이트만 표시</small></h3><div class="inline"></div></div>
+		<div class="box-body nopad">
+		<form class="search-bar" data-demo>
+			<select class="sm"><option>디딤 2번</option><option>디딤 1번</option><option>카페24</option><option>고객 자체</option></select>
+			<select class="sm"><option>PHP 전체</option><option>7.4</option><option>8.1</option><option>8.3</option></select>
+			<select class="sm"><option>솔루션 전체</option><option>그누보드5</option><option>영카트5</option><option>이지워크</option><option>기타</option></select>
+			<input type="text" class="grow" placeholder="도메인, 업체명, 계정">
+			<button type="submit" class="btn-navy small"><i class="fa-regular fa-magnifying-glass"></i> 검색</button>
+		</form>
+		<div class="list-info"><span>총 <b>198</b>건</span><span></span></div>
+	<table class="table-list">
+		<thead><tr>
+			<th style="width:36px"><input type="checkbox" data-chk-all="chk"></th>
+			<th>도메인</th>
+			<th>업체명</th>
+			<th>계정</th>
+			<th>경로</th>
+			<th>PHP</th>
+			<th>솔루션</th>
+			<th>용량</th>
+			<th>만료</th>
+			<th>상태</th>
+			<th>접속</th>
+		</tr></thead>
+		<tbody>
+		<tr>
+			<td class="chk-cell"><input type="checkbox" name="chk"></td>
+			<td data-th="도메인" class="l">hanbit.co.kr</td>
+			<td data-th="업체명" class="l">한빛교육그룹</td>
+			<td data-th="계정">hanbit</td>
+			<td data-th="경로">/home/hanbit</td>
+			<td data-th="PHP">7.4</td>
+			<td data-th="솔루션">그누보드5</td>
+			<td data-th="용량">1G</td>
+			<td data-th="만료">2027-11-30</td>
+			<td data-th="상태"><span class="badge green">이용중</span></td>
+			<td data-th="접속"><a href="#" class="btn-white mini" data-pop="#pop-ftp">FTP</a></td>
+		</tr>
+		<tr>
+			<td class="chk-cell"><input type="checkbox" name="chk"></td>
+			<td data-th="도메인" class="l">chemiko.co.kr</td>
+			<td data-th="업체명" class="l">케미코무역</td>
+			<td data-th="계정">chemiko</td>
+			<td data-th="경로">/home/chemiko</td>
+			<td data-th="PHP">8.1</td>
+			<td data-th="솔루션">그누보드5</td>
+			<td data-th="용량">1G</td>
+			<td data-th="만료">2026-12-25</td>
+			<td data-th="상태"><span class="badge orange">만료임박</span></td>
+			<td data-th="접속"><a href="#" class="btn-white mini" data-pop="#pop-ftp">FTP</a></td>
+		</tr>
+		<tr>
+			<td class="chk-cell"><input type="checkbox" name="chk"></td>
+			<td data-th="도메인" class="l">smstud.com</td>
+			<td data-th="업체명" class="l">소망스터드용접</td>
+			<td data-th="계정">smstud</td>
+			<td data-th="경로">/home/smstud</td>
+			<td data-th="PHP">8.1</td>
+			<td data-th="솔루션">그누보드5</td>
+			<td data-th="용량">500M</td>
+			<td data-th="만료">2027-10-29</td>
+			<td data-th="상태"><span class="badge green">이용중</span></td>
+			<td data-th="접속"><a href="#" class="btn-white mini" data-pop="#pop-ftp">FTP</a></td>
+		</tr>
+		<tr>
+			<td class="chk-cell"><input type="checkbox" name="chk"></td>
+			<td data-th="도메인" class="l">saehaneul.kr</td>
+			<td data-th="업체명" class="l">새하늘병원</td>
+			<td data-th="계정">saehaneul</td>
+			<td data-th="경로">/home/saehaneul</td>
+			<td data-th="PHP">7.4</td>
+			<td data-th="솔루션">그누보드5</td>
+			<td data-th="용량">3G</td>
+			<td data-th="만료">2027-01-09</td>
+			<td data-th="상태"><span class="badge orange">만료임박</span></td>
+			<td data-th="접속"><a href="#" class="btn-white mini" data-pop="#pop-ftp">FTP</a></td>
+		</tr>
+		</tbody>
+	</table>
+		<div class="list-btn"><div class="left"><a href="#" class="btn-white small" >선택 서버 이전 기록</a><a href="#" class="btn-white small" >엑셀</a></div><div class="right"></div></div>
+		<div class="pg-wrap"><a href="#">&laquo;</a><strong>1</strong><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#">5</a><a href="#">&raquo;</a></div>
+		</div>
+	</div>
+</main>
+<!-- #rpanel : 개인 패널 (우) -->
+<aside id="rpanel">
+	<div class="panel-head">개인 도구 <button type="button" data-pop="#pop-widget"><i class="fa-regular fa-sliders"></i></button></div>
+	<div class="widget" data-widget="favorite">
+		<div class="widget-tit">즐겨찾기 <a href="#" data-pop="#pop-widget">편집</a></div>
+		<div class="widget-con">
+			<div class="fav-list">
+				<a href="project_form.html"><i class="fa-regular fa-folder-plus"></i>프로젝트 등록</a>
+				<a href="tax_form.html"><i class="fa-regular fa-file-invoice"></i>계산서 발행</a>
+				<a href="hosting_list.html"><i class="fa-regular fa-server"></i>호스팅 만료</a>
+				<a href="books_list.html"><i class="fa-regular fa-won-sign"></i>입금 장부</a>
+			</div>
+		</div>
+	</div>
+	<div class="widget" data-widget="memo">
+		<div class="widget-tit">메모</div>
+		<div class="widget-con">
+			<div class="memo-write"><input type="text" id="memo-input" placeholder="메모 입력 후 Enter"><button type="button" class="btn-navy small" data-memo-add>추가</button></div>
+			<ul class="memo-list" id="memo-list"></ul>
+		</div>
+	</div>
+	<div class="widget" data-widget="schedule">
+		<div class="widget-tit">오늘 일정 <a href="my_schedule.html">전체</a></div>
+		<div class="widget-con">
+			<ul class="sch-list">
+				<li><b>10:00</b><span>한빛교육 2차 시안 미팅</span></li>
+				<li><b>14:00</b><span>국립예술연합회 유지보수 계약</span></li>
+				<li><b>17:00</b><span>주간 업무 회의</span></li>
+			</ul>
+		</div>
+	</div>
+</aside>
+</div>
+<!-- 패널·위젯 설정 팝업 (개인별 저장) -->
+<div class="popup-wrap" id="pop-widget">
+	<div class="popup-bg"></div>
+	<div class="popup-box">
+		<div class="pop-head"><h3>패널 · 위젯 설정</h3><button type="button" class="pop-close">&times;</button></div>
+		<div class="pop-content">
+			<p class="notice-box info mb20">좌·우 패널과 위젯은 직원별로 저장됩니다. 체크를 해제하면 해당 위젯이 숨겨집니다.</p>
+			<div class="widget-opt">
+				<div class="opt-col">
+					<h4><label><input type="checkbox" name="use_lpanel" checked> 좌측 패널 사용</label></h4>
+					<label><input type="checkbox" data-widget-id="my-project" checked> 나의 프로젝트 <i class="fa-regular fa-grip-lines"></i></label>
+					<label><input type="checkbox" data-widget-id="my-maintenance" checked> 나의 유지보수 <i class="fa-regular fa-grip-lines"></i></label>
+					<label><input type="checkbox" data-widget-id="my-work" checked> 나의 업무 <i class="fa-regular fa-grip-lines"></i></label>
+				</div>
+				<div class="opt-col">
+					<h4><label><input type="checkbox" name="use_rpanel" checked> 우측 패널 사용</label></h4>
+					<label><input type="checkbox" data-widget-id="favorite" checked> 즐겨찾기 <i class="fa-regular fa-grip-lines"></i></label>
+					<label><input type="checkbox" data-widget-id="memo" checked> 메모 <i class="fa-regular fa-grip-lines"></i></label>
+					<label><input type="checkbox" data-widget-id="schedule" checked> 일정 <i class="fa-regular fa-grip-lines"></i></label>
+				</div>
+			</div>
+		</div>
+		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>취소</button><button type="button" class="btn-main" data-widget-save>저장</button></div>
+	</div>
+</div>
+<div class="popup-wrap" id="pop-server">
+	<div class="popup-bg"></div>
+	<div class="popup-box md">
+		<div class="pop-head"><h3>서버 등록·접속 정보</h3><button type="button" class="pop-close">&times;</button></div>
+		<div class="pop-content">
+<form data-demo>	<table class="table-form col2">
+		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
+		<tbody>
+		<tr><th>서버명</th><td><input type="text" name="" value="디딤 2번" class="md" placeholder=""></td><th>코드</th><td><input type="text" name="" value="didim2" class="sm" placeholder=""></td></tr>
+		<tr><th>종류</th><td><select name="" class="sm"><option>웹호스팅(공용)</option><option>계정형</option><option>가상서버</option><option>외부</option></select></td><th>제공사</th><td><input type="text" name="" value="디딤365" class="sm" placeholder=""></td></tr>
+		<tr><th>IP / 호스트</th><td><input type="text" name="" value="211.xx.xx.22" class="md" placeholder=""></td><th>원가</th><td><div class="inline"><input type="text" name="" value="330,000" class="sm" placeholder=""><select name="" class="sm"><option>월</option><option>년</option></select></div></td></tr>
+		<tr><th>관리 콘솔</th><td colspan="3"><div class="inline"><input type="text" name="" value="https://my.didim365.com" class="md" placeholder=""><input type="text" name="" value="egreef" class="sm" placeholder="아이디"><input type="text" name="" value="••••••••" class="sm" placeholder="비밀번호"></div></td></tr>
+		<tr><th>루트 / SSH</th><td colspan="3"><div class="inline"><input type="text" name="" value="root@211.xx.xx.22" class="md" placeholder=""><input type="text" name="" value="22" class="sm" placeholder="포트"><input type="text" name="" value="••••••••" class="sm" placeholder="비밀번호"></div></td></tr>
+		<tr><th>계약 기간</th><td><div class="inline"><input type="date" name="" value="2026-01-01" class="sm" placeholder=""><span>~</span><input type="date" name="" value="2026-12-31" class="sm" placeholder=""></div></td><th>상태</th><td><select name="" class="sm"><option>운영</option><option>정리중</option><option>해지</option></select></td></tr>
+		<tr><th>메모</th><td colspan="3"><textarea style="height:60px">PHP 7.4 / 8.1 선택 가능. 백업은 매일 03:00 자동.</textarea></td></tr>
+		</tbody>
+	</table>
+</form>		</div>
+		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main">저장</button></div>
+	</div>
+</div>
+<div class="popup-wrap" id="pop-ftp">
+	<div class="popup-bg"></div>
+	<div class="popup-box md">
+		<div class="pop-head"><h3>접속 정보 · 한빛교육그룹 (hanbit.co.kr)</h3><button type="button" class="pop-close">&times;</button></div>
+		<div class="pop-content">
+<form data-demo>	<table class="table-form">
+		<colgroup><col style="width:160px"><col></colgroup>
+		<tbody>
+		<tr><th>서버</th><td><select name="" class="sm"><option>디딤 2번</option><option>디딤 1번</option><option>카페24</option><option>고객 자체</option></select><input type="text" name="" value="/home/hanbit/public_html" class="md" placeholder="경로"></td></tr>
+		<tr><th>FTP</th><td><div class="inline"><input type="text" name="" value="ftp.hanbit.co.kr" class="md" placeholder=""><input type="text" name="" value="21" class="sm" placeholder="포트"><input type="text" name="" value="hanbit" class="sm" placeholder="아이디"><input type="text" name="" value="••••••••" class="sm" placeholder="비밀번호"><a href="#" class="btn-white mini" >복사</a></div></td></tr>
+		<tr><th>DB</th><td><div class="inline"><input type="text" name="" value="localhost" class="sm" placeholder=""><input type="text" name="" value="hanbit_db" class="sm" placeholder="DB명"><input type="text" name="" value="hanbit" class="sm" placeholder="아이디"><input type="text" name="" value="••••••••" class="sm" placeholder="비밀번호"><a href="#" class="btn-white mini" >복사</a></div></td></tr>
+		<tr><th>관리자</th><td><div class="inline"><input type="text" name="" value="https://hanbit.co.kr/admin" class="md" placeholder=""><input type="text" name="" value="admin" class="sm" placeholder="아이디"><input type="text" name="" value="••••••••" class="sm" placeholder="비밀번호"><a href="#" class="btn-white mini" >열기</a></div></td></tr>
+		<tr><th>PHP / 솔루션</th><td><div class="inline"><select name="" class="sm"><option>7.4</option><option>8.1</option><option>8.3</option></select><select name="" class="sm"><option>그누보드5</option><option>영카트5</option><option>이지워크</option><option>워드프레스</option><option>기타</option></select></div></td></tr>
+		<tr><th>메모</th><td><input type="text" name="" value="SSH 불가, 파일매니저로 업로드" class="lg" placeholder=""></td></tr>
+		<tr><th>열람 권한</th><td><div class="chk-group"><label><input type="checkbox" checked> 비밀번호는 권한 있는 직원만 표시 · 열람 시 로그 기록</label></div></td></tr>
+		</tbody>
+	</table>
+</form>		</div>
+		<div class="pop-foot"><button type="button" class="btn-main">저장</button><button type="button" class="btn-white" data-pop-close>닫기</button></div>
+	</div>
+</div>
+<footer id="footer">© (주)이그리프 · EasyWork ERP v0.1 (프론트 데모)</footer>
+<script src="../assets/js/ui.js"></script>
+</body>
+</html>

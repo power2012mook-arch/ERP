@@ -30,7 +30,7 @@ SUBTABS = {
     'inquiry':     [('견적문의','inquiry_list.html'),('문의 상세','inquiry_view.html'),('견적서','estimate_list.html'),('견적서 작성','estimate_form.html')],
     'estimate':    [('제안 업체','proposal_list.html'),('제안 업체 등록','proposal_form.html')],
     'maintenance': [('정액 계약','maintenance_list.html'),('건별 요청 (AS·수정)','as_list.html'),('요청 상세','as_view.html'),('요청 등록','as_form.html'),('만료 예정','maintenance_expire.html'),('요금표','maintenance_price.html'),('유지보수 설정','as_config.html')],
-    'hosting':     [('호스팅','hosting_list.html'),('도메인','domain_list.html'),('SSL','ssl_list.html'),('앱','app_list.html'),('요금표','hosting_price.html'),('만료 안내 발송','notice_send.html')],
+    'hosting':     [('서버','server_list.html'),('호스팅','hosting_list.html'),('도메인','domain_list.html'),('SSL','ssl_list.html'),('앱','app_list.html'),('요금표','hosting_price.html'),('만료 안내 발송','notice_send.html')],
     'notice':      [('안내 발송','notice_send.html'),('안내 템플릿','notice_template.html'),('자동 안내 규칙','notice_auto.html'),('발송 이력','notice_log.html')],
     'approval':    [('결재함','approval_list.html'),('기안 작성','approval_form.html'),('기안 보기','approval_view.html'),('양식 관리','approval_template.html'),('결재선 관리','approval_line.html'),('결재 설정','approval_config.html')],
     'member':      [('회원(고객) 목록','customer_list.html'),('회원 등록','customer_form.html'),('회원 상세','customer_view.html'),('회원 등급','member_level.html'),('탈퇴·휴면','member_leave.html')],

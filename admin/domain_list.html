@@ -115,6 +115,7 @@
 <main id="content">
 	<div class="page-head"><h2>도메인<small></small></h2><div class="actions"></div></div>
 	<ul class="sub-tab">
+		<li><a href="server_list.html">서버</a></li>
 		<li><a href="hosting_list.html">호스팅</a></li>
 		<li class="on"><a href="domain_list.html">도메인</a></li>
 		<li><a href="ssl_list.html">SSL</a></li>
@@ -129,10 +130,11 @@
 		<div class="stat"><span>만료 임박 30일</span><strong>6<small>건</small></strong></div>
 	</div>
 	<div class="box">
-		<div class="box-head"><h3>도메인 목록<small>whois 조회로 만료일 자동 검증</small></h3><div class="inline"></div></div>
+		<div class="box-head"><h3>도메인 목록<small>이그리프 대행 = 우리가 갱신·과금 / 고객 명의 = 만료 안내만 (whois로 만료일 자동 검증)</small></h3><div class="inline"></div></div>
 		<div class="box-body nopad">
 		<form class="search-bar" data-demo>
 			<select class="sm"><option>기관 전체</option><option>가비아</option><option>후이즈</option><option>카페24</option><option>고객 자체</option></select>
+			<select class="sm"><option>명의 전체</option><option>이그리프 대행</option><option>고객 명의</option></select>
 			<select class="sm"><option>상태 전체</option><option>이용중</option><option>만료임박</option><option>만료</option><option>자체관리</option></select>
 			<select class="sm"><option>확장자 전체</option><option>.co.kr</option><option>.kr</option><option>.com</option><option>.net</option><option>.org</option></select>
 			<input type="text" class="grow" placeholder="도메인, 업체명">
@@ -145,9 +147,10 @@
 			<th>도메인</th>
 			<th>업체명</th>
 			<th>등록기관</th>
+			<th>명의</th>
 			<th>기간</th>
 			<th>잔여</th>
-			<th>금액(원/년)</th>
+			<th>판매가(원/년)</th>
 			<th>상태</th>
 			<th>관리</th>
 		</tr></thead>
@@ -157,9 +160,10 @@
 			<td data-th="도메인" class="l"><a href="#" class="fc-main tit">hanbit.co.kr</a></td>
 			<td data-th="업체명" class="l"><a href="project_view.html">한빛교육그룹</a></td>
 			<td data-th="등록기관">가비아</td>
+			<td data-th="명의"><span class="badge navy">이그리프 대행</span></td>
 			<td data-th="기간">2026-12-01 ~ 2027-11-30</td>
 			<td data-th="잔여">D-352</td>
-			<td data-th="금액(원/년)" class="r">22,000</td>
+			<td data-th="판매가(원/년)" class="r">22,000</td>
 			<td data-th="상태"><span class="badge green">이용중</span></td>
 			<td data-th="관리"><a href="#" class="btn-white mini" >whois</a> <a href="#" class="btn-white mini" >안내</a></td>
 		</tr>
@@ -168,9 +172,10 @@
 			<td data-th="도메인" class="l"><a href="#" class="fc-main tit">hanbit.com</a></td>
 			<td data-th="업체명" class="l"><a href="project_view.html">한빛교육그룹</a></td>
 			<td data-th="등록기관">가비아</td>
+			<td data-th="명의"><span class="badge navy">이그리프 대행</span></td>
 			<td data-th="기간">2026-12-01 ~ 2027-11-30</td>
 			<td data-th="잔여">D-352</td>
-			<td data-th="금액(원/년)" class="r">16,500</td>
+			<td data-th="판매가(원/년)" class="r">16,500</td>
 			<td data-th="상태"><span class="badge green">이용중</span></td>
 			<td data-th="관리"><a href="#" class="btn-white mini" >whois</a> <a href="#" class="btn-white mini" >안내</a></td>
 		</tr>
@@ -179,9 +184,10 @@
 			<td data-th="도메인" class="l"><a href="#" class="fc-main tit">abc-academy.co.kr</a></td>
 			<td data-th="업체명" class="l"><a href="project_view.html">대한학원</a></td>
 			<td data-th="등록기관">후이즈</td>
+			<td data-th="명의"><span class="badge navy">이그리프 대행</span></td>
 			<td data-th="기간">2025-12-20 ~ 2026-12-20</td>
 			<td data-th="잔여"><b class="fc-red">D-7</b></td>
-			<td data-th="금액(원/년)" class="r">22,000</td>
+			<td data-th="판매가(원/년)" class="r">22,000</td>
 			<td data-th="상태"><span class="badge red">만료임박</span></td>
 			<td data-th="관리"><a href="#" class="btn-white mini" >whois</a> <a href="#" class="btn-white mini" >안내</a></td>
 		</tr>
@@ -190,9 +196,10 @@
 			<td data-th="도메인" class="l"><a href="#" class="fc-main tit">chemiko.co.kr</a></td>
 			<td data-th="업체명" class="l"><a href="project_view.html">케미코무역</a></td>
 			<td data-th="등록기관">가비아</td>
+			<td data-th="명의"><span class="badge navy">이그리프 대행</span></td>
 			<td data-th="기간">2025-12-26 ~ 2026-12-25</td>
 			<td data-th="잔여"><b class="fc-red">D-12</b></td>
-			<td data-th="금액(원/년)" class="r">22,000</td>
+			<td data-th="판매가(원/년)" class="r">22,000</td>
 			<td data-th="상태"><span class="badge orange">만료임박</span></td>
 			<td data-th="관리"><a href="#" class="btn-white mini" >whois</a> <a href="#" class="btn-white mini" >안내</a></td>
 		</tr>
@@ -201,9 +208,10 @@
 			<td data-th="도메인" class="l"><a href="#" class="fc-main tit">smstud.com</a></td>
 			<td data-th="업체명" class="l"><a href="project_view.html">소망스터드용접</a></td>
 			<td data-th="등록기관">고객 자체</td>
+			<td data-th="명의"><span class="badge line">고객 명의</span></td>
 			<td data-th="기간">-</td>
 			<td data-th="잔여">-</td>
-			<td data-th="금액(원/년)" class="r">-</td>
+			<td data-th="판매가(원/년)" class="r">-</td>
 			<td data-th="상태"><span class="badge gray">자체</span></td>
 			<td data-th="관리"><a href="#" class="btn-white mini" >whois</a> <a href="#" class="btn-white mini" >안내</a></td>
 		</tr>
@@ -212,9 +220,10 @@
 			<td data-th="도메인" class="l"><a href="#" class="fc-main tit">teumtada.com</a></td>
 			<td data-th="업체명" class="l"><a href="project_view.html">빅하우스</a></td>
 			<td data-th="등록기관">카페24</td>
+			<td data-th="명의"><span class="badge line">고객 명의</span></td>
 			<td data-th="기간">2026-06-01 ~ 2027-05-31</td>
 			<td data-th="잔여">D-169</td>
-			<td data-th="금액(원/년)" class="r">16,500</td>
+			<td data-th="판매가(원/년)" class="r">16,500</td>
 			<td data-th="상태"><span class="badge green">이용중</span></td>
 			<td data-th="관리"><a href="#" class="btn-white mini" >whois</a> <a href="#" class="btn-white mini" >안내</a></td>
 		</tr>

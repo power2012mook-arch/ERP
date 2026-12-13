@@ -226,12 +226,48 @@ for d in [
     ('엠지코리아', 'mgkorea.kr', '문OO', '010-7171-7272', '고객 자체', '-', '-', 0, '-', 'gray', '자체'),
 ]:
     rem = f'<b class="fc-red">D-{d[7]}</b>' if 0 < d[7] <= 30 else (f'D-{d[7]}' if d[7] else '-')
-    rows.append([(f'<a href="project_view.html" class="tit">{d[0]}</a>', 'class="l"'), (f'<a href="#" class="fc-main">{d[1]}</a>', 'class="l"'), d[2], d[3], d[4], d[5], d[6], rem, (d[8], 'class="r"'), badge(d[10], d[9]), btn('안내', 'btn-white mini') + ' ' + btn('FTP', 'btn-white mini', attrs='data-pop="#pop-ftp"')])
-inner = search_bar([['서버 전체', '디딤 1번', '디딤 2번', '카페24', '고객 자체'], ['상태 전체', '이용중', '만료임박(30일)', '만료', '해지'], ['용량 전체', '500M', '1G', '3G', '5G 이상']], '업체명, 도메인, 고객명') + list_info(312, '만료 임박 <b class="fc-red">11</b> · 이달 갱신 매출 <b>2,145,000</b>') + table(['업체명', '웹사이트', '고객명', '휴대전화', '서버', '용량', '기간', '잔여', '금액(원/년)', '상태', '관리'], rows, check=True) + list_btn(btn('선택 만료 안내 발송', 'btn-navy small', 'hosting_notice.html') + btn('선택 기간 연장', 'btn-white small', attrs='data-pop="#pop-extend"') + btn('엑셀', 'btn-white small'), '') + paging()
-ftp = popup('pop-ftp', '접속 정보 · 한빛교육그룹', form_table([('FTP', 'ftp.hanbit.co.kr : 21 / hanbit / <span class="fc-gray">••••••••</span> ' + btn('복사', 'btn-white mini')), ('DB', 'localhost / hanbit / hanbit_db ' + btn('복사', 'btn-white mini')), ('호스팅 계정', '디딤 2번 · hanbit ' + btn('복사', 'btn-white mini')), ('관리자', 'https://hanbit.co.kr/admin ' + btn('열기', 'btn-white mini'))]), foot='<button type="button" class="btn-white" data-pop-close>닫기</button>', size='sm')
+    cost = {'1G': '60,000', '500M': '40,000', '3G': '120,000', '비즈니스': '99,000', '프리미엄': '198,000'}.get(d[5], '-')
+    rows.append([(f'<a href="project_view.html" class="tit">{d[0]}</a>', 'class="l"'), (f'<a href="#" class="fc-main">{d[1]}</a>', 'class="l"'), d[2], d[3], d[4], d[5], d[6], rem, (d[8], 'class="r"'), (cost, 'class="r fc-gray"'), badge(d[10], d[9]), btn('안내', 'btn-white mini') + ' ' + btn('FTP', 'btn-white mini', attrs='data-pop="#pop-ftp"')])
+inner = search_bar([['서버 전체', '디딤 1번', '디딤 2번', '카페24', '고객 자체'], ['상태 전체', '이용중', '만료임박(30일)', '만료', '해지'], ['용량 전체', '500M', '1G', '3G', '5G 이상']], '업체명, 도메인, 고객명') + list_info(312, '만료 임박 <b class="fc-red">11</b> · 이달 갱신 매출 <b>2,145,000</b>') + table(['업체명', '웹사이트', '고객명', '휴대전화', '서버', '용량', '기간', '잔여', '판매가(원/년)', '원가', '상태', '관리'], rows, check=True) + list_btn(btn('선택 만료 안내 발송', 'btn-navy small', 'hosting_notice.html') + btn('선택 기간 연장', 'btn-white small', attrs='data-pop="#pop-extend"') + btn('엑셀', 'btn-white small'), '') + paging()
+ftp = popup('pop-ftp', '접속 정보 · 한빛교육그룹 (hanbit.co.kr)', '<form data-demo>' + form_table([
+    ('서버', sel(['디딤 2번', '디딤 1번', '카페24', '고객 자체'], 'sm') + inp('', '/home/hanbit/public_html', 'md', '경로')),
+    ('FTP', '<div class="inline">' + inp('', 'ftp.hanbit.co.kr', 'md') + inp('', '21', 'sm', '포트') + inp('', 'hanbit', 'sm', '아이디') + inp('', '••••••••', 'sm', '비밀번호') + btn('복사', 'btn-white mini') + '</div>'),
+    ('DB', '<div class="inline">' + inp('', 'localhost', 'sm') + inp('', 'hanbit_db', 'sm', 'DB명') + inp('', 'hanbit', 'sm', '아이디') + inp('', '••••••••', 'sm', '비밀번호') + btn('복사', 'btn-white mini') + '</div>'),
+    ('관리자', '<div class="inline">' + inp('', 'https://hanbit.co.kr/admin', 'md') + inp('', 'admin', 'sm', '아이디') + inp('', '••••••••', 'sm', '비밀번호') + btn('열기', 'btn-white mini') + '</div>'),
+    ('PHP / 솔루션', '<div class="inline">' + sel(['7.4', '8.1', '8.3'], 'sm') + sel(['그누보드5', '영카트5', '이지워크', '워드프레스', '기타'], 'sm') + '</div>'),
+    ('메모', inp('', 'SSH 불가, 파일매니저로 업로드', 'lg')),
+    ('열람 권한', '<div class="chk-group"><label><input type="checkbox" checked> 비밀번호는 권한 있는 직원만 표시 · 열람 시 로그 기록</label></div>'),
+]) + '</form>', foot='<button type="button" class="btn-main">저장</button><button type="button" class="btn-white" data-pop-close>닫기</button>', size='md')
 ext = popup('pop-extend', '기간 일괄 연장', form_table([('선택', '2건 (케미코무역, 새하늘병원)'), ('연장 기간', sel(['1년', '2년', '3년', '6개월'], 'sm')), ('입금 확인', '<div class="chk-group"><label><input type="checkbox"> 입금 확인됨 (장부 연결)</label></div>'), ('계산서', '<div class="chk-group"><label><input type="checkbox" checked> 연장 후 세금계산서 자동 생성</label></div>')]), size='sm')
-body = stats([('호스팅 고객', '312', '개사', True), ('디딤 2번', '198', ''), ('카페24', '96', ''), ('만료 임박 30일', '11', '건')]) + box('호스팅 목록', inner, '등록·수정은 프로젝트 > 호스팅 탭')
+body = stats([('호스팅 고객', '312', '개사', True), ('디딤 2번', '198', ''), ('카페24', '96', ''), ('만료 임박 30일', '11', '건')]) + box('호스팅 목록', inner, '등록·수정은 프로젝트 > 호스팅 탭 · 원가는 서버 탭의 서버별 단가에서 자동')
 page('hosting_list.html', '호스팅', 'hosting', body, extra_pop=ftp + ext)
+
+# ---------------- 서버 (서버별 사이트 인벤토리) ----------------
+srows = [
+    [(f'<a href="#" class="tit">디딤 1번</a><span class="sub">didim1 · 211.xx.xx.11</span>', 'class="l"'), badge('웹호스팅', 'line'), '디딤365', ('48', 'class="r"'), ('210,000', 'class="r"'), '월', 'KT 장애 후 잔여 사이트 — 2번으로 이전 중', badge('정리중', 'orange'), btn('사이트', 'btn-white mini', 'hosting_list.html') + ' ' + btn('접속', 'btn-white mini', attrs='data-pop="#pop-server"')],
+    [(f'<a href="#" class="tit">디딤 2번</a><span class="sub">didim2 · 211.xx.xx.22</span>', 'class="l"'), badge('웹호스팅', 'line'), '디딤365', ('198', 'class="r"'), ('330,000', 'class="r"'), '월', 'PHP 7.4 / 8.1 · 메인 서버', badge('운영', 'green'), btn('사이트', 'btn-white mini', 'hosting_list.html') + ' ' + btn('접속', 'btn-white mini', attrs='data-pop="#pop-server"')],
+    [(f'<a href="#" class="tit">카페24</a><span class="sub">cafe24 · 개별 계정</span>', 'class="l"'), badge('계정형', 'line'), '카페24', ('96', 'class="r"'), ('사이트별', 'class="r"'), '년', '사이트마다 별도 계정 · 원가는 호스팅 건별 입력', badge('운영', 'green'), btn('사이트', 'btn-white mini', 'hosting_list.html') + ' ' + btn('접속', 'btn-white mini', attrs='data-pop="#pop-server"')],
+    [(f'<a href="#" class="tit">고객 자체</a><span class="sub">AWS · 가비아 등 고객 서버</span>', 'class="l"'), badge('외부', 'gray'), '-', ('14', 'class="r"'), ('-', 'class="r"'), '-', '접속 정보만 보관', badge('외부', 'gray'), btn('사이트', 'btn-white mini', 'hosting_list.html')],
+]
+inner = table(['서버', '종류', '제공사', '사이트 수', '원가', '단위', '메모', '상태', '관리'], srows) + list_btn(btn('+ 서버 추가', 'btn-white small', attrs='data-pop="#pop-server"'), '<span class="fs-xs fc-gray">원가 합계 월 <b>540,000</b> · 호스팅 판매 합계 월환산 <b>4,120,000</b></span>')
+site_rows = [
+    [('hanbit.co.kr', 'class="l"'), ('한빛교육그룹', 'class="l"'), 'hanbit', '/home/hanbit', '7.4', '그누보드5', '1G', '2027-11-30', badge('이용중', 'green'), btn('FTP', 'btn-white mini', attrs='data-pop="#pop-ftp"')],
+    [('chemiko.co.kr', 'class="l"'), ('케미코무역', 'class="l"'), 'chemiko', '/home/chemiko', '8.1', '그누보드5', '1G', '2026-12-25', badge('만료임박', 'orange'), btn('FTP', 'btn-white mini', attrs='data-pop="#pop-ftp"')],
+    [('smstud.com', 'class="l"'), ('소망스터드용접', 'class="l"'), 'smstud', '/home/smstud', '8.1', '그누보드5', '500M', '2027-10-29', badge('이용중', 'green'), btn('FTP', 'btn-white mini', attrs='data-pop="#pop-ftp"')],
+    [('saehaneul.kr', 'class="l"'), ('새하늘병원', 'class="l"'), 'saehaneul', '/home/saehaneul', '7.4', '그누보드5', '3G', '2027-01-09', badge('만료임박', 'orange'), btn('FTP', 'btn-white mini', attrs='data-pop="#pop-ftp"')],
+]
+sites = search_bar([['디딤 2번', '디딤 1번', '카페24', '고객 자체'], ['PHP 전체', '7.4', '8.1', '8.3'], ['솔루션 전체', '그누보드5', '영카트5', '이지워크', '기타']], '도메인, 업체명, 계정') + list_info(198) + table(['도메인', '업체명', '계정', '경로', 'PHP', '솔루션', '용량', '만료', '상태', '접속'], site_rows, check=True) + list_btn(btn('선택 서버 이전 기록', 'btn-white small') + btn('엑셀', 'btn-white small'), '') + paging()
+spop = popup('pop-server', '서버 등록·접속 정보', '<form data-demo>' + form_table([
+    ('서버명', inp('', '디딤 2번', 'md'), '코드', inp('', 'didim2', 'sm')),
+    ('종류', sel(['웹호스팅(공용)', '계정형', '가상서버', '외부']), '제공사', inp('', '디딤365', 'sm')),
+    ('IP / 호스트', inp('', '211.xx.xx.22', 'md'), '원가', '<div class="inline">' + inp('', '330,000', 'sm') + sel(['월', '년'], 'sm') + '</div>'),
+    ('관리 콘솔', '<div class="inline">' + inp('', 'https://my.didim365.com', 'md') + inp('', 'egreef', 'sm', '아이디') + inp('', '••••••••', 'sm', '비밀번호') + '</div>'),
+    ('루트 / SSH', '<div class="inline">' + inp('', 'root@211.xx.xx.22', 'md') + inp('', '22', 'sm', '포트') + inp('', '••••••••', 'sm', '비밀번호') + '</div>'),
+    ('계약 기간', '<div class="inline">' + inp(typ='date', cls='sm', val='2026-01-01') + '<span>~</span>' + inp(typ='date', cls='sm', val='2026-12-31') + '</div>', '상태', sel(['운영', '정리중', '해지'])),
+    ('메모', '<textarea style="height:60px">PHP 7.4 / 8.1 선택 가능. 백업은 매일 03:00 자동.</textarea>'),
+], col2=True) + '</form>', size='md')
+body = stats([('서버', '3', '대', True), ('수용 사이트', '342', '개'), ('서버 원가', '540,000', '원/월'), ('PHP 7.4 잔여', '61', '개')]) + box('서버 목록', inner, '어느 서버에 어느 사이트가 있는지 — 서버 원가 합계와 호스팅 판매 합계 비교') + box('디딤 2번 · 수용 사이트', sites, '서버 클릭 시 해당 서버 사이트만 표시')
+page('server_list.html', '서버', 'hosting', body, extra_pop=spop + ftp)
 
 rows = []
 for d in [
@@ -243,9 +279,10 @@ for d in [
     ('teumtada.com', '빅하우스', '카페24', '2026-06-01 ~ 2027-05-31', 169, '16,500', 'green', '이용중'),
 ]:
     rem = f'<b class="fc-red">D-{d[4]}</b>' if 0 < d[4] <= 30 else (f'D-{d[4]}' if d[4] else '-')
-    rows.append([(f'<a href="#" class="fc-main tit">{d[0]}</a>', 'class="l"'), (f'<a href="project_view.html">{d[1]}</a>', 'class="l"'), d[2], d[3], rem, (d[5], 'class="r"'), badge(d[7], d[6]), btn('whois', 'btn-white mini') + ' ' + btn('안내', 'btn-white mini')])
-inner = search_bar([['기관 전체', '가비아', '후이즈', '카페24', '고객 자체'], ['상태 전체', '이용중', '만료임박', '만료', '자체관리'], ['확장자 전체', '.co.kr', '.kr', '.com', '.net', '.org']], '도메인, 업체명') + list_info(421, '만료 임박 <b class="fc-red">6</b>') + table(['도메인', '업체명', '등록기관', '기간', '잔여', '금액(원/년)', '상태', '관리'], rows, check=True) + list_btn(btn('선택 만료 안내 발송', 'btn-navy small', 'hosting_notice.html') + btn('whois 일괄 조회', 'btn-white small') + btn('엑셀', 'btn-white small'), '') + paging()
-page('domain_list.html', '도메인', 'hosting', stats([('관리 도메인', '421', '개', True), ('가비아', '280', ''), ('후이즈', '72', ''), ('만료 임박 30일', '6', '건')]) + box('도메인 목록', inner, 'whois 조회로 만료일 자동 검증'))
+    own = badge('고객 명의', 'line') if d[2] == '고객 자체' or d[0] in ('teumtada.com',) else badge('이그리프 대행', 'navy')
+    rows.append([(f'<a href="#" class="fc-main tit">{d[0]}</a>', 'class="l"'), (f'<a href="project_view.html">{d[1]}</a>', 'class="l"'), d[2], own, d[3], rem, (d[5], 'class="r"'), badge(d[7], d[6]), btn('whois', 'btn-white mini') + ' ' + btn('안내', 'btn-white mini')])
+inner = search_bar([['기관 전체', '가비아', '후이즈', '카페24', '고객 자체'], ['명의 전체', '이그리프 대행', '고객 명의'], ['상태 전체', '이용중', '만료임박', '만료', '자체관리'], ['확장자 전체', '.co.kr', '.kr', '.com', '.net', '.org']], '도메인, 업체명') + list_info(421, '만료 임박 <b class="fc-red">6</b>') + table(['도메인', '업체명', '등록기관', '명의', '기간', '잔여', '판매가(원/년)', '상태', '관리'], rows, check=True) + list_btn(btn('선택 만료 안내 발송', 'btn-navy small', 'hosting_notice.html') + btn('whois 일괄 조회', 'btn-white small') + btn('엑셀', 'btn-white small'), '') + paging()
+page('domain_list.html', '도메인', 'hosting', stats([('관리 도메인', '421', '개', True), ('가비아', '280', ''), ('후이즈', '72', ''), ('만료 임박 30일', '6', '건')]) + box('도메인 목록', inner, '이그리프 대행 = 우리가 갱신·과금 / 고객 명의 = 만료 안내만 (whois로 만료일 자동 검증)'))
 
 body = box('만료 안내 발송', form_table([
     ('대상', '<div class="chk-group"><label><input type="checkbox" checked> 호스팅</label><label><input type="checkbox" checked> 도메인</label><label><input type="checkbox"> SSL</label><label><input type="checkbox"> 유지보수</label></div>'),
@@ -287,8 +324,8 @@ page('as_config.html', '유지보수 설정', 'maintenance', body)
 
 # ---------------- 요금표 (상품) ----------------
 def price_rows(items):
-    return [[inp('', c, 'sm'), inp('', n, 'md'), inp('', sp, 'sm'), '<div class="inline">' + inp('', pr, 'sm') + '<span>원</span></div>', u, '<input type="checkbox" checked>', '<input type="checkbox"' + (' checked' if pub else '') + '>', btn('삭제', 'btn-red-line mini')] for c, n, sp, pr, u, pub in items]
-hdr = ['코드', '상품명', '사양', '기본가 (VAT 별도)', '단위', '사용', '고객 노출', '']
+    return [[inp('', c, 'sm'), inp('', n, 'md'), inp('', sp, 'sm'), '<div class="inline">' + inp('', pr, 'sm') + '<span>원</span></div>', '<div class="inline">' + inp('', str(int(pr.replace(',', '') or 0) * 4 // 10 // 1000 * 1000).replace('0000', '0,000') if pr.replace(',', '').isdigit() else '', 'sm') + '<span>원</span></div>', u, '<input type="checkbox" checked>', '<input type="checkbox"' + (' checked' if pub else '') + '>', btn('삭제', 'btn-red-line mini')] for c, n, sp, pr, u, pub in items]
+hdr = ['코드', '상품명', '사양', '판매가 (VAT 별도)', '원가', '단위', '사용', '고객 노출', '']
 body = '<form data-demo>\n' + '<p class="notice-box info mb10">직원 공유 + 마이페이지 "요금 안내"에 같은 표가 보입니다. 계약 시 기본가는 그대로 두고 <b>계약가·할인 사유</b>를 따로 기록합니다 (상품가는 이력이 깨지니 바꾸지 않음).</p>\n'
 body += box('웹호스팅', table(hdr, price_rows([('host_500m', '웹호스팅 500M', '디딤 2번 · 500MB · 트래픽 10G/일', '100,000', '년', True), ('host_1g', '웹호스팅 1G', '디딤 2번 · 1GB · 트래픽 20G/일', '150,000', '년', True), ('host_3g', '웹호스팅 3G', '디딤 2번 · 3GB · 트래픽 50G/일', '300,000', '년', True), ('host_c24', '카페24 비즈니스', '카페24 대행 · 실비+관리', '180,000', '년', False), ('host_move', '서버 이전', '사이트·DB 이전 1건', '200,000', '건', True)])) + list_btn(btn('+ 상품 추가', 'btn-white small'), '<span class="fs-xs fc-gray">다년 계약 할인은 계약 등록 시 할인율로</span>'))
 body += box('도메인', table(hdr, price_rows([('dom_cokr', '.co.kr / .kr', '가비아 등록·관리 포함', '20,000', '년', True), ('dom_com', '.com / .net', '', '15,000', '년', True), ('dom_org', '.org', '', '18,000', '년', True), ('dom_move', '도메인 기관 이전', '타 기관 → 이그리프 관리', '10,000', '건', True)])) + list_btn(btn('+ 상품 추가', 'btn-white small'), ''))
