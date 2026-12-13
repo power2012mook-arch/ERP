@@ -73,6 +73,12 @@ body.lpanel-off #lpanel,body.rpanel-off #rpanel{display:none;}
 .widget{border-bottom:1px solid var(--line-light);}
 .widget .widget-tit{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 6px;font-size:var(--fs-xs);font-weight:700;color:var(--dark);}
 .widget .widget-tit a{color:var(--gray);font-weight:400;}
+.widget .widget-tit[draggable]{cursor:grab;}
+.widget.dragging{opacity:.4;}
+.widget.drop-before{box-shadow:none;border-top:3px solid var(--main);}
+.widget.drop-after{border-bottom:3px solid var(--main);}
+#lpanel.drop-in,#rpanel.drop-in{background:var(--sky);}
+#fav-edit td.drag{cursor:grab;text-align:center;}
 .widget .widget-con{padding:0 8px 10px;}
 .widget .item-list li a{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:7px 6px;font-size:var(--fs-sm);border-left:3px solid transparent;}
 .widget .item-list li.on a{background:var(--sky);border-left-color:var(--main);font-weight:700;}
@@ -203,7 +209,10 @@ body.help-on .help{display:block;}
 .table-list th.group{background:#e9edf2;}
 
 /* 테이블 : 폼 */
-.table-form{width:100%;font-size:var(--fs-sm);border-top:2px solid var(--navy);}
+.table-form{width:100%;table-layout:fixed;font-size:var(--fs-sm);border-top:2px solid var(--navy);}
+.table-form td{word-break:break-all;}
+.table-form td input,.table-form td select,.table-form td textarea{max-width:100%;}
+.table-form td .inline{flex-wrap:wrap;}
 .table-form th{width:160px;padding:10px 14px;background:var(--light);border-bottom:1px solid var(--line-light);text-align:left;font-weight:700;color:var(--dark);vertical-align:middle;}
 .table-form td{padding:8px 14px;border-bottom:1px solid var(--line-light);vertical-align:middle;}
 .table-form.col2 th{width:140px;}
@@ -272,7 +281,8 @@ body.help-on .help{display:block;}
 .progress i{display:block;height:100%;background:var(--main);}
 
 /* 설정 레이아웃 : 좌측 메뉴 + 내용 */
-.settings{display:grid;grid-template-columns:200px 1fr;gap:var(--gap);align-items:start;}
+.settings{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--gap);align-items:start;}
+.settings > div{min-width:0;}
 .settings-menu{background:#fff;border:1px solid var(--line);}
 .settings-menu li a{display:block;padding:0 16px;line-height:40px;font-size:var(--fs-sm);border-bottom:1px solid var(--line-light);border-left:3px solid transparent;}
 .settings-menu li.on a{border-left-color:var(--main);background:var(--sky);font-weight:700;}
@@ -317,6 +327,23 @@ body.help-on .help{display:block;}
 /* 프로젝트 라벨 (아이콘명·글자색·배경색·이미지) */
 .plabel{display:inline-block;vertical-align:middle;padding:1px 6px;font-size:11px;font-weight:700;line-height:16px;border-radius:2px;white-space:nowrap;}
 .plabel img{height:16px;vertical-align:top;}
+
+/* 게시판 타입 선택 (미리보기 도형) */
+.type-pick{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--gap);padding:16px;}
+.type-pick label{display:block;border:1px solid var(--line);padding:12px;text-align:center;cursor:pointer;}
+.type-pick label.on{border:2px solid var(--main);padding:11px;}
+.type-pick label input{display:none;}
+.type-pick label b{display:block;margin-bottom:8px;}
+.type-pick label small{display:block;margin-top:8px;font-size:var(--fs-xs);color:var(--gray);line-height:1.4;}
+.type-pick .pv{display:grid;gap:4px;height:70px;}
+.type-pick .pv i{display:block;background:var(--light);border:1px solid var(--line);}
+.type-pick .pv-list{grid-template-rows:repeat(4,1fr);}
+.type-pick .pv-gallery{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);}
+.type-pick .pv-video{grid-template-columns:repeat(3,1fr);}
+.type-pick .pv-video i{background:var(--navy);border-color:var(--navy);}
+.type-pick .pv-webzine{grid-template-columns:1fr 1.4fr;grid-template-rows:repeat(3,1fr);}
+.type-pick .pv-webzine i:first-child{grid-row:span 3;}
+.type-pick .pv-custom i{display:flex;align-items:center;justify-content:center;font-style:normal;font-family:monospace;color:var(--main);font-weight:700;}
 
 /* 서비스 견적서 */
 .est-total{display:flex;justify-content:flex-end;gap:24px;padding:12px 16px;border-top:1px solid var(--line);font-size:var(--fs-sm);}
@@ -387,4 +414,5 @@ body.help-on .help{display:block;}
 .grid-2,.ref-pick,.menu-edit{grid-template-columns:1fr;}
 .pf-grid{grid-template-columns:repeat(2,1fr);}
 #header .gsearch{display:none;}
+.type-pick{grid-template-columns:repeat(2,1fr);}
 }

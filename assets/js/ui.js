@@ -163,6 +163,130 @@
 		if(e.target.closest('[data-pop="#pop-widget"]')) fillWidgetPop();
 	});
 
+	/* ---------- 위젯 드래그 : 좌·우 패널 간 이동 + 순서 (cfg.layout) ---------- */
+	function applyLayout(){
+		var cfg = store.get('panel', { lpanel:true, rpanel:true, widgets:{} });
+		if(!cfg.layout) return;
+		['lpanel','rpanel'].forEach(function(pid){
+			var panel = document.getElementById(pid); if(!panel) return;
+			(cfg.layout[pid] || []).forEach(function(id){
+				var w = document.querySelector('.widget[data-widget="' + id + '"]');
+				if(w) panel.appendChild(w);
+			});
+		});
+	}
+	function saveLayout(){
+		var cfg = store.get('panel', { lpanel:true, rpanel:true, widgets:{} });
+		cfg.layout = {};
+		['lpanel','rpanel'].forEach(function(pid){
+			cfg.layout[pid] = $$('#' + pid + ' .widget[data-widget]').map(function(w){ return w.getAttribute('data-widget'); });
+		});
+		store.set('panel', cfg);
+	}
+	var dragW = null;
+	document.addEventListener('dragstart', function(e){
+		var tit = e.target.closest && e.target.closest('.widget-tit[draggable]');
+		if(!tit) return;
+		dragW = tit.closest('.widget'); dragW.classList.add('dragging');
+		e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dragW.getAttribute('data-widget'));
+	});
+	document.addEventListener('dragend', function(){
+		if(dragW) dragW.classList.remove('dragging'); dragW = null;
+		$$('.widget.drop-before,.widget.drop-after,#lpanel.drop-in,#rpanel.drop-in').forEach(function(x){ x.classList.remove('drop-before','drop-after','drop-in'); });
+	});
+	document.addEventListener('dragover', function(e){
+		if(!dragW) return;
+		var panel = e.target.closest('#lpanel,#rpanel'); if(!panel) return;
+		e.preventDefault(); e.dataTransfer.dropEffect = 'move';
+		$$('.widget.drop-before,.widget.drop-after').forEach(function(x){ x.classList.remove('drop-before','drop-after'); });
+		$$('#lpanel,#rpanel').forEach(function(p){ p.classList.toggle('drop-in', p === panel); });
+		var over = e.target.closest('.widget');
+		if(over && over !== dragW){
+			var r = over.getBoundingClientRect();
+			over.classList.add(e.clientY < r.top + r.height / 2 ? 'drop-before' : 'drop-after');
+		}
+	});
+	document.addEventListener('drop', function(e){
+		if(!dragW) return;
+		var panel = e.target.closest('#lpanel,#rpanel'); if(!panel) return;
+		e.preventDefault();
+		var over = e.target.closest('.widget');
+		if(over && over !== dragW){
+			var r = over.getBoundingClientRect();
+			if(e.clientY < r.top + r.height / 2) panel.insertBefore(dragW, over); else panel.insertBefore(dragW, over.nextSibling);
+		}else{
+			panel.appendChild(dragW);
+		}
+		saveLayout();
+	});
+	applyLayout();
+
+	/* ---------- 즐겨찾기 위젯 + 편집 팝업 (데모 : localStorage) ---------- */
+	var FAV_DEFAULT = [
+		{ n:'프로젝트 등록', u:'project_form.html', i:'fa-folder-plus' },
+		{ n:'계산서 발행',   u:'tax_form.html',     i:'fa-file-invoice' },
+		{ n:'호스팅 만료',   u:'hosting_list.html', i:'fa-server' },
+		{ n:'입금 장부',     u:'books_list.html',   i:'fa-won-sign' }
+	];
+	var FAV_MENU = [
+		['프로젝트 목록','project_list.html'],['프로젝트 등록','project_form.html'],['견적문의','inquiry_list.html'],['견적서 작성','estimate_form.html'],
+		['타겟 업체','proposal_list.html'],['제안서','proposal_doc_list.html'],['건별 요청','as_list.html'],['정액 계약','maintenance_list.html'],
+		['호스팅','hosting_list.html'],['도메인','domain_list.html'],['견적·명세서','service_estimate_list.html'],['회원 목록','customer_list.html'],
+		['안내 발송','notice_send.html'],['결재','approval_list.html'],['지원사업','business_list.html'],['협력사','partner_list.html'],
+		['세금계산서','tax_list.html'],['계산서 발행','tax_form.html'],['입금 장부','books_list.html'],['매출','sales_list.html'],['직원 관리','config_staff.html']
+	];
+	function getFav(){ return store.get('fav', FAV_DEFAULT); }
+	function renderFav(){
+		var box = $('#fav-list'); if(!box) return;
+		box.innerHTML = getFav().map(function(f){
+			return '<a href="' + f.u + '"><i class="fa-regular ' + (f.i || 'fa-star') + '"></i>' + f.n + '</a>';
+		}).join('') || '<span class="fs-xs fc-gray" style="grid-column:span 2;padding:6px">편집에서 추가하세요</span>';
+	}
+	function favRow(f){
+		return '<tr draggable="true"><td class="drag"><i class="fa-regular fa-grip-lines fc-gray"></i></td>' +
+			'<td><input type="text" value="' + (f.i || 'fa-star') + '" class="fav-i" style="width:100%"></td>' +
+			'<td><input type="text" value="' + f.n + '" class="fav-n" style="width:100%"></td>' +
+			'<td><input type="text" value="' + f.u + '" class="fav-u" style="width:100%"></td>' +
+			'<td><button type="button" class="btn-red-line mini" data-fav-del>삭제</button></td></tr>';
+	}
+	function fillFavPop(){
+		var tb = $('#fav-edit tbody'); if(!tb) return;
+		tb.innerHTML = getFav().map(favRow).join('');
+		var selm = $('#fav-menu');
+		if(selm && selm.options.length <= 1) FAV_MENU.forEach(function(m){ var o = document.createElement('option'); o.value = m[1]; o.textContent = m[0]; selm.appendChild(o); });
+	}
+	function readFavPop(){
+		return $$('#fav-edit tbody tr').map(function(tr){
+			return { n: tr.querySelector('.fav-n').value.trim() || '이름 없음', u: tr.querySelector('.fav-u').value.trim() || '#', i: tr.querySelector('.fav-i').value.trim() || 'fa-star' };
+		}).slice(0, 12);
+	}
+	document.addEventListener('click', function(e){
+		if(e.target.closest('[data-pop="#pop-fav"]')) fillFavPop();
+		var tb = $('#fav-edit tbody');
+		if(e.target.closest('[data-fav-add-menu]')){
+			var selm = $('#fav-menu'); if(!selm.value) return;
+			tb.insertAdjacentHTML('beforeend', favRow({ n: selm.options[selm.selectedIndex].text, u: selm.value, i: 'fa-star' })); selm.value = '';
+		}
+		if(e.target.closest('[data-fav-add-current]')){
+			var h2 = $('.page-head h2'); var name = h2 ? h2.childNodes[0].textContent.trim() : document.title;
+			tb.insertAdjacentHTML('beforeend', favRow({ n: name, u: location.pathname.split('/').pop() || 'index.html', i: 'fa-star' }));
+		}
+		if(e.target.closest('[data-fav-del]')){ e.target.closest('tr').remove(); }
+		if(e.target.closest('[data-fav-save]')){ store.set('fav', readFavPop()); renderFav(); closePop($('#pop-fav')); }
+	});
+	/* 즐겨찾기 행 드래그 순서 */
+	var dragRow = null;
+	document.addEventListener('dragstart', function(e){ var tr = e.target.closest && e.target.closest('#fav-edit tbody tr'); if(tr){ dragRow = tr; e.dataTransfer.effectAllowed = 'move'; } });
+	document.addEventListener('dragover', function(e){ if(!dragRow) return; var tr = e.target.closest('#fav-edit tbody tr'); if(!tr || tr === dragRow) return; e.preventDefault(); var r = tr.getBoundingClientRect(); tr.parentNode.insertBefore(dragRow, e.clientY < r.top + r.height / 2 ? tr : tr.nextSibling); });
+	document.addEventListener('dragend', function(){ dragRow = null; });
+	renderFav();
+
+	/* ---------- 타입 선택 카드 (.type-pick label.on) ---------- */
+	document.addEventListener('change', function(e){
+		var l = e.target.closest('.type-pick label'); if(!l) return;
+		$$('.type-pick label').forEach(function(x){ x.classList.toggle('on', x === l); });
+	});
+
 	/* ---------- 메모 위젯 (데모 : localStorage) ---------- */
 	function renderMemo(){
 		var list = $('#memo-list'); if(!list) return;

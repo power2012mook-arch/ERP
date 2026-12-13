@@ -38,7 +38,7 @@ SUBTABS = {
     'business':    [('지원사업 목록','business_list.html'),('지원사업 등록','business_form.html')],
     'partner':     [('협력사 목록','partner_list.html'),('협력사 등록','partner_form.html')],
     'tax':         [('세금계산서','tax_list.html'),('계산서 발행','tax_form.html'),('입금 장부','books_list.html'),('매출 현황','sales_list.html')],
-    'site':        [('기본정보','site_default.html'),('디자인 관리','site_design.html'),('메뉴 관리','site_menu.html'),('게시판 관리','site_board.html'),('페이지 관리','site_page.html'),('스팸·차단','site_spam.html')],
+    'site':        [('기본정보','site_default.html'),('디자인 관리','site_design.html'),('메뉴 관리','site_menu.html'),('게시판 관리','site_board.html'),('게시판 등록','site_board_form.html'),('페이지 관리','site_page.html'),('스팸·차단','site_spam.html')],
     'config':      [],
     'board':       [('공지사항','board_list.html'),('업무규정','board_list.html?ca=rule'),('기획','board_list.html?ca=plan'),('디자인','board_list.html?ca=design'),('퍼블리싱','board_list.html?ca=publishing'),('프로그램','board_list.html?ca=program'),('마케팅','board_list.html?ca=marketing'),('텍스트','board_list.html?ca=text'),('회사자료','board_list.html?ca=company'),('일정','board_list.html?ca=schedule')],
     'my':          [('나의 업무','my_work.html'),('나의 프로젝트','my_project.html'),('나의 메모','my_memo.html'),('나의 일정','my_schedule.html')],
@@ -144,10 +144,12 @@ def header(active):
 		<li><button type="button" class="profile" data-dropdown><img src="../assets/img/user.svg" alt=""><span>김기태</span></button>
 			<div class="dropdown">
 				<div class="dd-tit">개발팀 · 과장</div>
-				<a href="my_info.html">내 정보 수정</a>
+				<a href="my_work.html">나의 업무</a>
 				<a href="my_commute.html">출퇴근 · 연차</a>
+				<a href="#" data-pop="#pop-fav">즐겨찾기 편집</a>
 				<a href="#" data-pop="#pop-widget">패널 · 위젯 설정</a>
 				<div class="divider"></div>
+				<a href="my_info.html">내 정보 수정</a>
 				<a href="login.html">로그아웃</a>
 			</div>
 		</li>
@@ -162,7 +164,7 @@ LPANEL = '''<!-- #lpanel : 개인 패널 (좌) -->
 <aside id="lpanel">
 	<div class="panel-head">나의 현황 <button type="button" data-pop="#pop-widget"><i class="fa-regular fa-sliders"></i></button></div>
 	<div class="widget" data-widget="my-project">
-		<div class="widget-tit">나의 프로젝트 <a href="my_project.html">전체</a></div>
+		<div class="widget-tit" draggable="true">나의 프로젝트 <a href="my_project.html">전체</a></div>
 		<div class="widget-con">
 			<ul class="item-list">
 				<li class="on"><a href="project_view.html">한빛교육그룹 홈페이지<small>디자인</small></a></li>
@@ -174,7 +176,7 @@ LPANEL = '''<!-- #lpanel : 개인 패널 (좌) -->
 		</div>
 	</div>
 	<div class="widget" data-widget="my-maintenance">
-		<div class="widget-tit">나의 유지보수 <a href="maintenance_list.html">전체</a></div>
+		<div class="widget-tit" draggable="true">나의 유지보수 <a href="maintenance_list.html">전체</a></div>
 		<div class="widget-con">
 			<ul class="item-list">
 				<li><a href="as_view.html">대한학원 첨부파일 오류<span class="d-day">D-1</span></a></li>
@@ -184,7 +186,7 @@ LPANEL = '''<!-- #lpanel : 개인 패널 (좌) -->
 		</div>
 	</div>
 	<div class="widget" data-widget="my-work">
-		<div class="widget-tit">나의 업무 <a href="my_work.html">전체</a></div>
+		<div class="widget-tit" draggable="true">나의 업무 <a href="my_work.html">전체</a></div>
 		<div class="widget-con">
 			<ul class="item-list">
 				<li><a href="my_work.html">결재 대기<b class="fc-red">2</b></a></li>
@@ -200,25 +202,20 @@ RPANEL = '''<!-- #rpanel : 개인 패널 (우) -->
 <aside id="rpanel">
 	<div class="panel-head">개인 도구 <button type="button" data-pop="#pop-widget"><i class="fa-regular fa-sliders"></i></button></div>
 	<div class="widget" data-widget="favorite">
-		<div class="widget-tit">즐겨찾기 <a href="#" data-pop="#pop-widget">편집</a></div>
+		<div class="widget-tit" draggable="true">즐겨찾기 <a href="#" data-pop="#pop-fav">편집</a></div>
 		<div class="widget-con">
-			<div class="fav-list">
-				<a href="project_form.html"><i class="fa-regular fa-folder-plus"></i>프로젝트 등록</a>
-				<a href="tax_form.html"><i class="fa-regular fa-file-invoice"></i>계산서 발행</a>
-				<a href="hosting_list.html"><i class="fa-regular fa-server"></i>호스팅 만료</a>
-				<a href="books_list.html"><i class="fa-regular fa-won-sign"></i>입금 장부</a>
-			</div>
+			<div class="fav-list" id="fav-list"></div>
 		</div>
 	</div>
 	<div class="widget" data-widget="memo">
-		<div class="widget-tit">메모</div>
+		<div class="widget-tit" draggable="true">메모</div>
 		<div class="widget-con">
 			<div class="memo-write"><input type="text" id="memo-input" placeholder="메모 입력 후 Enter"><button type="button" class="btn-navy small" data-memo-add>추가</button></div>
 			<ul class="memo-list" id="memo-list"></ul>
 		</div>
 	</div>
 	<div class="widget" data-widget="schedule">
-		<div class="widget-tit">오늘 일정 <a href="my_schedule.html">전체</a></div>
+		<div class="widget-tit" draggable="true">오늘 일정 <a href="my_schedule.html">전체</a></div>
 		<div class="widget-con">
 			<ul class="sch-list">
 				<li><b>10:00</b><span>한빛교육 2차 시안 미팅</span></li>
@@ -230,13 +227,34 @@ RPANEL = '''<!-- #rpanel : 개인 패널 (우) -->
 </aside>
 '''
 
+POP_FAV = '''<!-- 즐겨찾기 편집 팝업 (개인별 저장) -->
+<div class="popup-wrap" id="pop-fav">
+	<div class="popup-bg"></div>
+	<div class="popup-box">
+		<div class="pop-head"><h3>즐겨찾기 편집</h3><button type="button" class="pop-close">&times;</button></div>
+		<div class="pop-content">
+			<p class="notice-box info mb20">우측 패널 "즐겨찾기" 버튼을 직접 구성합니다. 메뉴에서 고르거나 현재 화면을 바로 추가하고, 이름을 바꾸고, 드래그로 순서를 바꿀 수 있습니다.</p>
+			<table class="table-list" id="fav-edit">
+				<thead><tr><th style="width:30px"></th><th style="width:40px">아이콘</th><th style="width:160px">이름</th><th>주소</th><th style="width:60px"></th></tr></thead>
+				<tbody></tbody>
+			</table>
+			<div class="list-btn"><div class="left">
+				<select class="md" id="fav-menu"><option value="">메뉴에서 추가…</option></select>
+				<button type="button" class="btn-white small" data-fav-add-menu>추가</button>
+				<button type="button" class="btn-white small" data-fav-add-current>+ 현재 화면</button>
+			</div><div class="right"><span class="fs-xs fc-gray">최대 12개 · 아이콘은 폰트어썸 클래스명</span></div></div>
+		</div>
+		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
+	</div>
+</div>
+'''
 POP_WIDGET = '''<!-- 패널·위젯 설정 팝업 (개인별 저장) -->
 <div class="popup-wrap" id="pop-widget">
 	<div class="popup-bg"></div>
 	<div class="popup-box">
 		<div class="pop-head"><h3>패널 · 위젯 설정</h3><button type="button" class="pop-close">&times;</button></div>
 		<div class="pop-content">
-			<p class="notice-box info mb20">좌·우 패널과 위젯은 직원별로 저장됩니다. 체크를 해제하면 해당 위젯이 숨겨집니다.</p>
+			<p class="notice-box info mb20">좌·우 패널과 위젯은 직원별로 저장됩니다. 체크를 해제하면 숨겨지고, 패널에서 위젯 제목을 <b>드래그</b>하면 좌↔우·순서를 바꿀 수 있습니다.</p>
 			<div class="widget-opt">
 				<div class="opt-col">
 					<h4><label><input type="checkbox" name="use_lpanel" checked> 좌측 패널 사용</label></h4>
@@ -284,7 +302,7 @@ def page(filename, title, active, body, h2=None, h2_small='', actions='', extra_
     html += f'\t<div class="page-head"><h2>{h2}<small>{h2_small}</small></h2><div class="actions">{actions}</div></div>\n'
     html += sub
     html += body
-    html += '</main>\n' + RPANEL + '</div>\n' + POP_WIDGET + extra_pop + FOOT
+    html += '</main>\n' + RPANEL + '</div>\n' + POP_WIDGET + POP_FAV + extra_pop + FOOT
     with open(os.path.join(OUT, 'admin', filename), 'w', encoding='utf-8') as f:
         f.write(html)
     print('  admin/' + filename)
