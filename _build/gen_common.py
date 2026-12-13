@@ -8,34 +8,34 @@ FA = '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-a
 
 GNB = [
     ('project',     '프로젝트',     'project_list.html'),
-    ('inquiry',     '견적문의',     'inquiry_list.html'),
-    ('estimate',    '견적서',       'estimate_list.html'),
-    ('as',          'AS·수정요청',  'as_list.html'),
+    ('inquiry',     '견적관리',     'inquiry_list.html'),
+    ('estimate',    '제안관리',     'proposal_list.html'),
     ('maintenance', '유지보수',     'maintenance_list.html'),
-    ('hosting',     '호스팅·도메인','hosting_list.html'),
-    ('ssl',         'SSL·앱',       'ssl_list.html'),
+    ('hosting',     '서버관리',     'hosting_list.html'),
     ('customer',    '고객',         'customer_list.html'),
-    ('tax',         '계산서·장부',  'tax_list.html'),
-    ('business',    '지원사업',     'business_list.html'),
-    ('ai',          'AI글쓰기',     'ai_list.html'),
-    ('seo',         'SEO',          'seo_list.html'),
+    ('ai',          '마케팅',       'ai_list.html'),
+]
+GNB2 = [
     ('approval',    '결재',         'approval_list.html'),
+    ('member',      '회원관리',     'member_list.html'),
+    ('business',    '지원사업',     'business_list.html'),
+    ('tax',         '장부',         'tax_list.html'),
+    ('site',        '사이트설정',   'site_default.html'),
 ]
 
 SUBTABS = {
     'project':     [('프로젝트 목록','project_list.html'),('신규등록','project_form.html'),('프로젝트 상세','project_view.html'),('일정표','project_schedule.html'),('프로젝트 설정','project_config.html')],
-    'inquiry':     [('홈페이지 견적문의','inquiry_list.html'),('ERP·솔루션 문의','erp_list.html'),('긴급 문의','flash_list.html'),('문의 상세','inquiry_view.html')],
-    'estimate':    [('견적서 목록','estimate_list.html'),('견적서 작성','estimate_form.html'),('제안서 목록','proposal_list.html')],
-    'as':          [('AS·수정요청 목록','as_list.html'),('요청 상세','as_view.html'),('요청 등록','as_form.html'),('AS 설정','as_config.html')],
-    'maintenance': [('유지보수 목록','maintenance_list.html'),('만료 예정','maintenance_expire.html')],
-    'hosting':     [('호스팅 목록','hosting_list.html'),('도메인 목록','domain_list.html'),('만료 안내 발송','hosting_notice.html')],
-    'ssl':         [('SSL 목록','ssl_list.html'),('앱 목록','app_list.html')],
+    'inquiry':     [('견적문의','inquiry_list.html'),('ERP·솔루션 문의','erp_list.html'),('긴급 문의','flash_list.html'),('문의 상세','inquiry_view.html'),('견적서','estimate_list.html'),('견적서 작성','estimate_form.html')],
+    'estimate':    [('제안서 목록','proposal_list.html'),('제안서 작성','estimate_form.html')],
+    'maintenance': [('정액 계약','maintenance_list.html'),('건별 요청 (AS·수정)','as_list.html'),('요청 상세','as_view.html'),('요청 등록','as_form.html'),('만료 예정','maintenance_expire.html'),('유지보수 설정','as_config.html')],
+    'hosting':     [('호스팅','hosting_list.html'),('도메인','domain_list.html'),('SSL','ssl_list.html'),('앱','app_list.html'),('만료 안내 발송','hosting_notice.html')],
     'customer':    [('고객 목록','customer_list.html'),('고객 등록','customer_form.html'),('고객 상세','customer_view.html')],
-    'tax':         [('세금계산서','tax_list.html'),('계산서 발행','tax_form.html'),('입금 장부','books_list.html'),('매출 현황','sales_list.html')],
-    'business':    [('지원사업 목록','business_list.html'),('지원사업 등록','business_form.html')],
-    'ai':          [('AI 콘텐츠 목록','ai_list.html'),('AI 글쓰기','ai_form.html'),('자동 발행 설정','ai_config.html')],
-    'seo':         [('SEO 현황','seo_list.html'),('키워드 순위','seo_rank.html')],
+    'ai':          [('AI 글쓰기','ai_list.html'),('글 작성','ai_form.html'),('자동 발행 설정','ai_config.html'),('SEO 현황','seo_list.html'),('키워드 순위','seo_rank.html')],
     'approval':    [('결재함','approval_list.html'),('기안 작성','approval_form.html'),('기안 보기','approval_view.html'),('양식 관리','approval_template.html'),('결재선 관리','approval_line.html'),('결재 설정','approval_config.html')],
+    'member':      [('회원 목록','member_list.html'),('회원 등록','member_form.html'),('회원 등급','member_level.html'),('탈퇴·휴면','member_leave.html')],
+    'business':    [('지원사업 목록','business_list.html'),('지원사업 등록','business_form.html')],
+    'tax':         [('세금계산서','tax_list.html'),('계산서 발행','tax_form.html'),('입금 장부','books_list.html'),('매출 현황','sales_list.html')],
+    'site':        [('기본정보','site_default.html'),('디자인 관리','site_design.html'),('메뉴 관리','site_menu.html'),('게시판 관리','site_board.html'),('페이지 관리','site_page.html'),('스팸·차단','site_spam.html')],
     'config':      [],
     'board':       [('공지사항','board_list.html'),('업무규정','board_list.html?ca=rule'),('기획','board_list.html?ca=plan'),('디자인','board_list.html?ca=design'),('퍼블리싱','board_list.html?ca=publishing'),('프로그램','board_list.html?ca=program'),('마케팅','board_list.html?ca=marketing'),('텍스트','board_list.html?ca=text'),('회사자료','board_list.html?ca=company'),('일정','board_list.html?ca=schedule')],
     'my':          [('나의 업무','my_work.html'),('나의 프로젝트','my_project.html'),('나의 메모','my_memo.html'),('나의 일정','my_schedule.html')],
@@ -44,7 +44,7 @@ SUBTABS = {
 
 CONFIG_MENU = [
     ('기본', [('기본설정','config_default.html'),('사업자 관리','config_company.html'),('직원 관리','config_staff.html'),('부서·직급 관리','config_dept.html'),('권한 관리','config_auth.html')]),
-    ('업무', [('인사·연차 설정','config_personnel.html'),('업무 설정','config_work.html'),('서류 설정','config_doc.html'),('만료 알림 설정','config_expire.html'),('게시판 설정','config_board.html')]),
+    ('업무', [('인사·연차 설정','config_personnel.html'),('업무 설정','config_work.html'),('서류 설정','config_doc.html'),('만료 알림 설정','config_expire.html'),('사내게시판 설정','config_board.html')]),
     ('연동', [('팝빌 (계산서·알림톡·SMS)','config_tax.html'),('알림톡 템플릿','config_talk_template.html'),('메일 설정','config_sms.html'),('결제 설정','config_pay.html'),('공공데이터 API','config_public.html')]),
     ('시스템', [('보안·파일','config_security.html'),('백업','config_backup.html'),('로그','config_log.html'),('시스템 정보','config_system.html')]),
 ]
@@ -68,6 +68,10 @@ def head(title, css='admin'):
 def header(active):
     lis = []
     for key, name, href in GNB:
+        on = ' class="on"' if key == active else ''
+        lis.append(f'\t\t<li{on}><a href="{href}">{name}</a></li>')
+    lis.append('\t\t<li class="sep"></li>')
+    for key, name, href in GNB2:
         on = ' class="on"' if key == active else ''
         lis.append(f'\t\t<li{on}><a href="{href}">{name}</a></li>')
     cfg_on = ' on' if active == 'config' else ''

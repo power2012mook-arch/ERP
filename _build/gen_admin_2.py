@@ -72,7 +72,7 @@ rows = [
     ['E2026-0085', badge('견적서', 'navy'), (f'<a href="estimate_form.html" class="tit">한빛교육그룹 홈페이지</a><span class="sub">I2026-0188</span>', 'class="l"'), '한빛교육그룹', ('8,800,000', 'class="r"'), '유양희', '2026-12-08', badge('계약', 'green'), badge('열람 12-08', 'green'), btn('보기', 'btn-white mini', 'estimate_form.html') + ' ' + btn('PDF', 'btn-white mini')],
 ]
 inner = search_bar([['구분 전체', '견적서', '제안서'], ['상태 전체', '작성중', '발송', '열람', '계약', '취소'], ['담당 전체', '유양희', '김기태']], '업체명, 제목') + list_info(88) + table(['번호', '구분', '제목 / 문의', '업체', '금액(VAT별도)', '담당', '작성일', '상태', '열람', '관리'], rows, check=True) + list_btn(btn('선택 삭제', 'btn-red-line small'), btn('견적서 작성', 'btn-main small', 'estimate_form.html')) + paging()
-page('estimate_list.html', '견적서', 'estimate', box('견적서·제안서 목록', inner, '발송 후 열람 여부 자동 기록'), actions=btn('견적서 작성', 'btn-main', 'estimate_form.html'))
+page('estimate_list.html', '견적서', 'inquiry', box('견적서·제안서 목록', inner, '발송 후 열람 여부 자동 기록'), actions=btn('견적서 작성', 'btn-main', 'estimate_form.html'))
 page('proposal_list.html', '제안서', 'estimate', box('제안서 목록', search_bar([['상태 전체', '작성중', '발송', '열람', '계약']], '업체명, 제목') + list_info(12) + table(['번호', '제목', '업체', '금액', '담당', '작성일', '상태', '열람', '관리'], [[r[0], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9]] for r in rows if '제안서' in r[1]], check=True) + paging()))
 
 items = '''\t<table class="table-list">
@@ -93,7 +93,7 @@ basic = form_table([
 ], col2=True)
 cond = form_table([('결제 조건', '<textarea style="height:70px">계약금 30% / 중도금 30% / 잔금 40% (오픈 시)</textarea>'), ('특이사항', '<textarea style="height:70px">원고·이미지는 고객사 제공 기준이며, 추가 페이지는 페이지당 100,000원입니다.</textarea>'), ('발송', '<div class="chk-group"><label><input type="checkbox" checked> 이메일 (chemiko@naver.com)</label><label><input type="checkbox" checked> 알림톡 (열람 링크)</label><label><input type="checkbox"> 마이페이지</label></div>')])
 body = '<form data-demo>\n' + box('기본 정보', basic) + box('견적 항목', items) + box('조건·발송', cond) + '<div class="btn-group">' + btn('목록', 'btn-white', 'estimate_list.html') + '<button type="submit" class="btn-white">임시저장</button>' + btn('미리보기(PDF)', 'btn-navy') + '<button type="submit" class="btn-main">저장 후 발송</button></div>\n</form>\n'
-page('estimate_form.html', '견적서 작성', 'estimate', body)
+page('estimate_form.html', '견적서 작성', 'inquiry', body)
 
 # ---------------- AS·수정요청 ----------------
 rows = [
@@ -110,7 +110,7 @@ inner += table(['상태', '번호', '접수일', '업체 / 사이트', '요청�
 inner += list_btn(btn('선택 담당 배정', 'btn-white small', attrs='data-pop="#pop-assign"') + btn('선택 완료 처리', 'btn-white small'), btn('요청 직접 등록', 'btn-main small', 'as_form.html'))
 inner += paging()
 body = stats([('신규 요청', '3', '건', True), ('작업중', '4', '건'), ('고객 확인 대기', '2', '건'), ('이달 완료', '38', '건')]) + box('AS·수정요청 목록', inner, '고객 마이페이지 · 이메일 · 전화 접수 통합')
-page('as_list.html', 'AS·수정요청', 'as', body, actions=btn('요청 등록', 'btn-main', 'as_form.html'), extra_pop=popup('pop-assign', '담당자 배정', form_table([('담당자', sel(['김기태', '묵', '유양희'], 'md')), ('기한', inp(typ='date', cls='sm')), ('알림', '<div class="chk-group"><label><input type="checkbox" checked> 담당자 알림</label><label><input type="checkbox"> 고객 접수 안내</label></div>')]), size='sm'))
+page('as_list.html', '건별 요청 (AS·수정)', 'maintenance', body, actions=btn('요청 등록', 'btn-main', 'as_form.html'), extra_pop=popup('pop-assign', '담당자 배정', form_table([('담당자', sel(['김기태', '묵', '유양희'], 'md')), ('기한', inp(typ='date', cls='sm')), ('알림', '<div class="chk-group"><label><input type="checkbox" checked> 담당자 알림</label><label><input type="checkbox"> 고객 접수 안내</label></div>')]), size='sm'))
 
 vh = '''\t<div class="box">
 \t\t<div class="view-head">
@@ -142,7 +142,7 @@ cmt = '''\t<ul class="comment-list">
 side = box('고객·사이트 정보', form_table([('고객', '<a href="customer_view.html" class="fc-main">대한학원</a>'), ('프로젝트', '<a href="project_view.html" class="fc-main">P2025-0142 학원 홈페이지</a>'), ('호스팅', '디딤 2번 · PHP 7.4'), ('유지보수', badge('계약중', 'green') + ' ~2027-06-30'), ('잔여 포인트', '120 P'), ('최근 요청', '3건 (이달)')]))
 side += box('같은 고객 요청 이력', table(['일자', '제목', '상태'], [['12-01', ('팝업 교체', 'class="l"'), badge('완료', 'green')], ['11-15', ('메인 문구', 'class="l"'), badge('완료', 'green')]]))
 body = vh + '<form data-demo>\n<div class="grid-side">\n<div>\n' + box('요청 내용', content) + box('처리', proc) + box('코멘트', cmt) + '</div>\n<div>\n' + side + '</div>\n</div>\n<div class="btn-group">' + btn('목록', 'btn-white', 'as_list.html') + '<button type="submit" class="btn-main">저장</button><button type="submit" class="btn-green">완료 처리</button></div>\n</form>\n'
-page('as_view.html', '요청 상세', 'as', body)
+page('as_view.html', '요청 상세', 'maintenance', body)
 
 body = '<form data-demo>\n' + box('요청 등록', form_table([
     ('고객<span class="req">*</span>', '<div class="inline">' + inp('', '', 'md', '고객 검색') + btn('검색', 'btn-navy small') + '</div>'),
@@ -155,7 +155,7 @@ body = '<form data-demo>\n' + box('요청 등록', form_table([
     ('담당 / 기한', '<div class="inline">' + sel(['미배정', '김기태', '묵', '유양희']) + inp(typ='date', cls='sm') + '</div>'),
     ('처리 구분', '<div class="chk-group"><label><input type="radio" name="pay" checked> 무상</label><label><input type="radio" name="pay"> 유료</label><label><input type="radio" name="pay"> 포인트</label></div>'),
 ])) + '<div class="btn-group">' + btn('목록', 'btn-white', 'as_list.html') + '<button type="submit" class="btn-main">등록</button></div>\n</form>\n'
-page('as_form.html', '요청 등록', 'as', body)
+page('as_form.html', '요청 등록', 'maintenance', body)
 
 # ---------------- 유지보수 ----------------
 rows = [
@@ -166,8 +166,8 @@ rows = [
     [(f'<a href="project_view.html" class="tit">케미코무역</a><span class="sub">chemiko.co.kr</span>', 'class="l"'), '한OO', '010-1111-2222', badge('연 정액', 'navy'), '2025-12-01 ~ 2026-11-30', ('만료', 'class="fc-red fw-b"'), ('900,000', 'class="r"'), '15 / 15건', badge('만료', 'red'), btn('안내', 'btn-white mini') + ' ' + btn('갱신', 'btn-navy mini')],
 ]
 inner = search_bar([['구분 전체', '월 정액', '연 정액', '건별', '없음'], ['상태 전체', '이용중', '만료 임박(30일)', '만료', '계약진행'], ['담당 전체', '김기태', '묵']], '업체명, 도메인, 담당자') + list_info(86, '만료 임박 <b class="fc-red">4</b> · 만료 <b>2</b>') + table(['업체 / 사이트', '고객명', '휴대전화', '구분', '기간', '잔여', '금액', '이용 건수', '상태', '관리'], rows, check=True) + list_btn(btn('선택 만료 안내 발송', 'btn-white small') + btn('엑셀', 'btn-white small'), '') + paging()
-body = stats([('유지보수 계약', '86', '건', True), ('월 정액', '31', '건'), ('연 정액', '42', '건'), ('만료 임박 30일', '4', '건')]) + box('유지보수 목록', inner, '프로젝트의 유지보수 정보를 모아서 봅니다 (등록은 프로젝트에서)')
-page('maintenance_list.html', '유지보수', 'maintenance', body)
+body = stats([('유지보수 계약', '86', '건', True), ('월 정액', '31', '건'), ('연 정액', '42', '건'), ('만료 임박 30일', '4', '건')]) + box('정액 계약 목록', inner, '월·연 정액 계약 — 등록은 프로젝트 > 유지보수 탭 · 건별 요청은 옆 탭')
+page('maintenance_list.html', '정액 유지보수 계약', 'maintenance', body)
 page('maintenance_expire.html', '만료 예정', 'maintenance', box('만료 예정 (60일)', table(['업체 / 사이트', '구분', '만료일', '잔여', '금액', '안내 발송', '상태', ''], [
     [('국립예술단체연합회<span class="sub">nafa.or.kr</span>', 'class="l"'), '연 정액', '2026-12-31', ('D-18', 'class="fc-orange fw-b"'), '2,400,000', '30일 전 ' + badge('발송', 'green'), badge('계약진행', 'blue'), btn('갱신 등록', 'btn-navy mini')],
     [('케미코무역<span class="sub">chemiko.co.kr</span>', 'class="l"'), '연 정액', '2026-11-30', ('만료 13일', 'class="fc-red fw-b"'), '900,000', '7일 전 ' + badge('발송', 'green'), badge('만료', 'red'), btn('갱신 등록', 'btn-navy mini')],
@@ -230,12 +230,12 @@ rows = [
     [(f'<a href="project_view.html" class="tit">빅하우스</a>', 'class="l"'), (f'<a href="#" class="fc-main">teumtada.com</a>', 'class="l"'), '조OO', '카페24 SSL', '2026-06-01 ~ 2027-05-31', 'D-169', ('99,000', 'class="r"'), badge('이용중', 'green'), btn('안내', 'btn-white mini')],
 ]
 inner = search_bar([['종류 전체', "Let's Encrypt", 'Sectigo DV', 'Sectigo OV', '카페24 SSL'], ['상태 전체', '이용중', '만료임박', '만료']], '업체명, 도메인') + list_info(164) + table(['업체명', '도메인', '고객명', '인증서', '기간', '잔여', '금액(원/년)', '상태', '관리'], rows, check=True) + list_btn(btn('선택 안내 발송', 'btn-navy small'), '') + paging()
-page('ssl_list.html', 'SSL', 'ssl', stats([('SSL 관리', '164', '건', True), ('유료 인증서', '58', '건'), ('무료(LE)', '106', '건'), ('만료 임박', '3', '건')]) + box('SSL 인증서 목록', inner))
+page('ssl_list.html', 'SSL', 'hosting', stats([('SSL 관리', '164', '건', True), ('유료 인증서', '58', '건'), ('무료(LE)', '106', '건'), ('만료 임박', '3', '건')]) + box('SSL 인증서 목록', inner))
 rows = [
     [(f'<a href="project_view.html" class="tit">빅하우스 (틈타다)</a>', 'class="l"'), 'teumtada.com', '조OO', '010-5151-5252', '웹뷰 앱 · 안드로이드+iOS', '2026-06-01 ~ 2027-05-31', 'D-169', ('660,000', 'class="r"'), badge('이용중', 'green'), btn('안내', 'btn-white mini')],
     [(f'<a href="project_view.html" class="tit">뷰티닥터</a>', 'class="l"'), 'beautydoctor.kr', '권OO', '010-9191-9292', '웹뷰 앱 · 안드로이드', '2026-09-01 ~ 2027-08-31', 'D-261', ('440,000', 'class="r"'), badge('이용중', 'green'), btn('안내', 'btn-white mini')],
 ]
-page('app_list.html', '앱', 'ssl', box('앱 목록', search_bar([['종류 전체', '웹뷰 앱', '하이브리드', '네이티브']], '업체명, 도메인') + list_info(7) + table(['업체명', '웹사이트', '고객명', '휴대전화', '구분', '기간', '잔여', '금액', '상태', '관리'], rows, check=True)))
+page('app_list.html', '앱', 'hosting', box('앱 목록', search_bar([['종류 전체', '웹뷰 앱', '하이브리드', '네이티브']], '업체명, 도메인') + list_info(7) + table(['업체명', '웹사이트', '고객명', '휴대전화', '구분', '기간', '잔여', '금액', '상태', '관리'], rows, check=True)))
 
 # ---------------- 모듈별 설정 ----------------
 def code_table(rows):
@@ -243,4 +243,4 @@ def code_table(rows):
 body = '<form data-demo>\n' + box('진행단계', code_table([('contract', '계약', 'gray'), ('plan', '기획', 'gray'), ('design', '디자인', 'blue'), ('publish', '퍼블리싱', 'orange'), ('dev', '개발', 'navy'), ('qa', '검수', 'green'), ('done', '완료', 'green'), ('hold', '보류', 'red')]) + list_btn(btn('+ 단계 추가', 'btn-white small'), '<span class="fs-xs fc-gray">순서대로 진행 흐름(스텝)에 표시 · 색상은 목록 배지</span>'), '프로젝트 상세의 스텝 표시 순서') + box('구분', code_table([('web', '홈페이지', 'line'), ('shop', '쇼핑몰', 'line'), ('erp', 'ERP·솔루션', 'line'), ('app', '앱', 'line'), ('maint', '유지보수', 'line'), ('etc', '기타', 'line')]) + list_btn(btn('+ 구분 추가', 'btn-white small'), '')) + box('기본값', form_table([('기본 부가세', '<div class="chk-group"><label><input type="radio" name="v" checked> 별도</label><label><input type="radio" name="v"> 포함</label></div>'), ('기본 결제 조건', inp('', '계약금 30% / 중도금 30% / 잔금 40%', 'lg')), ('프로젝트 번호 형식', '<div class="inline">' + inp('', 'P{YYYY}-{0000}', 'md') + '<span>→ P2026-0031</span></div>'), ('고객 공개 기본', '<div class="chk-group"><label><input type="checkbox" checked> 진행단계</label><label><input type="checkbox" checked> 일정</label><label><input type="checkbox"> 담당자 연락처</label><label><input type="checkbox" checked> 시안·파일</label></div><span class="help">마이페이지에 기본으로 보여줄 항목. 프로젝트별로 바꿀 수 있습니다.</span>')])) + '<div class="btn-group"><button type="submit" class="btn-main">저장</button></div>\n</form>\n'
 page('project_config.html', '프로젝트 설정', 'project', body)
 body = '<form data-demo>\n' + box('요청 유형', code_table([('text', '텍스트 수정', 'line'), ('image', '이미지 수정', 'line'), ('func', '기능 수정·추가', 'navy'), ('error', '장애', 'red'), ('etc', '기타', 'gray')]) + list_btn(btn('+ 유형 추가', 'btn-white small'), '')) + box('처리 기준', form_table([('기본 처리 기한', '<div class="inline">' + inp('', '3', 'sm') + '<span>영업일 (장애는</span>' + inp('', '1', 'sm') + '<span>영업일)</span></div>'), ('무상 범위', '<textarea style="height:60px">유지보수 계약 고객: 텍스트·이미지 수정 월 5건</textarea>'), ('유료 기본 단가', '<div class="inline">' + inp('', '50,000', 'sm') + '<span>원/건 (기능 수정은 견적)</span></div>'), ('포인트 차감', '<div class="inline">' + inp('', '10', 'sm') + '<span>P/건</span></div>'), ('자동 배정', '<div class="chk-group"><label><input type="checkbox" checked> 프로젝트 담당자에게 자동 배정</label><label><input type="checkbox"> 미배정 시 관리자 알림</label></div>'), ('고객 알림', '<div class="chk-group"><label><input type="checkbox" checked> 접수</label><label><input type="checkbox" checked> 담당 배정</label><label><input type="checkbox" checked> 처리 완료</label></div>'), ('요청 번호 형식', '<div class="inline">' + inp('', 'R{YYYY}-{0000}', 'md') + '</div>')])) + '<div class="btn-group"><button type="submit" class="btn-main">저장</button></div>\n</form>\n'
-page('as_config.html', 'AS 설정', 'as', body)
+page('as_config.html', '유지보수 설정', 'maintenance', body)

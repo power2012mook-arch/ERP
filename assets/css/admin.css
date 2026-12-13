@@ -19,6 +19,7 @@ body.pop-open{overflow:hidden;}
 #header .gnb > li > a{display:flex;align-items:center;height:var(--header-h);padding:0 11px;color:#d5dee6;font-size:var(--fs-sm);white-space:nowrap;border-bottom:3px solid transparent;}
 #header .gnb > li.on > a{color:#fff;font-weight:700;border-bottom-color:#fff;}
 #header .gnb > li.config > a{color:#9fb0c0;}
+#header .gnb > li.sep{width:1px;background:#3b4b5c;margin:14px 6px;}
 #header .util{flex:0 0 auto;display:flex;align-items:center;gap:2px;padding:0 10px;background:var(--navy-dark);}
 #header .util > li{position:relative;}
 #header .util > li > a,#header .util > li > button{display:flex;align-items:center;gap:6px;height:36px;padding:0 8px;color:#d5dee6;font-size:var(--fs-xs);border:0;}
@@ -298,6 +299,7 @@ body.help-on .help{display:block;}
 	#header.menu-open .gnb{display:flex;}
 	#header .gnb > li > a{height:46px;padding:0 20px;border-bottom:0;border-left:3px solid transparent;}
 	#header .gnb > li.on > a{border-left-color:#fff;}
+	#header .gnb > li.sep{width:auto;height:1px;margin:8px 20px;}
 	#header .util{padding:0 6px;background:transparent;}
 	#header .util > li > a span,#header .util > li > button span{display:none;}
 	#header .util .panel-btn{display:none;}
