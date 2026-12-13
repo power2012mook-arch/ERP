@@ -22,10 +22,10 @@ GNB = [
 ]
 
 SUBTABS = {
-    'project':     [('프로젝트 목록','project_list.html'),('신규등록','project_form.html'),('프로젝트 상세','project_view.html'),('일정표','project_schedule.html')],
+    'project':     [('프로젝트 목록','project_list.html'),('신규등록','project_form.html'),('프로젝트 상세','project_view.html'),('일정표','project_schedule.html'),('프로젝트 설정','project_config.html')],
     'inquiry':     [('홈페이지 견적문의','inquiry_list.html'),('ERP·솔루션 문의','erp_list.html'),('긴급 문의','flash_list.html'),('문의 상세','inquiry_view.html')],
     'estimate':    [('견적서 목록','estimate_list.html'),('견적서 작성','estimate_form.html'),('제안서 목록','proposal_list.html')],
-    'as':          [('AS·수정요청 목록','as_list.html'),('요청 상세','as_view.html'),('요청 등록','as_form.html')],
+    'as':          [('AS·수정요청 목록','as_list.html'),('요청 상세','as_view.html'),('요청 등록','as_form.html'),('AS 설정','as_config.html')],
     'maintenance': [('유지보수 목록','maintenance_list.html'),('만료 예정','maintenance_expire.html')],
     'hosting':     [('호스팅 목록','hosting_list.html'),('도메인 목록','domain_list.html'),('만료 안내 발송','hosting_notice.html')],
     'ssl':         [('SSL 목록','ssl_list.html'),('앱 목록','app_list.html')],
