@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>메뉴 관리 - 이지워크 ERP</title>
+<title>메뉴·콘텐츠 관리 - 이지워크 ERP</title>
 <link rel="stylesheet" href="../assets/tabler-icons/tabler-icons.min.css">
 <link rel="stylesheet" href="../assets/css/reset.css">
 <link rel="stylesheet" href="../assets/css/admin.css">
@@ -54,7 +54,6 @@
 		</div>
 	</div>
 	<ul class="util">
-		<li class="panel-btn"><button type="button" data-panel-toggle="lpanel" title="좌측 패널"><i class="ti ti-layout-sidebar"></i></button></li>
 		<li><button type="button" data-help-toggle title="입력 도움말 보기/숨기기"><i class="ti ti-help-circle"></i></button></li>
 		<li><button type="button" data-dropdown><i class="ti ti-bell"></i><span class="badge-cnt">5</span></button>
 			<div class="dropdown">
@@ -84,10 +83,8 @@
 				<a href="board_list.html?ca=text">텍스트</a>
 			</div>
 		</li>
-		<li><a href="my_work.html"><i class="ti ti-list-check"></i><span>나의 업무</span></a></li>
-		<li><button type="button" class="profile" data-dropdown><img src="../assets/img/user.svg" alt=""><span>김기태</span></button>
+		<li class="hover"><button type="button" class="profile" data-dropdown><img src="../assets/img/user.svg" alt=""><span>김기태</span></button>
 			<div class="dropdown">
-				<div class="dd-tit">개발팀 · 과장</div>
 				<a href="my_work.html">나의 업무</a>
 				<a href="my_commute.html">출퇴근 · 연차</a>
 				<a href="#" data-pop="#pop-fav">즐겨찾기 편집</a>
@@ -97,7 +94,7 @@
 				<a href="login.html">로그아웃</a>
 			</div>
 		</li>
-		<li class="panel-btn"><button type="button" data-panel-toggle="rpanel" title="우측 패널"><i class="ti ti-layout-sidebar-right"></i></button></li>
+		<li><button type="button" data-pop="#pop-widget" title="패널·위젯 설정"><i class="ti ti-settings"></i></button></li>
 	</ul>
 	<button type="button" class="m-toggle"><i></i></button>
 </header>
@@ -140,156 +137,164 @@
 </aside>
 <!-- #content : 본문 -->
 <main id="content">
-	<div class="page-head"><h2>메뉴 관리<small></small></h2><div class="actions"></div></div>
+	<div class="page-head"><h2>메뉴·콘텐츠 관리<small></small></h2><div class="actions"></div></div>
 	<ul class="sub-tab">
 		<li><a href="site_default.html">기본정보</a></li>
 		<li><a href="site_design.html">디자인 관리</a></li>
-		<li class="on"><a href="site_menu.html">메뉴 관리</a></li>
-		<li><a href="site_board.html">게시판 관리</a></li>
-		<li><a href="site_board_form.html">게시판 등록</a></li>
-		<li><a href="site_page.html">페이지 관리</a></li>
+		<li class="on"><a href="site_menu.html">메뉴·콘텐츠</a></li>
+		<li><a href="site_board.html">게시판 목록</a></li>
+		<li><a href="site_board_form.html">게시판 설정</a></li>
 		<li><a href="site_spam.html">스팸·차단</a></li>
 	</ul>
 	<div class="box">
-		<div class="box-head"><h3>메뉴 트리<small>URL = 슬러그 경로 (/company/greeting)</small></h3><div class="inline"></div></div>
+		<div class="box-head"><h3>메뉴 트리 <small><select name="" class="xs"><option>국문</option><option>영문</option></select></small><small>메뉴·게시판·페이지를 한 트리에서 — 메뉴를 추가하며 종류를 고르면 그 자리에서 게시판 설정·HTML·링크·폼까지 입력</small></h3><div class="inline"></div></div>
 		<div class="box-body nopad">
 	<table class="table-list">
 		<thead><tr>
-			<th>메뉴명</th>
+			<th>메뉴명 / 영문</th>
 			<th>슬러그 (URL)</th>
 			<th>종류</th>
-			<th>대상</th>
+			<th>내용 · 대상</th>
 			<th>사용</th>
 			<th>노출</th>
 			<th></th>
 		</tr></thead>
 		<tbody>
 		<tr>
-			<td data-th="메뉴명" class="l"><i class="ti ti-grip-vertical fc-gray"></i> <b>회사소개</b></td>
+			<td data-th="메뉴명 / 영문" class="l"><i class="ti ti-grip-vertical fc-gray"></i> <b>회사소개</b><span class="sub">About</span></td>
 			<td data-th="슬러그 (URL)">/company</td>
 			<td data-th="종류"><span class="badge gray">폴더</span></td>
-			<td data-th="대상" class="l fs-xs">-</td>
+			<td data-th="내용 · 대상" class="l fs-xs">-</td>
 			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th="노출"><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> M</label></div></td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">수정</a> <a href="#" class="btn-white mini" >+하위</a></td>
+			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a></td>
 		</tr>
 		<tr>
-			<td data-th="메뉴명" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>인사말</b></td>
+			<td data-th="메뉴명 / 영문" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>인사말</b><span class="sub">Greeting</span></td>
 			<td data-th="슬러그 (URL)">/greeting</td>
-			<td data-th="종류"><span class="badge blue">페이지</span></td>
-			<td data-th="대상" class="l fs-xs">skin/page/company/greeting.php</td>
+			<td data-th="종류"><span class="badge blue">디자인</span></td>
+			<td data-th="내용 · 대상" class="l fs-xs">HTML 편집 · 이미지 3</td>
 			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th="노출"><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> M</label></div></td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">수정</a> <a href="#" class="btn-white mini" >+하위</a></td>
+			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a> <a href="#" class="btn-navy mini" data-pop="#pop-menu">내용</a></td>
 		</tr>
 		<tr>
-			<td data-th="메뉴명" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>연혁</b></td>
+			<td data-th="메뉴명 / 영문" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>연혁</b><span class="sub">History</span></td>
 			<td data-th="슬러그 (URL)">/history</td>
-			<td data-th="종류"><span class="badge navy">게시판</span></td>
-			<td data-th="대상" class="l fs-xs">history</td>
+			<td data-th="종류"><span class="badge green">모듈</span></td>
+			<td data-th="내용 · 대상" class="l fs-xs">회사 정보 > 연혁</td>
 			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th="노출"><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> M</label></div></td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">수정</a> <a href="#" class="btn-white mini" >+하위</a></td>
+			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a></td>
 		</tr>
 		<tr>
-			<td data-th="메뉴명" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>오시는 길</b></td>
+			<td data-th="메뉴명 / 영문" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>오시는길</b><span class="sub">Location</span></td>
 			<td data-th="슬러그 (URL)">/location</td>
-			<td data-th="종류"><span class="badge blue">페이지</span></td>
-			<td data-th="대상" class="l fs-xs">skin/page/company/location.php</td>
+			<td data-th="종류"><span class="badge blue">디자인</span></td>
+			<td data-th="내용 · 대상" class="l fs-xs">지점·연락처 자동 + 지도</td>
 			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th="노출"><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> M</label></div></td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">수정</a> <a href="#" class="btn-white mini" >+하위</a></td>
+			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a> <a href="#" class="btn-navy mini" data-pop="#pop-menu">내용</a></td>
 		</tr>
 		<tr>
-			<td data-th="메뉴명" class="l"><i class="ti ti-grip-vertical fc-gray"></i> <b>서비스</b></td>
+			<td data-th="메뉴명 / 영문" class="l"><i class="ti ti-grip-vertical fc-gray"></i> <b>서비스</b><span class="sub">Service</span></td>
 			<td data-th="슬러그 (URL)">/service</td>
 			<td data-th="종류"><span class="badge gray">폴더</span></td>
-			<td data-th="대상" class="l fs-xs">-</td>
+			<td data-th="내용 · 대상" class="l fs-xs">-</td>
 			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th="노출"><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> M</label></div></td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">수정</a> <a href="#" class="btn-white mini" >+하위</a></td>
+			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a></td>
 		</tr>
 		<tr>
-			<td data-th="메뉴명" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>홈페이지 제작</b></td>
+			<td data-th="메뉴명 / 영문" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>홈페이지 제작</b><span class="sub">Web</span></td>
 			<td data-th="슬러그 (URL)">/web</td>
-			<td data-th="종류"><span class="badge blue">페이지</span></td>
-			<td data-th="대상" class="l fs-xs">skin/page/service/web.php</td>
+			<td data-th="종류"><span class="badge blue">디자인</span></td>
+			<td data-th="내용 · 대상" class="l fs-xs">HTML 편집</td>
 			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th="노출"><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> M</label></div></td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">수정</a> <a href="#" class="btn-white mini" >+하위</a></td>
+			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a> <a href="#" class="btn-navy mini" data-pop="#pop-menu">내용</a></td>
 		</tr>
 		<tr>
-			<td data-th="메뉴명" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>이지워크 ERP</b></td>
+			<td data-th="메뉴명 / 영문" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>이지워크 ERP</b><span class="sub">EasyWork</span></td>
 			<td data-th="슬러그 (URL)">/easywork</td>
 			<td data-th="종류"><span class="badge line">링크</span></td>
-			<td data-th="대상" class="l fs-xs">https://easywork.egreef.com</td>
+			<td data-th="내용 · 대상" class="l fs-xs">https://easywork.kr (새창)</td>
 			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th="노출"><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> M</label></div></td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">수정</a> <a href="#" class="btn-white mini" >+하위</a></td>
+			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a></td>
 		</tr>
 		<tr>
-			<td data-th="메뉴명" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>호스팅</b></td>
-			<td data-th="슬러그 (URL)">/hosting</td>
-			<td data-th="종류"><span class="badge blue">페이지</span></td>
-			<td data-th="대상" class="l fs-xs">skin/page/service/hosting.php</td>
+			<td data-th="메뉴명 / 영문" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>요금표</b><span class="sub">Pricing</span></td>
+			<td data-th="슬러그 (URL)">/pricing</td>
+			<td data-th="종류"><span class="badge green">모듈</span></td>
+			<td data-th="내용 · 대상" class="l fs-xs">서버관리 요금표 (고객 노출)</td>
 			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th="노출"><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> M</label></div></td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">수정</a> <a href="#" class="btn-white mini" >+하위</a></td>
+			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a></td>
 		</tr>
 		<tr>
-			<td data-th="메뉴명" class="l"><i class="ti ti-grip-vertical fc-gray"></i> <b>포트폴리오</b></td>
+			<td data-th="메뉴명 / 영문" class="l"><i class="ti ti-grip-vertical fc-gray"></i> <b>포트폴리오</b><span class="sub">Portfolio</span></td>
 			<td data-th="슬러그 (URL)">/portfolio</td>
-			<td data-th="종류"><span class="badge navy">게시판</span></td>
-			<td data-th="대상" class="l fs-xs">portfolio</td>
+			<td data-th="종류"><span class="badge green">모듈</span></td>
+			<td data-th="내용 · 대상" class="l fs-xs">제안관리 포트폴리오</td>
 			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th="노출"><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> M</label></div></td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">수정</a> <a href="#" class="btn-white mini" >+하위</a></td>
+			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a></td>
 		</tr>
 		<tr>
-			<td data-th="메뉴명" class="l"><i class="ti ti-grip-vertical fc-gray"></i> <b>고객센터</b></td>
+			<td data-th="메뉴명 / 영문" class="l"><i class="ti ti-grip-vertical fc-gray"></i> <b>고객센터</b><span class="sub">Support</span></td>
 			<td data-th="슬러그 (URL)">/support</td>
 			<td data-th="종류"><span class="badge gray">폴더</span></td>
-			<td data-th="대상" class="l fs-xs">-</td>
+			<td data-th="내용 · 대상" class="l fs-xs">-</td>
 			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th="노출"><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> M</label></div></td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">수정</a> <a href="#" class="btn-white mini" >+하위</a></td>
+			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a></td>
 		</tr>
 		<tr>
-			<td data-th="메뉴명" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>공지사항</b></td>
+			<td data-th="메뉴명 / 영문" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>공지사항</b><span class="sub">Notice</span></td>
 			<td data-th="슬러그 (URL)">/notice</td>
 			<td data-th="종류"><span class="badge navy">게시판</span></td>
-			<td data-th="대상" class="l fs-xs">notice</td>
+			<td data-th="내용 · 대상" class="l fs-xs">notice · basic · 관리자 쓰기</td>
 			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th="노출"><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> M</label></div></td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">수정</a> <a href="#" class="btn-white mini" >+하위</a></td>
+			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a> <a href="#" class="btn-navy mini" data-pop="#pop-menu">내용</a></td>
 		</tr>
 		<tr>
-			<td data-th="메뉴명" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>견적문의</b></td>
-			<td data-th="슬러그 (URL)">/contact</td>
-			<td data-th="종류"><span class="badge orange">폼</span></td>
-			<td data-th="대상" class="l fs-xs">견적문의 (ERP 견적관리 연동)</td>
-			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th="노출"><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> M</label></div></td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">수정</a> <a href="#" class="btn-white mini" >+하위</a></td>
-		</tr>
-		<tr>
-			<td data-th="메뉴명" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>FAQ</b></td>
+			<td data-th="메뉴명 / 영문" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>FAQ</b><span class="sub">FAQ</span></td>
 			<td data-th="슬러그 (URL)">/faq</td>
 			<td data-th="종류"><span class="badge navy">게시판</span></td>
-			<td data-th="대상" class="l fs-xs">faq</td>
+			<td data-th="내용 · 대상" class="l fs-xs">faq · custom-faq</td>
+			<td data-th="사용"><input type="checkbox" checked></td>
+			<td data-th="노출"><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> M</label></div></td>
+			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a> <a href="#" class="btn-navy mini" data-pop="#pop-menu">내용</a></td>
+		</tr>
+		<tr>
+			<td data-th="메뉴명 / 영문" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>견적문의</b><span class="sub">Contact</span></td>
+			<td data-th="슬러그 (URL)">/contact</td>
+			<td data-th="종류"><span class="badge red">문의</span></td>
+			<td data-th="내용 · 대상" class="l fs-xs">견적문의 폼 → ERP 견적관리</td>
+			<td data-th="사용"><input type="checkbox" checked></td>
+			<td data-th="노출"><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> M</label></div></td>
+			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a> <a href="#" class="btn-navy mini" data-pop="#pop-menu">내용</a></td>
+		</tr>
+		<tr>
+			<td data-th="메뉴명 / 영문" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>원격지원</b><span class="sub">Remote</span></td>
+			<td data-th="슬러그 (URL)">/remote</td>
+			<td data-th="종류"><span class="badge orange">프로그램</span></td>
+			<td data-th="내용 · 대상" class="l fs-xs">skin/program/remote/</td>
 			<td data-th="사용"><input type="checkbox"></td>
 			<td data-th="노출"><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> M</label></div></td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">수정</a> <a href="#" class="btn-white mini" >+하위</a></td>
+			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a></td>
 		</tr>
 		</tbody>
 	</table>
-		<div class="list-btn"><div class="left"><a href="#" class="btn-main small" data-pop="#pop-menu">+ 대메뉴 추가</a></div><div class="right"><span class="fs-xs fc-gray">헤더·좌측메뉴·사이트맵·브레드크럼이 전부 이 트리 하나에서 나옵니다 · 드래그로 순서·계층 변경</span></div></div>
+		<div class="list-btn"><div class="left"><a href="#" class="btn-main small" data-pop="#pop-menu">+ 대메뉴 추가</a><a href="#" class="btn-white small" data-pop="#pop-menu">+ 하위 추가</a><a href="#" class="btn-white small" >순서 저장</a></div><div class="right"><span class="fs-xs fc-gray">드래그로 순서·깊이(3뎁스) · 메뉴를 만들면 종류별로 게시판·HTML 파일·폼이 같이 생성됩니다</span></div></div>
 		</div>
 	</div>
 	<div class="box">
-		<div class="box-head"><h3>메뉴 종류 설명</h3><div class="inline"></div></div>
+		<div class="box-head"><h3>메뉴 종류</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
-<ul class="desc-list" style="padding:12px 16px;font-size:13px;line-height:1.9"><li><b>페이지</b> — 정적 원고. skin/page/대메뉴/슬러그.php 파일을 include. 메뉴 등록 시 빈 파일 자동 생성</li><li><b>게시판</b> — 게시판 관리에서 만든 게시판을 연결. 같은 게시판을 여러 메뉴에 걸 수 있음</li><li><b>폼</b> — 견적문의·상담신청 같은 입력폼. 접수 내용은 ERP 모듈(견적관리)로 바로 들어감</li><li><b>링크</b> — 외부 URL 또는 내부 경로. 새창 옵션</li><li><b>폴더</b> — 하위 메뉴만 있는 대메뉴. 클릭 시 첫 하위로 이동</li><li><b>모듈</b> — ERP 모듈 데이터를 홈페이지에 출력(포트폴리오·공지·요금표·연혁 등). 데이터는 ERP에서 한 번만 관리하고 "홈페이지 노출" 체크된 것만 나감. 출력 디자인은 skin/module/</li></ul>		</div>
+<ul class="desc-list" style="padding:12px 16px;font-size:13px;line-height:1.9"><li><b>디자인</b> — HTML 코드·이미지 파일 직접 입력 (인사말·회사소개 같은 정적 페이지). skin/page/슬러그/ 에 파일 생성</li><li><b>링크</b> — 주소 + 본창/새창</li><li><b>게시판</b> — 타입(게시판·갤러리·영상·웹진·커스텀)·스킨·권한을 메뉴 안에서 바로 설정. 같은 게시판을 다른 메뉴에 걸 수도 있음</li><li><b>프로그램</b> — 개발자가 만든 커스텀 프로그램 폴더(skin/program/슬러그/) 연결</li><li><b>문의</b> — 문의 폼 종류 선택 (견적문의·상담·채용…) → 접수는 ERP 견적관리로</li><li><b>모듈</b> — ERP 데이터 출력 (포트폴리오·연혁·요금표·공지)</li><li><b>폴더</b> — 하위만 있는 대메뉴</li></ul>		</div>
 	</div>
 </main>
 <!-- #rpanel : 개인 패널 (우) -->
@@ -326,7 +331,7 @@
 	<div class="popup-box">
 		<div class="pop-head"><h3>패널 · 위젯 설정</h3><button type="button" class="pop-close">&times;</button></div>
 		<div class="pop-content">
-			<p class="notice-box info mb20">좌·우 패널과 위젯은 직원별로 저장됩니다. 체크를 해제하면 숨겨지고, 패널에서 위젯 제목을 <b>드래그</b>하면 좌↔우·순서를 바꿀 수 있습니다.</p>
+			<p class="notice-box info mb20">좌·우 패널과 위젯은 직원별로 저장됩니다. 체크하면 바로 반영됩니다. 순서·좌우 이동은 패널의 위젯 제목 옆 ▲▼⇄ 버튼 또는 드래그.</p>
 			<div class="widget-opt">
 				<div class="opt-col">
 					<h4><label><input type="checkbox" name="use_lpanel" checked> 좌측 패널 사용</label></h4>
@@ -342,7 +347,6 @@
 				</div>
 			</div>
 		</div>
-		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>취소</button><button type="button" class="btn-main" data-widget-save>저장</button></div>
 	</div>
 </div>
 <!-- 즐겨찾기 편집 팝업 (개인별 저장) -->
@@ -367,24 +371,139 @@
 </div>
 <div class="popup-wrap" id="pop-menu">
 	<div class="popup-bg"></div>
-	<div class="popup-box">
-		<div class="pop-head"><h3>메뉴 편집</h3><button type="button" class="pop-close">&times;</button></div>
+	<div class="popup-box lg">
+		<div class="pop-head"><h3>메뉴 편집 · 회사소개 > 인사말</h3><button type="button" class="pop-close">&times;</button></div>
 		<div class="pop-content">
+<form data-demo>	<div class="box">
+	<ul class="tab">
+		<li class="on"><a href="#" data-tab="#mp1">기본</a></li>
+		<li><a href="#" data-tab="#mp2">내용 · 디자인</a></li>
+		<li><a href="#" data-tab="#mp3">링크</a></li>
+		<li><a href="#" data-tab="#mp4">게시판</a></li>
+		<li><a href="#" data-tab="#mp5">프로그램</a></li>
+		<li><a href="#" data-tab="#mp6">문의 폼</a></li>
+		<li><a href="#" data-tab="#mp7">모듈</a></li>
+		<li><a href="#" data-tab="#mp8">SEO</a></li>
+	</ul>
+	<div class="tab-con on" id="mp1">
+	<table class="table-form col2">
+		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
+		<tbody>
+		<tr><th>메뉴명</th><td colspan="3"><div class="inline"><input type="text" name="" value="인사말" class="md" placeholder=""><input type="text" name="" value="Greeting" class="md" placeholder="영문 (다국어 사용 시)"></div></td></tr>
+		<tr><th>슬러그</th><td><div class="inline"><span class="fc-gray">/company/</span><input type="text" name="" value="greeting" class="sm" placeholder=""></div><span class="help">영문 소문자·숫자·하이픈 · URL이 됨 · 등록 후 변경 시 리다이렉트 자동</span></td><th>상위 메뉴</th><td><select name="" class="md"><option>회사소개</option><option>(최상위)</option><option>서비스</option><option>고객센터</option></select></td></tr>
+		<tr><th>종류</th><td colspan="3"><div class="chk-group"><label><input type="radio" name="mt" checked> 디자인</label><label><input type="radio" name="mt"> 링크</label><label><input type="radio" name="mt"> 게시판</label><label><input type="radio" name="mt"> 프로그램</label><label><input type="radio" name="mt"> 문의</label><label><input type="radio" name="mt"> 모듈</label><label><input type="radio" name="mt"> 폴더</label></div><span class="help">종류에 따라 아래 "내용" 탭이 바뀝니다</span></td></tr>
+		<tr><th>노출</th><td colspan="3"><div class="chk-group"><label><input type="checkbox" checked> 사용</label><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> 모바일</label><label><input type="checkbox"> 로그인 회원만</label><label><input type="checkbox"> 메뉴에서 숨김 (URL 직접 접근만)</label></div></td></tr>
+		<tr><th>서브비주얼</th><td colspan="3"><div class="filebox"><input type="text" class="upload-name" readonly placeholder="비우면 상위 메뉴 것"><label class="btn-white" for="sm1">파일</label><input type="file" id="sm1"></div></td></tr>
+		</tbody>
+	</table>
+	</div>
+	<div class="tab-con" id="mp2">
 	<table class="table-form">
 		<colgroup><col style="width:160px"><col></colgroup>
 		<tbody>
-		<tr><th>메뉴명</th><td><input type="text" name="" value="인사말" class="md" placeholder=""></td></tr>
-		<tr><th>슬러그</th><td><div class="inline"><span class="fc-gray">/company/</span><input type="text" name="" value="greeting" class="sm" placeholder=""></div><span class="help">영문 소문자·숫자·하이픈. URL이 됩니다</span></td></tr>
-		<tr><th>상위 메뉴</th><td><select name="" class="md"><option>회사소개</option><option>(최상위)</option><option>서비스</option><option>고객센터</option></select></td></tr>
-		<tr><th>종류</th><td><div class="chk-group"><label><input type="radio" name="mt" checked> 페이지</label><label><input type="radio" name="mt"> 게시판</label><label><input type="radio" name="mt"> 폼</label><label><input type="radio" name="mt"> 링크</label><label><input type="radio" name="mt"> 폴더</label><label><input type="radio" name="mt"> 모듈</label></div></td></tr>
-		<tr><th>대상</th><td><div class="inline"><input type="text" name="" value="skin/page/company/greeting.php" class="lg" placeholder=""><a href="#" class="btn-white small" >파일 생성</a></div><span class="help">게시판이면 게시판 선택, 링크면 URL, 폼이면 폼 종류, 모듈이면 아래에서 선택</span></td></tr>
-		<tr><th>모듈 페이지</th><td><select name="" class="lg"><option>포트폴리오 (제안관리 DB 공용)</option><option>공지사항 (안내 모듈)</option><option>견적문의 폼 (견적관리)</option><option>유지보수 요청 폼 (마이페이지)</option><option>요금표 (서버관리·고객 노출 항목)</option><option>회사 연혁·인증 (회사 정보)</option></select><span class="help">ERP 모듈의 데이터를 홈페이지에 출력. 디자인은 skin/module/모듈명/ 에서</span></td></tr>
-		<tr><th>노출</th><td><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> 모바일</label><label><input type="checkbox"> 로그인 회원만</label><label><input type="checkbox"> 새창</label></div></td></tr>
-		<tr><th>서브비주얼</th><td><div class="filebox"><input type="text" class="upload-name" readonly placeholder="비우면 상위 메뉴 것"><label class="btn-white" for="sm1">파일</label><input type="file" id="sm1"></div></td></tr>
-		<tr><th>SEO 타이틀·설명</th><td><div class="inline"><input type="text" name="" value="" class="md" placeholder="타이틀"><input type="text" name="" value="" class="md" placeholder="설명"></div></td></tr>
+		<tr><th>편집 방식</th><td><div class="chk-group"><label><input type="radio" name="dm" checked> HTML 코드</label><label><input type="radio" name="dm"> 에디터</label><label><input type="radio" name="dm"> 파일 직접 (skin/page/company/greeting.php)</label></div></td></tr>
+		<tr><th>HTML</th><td><textarea style="height:220px;font-family:monospace">&lt;section class="sec1"&gt;
+  &lt;div class="inner"&gt;
+    &lt;h2 class="sec-tit"&gt;인사말&lt;/h2&gt;
+    &lt;div class="sec-con"&gt;
+      &lt;img src="{img:ceo}" alt=""&gt;
+      &lt;p&gt;안녕하세요. (주)이그리프 대표 유양희입니다.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</textarea><span class="help">{img:코드} 로 아래 이미지 삽입 · {site:tel} {branch:서울공장:address} 같은 사이트 정보 치환자 사용 가능 · 공통 CSS(.sec1 .inner .sec-tit .sec-con) 적용</span></td></tr>
+		<tr><th>이미지</th><td>	<table class="table-list">
+		<thead><tr>
+			<th>코드</th>
+			<th>파일</th>
+			<th>대체 텍스트</th>
+			<th></th>
+		</tr></thead>
+		<tbody>
+		<tr>
+			<td data-th="코드"><input type="text" name="" value="ceo" class="xs" placeholder=""></td>
+			<td data-th="파일"><div class="filebox"><input type="text" class="upload-name" readonly value="ceo.jpg"><label class="btn-white mini" for="mi1">파일</label><input type="file" id="mi1"></div></td>
+			<td data-th="대체 텍스트"><input type="text" name="" value="대표 사진" class="md" placeholder=""></td>
+			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+		</tr>
+		<tr>
+			<td data-th="코드"><input type="text" name="" value="office" class="xs" placeholder=""></td>
+			<td data-th="파일"><div class="filebox"><input type="text" class="upload-name" readonly><label class="btn-white mini" for="mi2">파일</label><input type="file" id="mi2"></div></td>
+			<td data-th="대체 텍스트"><input type="text" name="" value="" class="md" placeholder=""></td>
+			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+		</tr>
 		</tbody>
 	</table>
-		</div>
+		<div class="list-btn"><div class="left"><a href="#" class="btn-white small" >+ 이미지 추가</a></div><div class="right"></div></div>
+</td></tr>
+		<tr><th>영문 콘텐츠</th><td><div class="inline"><a href="#" class="btn-white small" >영문 탭 열기</a><span class="fs-xs fc-gray">언어별로 HTML 따로 · 비우면 국문 표시</span><a href="#" class="btn-navy mini" ><i class="ti ti-wand"></i> AI 영문 초안</a></div></td></tr>
+		</tbody>
+	</table>
+	</div>
+	<div class="tab-con" id="mp3">
+	<table class="table-form">
+		<colgroup><col style="width:160px"><col></colgroup>
+		<tbody>
+		<tr><th>링크 주소</th><td><input type="text" name="" value="https://easywork.kr" class="lg" placeholder=""></td></tr>
+		<tr><th>열기</th><td><div class="chk-group"><label><input type="radio" name="lw" checked> 새창</label><label><input type="radio" name="lw"> 본창</label></div></td></tr>
+		</tbody>
+	</table>
+	</div>
+	<div class="tab-con" id="mp4">
+	<table class="table-form">
+		<colgroup><col style="width:160px"><col></colgroup>
+		<tbody>
+		<tr><th>게시판</th><td><div class="chk-group"><label><input type="radio" name="bm" checked> 새 게시판 생성</label><label><input type="radio" name="bm"> 기존 게시판 연결</label></div><select name="" class="md"><option>기존 게시판 선택</option><option>notice 공지사항</option><option>faq FAQ</option><option>free 자유게시판</option></select></td></tr>
+		<tr><th>코드 · 타입</th><td><div class="inline"><input type="text" name="" value="notice" class="sm" placeholder=""><select name="" class="sm"><option>게시판</option><option>갤러리</option><option>영상</option><option>웹진</option><option>커스텀</option></select><select name="" class="sm"><option>basic</option><option>basic-line</option><option>gallery-3</option><option>gallery-4</option><option>video-2</option><option>webzine</option><option>custom-…</option></select></div></td></tr>
+		<tr><th>권한</th><td><div class="inline"><span>읽기</span><select name="" class="sm"><option>비회원 포함</option><option>회원</option><option>관리자</option></select><span>쓰기</span><select name="" class="sm"><option>관리자</option><option>회원</option><option>비회원 포함</option></select><span>댓글</span><select name="" class="sm"><option>회원</option><option>비회원 포함</option><option>사용 안 함</option></select></div></td></tr>
+		<tr><th>분류 · 기능</th><td><div class="inline"><input type="text" name="" value="공지|이벤트" class="md" placeholder="분류 (|)"><div class="chk-group"><label><input type="checkbox" checked> 첨부</label><label><input type="checkbox"> 비밀글</label><label><input type="checkbox" checked> 에디터</label></div></div></td></tr>
+		<tr><th>상세 설정</th><td><a href="site_board_form.html" class="btn-white small" >게시판 상세 설정 (필드·썸네일·목록)</a></td></tr>
+		</tbody>
+	</table>
+	</div>
+	<div class="tab-con" id="mp5">
+	<table class="table-form">
+		<colgroup><col style="width:160px"><col></colgroup>
+		<tbody>
+		<tr><th>프로그램 폴더</th><td><div class="inline"><span class="fc-gray">skin/program/</span><input type="text" name="" value="remote" class="sm" placeholder=""><span class="fc-gray">/</span><a href="#" class="btn-white small" >폴더 생성</a></div><span class="help">index.php가 진입점 · 개발자가 자유롭게 구현 · 메뉴·헤더·푸터는 자동 포함</span></td></tr>
+		<tr><th>파라미터</th><td><input type="text" name="" value="" class="lg" placeholder="프로그램에 넘길 설정값 (key=value, 줄바꿈)"></td></tr>
+		<tr><th>개발자 메모</th><td><textarea style="height:60px">원격지원 접속 페이지 — 939.co.kr 코드 입력</textarea></td></tr>
+		</tbody>
+	</table>
+	</div>
+	<div class="tab-con" id="mp6">
+	<table class="table-form">
+		<colgroup><col style="width:160px"><col></colgroup>
+		<tbody>
+		<tr><th>폼 종류</th><td><select name="" class="md"><option>견적문의</option><option>상담신청</option><option>채용지원</option><option>제휴문의</option><option>직접 구성</option></select></td></tr>
+		<tr><th>접수 연결</th><td><div class="chk-group"><label><input type="radio" name="fc" checked> ERP 견적관리로 접수</label><label><input type="radio" name="fc"> 메일만</label></div></td></tr>
+		<tr><th>항목</th><td><div class="chk-group"><label><input type="checkbox" checked> 회사명</label><label><input type="checkbox" checked> 담당자</label><label><input type="checkbox" checked> 연락처</label><label><input type="checkbox" checked> 이메일</label><label><input type="checkbox" checked> 예산</label><label><input type="checkbox" checked> 내용</label><label><input type="checkbox"> 첨부</label><label><input type="checkbox" checked> 개인정보 동의</label></div></td></tr>
+		<tr><th>알림</th><td><div class="chk-group"><label><input type="checkbox" checked> 담당자 알림톡</label><label><input type="checkbox" checked> 접수 확인 메일 (고객)</label><label><input type="checkbox" checked> 스팸 방지</label></div></td></tr>
+		</tbody>
+	</table>
+	</div>
+	<div class="tab-con" id="mp7">
+	<table class="table-form">
+		<colgroup><col style="width:160px"><col></colgroup>
+		<tbody>
+		<tr><th>모듈 페이지</th><td><select name="" class="lg"><option>포트폴리오 (제안관리)</option><option>공지사항 (안내 모듈)</option><option>요금표 (서버관리 · 고객 노출)</option><option>회사 연혁·인증 (회사 정보)</option><option>지점·오시는길 (기본정보)</option></select></td></tr>
+		<tr><th>스킨</th><td><div class="inline"><span class="fc-gray">skin/module/portfolio/</span><select name="" class="sm"><option>grid-3</option><option>grid-4</option><option>list</option></select></div></td></tr>
+		<tr><th>필터</th><td><div class="chk-group"><label><input type="checkbox" checked> 업종 탭</label><label><input type="checkbox"> 태그 검색</label></div></td></tr>
+		</tbody>
+	</table>
+	</div>
+	<div class="tab-con" id="mp8">
+	<table class="table-form">
+		<colgroup><col style="width:160px"><col></colgroup>
+		<tbody>
+		<tr><th>타이틀</th><td><input type="text" name="" value="" class="lg" placeholder="비우면 {메뉴명} | {사이트명}"></td></tr>
+		<tr><th>설명</th><td><input type="text" name="" value="" class="lg" placeholder=""></td></tr>
+		<tr><th>OG 이미지</th><td><div class="filebox"><input type="text" class="upload-name" readonly><label class="btn-white" for="og2">파일</label><input type="file" id="og2"></div></td></tr>
+		<tr><th>색인</th><td><div class="chk-group"><label><input type="checkbox" checked> 검색 허용</label><label><input type="checkbox" checked> sitemap 포함</label></div></td></tr>
+		</tbody>
+	</table>
+	</div>
+	</div>
+</form>		</div>
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main">저장</button></div>
 	</div>
 </div>

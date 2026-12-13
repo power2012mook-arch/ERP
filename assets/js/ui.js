@@ -135,11 +135,9 @@
 		cfg[k] = !cfg[k];
 		store.set('panel', cfg); applyPanels();
 	});
-	/* 위젯 설정 팝업 저장 */
-	document.addEventListener('click', function(e){
-		var s = e.target.closest('[data-widget-save]');
-		if(!s) return;
-		e.preventDefault();
+	/* 위젯 설정 팝업 : 체크 즉시 반영 */
+	document.addEventListener('change', function(e){
+		if(!e.target.closest('#pop-widget')) return;
 		var cfg = store.get('panel', { lpanel:true, rpanel:true, widgets:{} });
 		$$('#pop-widget input[data-widget-id]').forEach(function(c){
 			cfg.widgets[c.getAttribute('data-widget-id')] = c.checked;
@@ -147,7 +145,6 @@
 		cfg.lpanel = $('#pop-widget input[name=use_lpanel]').checked;
 		cfg.rpanel = $('#pop-widget input[name=use_rpanel]').checked;
 		store.set('panel', cfg); applyPanels();
-		closePop($('#pop-widget'));
 	});
 	function fillWidgetPop(){
 		var pop = $('#pop-widget'); if(!pop) return;

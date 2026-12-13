@@ -46,6 +46,7 @@ body.pop-open{overflow:hidden;}
 #header .util > li > a i,#header .util > li > button i{font-size:16px;}
 #header .util .badge-cnt{position:absolute;top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;background:var(--red);color:#fff;font-size:10px;line-height:16px;text-align:center;border-radius:8px;}
 #header .util .profile img{width:28px;height:28px;border-radius:50%;background:#fff;}
+#header .util > li.hover:hover .dropdown{display:block;}
 #header .util .dropdown{display:none;position:absolute;right:0;top:44px;min-width:180px;background:#fff;border:1px solid var(--line);color:var(--black);padding:6px 0;}
 #header .util > li.open .dropdown{display:block;}
 #header .util .dropdown a{display:block;padding:8px 14px;font-size:var(--fs-sm);}

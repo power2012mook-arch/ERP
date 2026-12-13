@@ -54,7 +54,6 @@
 		</div>
 	</div>
 	<ul class="util">
-		<li class="panel-btn"><button type="button" data-panel-toggle="lpanel" title="좌측 패널"><i class="ti ti-layout-sidebar"></i></button></li>
 		<li><button type="button" data-help-toggle title="입력 도움말 보기/숨기기"><i class="ti ti-help-circle"></i></button></li>
 		<li><button type="button" data-dropdown><i class="ti ti-bell"></i><span class="badge-cnt">5</span></button>
 			<div class="dropdown">
@@ -84,10 +83,8 @@
 				<a href="board_list.html?ca=text">텍스트</a>
 			</div>
 		</li>
-		<li><a href="my_work.html"><i class="ti ti-list-check"></i><span>나의 업무</span></a></li>
-		<li><button type="button" class="profile" data-dropdown><img src="../assets/img/user.svg" alt=""><span>김기태</span></button>
+		<li class="hover"><button type="button" class="profile" data-dropdown><img src="../assets/img/user.svg" alt=""><span>김기태</span></button>
 			<div class="dropdown">
-				<div class="dd-tit">개발팀 · 과장</div>
 				<a href="my_work.html">나의 업무</a>
 				<a href="my_commute.html">출퇴근 · 연차</a>
 				<a href="#" data-pop="#pop-fav">즐겨찾기 편집</a>
@@ -97,7 +94,7 @@
 				<a href="login.html">로그아웃</a>
 			</div>
 		</li>
-		<li class="panel-btn"><button type="button" data-panel-toggle="rpanel" title="우측 패널"><i class="ti ti-layout-sidebar-right"></i></button></li>
+		<li><button type="button" data-pop="#pop-widget" title="패널·위젯 설정"><i class="ti ti-settings"></i></button></li>
 	</ul>
 	<button type="button" class="m-toggle"><i></i></button>
 </header>
@@ -144,10 +141,9 @@
 	<ul class="sub-tab">
 		<li><a href="site_default.html">기본정보</a></li>
 		<li class="on"><a href="site_design.html">디자인 관리</a></li>
-		<li><a href="site_menu.html">메뉴 관리</a></li>
-		<li><a href="site_board.html">게시판 관리</a></li>
-		<li><a href="site_board_form.html">게시판 등록</a></li>
-		<li><a href="site_page.html">페이지 관리</a></li>
+		<li><a href="site_menu.html">메뉴·콘텐츠</a></li>
+		<li><a href="site_board.html">게시판 목록</a></li>
+		<li><a href="site_board_form.html">게시판 설정</a></li>
 		<li><a href="site_spam.html">스팸·차단</a></li>
 	</ul>
 <form data-demo>
@@ -271,7 +267,7 @@
 	<div class="popup-box">
 		<div class="pop-head"><h3>패널 · 위젯 설정</h3><button type="button" class="pop-close">&times;</button></div>
 		<div class="pop-content">
-			<p class="notice-box info mb20">좌·우 패널과 위젯은 직원별로 저장됩니다. 체크를 해제하면 숨겨지고, 패널에서 위젯 제목을 <b>드래그</b>하면 좌↔우·순서를 바꿀 수 있습니다.</p>
+			<p class="notice-box info mb20">좌·우 패널과 위젯은 직원별로 저장됩니다. 체크하면 바로 반영됩니다. 순서·좌우 이동은 패널의 위젯 제목 옆 ▲▼⇄ 버튼 또는 드래그.</p>
 			<div class="widget-opt">
 				<div class="opt-col">
 					<h4><label><input type="checkbox" name="use_lpanel" checked> 좌측 패널 사용</label></h4>
@@ -287,7 +283,6 @@
 				</div>
 			</div>
 		</div>
-		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>취소</button><button type="button" class="btn-main" data-widget-save>저장</button></div>
 	</div>
 </div>
 <!-- 즐겨찾기 편집 팝업 (개인별 저장) -->
@@ -308,6 +303,45 @@
 			</div><div class="right"><span class="fs-xs fc-gray">최대 12개 · 아이콘은 Tabler 클래스명 (ti-xxx · tabler.io/icons)</span></div></div>
 		</div>
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
+	</div>
+</div>
+<div class="popup-wrap" id="pop-banner">
+	<div class="popup-bg"></div>
+	<div class="popup-box md">
+		<div class="pop-head"><h3>배너 등록·수정</h3><button type="button" class="pop-close">&times;</button></div>
+		<div class="pop-content">
+<form data-demo>	<table class="table-form col2">
+		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
+		<tbody>
+		<tr><th>배너 위치</th><td><select name="" class="md"><option>메인 비주얼 (슬라이드)</option><option>메인 중단</option><option>서브 상단</option><option>사이드</option><option>푸터</option></select></td><th>순서</th><td><input type="text" name="" value="1" class="xs" placeholder=""></td></tr>
+		<tr><th>배너명</th><td><input type="text" name="" value="2027 신년 프로모션" class="md" placeholder=""></td><th>사용</th><td><div class="chk-group"><label><input type="checkbox" checked> 사용</label><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> 모바일</label></div></td></tr>
+		<tr><th>이미지 (PC)</th><td><div class="filebox"><input type="text" class="upload-name" readonly value="main_01.jpg"><label class="btn-white" for="bn1">파일</label><input type="file" id="bn1"></div><span class="help">1920×800 권장 · 영상(mp4·유튜브 URL)도 가능</span></td><th>이미지 (모바일)</th><td><div class="filebox"><input type="text" class="upload-name" readonly><label class="btn-white" for="bn2">파일</label><input type="file" id="bn2"></div></td></tr>
+		<tr><th>문구</th><td><div class="inline"><input type="text" name="" value="홈페이지 제작 30일" class="md" placeholder="제목"><input type="text" name="" value="이그리프와 함께" class="md" placeholder="부제"></div></td><th>버튼</th><td><div class="inline"><input type="text" name="" value="견적 문의" class="sm" placeholder="버튼명"><input type="text" name="" value="/support/contact" class="md" placeholder="링크"></div></td></tr>
+		<tr><th>링크</th><td><div class="inline"><input type="text" name="" value="https://" class="md" placeholder=""><div class="chk-group"><label><input type="radio" name="bw" checked> 본창</label><label><input type="radio" name="bw"> 새창</label></div></div></td><th>노출 기간</th><td><div class="inline"><input type="date" name="" value="" class="sm" placeholder=""><span>~</span><input type="date" name="" value="" class="sm" placeholder=""><span class="fs-xs fc-gray">비우면 상시</span></div></td></tr>
+		<tr><th>언어</th><td colspan="3"><div class="chk-group"><label><input type="checkbox" checked> 국문</label><label><input type="checkbox"> 영문 (별도 이미지)</label></div></td></tr>
+		</tbody>
+	</table>
+</form>		</div>
+		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main">저장</button></div>
+	</div>
+</div>
+<div class="popup-wrap" id="pop-popup">
+	<div class="popup-bg"></div>
+	<div class="popup-box md">
+		<div class="pop-head"><h3>팝업 등록·수정</h3><button type="button" class="pop-close">&times;</button></div>
+		<div class="pop-content">
+<form data-demo>	<table class="table-form col2">
+		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
+		<tbody>
+		<tr><th>팝업명</th><td><input type="text" name="" value="연말 휴무 안내" class="md" placeholder=""></td><th>사용</th><td><div class="chk-group"><label><input type="checkbox" checked> 사용</label><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> 모바일</label></div></td></tr>
+		<tr><th>형식</th><td><div class="chk-group"><label><input type="radio" name="pt" checked> 레이어</label><label><input type="radio" name="pt"> 윈도우 (새창)</label><label><input type="radio" name="pt"> 상단 띠배너</label></div></td><th>위치 · 크기</th><td><div class="inline"><input type="text" name="" value="100" class="xs" placeholder="left"><input type="text" name="" value="100" class="xs" placeholder="top"><input type="text" name="" value="500" class="xs" placeholder="width"><input type="text" name="" value="600" class="xs" placeholder="height"></div></td></tr>
+		<tr><th>노출 기간</th><td><div class="inline"><input type="date" name="" value="2026-12-24" class="sm" placeholder=""><span>~</span><input type="date" name="" value="2027-01-03" class="sm" placeholder=""></div></td><th>노출 페이지</th><td><div class="chk-group"><label><input type="radio" name="pp" checked> 메인만</label><label><input type="radio" name="pp"> 전체</label><label><input type="radio" name="pp"> 지정 메뉴</label></div></td></tr>
+		<tr><th>내용</th><td colspan="3"><div class="chk-group mb10"><label><input type="radio" name="pc" checked> 이미지</label><label><input type="radio" name="pc"> 에디터</label></div><div class="filebox"><input type="text" class="upload-name" readonly value="popup_holiday.jpg"><label class="btn-white" for="pp1">파일</label><input type="file" id="pp1"></div><textarea style="height:80px;margin-top:6px" placeholder="에디터 선택 시 내용"></textarea></td></tr>
+		<tr><th>링크</th><td><div class="inline"><input type="text" name="" value="" class="md" placeholder=""><div class="chk-group"><label><input type="radio" name="pw" checked> 본창</label><label><input type="radio" name="pw"> 새창</label></div></div></td><th>닫기 옵션</th><td><div class="chk-group"><label><input type="checkbox" checked> 오늘 하루 열지 않기</label><label><input type="checkbox"> 다시 보지 않기 (7일)</label></div></td></tr>
+		</tbody>
+	</table>
+</form>		</div>
+		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main">저장</button></div>
 	</div>
 </div>
 <footer id="footer">© (주)이그리프 · EasyWork ERP v0.1 (프론트 데모)</footer>

@@ -54,7 +54,6 @@
 		</div>
 	</div>
 	<ul class="util">
-		<li class="panel-btn"><button type="button" data-panel-toggle="lpanel" title="좌측 패널"><i class="ti ti-layout-sidebar"></i></button></li>
 		<li><button type="button" data-help-toggle title="입력 도움말 보기/숨기기"><i class="ti ti-help-circle"></i></button></li>
 		<li><button type="button" data-dropdown><i class="ti ti-bell"></i><span class="badge-cnt">5</span></button>
 			<div class="dropdown">
@@ -84,10 +83,8 @@
 				<a href="board_list.html?ca=text">텍스트</a>
 			</div>
 		</li>
-		<li><a href="my_work.html"><i class="ti ti-list-check"></i><span>나의 업무</span></a></li>
-		<li><button type="button" class="profile" data-dropdown><img src="../assets/img/user.svg" alt=""><span>김기태</span></button>
+		<li class="hover"><button type="button" class="profile" data-dropdown><img src="../assets/img/user.svg" alt=""><span>김기태</span></button>
 			<div class="dropdown">
-				<div class="dd-tit">개발팀 · 과장</div>
 				<a href="my_work.html">나의 업무</a>
 				<a href="my_commute.html">출퇴근 · 연차</a>
 				<a href="#" data-pop="#pop-fav">즐겨찾기 편집</a>
@@ -97,7 +94,7 @@
 				<a href="login.html">로그아웃</a>
 			</div>
 		</li>
-		<li class="panel-btn"><button type="button" data-panel-toggle="rpanel" title="우측 패널"><i class="ti ti-layout-sidebar-right"></i></button></li>
+		<li><button type="button" data-pop="#pop-widget" title="패널·위젯 설정"><i class="ti ti-settings"></i></button></li>
 	</ul>
 	<button type="button" class="m-toggle"><i></i></button>
 </header>
@@ -279,7 +276,7 @@
 	<div class="popup-box">
 		<div class="pop-head"><h3>패널 · 위젯 설정</h3><button type="button" class="pop-close">&times;</button></div>
 		<div class="pop-content">
-			<p class="notice-box info mb20">좌·우 패널과 위젯은 직원별로 저장됩니다. 체크를 해제하면 숨겨지고, 패널에서 위젯 제목을 <b>드래그</b>하면 좌↔우·순서를 바꿀 수 있습니다.</p>
+			<p class="notice-box info mb20">좌·우 패널과 위젯은 직원별로 저장됩니다. 체크하면 바로 반영됩니다. 순서·좌우 이동은 패널의 위젯 제목 옆 ▲▼⇄ 버튼 또는 드래그.</p>
 			<div class="widget-opt">
 				<div class="opt-col">
 					<h4><label><input type="checkbox" name="use_lpanel" checked> 좌측 패널 사용</label></h4>
@@ -295,7 +292,6 @@
 				</div>
 			</div>
 		</div>
-		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>취소</button><button type="button" class="btn-main" data-widget-save>저장</button></div>
 	</div>
 </div>
 <!-- 즐겨찾기 편집 팝업 (개인별 저장) -->

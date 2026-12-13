@@ -38,7 +38,7 @@ SUBTABS = {
     'business':    [('지원사업 목록','business_list.html'),('지원사업 등록','business_form.html')],
     'partner':     [('협력사 목록','partner_list.html'),('협력사 등록','partner_form.html')],
     'tax':         [('청구 관리','billing_list.html'),('청구 등록','billing_form.html'),('입금 장부','books_list.html'),('세금계산서','tax_list.html'),('계산서 발행','tax_form.html'),('매출 현황','sales_list.html')],
-    'site':        [('기본정보','site_default.html'),('디자인 관리','site_design.html'),('메뉴 관리','site_menu.html'),('게시판 관리','site_board.html'),('게시판 등록','site_board_form.html'),('페이지 관리','site_page.html'),('스팸·차단','site_spam.html')],
+    'site':        [('기본정보','site_default.html'),('디자인 관리','site_design.html'),('메뉴·콘텐츠','site_menu.html'),('게시판 목록','site_board.html'),('게시판 설정','site_board_form.html'),('스팸·차단','site_spam.html')],
     'config':      [],
     'board':       [('공지사항','board_list.html'),('업무규정','board_list.html?ca=rule'),('기획','board_list.html?ca=plan'),('디자인','board_list.html?ca=design'),('퍼블리싱','board_list.html?ca=publishing'),('프로그램','board_list.html?ca=program'),('마케팅','board_list.html?ca=marketing'),('텍스트','board_list.html?ca=text'),('회사자료','board_list.html?ca=company'),('일정','board_list.html?ca=schedule')],
     'my':          [('나의 업무','my_work.html'),('나의 프로젝트','my_project.html'),('나의 메모','my_memo.html'),('나의 일정','my_schedule.html')],
@@ -110,7 +110,6 @@ def header(active):
 		</div>
 	</div>
 	<ul class="util">
-		<li class="panel-btn"><button type="button" data-panel-toggle="lpanel" title="좌측 패널"><i class="ti ti-layout-sidebar"></i></button></li>
 		<li><button type="button" data-help-toggle title="입력 도움말 보기/숨기기"><i class="ti ti-help-circle"></i></button></li>
 		<li><button type="button" data-dropdown><i class="ti ti-bell"></i><span class="badge-cnt">5</span></button>
 			<div class="dropdown">
@@ -140,10 +139,8 @@ def header(active):
 				<a href="board_list.html?ca=text">텍스트</a>
 			</div>
 		</li>
-		<li><a href="my_work.html"><i class="ti ti-list-check"></i><span>나의 업무</span></a></li>
-		<li><button type="button" class="profile" data-dropdown><img src="../assets/img/user.svg" alt=""><span>김기태</span></button>
+		<li class="hover"><button type="button" class="profile" data-dropdown><img src="../assets/img/user.svg" alt=""><span>김기태</span></button>
 			<div class="dropdown">
-				<div class="dd-tit">개발팀 · 과장</div>
 				<a href="my_work.html">나의 업무</a>
 				<a href="my_commute.html">출퇴근 · 연차</a>
 				<a href="#" data-pop="#pop-fav">즐겨찾기 편집</a>
@@ -153,7 +150,7 @@ def header(active):
 				<a href="login.html">로그아웃</a>
 			</div>
 		</li>
-		<li class="panel-btn"><button type="button" data-panel-toggle="rpanel" title="우측 패널"><i class="ti ti-layout-sidebar-right"></i></button></li>
+		<li><button type="button" data-pop="#pop-widget" title="패널·위젯 설정"><i class="ti ti-settings"></i></button></li>
 	</ul>
 	<button type="button" class="m-toggle"><i></i></button>
 </header>
@@ -254,7 +251,7 @@ POP_WIDGET = '''<!-- 패널·위젯 설정 팝업 (개인별 저장) -->
 	<div class="popup-box">
 		<div class="pop-head"><h3>패널 · 위젯 설정</h3><button type="button" class="pop-close">&times;</button></div>
 		<div class="pop-content">
-			<p class="notice-box info mb20">좌·우 패널과 위젯은 직원별로 저장됩니다. 체크를 해제하면 숨겨지고, 패널에서 위젯 제목을 <b>드래그</b>하면 좌↔우·순서를 바꿀 수 있습니다.</p>
+			<p class="notice-box info mb20">좌·우 패널과 위젯은 직원별로 저장됩니다. 체크하면 바로 반영됩니다. 순서·좌우 이동은 패널의 위젯 제목 옆 ▲▼⇄ 버튼 또는 드래그.</p>
 			<div class="widget-opt">
 				<div class="opt-col">
 					<h4><label><input type="checkbox" name="use_lpanel" checked> 좌측 패널 사용</label></h4>
@@ -270,7 +267,6 @@ POP_WIDGET = '''<!-- 패널·위젯 설정 팝업 (개인별 저장) -->
 				</div>
 			</div>
 		</div>
-		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>취소</button><button type="button" class="btn-main" data-widget-save>저장</button></div>
 	</div>
 </div>
 '''
