@@ -126,7 +126,9 @@ input.lg,select.lg{width:320px;}
 .filebox{display:flex;gap:6px;}
 .filebox input[type=file]{display:none;}
 .filebox .upload-name{flex:1;}
-.help{display:block;margin-top:5px;font-size:var(--fs-xs);color:var(--gray);}
+.help{display:none;margin-top:5px;padding:4px 8px;font-size:var(--fs-xs);color:var(--dark);background:var(--yellow);border-left:3px solid var(--orange);}
+body.help-on .help{display:block;}
+#header .util > li > button[data-help-toggle].on{color:#ffd166;}
 .req{color:var(--red);margin-left:2px;}
 
 /* 버튼 */

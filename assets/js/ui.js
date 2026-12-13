@@ -171,6 +171,19 @@
 		if(e.target.id === 'memo-input' && e.key === 'Enter'){ e.preventDefault(); $('[data-memo-add]').click(); }
 	});
 
+	/* ---------- 입력 도움말 토글 : [data-help-toggle] → body.help-on ---------- */
+	function applyHelp(){
+		var on = store.get('help', false);
+		document.body.classList.toggle('help-on', on);
+		$$('[data-help-toggle]').forEach(function(b){ b.classList.toggle('on', on); });
+	}
+	document.addEventListener('click', function(e){
+		var b = e.target.closest('[data-help-toggle]');
+		if(!b) return;
+		e.preventDefault();
+		store.set('help', !store.get('help', false)); applyHelp();
+	});
+
 	/* ---------- 파일박스 ---------- */
 	document.addEventListener('change', function(e){
 		var f = e.target.closest('.filebox input[type=file]');
@@ -186,6 +199,6 @@
 	});
 
 	document.addEventListener('DOMContentLoaded', function(){
-		applyPanels(); renderMemo();
+		applyPanels(); renderMemo(); applyHelp();
 	});
 })();

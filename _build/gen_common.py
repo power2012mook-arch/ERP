@@ -79,6 +79,7 @@ def header(active):
 	</ul>
 	<ul class="util">
 		<li class="panel-btn"><button type="button" data-panel-toggle="lpanel" title="좌측 패널"><i class="fa-regular fa-table-columns"></i></button></li>
+		<li><button type="button" data-help-toggle title="입력 도움말 보기/숨기기"><i class="fa-regular fa-circle-question"></i></button></li>
 		<li><button type="button" data-dropdown><i class="fa-regular fa-bell"></i><span class="badge-cnt">5</span></button>
 			<div class="dropdown">
 				<div class="dd-tit">알림 5건</div>
