@@ -1,0 +1,91 @@
+@charset "utf-8";
+/* ============================================================
+   reset.css — 리셋 + 공통 변수
+   ============================================================ */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+
+:root{
+	/* 색 */
+	--main:#1d4ed8;        /* 포인트(진한 파랑) */
+	--main-dark:#163a9f;
+	--navy:#1e2d3b;        /* 상단바 */
+	--navy-dark:#162330;
+	--black:#111;
+	--dark:#444;
+	--gray:#888;
+	--light:#f4f5f7;
+	--white:#fff;
+	--line:#d9dde2;
+	--line-light:#e9ecf0;
+	--red:#d7263d;
+	--orange:#e07b00;
+	--green:#1a8f3c;
+	--sky:#e8effd;
+	--yellow:#fff4d6;
+	--pink:#fde8ea;
+	--mint:#e3f6e8;
+
+	/* 간격 */
+	--gap:14px;
+	--sp-xs:10px; --sp-sm:20px; --sp-md:40px; --sp-lg:80px;
+
+	/* 글자 */
+	--fs-xs:12px; --fs-sm:13px; --fs-md:14px; --fs-lg:18px; --fs-xl:24px;
+
+	/* 라운드 */
+	--rd-xs:2px; --rd-sm:4px; --rd-md:8px;
+
+	/* 레이아웃 */
+	--header-h:56px;
+	--lpanel-w:240px;
+	--rpanel-w:260px;
+
+	/* z-index */
+	--z-header:100; --z-panel:90; --z-dim:900; --z-pop:1000;
+
+	/* 폰트 */
+	--font-tit:'Pretendard', 'Malgun Gothic', sans-serif;
+	--font-body:'Malgun Gothic', '맑은 고딕', 'Pretendard', sans-serif;
+}
+
+*{box-sizing:border-box;}
+html{overflow-y:scroll;}
+html,body,div,span,h1,h2,h3,h4,h5,h6,p,a,em,img,strong,b,i,ol,ul,li,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td,article,aside,footer,header,nav,section,input,select,textarea,button{margin:0;padding:0;border:0;}
+article,aside,footer,header,nav,section,main{display:block;}
+body{font-family:var(--font-body);font-size:var(--fs-md);line-height:1.5;color:var(--black);background:var(--white);word-break:keep-all;}
+h1,h2,h3,h4,h5,h6{font-family:var(--font-tit);font-weight:700;line-height:1.3;letter-spacing:-.5px;}
+ol,ul,li{list-style:none;}
+img{max-width:100%;vertical-align:middle;}
+table{border-collapse:collapse;border-spacing:0;width:100%;}
+caption,legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;}
+a{color:inherit;text-decoration:none;}
+strong,b{font-weight:700;}
+em,i{font-style:normal;}
+input,select,textarea,button{font-family:var(--font-body);font-size:var(--fs-md);color:var(--black);}
+input[type=text],input[type=password],input[type=email],input[type=tel],input[type=number],input[type=url],input[type=date],input[type=search],textarea,select{appearance:none;-webkit-appearance:none;border-radius:0;}
+input[type=checkbox],input[type=radio]{appearance:auto;-webkit-appearance:auto;accent-color:var(--main);width:16px;height:16px;vertical-align:middle;cursor:pointer;}
+button{cursor:pointer;background:none;}
+
+/* 유틸 */
+.flex{display:flex!important;}
+.grid{display:grid!important;}
+.dp-n{display:none!important;}
+.ta-l{text-align:left!important;}
+.ta-c{text-align:center!important;}
+.ta-r{text-align:right!important;}
+.fc-red{color:var(--red)!important;}
+.fc-green{color:var(--green)!important;}
+.fc-orange{color:var(--orange)!important;}
+.fc-main{color:var(--main)!important;}
+.fc-gray{color:var(--gray)!important;}
+.fw-b{font-weight:700!important;}
+.fs-xs{font-size:var(--fs-xs)!important;}
+.fs-sm{font-size:var(--fs-sm)!important;}
+.mt0{margin-top:0!important;} .mt10{margin-top:10px!important;} .mt20{margin-top:20px!important;} .mt40{margin-top:40px!important;}
+.mb0{margin-bottom:0!important;} .mb10{margin-bottom:10px!important;} .mb20{margin-bottom:20px!important;} .mb40{margin-bottom:40px!important;}
+.w100{width:100%!important;}
+.w50{width:50%!important;}
+.nowrap{white-space:nowrap!important;}
+
+@media (min-width:1000px){ .mobile{display:none!important;} }
+@media (max-width:999px){ .pc{display:none!important;} }

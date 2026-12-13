@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>요청사항 - 이그리프 고객센터</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../assets/css/reset.css">
+<link rel="stylesheet" href="../assets/css/client.css">
+</head>
+<body>
+<header id="header">
+	<div class="inner">
+		<a href="index.html" class="logo">EasyWork<span>고객센터</span></a>
+		<ul class="gnb"><li><a href="index.html">홈</a></li><li><a href="project_list.html">내 프로젝트</a></li><li class="on"><a href="request_list.html">요청사항</a></li><li><a href="service_list.html">서비스·만료</a></li><li><a href="payment_list.html">결제·계산서</a></li></ul>
+		<ul class="util">
+			<li><a href="notice_list.html" title="알림"><i class="fa-regular fa-bell"></i><span class="badge-cnt">2</span></a></li>
+			<li><a href="profile.html" title="내 정보"><i class="fa-regular fa-user"></i></a></li>
+		</ul>
+	</div>
+</header>
+<main id="container">
+	<div class="page-head"><h2>요청사항<small>이메일 대신 여기서 요청하면 처리 현황이 기록됩니다</small></h2></div>
+	<div class="box"><ul class="tab"><li class="on"><a href="#" data-tab="#r-ing">처리중 (1)</a></li><li><a href="#" data-tab="#r-done">완료 (11)</a></li></ul>
+<div class="tab-con on" id="r-ing">	<ul class="card-list">
+		<li><a href="request_view.html"><div class="card-top"><div><span class="badge orange">고객 확인</span> <span class="badge line">텍스트</span></div><div class="card-right"><b></b><small>확인 요청</small></div></div><div class="card-tit">푸터 사업자 정보 변경</div><div class="card-sub"><span>R2026-0405</span><span>12-11 접수</span><span>담당 김기태</span></div></a></li>
+	</ul>
+</div>
+<div class="tab-con" id="r-done">	<ul class="card-list">
+		<li><a href="request_view.html"><div class="card-top"><div><span class="badge green">완료</span> <span class="badge line">텍스트</span></div></div><div class="card-tit">수강신청 페이지 문구 수정</div><div class="card-sub"><span>12-10</span><span>무상</span></div></a></li>
+		<li><a href="request_view.html"><div class="card-top"><div><span class="badge green">완료</span> <span class="badge line">이미지</span></div></div><div class="card-tit">메인 팝업 교체</div><div class="card-sub"><span>12-02</span><span>무상</span></div></a></li>
+		<li><a href="request_view.html"><div class="card-top"><div><span class="badge green">완료</span> <span class="badge line">기능</span></div></div><div class="card-tit">수강 신청 폼 항목 추가</div><div class="card-sub"><span>11-15</span><span>유료 110,000</span></div></a></li>
+	</ul>
+</div></div>
+<div class="btn-group"><a href="request_form.html" class="btn-main large block">수정·AS 요청하기</a></div>
+</main>
+<footer id="footer">(주)이그리프 고객센터 · 02-000-0000 · 평일 09:00~18:00</footer>
+<nav id="tabbar"><ul><li><a href="index.html"><i class="fa-regular fa-house"></i>홈</a></li><li><a href="project_list.html"><i class="fa-regular fa-folder-open"></i>내 프로젝트</a></li><li class="on"><a href="request_list.html"><i class="fa-regular fa-screwdriver-wrench"></i>요청사항</a></li><li><a href="service_list.html"><i class="fa-regular fa-server"></i>서비스·만료</a></li><li><a href="payment_list.html"><i class="fa-regular fa-file-invoice"></i>결제·계산서</a></li></ul></nav>
+<script src="../assets/js/ui.js"></script>
+</body>
+</html>

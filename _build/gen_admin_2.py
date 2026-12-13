@@ -1,0 +1,238 @@
+# -*- coding: utf-8 -*-
+"""관리자 2부 : 견적문의 / 견적서·제안서 / AS / 유지보수 / 호스팅·도메인 / SSL·앱"""
+from gen_common import *
+
+# ---------------- 견적문의 (홈페이지 / ERP / 긴급) ----------------
+def inquiry_rows(kind):
+    base = [
+        ('I2026-0192', '신규', '2026-12-12', '케미코무역', 'chemiko@naver.com', '한OO', '010-1111-2222', '300~500만', '유양희', '', 1, 'blue'),
+        ('I2026-0191', '리뉴얼', '2026-12-11', '덕산종합개발', 'dslab@dslab.co.kr', '정OO', '010-3333-4444', '500만 이상', '유양희', '', 2, 'navy'),
+        ('I2026-0190', '신규', '2026-12-10', '뉴유니버스', 'nu@newuniverse.kr', '오OO', '010-5555-6666', '미정', '김기태', '', 0, 'gray'),
+        ('I2026-0189', '리뉴얼', '2026-12-09', '제이원더', 'jw@jwonder.co.kr', '윤OO', '010-7777-8888', '300~500만', '유양희', '12-12', 4, 'green'),
+        ('I2026-0188', '신규', '2026-12-05', '한빛교육그룹', 'pjy@hanbit.co.kr', '박지영', '010-1234-5678', '500만 이상', '유양희', '12-08', 5, 'green'),
+        ('I2026-0187', '신규', '2026-12-03', '위매드', 'wemad@wemadenter.com', '임OO', '010-9999-0000', '100~300만', '김기태', '12-04', 6, 'red'),
+    ]
+    st = ['접수', '상담중', '견적발송', '협의', '계약', '프로젝트 전환', '종료']
+    stc = {0: 'gray', 1: 'blue', 2: 'navy', 3: 'orange', 4: 'green', 5: 'green', 6: 'red'}
+    rows = []
+    for b in base:
+        link = btn('프로젝트', 'btn-white mini', 'project_view.html') if b[10] >= 5 else btn('전환', 'btn-navy mini', 'project_form.html')
+        est = btn('견적서', 'btn-white mini', 'estimate_form.html') + ' ' + badge('발송', 'green') if b[10] >= 2 else btn('작성', 'btn-white mini', 'estimate_form.html')
+        rows.append([badge(st[b[10]], stc[b[10]]), badge(b[1], 'line'), b[2], (f'<a href="inquiry_view.html" class="tit">{b[3]}</a><span class="sub">{b[4]}</span>', 'class="l"'), b[5], b[6], b[7], b[8], b[9] or '-', link, est])
+    return rows
+
+hdr = ['진행단계', '구분', '접수일', '업체명 / 이메일', '고객명', '휴대전화', '예산', '담당', '종료일', '프로젝트', '견적서']
+for fn, title, kind, small in [('inquiry_list.html', '홈페이지 견적문의', 'home', '홈페이지 제작·리뉴얼 문의'), ('erp_list.html', 'ERP·솔루션 문의', 'erp', 'ERP·인트라넷·쇼핑몰·앱 문의'), ('flash_list.html', '긴급 문의', 'flash', '당일 처리 요청 · 장애')]:
+    inner = search_bar([['진행단계 전체', '접수', '상담중', '견적발송', '협의', '계약', '프로젝트 전환', '종료'], ['구분 전체', '신규', '리뉴얼', '유지보수', '기타'], ['유입 전체', '홈페이지', '전화', '소개', '네이버', '정부지원'], ['담당 전체', '유양희', '김기태', '묵']], '업체명, 고객명, 이메일, 연락처')
+    inner += list_info(188, '이달 접수 <b>9</b>건 · 전환율 <b>33%</b>')
+    inner += table(hdr, inquiry_rows(kind), check=True)
+    inner += list_btn(btn('선택 삭제', 'btn-red-line small') + btn('엑셀', 'btn-white small'), btn('문의 직접 등록', 'btn-main small', 'inquiry_view.html'))
+    inner += paging()
+    page(fn, title, 'inquiry', stats([('이달 접수', '9', '건'), ('상담중', '4', '건'), ('견적 발송', '3', '건'), ('계약 전환', '3', '건', True)]) + box(title, inner, small), actions=btn('문의 등록', 'btn-main', 'inquiry_view.html'))
+
+# 견적문의 상세
+vh = '''\t<div class="box">
+\t\t<div class="view-head">
+\t\t\t<div class="inline mb10">''' + badge('상담중', 'blue') + badge('신규', 'line') + badge('홈페이지', 'line') + '''<span class="fc-gray fs-xs">I2026-0192 · 접수 2026-12-12 10:05 · 유입 홈페이지</span></div>
+\t\t\t<h3>케미코무역 홈페이지 제작 문의</h3>
+\t\t\t<div class="meta"><span><b>고객</b> 한OO · 010-1111-2222 · chemiko@naver.com</span><span><b>예산</b> 300~500만원</span><span><b>희망 오픈</b> 2027-02</span><span><b>담당</b> 유양희</span></div>
+\t\t</div>
+\t\t<div class="box-body">''' + steps(['접수', '상담중', '견적발송', '협의', '계약', '프로젝트 전환'], 1) + '''</div>
+\t</div>
+'''
+left = form_table([
+    ('업체명', inp('', '케미코무역', 'md'), '담당자', inp('', '한OO', 'sm')),
+    ('휴대전화', inp('', '010-1111-2222', 'sm'), '일반전화', inp('', '02-555-1234', 'sm')),
+    ('이메일', inp('', 'chemiko@naver.com', 'md'), '현재 사이트', inp('', 'chemiko.co.kr', 'md')),
+    ('구분', sel(['신규', '리뉴얼', '유지보수', '기타']), '예산', sel(['미정', '100~300만', '300~500만', '500만 이상'])),
+    ('페이지 수', sel(['10페이지 이하', '10~20', '20~30', '30 이상']), '희망 오픈', inp(typ='date', cls='sm', val='2027-02-01')),
+    ('벤치마킹', inp('', 'https://example.com', 'lg'), '유입 경로', sel(['홈페이지', '전화', '소개', '네이버', '정부지원'])),
+    ('필요 기능', '<div class="chk-group"><label><input type="checkbox" checked> 반응형</label><label><input type="checkbox" checked> 게시판</label><label><input type="checkbox"> 다국어</label><label><input type="checkbox"> 쇼핑몰</label><label><input type="checkbox"> 회원제</label><label><input type="checkbox"> 예약</label></div>'),
+    ('문의 내용', '<textarea readonly style="height:120px">화학 원료 무역회사 홈페이지입니다. 영문 페이지도 나중에 추가하고 싶고, 제품 카탈로그를 PDF로 다운로드 받을 수 있게 하고 싶습니다. 티나스타일 사이트처럼 깔끔한 느낌을 원합니다.</textarea>'),
+    ('진행단계', '<div class="inline">' + sel(['접수', '상담중', '견적발송', '협의', '계약', '프로젝트 전환', '종료'], 'sm') + sel(['담당 유양희', '김기태', '묵'], 'sm') + inp(typ='date', cls='sm', ph='종료일') + '</div>'),
+    ('내부 메모', '<textarea style="height:70px">12/12 전화 상담 — 예산 400 정도, 1월 중 시안 희망. 견적서 12/15까지 발송 예정.</textarea>'),
+], col2=True)
+cmt = '''\t<ul class="comment-list">
+\t\t<li><span class="who">유양희<small>기획</small></span><span>전화 상담 완료. 견적서 작성 예정.</span><span class="date">12-12 11:30</span></li>
+\t\t<li><span class="who">시스템<small>자동</small></span><span>접수 확인 알림톡 발송 (010-1111-2222)</span><span class="date">12-12 10:05</span></li>
+\t</ul>
+\t<form class="comment-write" data-demo><textarea placeholder="상담 메모"></textarea><button type="submit" class="btn-navy">등록</button></form>
+'''
+side = box('견적서·제안서', table(['구분', '금액', '발송', '열람', ''], [[badge('견적서', 'navy'), '4,400,000', '-', '-', btn('작성', 'btn-main mini', 'estimate_form.html')], [badge('제안서', 'gray'), '-', '-', '-', btn('작성', 'btn-white mini', 'estimate_form.html')]]))
+side += box('첨부파일', '<ul style="padding:12px 16px" class="fs-sm"><li><a href="#" class="fc-main"><i class="fa-regular fa-paperclip"></i> 회사소개서.pdf</a> <small class="fc-gray">2.1MB</small></li><li class="mt10"><a href="#" class="fc-main"><i class="fa-regular fa-paperclip"></i> 참고사이트.txt</a> <small class="fc-gray">1KB</small></li></ul>', nopad=True)
+side += box('빠른 처리', '<div style="padding:12px 16px;display:grid;gap:6px">' + btn('견적서 작성', 'btn-main', 'estimate_form.html') + btn('프로젝트로 전환', 'btn-navy', 'project_form.html') + btn('고객 등록', 'btn-white', 'customer_form.html') + btn('상담 안내 발송', 'btn-white') + '</div>', nopad=True)
+body = vh + '<form data-demo>\n<div class="grid-side">\n<div>\n' + box('문의 정보', left) + box('상담 이력', cmt) + '</div>\n<div>\n' + side + '</div>\n</div>\n<div class="btn-group">' + btn('목록', 'btn-white', 'inquiry_list.html') + '<button type="submit" class="btn-main">저장</button>' + btn('삭제', 'btn-red-line') + '</div>\n</form>\n'
+page('inquiry_view.html', '문의 상세', 'inquiry', body)
+
+# ---------------- 견적서 ----------------
+rows = [
+    ['E2026-0088', badge('견적서', 'navy'), (f'<a href="estimate_form.html" class="tit">케미코무역 홈페이지 제작</a><span class="sub">I2026-0192</span>', 'class="l"'), '케미코무역', ('4,400,000', 'class="r"'), '유양희', '2026-12-13', badge('작성중', 'gray'), '-', btn('수정', 'btn-white mini', 'estimate_form.html') + ' ' + btn('PDF', 'btn-white mini')],
+    ['E2026-0087', badge('견적서', 'navy'), (f'<a href="estimate_form.html" class="tit">덕산종합개발 쇼핑몰 리뉴얼</a><span class="sub">I2026-0191</span>', 'class="l"'), '덕산종합개발', ('7,700,000', 'class="r"'), '유양희', '2026-12-11', badge('발송', 'blue'), badge('열람 12-12', 'green'), btn('수정', 'btn-white mini', 'estimate_form.html') + ' ' + btn('PDF', 'btn-white mini')],
+    ['E2026-0086', badge('제안서', 'gray'), (f'<a href="estimate_form.html" class="tit">니즈앤 3종 사이트 제안</a><span class="sub">I2026-0185</span>', 'class="l"'), '니즈앤', ('18,700,000', 'class="r"'), '유양희', '2026-12-07', badge('발송', 'blue'), badge('미열람', 'orange'), btn('수정', 'btn-white mini', 'estimate_form.html') + ' ' + btn('PDF', 'btn-white mini')],
+    ['E2026-0085', badge('견적서', 'navy'), (f'<a href="estimate_form.html" class="tit">한빛교육그룹 홈페이지</a><span class="sub">I2026-0188</span>', 'class="l"'), '한빛교육그룹', ('8,800,000', 'class="r"'), '유양희', '2026-12-08', badge('계약', 'green'), badge('열람 12-08', 'green'), btn('보기', 'btn-white mini', 'estimate_form.html') + ' ' + btn('PDF', 'btn-white mini')],
+]
+inner = search_bar([['구분 전체', '견적서', '제안서'], ['상태 전체', '작성중', '발송', '열람', '계약', '취소'], ['담당 전체', '유양희', '김기태']], '업체명, 제목') + list_info(88) + table(['번호', '구분', '제목 / 문의', '업체', '금액(VAT별도)', '담당', '작성일', '상태', '열람', '관리'], rows, check=True) + list_btn(btn('선택 삭제', 'btn-red-line small'), btn('견적서 작성', 'btn-main small', 'estimate_form.html')) + paging()
+page('estimate_list.html', '견적서', 'estimate', box('견적서·제안서 목록', inner, '발송 후 열람 여부 자동 기록'), actions=btn('견적서 작성', 'btn-main', 'estimate_form.html'))
+page('proposal_list.html', '제안서', 'estimate', box('제안서 목록', search_bar([['상태 전체', '작성중', '발송', '열람', '계약']], '업체명, 제목') + list_info(12) + table(['번호', '제목', '업체', '금액', '담당', '작성일', '상태', '열람', '관리'], [[r[0], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9]] for r in rows if '제안서' in r[1]], check=True) + paging()))
+
+items = '''\t<table class="table-list">
+\t\t<thead><tr><th style="width:40px">#</th><th>항목</th><th>내용</th><th style="width:80px">수량</th><th style="width:120px">단가</th><th style="width:120px">금액</th><th style="width:50px"></th></tr></thead>
+\t\t<tbody>
+'''
+for i, (n, c, q, p) in enumerate([('기획', '사이트맵·메뉴구조·원고 정리', 1, '500,000'), ('디자인', '메인 1 + 서브 템플릿 5종', 1, '1,500,000'), ('퍼블리싱', '반응형 코딩 15페이지', 1, '1,200,000'), ('프로그램', '게시판 4개 · 문의폼 · 관리자', 1, '1,000,000'), ('호스팅·도메인', '1년 (디딤 1G + .co.kr)', 1, '200,000')], 1):
+    items += f'\t\t<tr><td data-th="#">{i}</td><td data-th="항목">{inp("", n)}</td><td data-th="내용">{inp("", c)}</td><td data-th="수량">{inp("", str(q), ph="", cls="")}</td><td data-th="단가">{inp("", p)}</td><td data-th="금액" class="r"><b>{p}</b></td><td>{btn("×", "btn-red-line mini")}</td></tr>\n'
+items += '''\t\t</tbody>
+\t</table>
+\t<div class="list-btn"><div class="left">''' + btn('+ 항목 추가', 'btn-white small') + sel(['템플릿 불러오기', '홈페이지 기본', '쇼핑몰 기본', 'ERP 기본', '유지보수'], 'md') + '''</div><div class="right"><span class="fs-sm">공급가 <b>4,400,000</b> · VAT <b>440,000</b> · 합계 <b class="fc-main" style="font-size:16px">4,840,000원</b></span></div></div>
+'''
+basic = form_table([
+    ('구분', '<div class="chk-group"><label><input type="radio" name="et" checked> 견적서</label><label><input type="radio" name="et"> 제안서</label></div>', '견적번호', '<span class="readonly">E2026-0088 (자동)</span>'),
+    ('연결 문의', '<div class="inline">' + inp('', 'I2026-0192 · 케미코무역', 'md') + btn('검색', 'btn-white small') + '</div>', '고객', '<div class="inline">' + inp('', '케미코무역 · 한OO', 'md') + btn('검색', 'btn-white small') + '</div>'),
+    ('제목', inp('', '케미코무역 홈페이지 제작 견적서', 'lg'), '유효기간', '<div class="inline">' + inp(typ='date', cls='sm', val='2026-12-31') + '</div>'),
+    ('담당', sel(['유양희', '김기태']), '작성일', inp(typ='date', cls='sm', val='2026-12-13')),
+], col2=True)
+cond = form_table([('결제 조건', '<textarea style="height:70px">계약금 30% / 중도금 30% / 잔금 40% (오픈 시)</textarea>'), ('특이사항', '<textarea style="height:70px">원고·이미지는 고객사 제공 기준이며, 추가 페이지는 페이지당 100,000원입니다.</textarea>'), ('발송', '<div class="chk-group"><label><input type="checkbox" checked> 이메일 (chemiko@naver.com)</label><label><input type="checkbox" checked> 알림톡 (열람 링크)</label><label><input type="checkbox"> 마이페이지</label></div>')])
+body = '<form data-demo>\n' + box('기본 정보', basic) + box('견적 항목', items) + box('조건·발송', cond) + '<div class="btn-group">' + btn('목록', 'btn-white', 'estimate_list.html') + '<button type="submit" class="btn-white">임시저장</button>' + btn('미리보기(PDF)', 'btn-navy') + '<button type="submit" class="btn-main">저장 후 발송</button></div>\n</form>\n'
+page('estimate_form.html', '견적서 작성', 'estimate', body)
+
+# ---------------- AS·수정요청 ----------------
+rows = [
+    [badge('신규', 'red'), 'R2026-0412', '2026-12-13', (f'<a href="as_view.html" class="tit">ABC산업</a><span class="sub">abc-ind.co.kr</span>', 'class="l"'), '김민수', badge('텍스트', 'line'), ('메인 회사소개 문구 변경', 'class="l"'), '-', ('오늘', 'class="fc-red fw-b"'), '0', btn('처리', 'btn-navy mini', 'as_view.html')],
+    [badge('작업중', 'blue'), 'R2026-0411', '2026-12-12', (f'<a href="as_view.html" class="tit">대한학원</a><span class="sub">abc-academy.co.kr</span>', 'class="l"'), '박OO', badge('장애', 'red'), ('게시판 첨부파일 오류', 'class="l"'), '김기태', ('D-1', 'class="fc-red fw-b"'), '0', btn('처리', 'btn-navy mini', 'as_view.html')],
+    [badge('작업중', 'blue'), 'R2026-0410', '2026-12-11', (f'<a href="as_view.html" class="tit">케미코무역</a><span class="sub">chemiko.co.kr</span>', 'class="l"'), '한OO', badge('이미지', 'line'), ('메인 배너 교체 (3종)', 'class="l"'), '김기태', 'D-3', '0', btn('처리', 'btn-navy mini', 'as_view.html')],
+    [badge('고객확인', 'orange'), 'R2026-0409', '2026-12-10', (f'<a href="as_view.html" class="tit">넥스필</a><span class="sub">nexfil.co.kr</span>', 'class="l"'), '송OO', badge('기능', 'navy'), ('제품페이지 추가 (유료)', 'class="l"'), '묵', '-', '30', btn('처리', 'btn-navy mini', 'as_view.html')],
+    [badge('완료', 'green'), 'R2026-0408', '2026-12-08', (f'<a href="as_view.html" class="tit">새하늘병원</a><span class="sub">saehaneul.kr</span>', 'class="l"'), '이OO', badge('텍스트', 'line'), ('진료시간 변경', 'class="l"'), '김기태', '-', '0', btn('보기', 'btn-white mini', 'as_view.html')],
+    [badge('완료', 'green'), 'R2026-0407', '2026-12-05', (f'<a href="as_view.html" class="tit">소망스터드용접</a><span class="sub">smstud.com</span>', 'class="l"'), '강OO', badge('장애', 'red'), ('SSL 인증서 경고', 'class="l"'), '묵', '-', '0', btn('보기', 'btn-white mini', 'as_view.html')],
+]
+inner = search_bar([['상태 전체', '신규', '작업중', '고객확인', '완료', '보류'], ['유형 전체', '텍스트', '이미지', '기능', '장애', '기타'], ['담당 전체', '김기태', '묵', '유양희', '미배정'], ['유료 전체', '무상(유지보수)', '유료', '포인트 차감']], '업체명, 도메인, 제목')
+inner += list_info(412, '신규 <b class="fc-red">3</b> · 작업중 <b>4</b> · 고객확인 <b>2</b>')
+inner += table(['상태', '번호', '접수일', '업체 / 사이트', '요청자', '유형', '제목', '담당', '기한', '포인트', '관리'], rows, check=True)
+inner += list_btn(btn('선택 담당 배정', 'btn-white small', attrs='data-pop="#pop-assign"') + btn('선택 완료 처리', 'btn-white small'), btn('요청 직접 등록', 'btn-main small', 'as_form.html'))
+inner += paging()
+body = stats([('신규 요청', '3', '건', True), ('작업중', '4', '건'), ('고객 확인 대기', '2', '건'), ('이달 완료', '38', '건')]) + box('AS·수정요청 목록', inner, '고객 마이페이지 · 이메일 · 전화 접수 통합')
+page('as_list.html', 'AS·수정요청', 'as', body, actions=btn('요청 등록', 'btn-main', 'as_form.html'), extra_pop=popup('pop-assign', '담당자 배정', form_table([('담당자', sel(['김기태', '묵', '유양희'], 'md')), ('기한', inp(typ='date', cls='sm')), ('알림', '<div class="chk-group"><label><input type="checkbox" checked> 담당자 알림</label><label><input type="checkbox"> 고객 접수 안내</label></div>')]), size='sm'))
+
+vh = '''\t<div class="box">
+\t\t<div class="view-head">
+\t\t\t<div class="inline mb10">''' + badge('작업중', 'blue') + badge('장애', 'red') + '''<span class="fc-gray fs-xs">R2026-0411 · 접수 2026-12-12 09:40 · 고객 마이페이지</span></div>
+\t\t\t<h3>게시판 첨부파일 오류</h3>
+\t\t\t<div class="meta"><span><b>고객</b> 대한학원 (박OO · 010-4444-5555)</span><span><b>사이트</b> <a href="#" class="fc-main">abc-academy.co.kr</a></span><span><b>담당</b> 김기태</span><span><b>기한</b> <span class="fc-red">2026-12-14 (D-1)</span></span><span><b>유지보수</b> 계약중 (무상)</span></div>
+\t\t</div>
+\t\t<div class="box-body">''' + steps(['접수', '담당 배정', '작업중', '고객 확인', '완료'], 2) + '''</div>
+\t</div>
+'''
+content = '''\t<div class="view-content">
+\t\t<p>공지사항 게시판에서 hwp 파일을 첨부하면 "파일 업로드에 실패했습니다" 메시지가 나옵니다.<br>어제까지는 잘 됐는데 오늘부터 안 되네요. 5MB 정도 파일입니다.</p>
+\t\t<p class="mt10"><img src="../assets/img/user.svg" alt="" style="width:80px;border:1px solid #ddd"></p>
+\t</div>
+\t<div class="view-file"><b>첨부</b> <a href="#"><i class="fa-regular fa-image"></i> 오류화면.png</a><a href="#"><i class="fa-regular fa-file"></i> 테스트파일.hwp</a></div>
+'''
+proc = form_table([
+    ('상태', '<div class="inline">' + sel(['신규', '담당 배정', '작업중', '고객 확인', '완료', '보류'], 'sm') + sel(['담당 김기태', '묵', '유양희'], 'sm') + inp(typ='date', cls='sm', val='2026-12-14') + '</div>'),
+    ('처리 구분', '<div class="chk-group"><label><input type="radio" name="pay" checked> 무상 (유지보수)</label><label><input type="radio" name="pay"> 유료</label><label><input type="radio" name="pay"> 포인트 차감</label></div><div class="inline mt10">' + inp('', '0', 'sm') + '<span>원</span>' + inp('', '0', 'sm') + '<span>포인트</span></div>'),
+    ('처리 내용', '<textarea>업로드 용량 제한(2MB) → 10MB로 상향. php.ini upload_max_filesize 수정 완료. 고객 확인 요청 예정.</textarea>'),
+    ('고객 알림', '<div class="chk-group"><label><input type="checkbox" checked> 마이페이지</label><label><input type="checkbox" checked> 알림톡</label><label><input type="checkbox"> 이메일</label></div>'),
+])
+cmt = '''\t<ul class="comment-list">
+\t\t<li><span class="who">김기태<small>담당</small></span><span>서버 설정 확인 중입니다. 오늘 중 처리하겠습니다.</span><span class="date">12-12 10:20</span></li>
+\t\t<li><span class="who">박OO<small>고객</small></span><span>급합니다. 내일 공지 올려야 해요.</span><span class="date">12-12 09:55</span></li>
+\t</ul>
+\t<form class="comment-write" data-demo><textarea placeholder="코멘트 (고객 공개 여부 선택)"></textarea><div><button type="submit" class="btn-navy block">등록</button><label class="fs-xs mt10 inline"><input type="checkbox" checked> 고객 공개</label></div></form>
+'''
+side = box('고객·사이트 정보', form_table([('고객', '<a href="customer_view.html" class="fc-main">대한학원</a>'), ('프로젝트', '<a href="project_view.html" class="fc-main">P2025-0142 학원 홈페이지</a>'), ('호스팅', '디딤 2번 · PHP 7.4'), ('유지보수', badge('계약중', 'green') + ' ~2027-06-30'), ('잔여 포인트', '120 P'), ('최근 요청', '3건 (이달)')]))
+side += box('같은 고객 요청 이력', table(['일자', '제목', '상태'], [['12-01', ('팝업 교체', 'class="l"'), badge('완료', 'green')], ['11-15', ('메인 문구', 'class="l"'), badge('완료', 'green')]]))
+body = vh + '<form data-demo>\n<div class="grid-side">\n<div>\n' + box('요청 내용', content) + box('처리', proc) + box('코멘트', cmt) + '</div>\n<div>\n' + side + '</div>\n</div>\n<div class="btn-group">' + btn('목록', 'btn-white', 'as_list.html') + '<button type="submit" class="btn-main">저장</button><button type="submit" class="btn-green">완료 처리</button></div>\n</form>\n'
+page('as_view.html', '요청 상세', 'as', body)
+
+body = '<form data-demo>\n' + box('요청 등록', form_table([
+    ('고객<span class="req">*</span>', '<div class="inline">' + inp('', '', 'md', '고객 검색') + btn('검색', 'btn-navy small') + '</div>'),
+    ('프로젝트·사이트', sel(['고객 선택 후 표시'], 'md')),
+    ('접수 경로', sel(['전화', '이메일', '카카오톡', '직접 방문', '마이페이지'], 'sm')),
+    ('유형', sel(['텍스트 수정', '이미지 수정', '기능 수정', '장애', '기타'], 'sm')),
+    ('제목<span class="req">*</span>', inp('', '', 'lg')),
+    ('내용', '<textarea></textarea>'),
+    ('첨부', '<div class="filebox"><input type="text" class="upload-name" readonly><label class="btn-white" for="f2">파일 선택</label><input type="file" id="f2" multiple></div>'),
+    ('담당 / 기한', '<div class="inline">' + sel(['미배정', '김기태', '묵', '유양희']) + inp(typ='date', cls='sm') + '</div>'),
+    ('처리 구분', '<div class="chk-group"><label><input type="radio" name="pay" checked> 무상</label><label><input type="radio" name="pay"> 유료</label><label><input type="radio" name="pay"> 포인트</label></div>'),
+])) + '<div class="btn-group">' + btn('목록', 'btn-white', 'as_list.html') + '<button type="submit" class="btn-main">등록</button></div>\n</form>\n'
+page('as_form.html', '요청 등록', 'as', body)
+
+# ---------------- 유지보수 ----------------
+rows = [
+    [(f'<a href="project_view.html" class="tit">국립예술단체연합회</a><span class="sub">nafa.or.kr</span>', 'class="l"'), '최OO', '010-1212-3434', badge('연 정액', 'navy'), '2026-01-01 ~ 2026-12-31', ('D-18', 'class="fc-orange fw-b"'), ('2,400,000', 'class="r"'), '12 / 15건', badge('계약진행', 'blue'), btn('안내', 'btn-white mini') + ' ' + btn('갱신', 'btn-navy mini')],
+    [(f'<a href="project_view.html" class="tit">대한학원</a><span class="sub">abc-academy.co.kr</span>', 'class="l"'), '박OO', '010-4444-5555', badge('월 정액', 'blue'), '2026-07-01 ~ 2027-06-30', 'D-199', ('100,000/월', 'class="r"'), '3 / 5건', badge('이용중', 'green'), btn('안내', 'btn-white mini')],
+    [(f'<a href="project_view.html" class="tit">새하늘병원</a><span class="sub">saehaneul.kr</span>', 'class="l"'), '이OO', '010-6666-7777', badge('연 정액', 'navy'), '2026-03-01 ~ 2027-02-28', 'D-77', ('1,200,000', 'class="r"'), '8 / 15건', badge('이용중', 'green'), btn('안내', 'btn-white mini')],
+    [(f'<a href="project_view.html" class="tit">넥스필</a><span class="sub">nexfil.co.kr</span>', 'class="l"'), '송OO', '010-8888-9999', badge('건별', 'gray'), '-', '-', ('건별', 'class="r"'), '2건', badge('건별', 'gray'), btn('안내', 'btn-white mini')],
+    [(f'<a href="project_view.html" class="tit">케미코무역</a><span class="sub">chemiko.co.kr</span>', 'class="l"'), '한OO', '010-1111-2222', badge('연 정액', 'navy'), '2025-12-01 ~ 2026-11-30', ('만료', 'class="fc-red fw-b"'), ('900,000', 'class="r"'), '15 / 15건', badge('만료', 'red'), btn('안내', 'btn-white mini') + ' ' + btn('갱신', 'btn-navy mini')],
+]
+inner = search_bar([['구분 전체', '월 정액', '연 정액', '건별', '없음'], ['상태 전체', '이용중', '만료 임박(30일)', '만료', '계약진행'], ['담당 전체', '김기태', '묵']], '업체명, 도메인, 담당자') + list_info(86, '만료 임박 <b class="fc-red">4</b> · 만료 <b>2</b>') + table(['업체 / 사이트', '고객명', '휴대전화', '구분', '기간', '잔여', '금액', '이용 건수', '상태', '관리'], rows, check=True) + list_btn(btn('선택 만료 안내 발송', 'btn-white small') + btn('엑셀', 'btn-white small'), '') + paging()
+body = stats([('유지보수 계약', '86', '건', True), ('월 정액', '31', '건'), ('연 정액', '42', '건'), ('만료 임박 30일', '4', '건')]) + box('유지보수 목록', inner, '프로젝트의 유지보수 정보를 모아서 봅니다 (등록은 프로젝트에서)')
+page('maintenance_list.html', '유지보수', 'maintenance', body)
+page('maintenance_expire.html', '만료 예정', 'maintenance', box('만료 예정 (60일)', table(['업체 / 사이트', '구분', '만료일', '잔여', '금액', '안내 발송', '상태', ''], [
+    [('국립예술단체연합회<span class="sub">nafa.or.kr</span>', 'class="l"'), '연 정액', '2026-12-31', ('D-18', 'class="fc-orange fw-b"'), '2,400,000', '30일 전 ' + badge('발송', 'green'), badge('계약진행', 'blue'), btn('갱신 등록', 'btn-navy mini')],
+    [('케미코무역<span class="sub">chemiko.co.kr</span>', 'class="l"'), '연 정액', '2026-11-30', ('만료 13일', 'class="fc-red fw-b"'), '900,000', '7일 전 ' + badge('발송', 'green'), badge('만료', 'red'), btn('갱신 등록', 'btn-navy mini')],
+    [('위매드<span class="sub">wemadenter.com</span>', 'class="l"'), '연 정액', '2027-01-31', 'D-49', '1,200,000', badge('미발송', 'gray'), badge('이용중', 'green'), btn('안내 발송', 'btn-white mini')],
+], check=True) + list_btn(btn('선택 안내 발송', 'btn-navy small'), '')))
+
+# ---------------- 호스팅 / 도메인 ----------------
+rows = []
+for d in [
+    ('한빛교육그룹', 'hanbit.co.kr', '박지영', '010-1234-5678', '디딤 2번', '1G', '2026-12-01 ~ 2027-11-30', 352, '165,000', 'green', '이용중'),
+    ('케미코무역', 'chemiko.co.kr', '한OO', '010-1111-2222', '디딤 2번', '1G', '2025-12-26 ~ 2026-12-25', 12, '165,000', 'orange', '만료임박'),
+    ('대한학원', 'abc-academy.co.kr', '박OO', '010-4444-5555', '카페24', '비즈니스', '2026-03-01 ~ 2027-02-28', 77, '198,000', 'green', '이용중'),
+    ('소망스터드용접', 'smstud.com', '강OO', '010-3131-3232', '디딤 2번', '500M', '2026-10-30 ~ 2027-10-29', 320, '110,000', 'green', '이용중'),
+    ('새하늘병원', 'saehaneul.kr', '이OO', '010-6666-7777', '디딤 2번', '3G', '2026-01-10 ~ 2027-01-09', 27, '330,000', 'orange', '만료임박'),
+    ('빅하우스', 'teumtada.com', '조OO', '010-5151-5252', '카페24', '프리미엄', '2026-06-01 ~ 2027-05-31', 169, '396,000', 'green', '이용중'),
+    ('엠지코리아', 'mgkorea.kr', '문OO', '010-7171-7272', '고객 자체', '-', '-', 0, '-', 'gray', '자체'),
+]:
+    rem = f'<b class="fc-red">D-{d[7]}</b>' if 0 < d[7] <= 30 else (f'D-{d[7]}' if d[7] else '-')
+    rows.append([(f'<a href="project_view.html" class="tit">{d[0]}</a>', 'class="l"'), (f'<a href="#" class="fc-main">{d[1]}</a>', 'class="l"'), d[2], d[3], d[4], d[5], d[6], rem, (d[8], 'class="r"'), badge(d[10], d[9]), btn('안내', 'btn-white mini') + ' ' + btn('FTP', 'btn-white mini', attrs='data-pop="#pop-ftp"')])
+inner = search_bar([['서버 전체', '디딤 1번', '디딤 2번', '카페24', '고객 자체'], ['상태 전체', '이용중', '만료임박(30일)', '만료', '해지'], ['용량 전체', '500M', '1G', '3G', '5G 이상']], '업체명, 도메인, 고객명') + list_info(312, '만료 임박 <b class="fc-red">11</b> · 이달 갱신 매출 <b>2,145,000</b>') + table(['업체명', '웹사이트', '고객명', '휴대전화', '서버', '용량', '기간', '잔여', '금액(원/년)', '상태', '관리'], rows, check=True) + list_btn(btn('선택 만료 안내 발송', 'btn-navy small', 'hosting_notice.html') + btn('선택 기간 연장', 'btn-white small', attrs='data-pop="#pop-extend"') + btn('엑셀', 'btn-white small'), '') + paging()
+ftp = popup('pop-ftp', '접속 정보 · 한빛교육그룹', form_table([('FTP', 'ftp.hanbit.co.kr : 21 / hanbit / <span class="fc-gray">••••••••</span> ' + btn('복사', 'btn-white mini')), ('DB', 'localhost / hanbit / hanbit_db ' + btn('복사', 'btn-white mini')), ('호스팅 계정', '디딤 2번 · hanbit ' + btn('복사', 'btn-white mini')), ('관리자', 'https://hanbit.co.kr/admin ' + btn('열기', 'btn-white mini'))]), foot='<button type="button" class="btn-white" data-pop-close>닫기</button>', size='sm')
+ext = popup('pop-extend', '기간 일괄 연장', form_table([('선택', '2건 (케미코무역, 새하늘병원)'), ('연장 기간', sel(['1년', '2년', '3년', '6개월'], 'sm')), ('입금 확인', '<div class="chk-group"><label><input type="checkbox"> 입금 확인됨 (장부 연결)</label></div>'), ('계산서', '<div class="chk-group"><label><input type="checkbox" checked> 연장 후 세금계산서 자동 생성</label></div>')]), size='sm')
+body = stats([('호스팅 고객', '312', '개사', True), ('디딤 2번', '198', ''), ('카페24', '96', ''), ('만료 임박 30일', '11', '건')]) + box('호스팅 목록', inner, '등록·수정은 프로젝트 > 호스팅 탭')
+page('hosting_list.html', '호스팅', 'hosting', body, extra_pop=ftp + ext)
+
+rows = []
+for d in [
+    ('hanbit.co.kr', '한빛교육그룹', '가비아', '2026-12-01 ~ 2027-11-30', 352, '22,000', 'green', '이용중'),
+    ('hanbit.com', '한빛교육그룹', '가비아', '2026-12-01 ~ 2027-11-30', 352, '16,500', 'green', '이용중'),
+    ('abc-academy.co.kr', '대한학원', '후이즈', '2025-12-20 ~ 2026-12-20', 7, '22,000', 'red', '만료임박'),
+    ('chemiko.co.kr', '케미코무역', '가비아', '2025-12-26 ~ 2026-12-25', 12, '22,000', 'orange', '만료임박'),
+    ('smstud.com', '소망스터드용접', '고객 자체', '-', 0, '-', 'gray', '자체'),
+    ('teumtada.com', '빅하우스', '카페24', '2026-06-01 ~ 2027-05-31', 169, '16,500', 'green', '이용중'),
+]:
+    rem = f'<b class="fc-red">D-{d[4]}</b>' if 0 < d[4] <= 30 else (f'D-{d[4]}' if d[4] else '-')
+    rows.append([(f'<a href="#" class="fc-main tit">{d[0]}</a>', 'class="l"'), (f'<a href="project_view.html">{d[1]}</a>', 'class="l"'), d[2], d[3], rem, (d[5], 'class="r"'), badge(d[7], d[6]), btn('whois', 'btn-white mini') + ' ' + btn('안내', 'btn-white mini')])
+inner = search_bar([['기관 전체', '가비아', '후이즈', '카페24', '고객 자체'], ['상태 전체', '이용중', '만료임박', '만료', '자체관리'], ['확장자 전체', '.co.kr', '.kr', '.com', '.net', '.org']], '도메인, 업체명') + list_info(421, '만료 임박 <b class="fc-red">6</b>') + table(['도메인', '업체명', '등록기관', '기간', '잔여', '금액(원/년)', '상태', '관리'], rows, check=True) + list_btn(btn('선택 만료 안내 발송', 'btn-navy small', 'hosting_notice.html') + btn('whois 일괄 조회', 'btn-white small') + btn('엑셀', 'btn-white small'), '') + paging()
+page('domain_list.html', '도메인', 'hosting', stats([('관리 도메인', '421', '개', True), ('가비아', '280', ''), ('후이즈', '72', ''), ('만료 임박 30일', '6', '건')]) + box('도메인 목록', inner, 'whois 조회로 만료일 자동 검증'))
+
+body = box('만료 안내 발송', form_table([
+    ('대상', '<div class="chk-group"><label><input type="checkbox" checked> 호스팅</label><label><input type="checkbox" checked> 도메인</label><label><input type="checkbox"> SSL</label><label><input type="checkbox"> 유지보수</label></div>'),
+    ('만료 기준', '<div class="inline">' + sel(['30일 이내', '15일 이내', '7일 이내', '이미 만료'], 'sm') + '<span>→ 대상 <b class="fc-main">17</b>건</span></div>'),
+    ('템플릿', sel(['호스팅·도메인 만료 안내 (기본)', '만료 임박 2차 안내', '만료 후 안내'], 'md')),
+    ('채널', '<div class="chk-group"><label><input type="checkbox" checked> 이메일</label><label><input type="checkbox" checked> 알림톡</label><label><input type="checkbox"> SMS (알림톡 실패 시)</label></div>'),
+    ('미리보기', '<div class="notice-box">[이그리프] #{업체명} 고객님, #{서비스}(#{대상}) 이용기간이 #{만료일}에 종료됩니다. 연장을 원하시면 아래 계좌로 #{금액}원을 입금해 주세요. 국민은행 000-000-000000 (주)이그리프</div>'),
+]), nopad=False)
+body += box('발송 대상', table(['구분', '업체명', '대상', '만료일', '잔여', '금액', '이메일', '휴대전화', '최근 발송'], [
+    [badge('도메인', 'blue'), '대한학원', 'abc-academy.co.kr', '2026-12-20', ('D-7', 'class="fc-red fw-b"'), '22,000', 'park@abc.com', '010-4444-5555', '12-06 (30일 전)'],
+    [badge('호스팅', 'navy'), '케미코무역', '디딤 2번 1G', '2026-12-25', ('D-12', 'class="fc-orange fw-b"'), '165,000', 'chemiko@naver.com', '010-1111-2222', '-'],
+    [badge('도메인', 'blue'), '케미코무역', 'chemiko.co.kr', '2026-12-25', ('D-12', 'class="fc-orange fw-b"'), '22,000', 'chemiko@naver.com', '010-1111-2222', '-'],
+    [badge('호스팅', 'navy'), '새하늘병원', '디딤 2번 3G', '2027-01-09', 'D-27', '330,000', 'info@saehaneul.kr', '010-6666-7777', '-'],
+], check=True) + list_btn('', btn('선택 발송', 'btn-main small')))
+page('hosting_notice.html', '만료 안내 발송', 'hosting', body)
+
+# ---------------- SSL / 앱 ----------------
+rows = [
+    [(f'<a href="project_view.html" class="tit">소망스터드용접</a>', 'class="l"'), (f'<a href="#" class="fc-main">smstud.com</a>', 'class="l"'), '강OO', 'Sectigo DV', '2025-12-28 ~ 2026-12-28', ('D-15', 'class="fc-orange fw-b"'), ('110,000', 'class="r"'), badge('만료임박', 'orange'), btn('갱신', 'btn-navy mini')],
+    [(f'<a href="project_view.html" class="tit">한빛교육그룹</a>', 'class="l"'), (f'<a href="#" class="fc-main">hanbit.co.kr</a>', 'class="l"'), '박지영', "Let's Encrypt", '자동 갱신', '-', ('0', 'class="r"'), badge('이용중', 'green'), ''],
+    [(f'<a href="project_view.html" class="tit">새하늘병원</a>', 'class="l"'), (f'<a href="#" class="fc-main">saehaneul.kr</a>', 'class="l"'), '이OO', 'Sectigo OV', '2026-03-01 ~ 2027-02-28', 'D-77', ('220,000', 'class="r"'), badge('이용중', 'green'), btn('안내', 'btn-white mini')],
+    [(f'<a href="project_view.html" class="tit">빅하우스</a>', 'class="l"'), (f'<a href="#" class="fc-main">teumtada.com</a>', 'class="l"'), '조OO', '카페24 SSL', '2026-06-01 ~ 2027-05-31', 'D-169', ('99,000', 'class="r"'), badge('이용중', 'green'), btn('안내', 'btn-white mini')],
+]
+inner = search_bar([['종류 전체', "Let's Encrypt", 'Sectigo DV', 'Sectigo OV', '카페24 SSL'], ['상태 전체', '이용중', '만료임박', '만료']], '업체명, 도메인') + list_info(164) + table(['업체명', '도메인', '고객명', '인증서', '기간', '잔여', '금액(원/년)', '상태', '관리'], rows, check=True) + list_btn(btn('선택 안내 발송', 'btn-navy small'), '') + paging()
+page('ssl_list.html', 'SSL', 'ssl', stats([('SSL 관리', '164', '건', True), ('유료 인증서', '58', '건'), ('무료(LE)', '106', '건'), ('만료 임박', '3', '건')]) + box('SSL 인증서 목록', inner))
+rows = [
+    [(f'<a href="project_view.html" class="tit">빅하우스 (틈타다)</a>', 'class="l"'), 'teumtada.com', '조OO', '010-5151-5252', '웹뷰 앱 · 안드로이드+iOS', '2026-06-01 ~ 2027-05-31', 'D-169', ('660,000', 'class="r"'), badge('이용중', 'green'), btn('안내', 'btn-white mini')],
+    [(f'<a href="project_view.html" class="tit">뷰티닥터</a>', 'class="l"'), 'beautydoctor.kr', '권OO', '010-9191-9292', '웹뷰 앱 · 안드로이드', '2026-09-01 ~ 2027-08-31', 'D-261', ('440,000', 'class="r"'), badge('이용중', 'green'), btn('안내', 'btn-white mini')],
+]
+page('app_list.html', '앱', 'ssl', box('앱 목록', search_bar([['종류 전체', '웹뷰 앱', '하이브리드', '네이티브']], '업체명, 도메인') + list_info(7) + table(['업체명', '웹사이트', '고객명', '휴대전화', '구분', '기간', '잔여', '금액', '상태', '관리'], rows, check=True)))

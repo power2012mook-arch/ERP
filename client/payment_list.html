@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>결제·계산서 - 이그리프 고객센터</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../assets/css/reset.css">
+<link rel="stylesheet" href="../assets/css/client.css">
+</head>
+<body>
+<header id="header">
+	<div class="inner">
+		<a href="index.html" class="logo">EasyWork<span>고객센터</span></a>
+		<ul class="gnb"><li><a href="index.html">홈</a></li><li><a href="project_list.html">내 프로젝트</a></li><li><a href="request_list.html">요청사항</a></li><li><a href="service_list.html">서비스·만료</a></li><li class="on"><a href="payment_list.html">결제·계산서</a></li></ul>
+		<ul class="util">
+			<li><a href="notice_list.html" title="알림"><i class="fa-regular fa-bell"></i><span class="badge-cnt">2</span></a></li>
+			<li><a href="profile.html" title="내 정보"><i class="fa-regular fa-user"></i></a></li>
+		</ul>
+	</div>
+</header>
+<main id="container">
+	<div class="page-head"><h2>결제·계산서<small></small></h2></div>
+<div class="stat-grid"><div class="stat"><span>미납</span><strong>0<small>원</small></strong></div><div class="stat"><span>다음 결제 예정</span><strong>3,520,000<small>원</small></strong></div></div>
+<div class="box"><ul class="tab"><li class="on"><a href="#" data-tab="#pay-1">결제·입금</a></li><li><a href="#" data-tab="#pay-2">세금계산서</a></li><li><a href="#" data-tab="#pay-3">정기결제</a></li></ul>
+<div class="tab-con on" id="pay-1">	<ul class="card-list">
+		<li><a href="#"><div class="card-top"><div><span class="badge green">입금 완료</span></div><div class="card-right"><b>2,904,000</b><small>VAT 포함</small></div></div><div class="card-tit">홈페이지 제작 중도금</div><div class="card-sub"><span>2026-12-05</span><span>계좌이체</span></div></a></li>
+		<li><a href="#"><div class="card-top"><div><span class="badge green">입금 완료</span></div><div class="card-right"><b>223,850</b><small>VAT 포함</small></div></div><div class="card-tit">호스팅·도메인 1년</div><div class="card-sub"><span>2026-12-01</span><span>계좌이체</span></div></a></li>
+		<li><a href="#"><div class="card-top"><div><span class="badge green">입금 완료</span></div><div class="card-right"><b>2,904,000</b><small>VAT 포함</small></div></div><div class="card-tit">홈페이지 제작 계약금</div><div class="card-sub"><span>2026-11-20</span><span>계좌이체</span></div></a></li>
+		<li><a href="#"><div class="card-top"><div><span class="badge gray">예정</span></div><div class="card-right"><b>3,872,000</b><small>VAT 포함</small></div></div><div class="card-tit">홈페이지 제작 잔금</div><div class="card-sub"><span>오픈 시 (2027-01 예정)</span></div></a></li>
+	</ul>
+</div>
+<div class="tab-con" id="pay-2">	<ul class="card-list">
+		<li><a href="#"><div class="card-top"><div><span class="badge green">발행</span> <span class="badge line">한빛교육(주)</span></div><div class="card-right"><b>2,904,000</b><small><span class="fc-main">PDF</span></small></div></div><div class="card-tit">홈페이지 제작 중도금</div><div class="card-sub"><span>2026-12-05</span><span>T2026-0401</span></div></a></li>
+		<li><a href="#"><div class="card-top"><div><span class="badge green">발행</span> <span class="badge line">한빛교육(주)</span></div><div class="card-right"><b>223,850</b><small><span class="fc-main">PDF</span></small></div></div><div class="card-tit">호스팅·도메인 1년</div><div class="card-sub"><span>2026-12-01</span><span>T2026-0398</span></div></a></li>
+		<li><a href="#"><div class="card-top"><div><span class="badge green">발행</span> <span class="badge line">한빛교육(주)</span></div><div class="card-right"><b>2,904,000</b><small><span class="fc-main">PDF</span></small></div></div><div class="card-tit">홈페이지 제작 계약금</div><div class="card-sub"><span>2026-11-20</span><span>T2026-0380</span></div></a></li>
+	</ul>
+<p class="notice-box" style="margin:12px 16px">계산서 수신 이메일: tax@hanbit.co.kr · 변경은 <a href="profile.html" class="fc-main">내 정보</a>에서</p></div>
+<div class="tab-con" id="pay-3"><div class="empty">등록된 정기결제가 없습니다.<br><br><button type="button" class="btn-white small">카드 정기결제 등록</button></div></div>
+</div>
+</main>
+<footer id="footer">(주)이그리프 고객센터 · 02-000-0000 · 평일 09:00~18:00</footer>
+<nav id="tabbar"><ul><li><a href="index.html"><i class="fa-regular fa-house"></i>홈</a></li><li><a href="project_list.html"><i class="fa-regular fa-folder-open"></i>내 프로젝트</a></li><li><a href="request_list.html"><i class="fa-regular fa-screwdriver-wrench"></i>요청사항</a></li><li><a href="service_list.html"><i class="fa-regular fa-server"></i>서비스·만료</a></li><li class="on"><a href="payment_list.html"><i class="fa-regular fa-file-invoice"></i>결제·계산서</a></li></ul></nav>
+<script src="../assets/js/ui.js"></script>
+</body>
+</html>

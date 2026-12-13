@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>수정·AS 요청 - 이그리프 고객센터</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../assets/css/reset.css">
+<link rel="stylesheet" href="../assets/css/client.css">
+</head>
+<body>
+<header id="header">
+	<div class="inner">
+		<a href="index.html" class="logo">EasyWork<span>고객센터</span></a>
+		<ul class="gnb"><li><a href="index.html">홈</a></li><li><a href="project_list.html">내 프로젝트</a></li><li class="on"><a href="request_list.html">요청사항</a></li><li><a href="service_list.html">서비스·만료</a></li><li><a href="payment_list.html">결제·계산서</a></li></ul>
+		<ul class="util">
+			<li><a href="notice_list.html" title="알림"><i class="fa-regular fa-bell"></i><span class="badge-cnt">2</span></a></li>
+			<li><a href="profile.html" title="내 정보"><i class="fa-regular fa-user"></i></a></li>
+		</ul>
+	</div>
+</header>
+<main id="container">
+	<div class="page-head"><h2>수정·AS 요청<small></small></h2></div>
+<form data-demo>
+<div class="box">	<ul class="form-list">
+		<li><label class="tit">대상 사이트</label><select><option>한빛교육그룹 홈페이지 (hanbit.co.kr)</option><option>한빛어학원 홈페이지</option></select></li>
+		<li><label class="tit">요청 유형</label><select><option>텍스트 수정</option><option>이미지 수정</option><option>기능 수정·추가</option><option>장애 신고</option><option>기타</option></select></li>
+		<li><label class="tit">제목<span class="req">*</span></label><input type="text" value="" placeholder="예) 메인 인사말 문구 변경"></li>
+		<li><label class="tit">내용<span class="req">*</span></label><textarea placeholder="수정할 페이지 주소와 변경 내용을 적어주세요. 이미지는 아래에 첨부해 주세요."></textarea></li>
+		<li><label class="tit">첨부파일</label><div class="filebox"><input type="text" class="upload-name" readonly placeholder="이미지, 원고 파일"><label class="btn-white" for="cf1">선택</label><input type="file" id="cf1" multiple></div></li>
+		<li><label class="tit">희망 처리일</label><input type="date" value="" placeholder=""></li>
+		<li><label class="tit">알림 받기</label><div class="chk-group"><label><input type="checkbox" checked> 알림톡</label><label><input type="checkbox" checked> 이메일</label></div></li>
+	</ul>
+</div>
+<p class="notice-box info">유지보수 계약 고객은 텍스트·이미지 수정이 월 5건까지 무상입니다. 기능 추가는 견적 후 진행됩니다. (잔여 포인트 120P)</p>
+<div class="btn-group col2"><a href="request_list.html" class="btn-white">취소</a><button type="submit" class="btn-main">요청 등록</button></div>
+</form>
+</main>
+<footer id="footer">(주)이그리프 고객센터 · 02-000-0000 · 평일 09:00~18:00</footer>
+<nav id="tabbar"><ul><li><a href="index.html"><i class="fa-regular fa-house"></i>홈</a></li><li><a href="project_list.html"><i class="fa-regular fa-folder-open"></i>내 프로젝트</a></li><li class="on"><a href="request_list.html"><i class="fa-regular fa-screwdriver-wrench"></i>요청사항</a></li><li><a href="service_list.html"><i class="fa-regular fa-server"></i>서비스·만료</a></li><li><a href="payment_list.html"><i class="fa-regular fa-file-invoice"></i>결제·계산서</a></li></ul></nav>
+<script src="../assets/js/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+# -*- coding: utf-8 -*-
+"""공통 템플릿 헬퍼 (관리자용)"""
+import os
+
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+FA = '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">'
+
+GNB = [
+    ('project',     '프로젝트',     'project_list.html'),
+    ('inquiry',     '견적문의',     'inquiry_list.html'),
+    ('estimate',    '견적서',       'estimate_list.html'),
+    ('as',          'AS·수정요청',  'as_list.html'),
+    ('maintenance', '유지보수',     'maintenance_list.html'),
+    ('hosting',     '호스팅·도메인','hosting_list.html'),
+    ('ssl',         'SSL·앱',       'ssl_list.html'),
+    ('customer',    '고객',         'customer_list.html'),
+    ('tax',         '계산서·장부',  'tax_list.html'),
+    ('business',    '지원사업',     'business_list.html'),
+    ('ai',          'AI글쓰기',     'ai_list.html'),
+    ('seo',         'SEO',          'seo_list.html'),
+]
+
+SUBTABS = {
+    'project':     [('프로젝트 목록','project_list.html'),('신규등록','project_form.html'),('프로젝트 상세','project_view.html'),('일정표','project_schedule.html')],
+    'inquiry':     [('홈페이지 견적문의','inquiry_list.html'),('ERP·솔루션 문의','erp_list.html'),('긴급 문의','flash_list.html'),('문의 상세','inquiry_view.html')],
+    'estimate':    [('견적서 목록','estimate_list.html'),('견적서 작성','estimate_form.html'),('제안서 목록','proposal_list.html')],
+    'as':          [('AS·수정요청 목록','as_list.html'),('요청 상세','as_view.html'),('요청 등록','as_form.html')],
+    'maintenance': [('유지보수 목록','maintenance_list.html'),('만료 예정','maintenance_expire.html')],
+    'hosting':     [('호스팅 목록','hosting_list.html'),('도메인 목록','domain_list.html'),('만료 안내 발송','hosting_notice.html')],
+    'ssl':         [('SSL 목록','ssl_list.html'),('앱 목록','app_list.html')],
+    'customer':    [('고객 목록','customer_list.html'),('고객 등록','customer_form.html'),('고객 상세','customer_view.html')],
+    'tax':         [('세금계산서','tax_list.html'),('계산서 발행','tax_form.html'),('입금 장부','books_list.html'),('매출 현황','sales_list.html')],
+    'business':    [('지원사업 목록','business_list.html'),('지원사업 등록','business_form.html')],
+    'ai':          [('AI 콘텐츠 목록','ai_list.html'),('AI 글쓰기','ai_form.html'),('자동 발행 설정','ai_config.html')],
+    'seo':         [('SEO 현황','seo_list.html'),('키워드 순위','seo_rank.html')],
+    'config':      [],
+    'board':       [('공지사항','board_list.html'),('업무규정','board_list.html?ca=rule'),('기획','board_list.html?ca=plan'),('디자인','board_list.html?ca=design'),('퍼블리싱','board_list.html?ca=publishing'),('프로그램','board_list.html?ca=program'),('마케팅','board_list.html?ca=marketing'),('텍스트','board_list.html?ca=text'),('회사자료','board_list.html?ca=company'),('일정','board_list.html?ca=schedule')],
+    'my':          [('나의 업무','my_work.html'),('나의 프로젝트','my_project.html'),('나의 메모','my_memo.html'),('나의 일정','my_schedule.html')],
+    'dashboard':   [],
+}
+
+CONFIG_MENU = [
+    ('기본', [('기본설정','config_default.html'),('사업자 관리','config_company.html'),('직원 관리','config_staff.html'),('권한 관리','config_auth.html')]),
+    ('업무', [('인사·연차 설정','config_personnel.html'),('업무 설정','config_work.html'),('게시판 설정','config_board.html')]),
+    ('연동', [('계산서 설정','config_tax.html'),('알림톡 설정','config_talk.html'),('알림톡 템플릿','config_talk_template.html'),('SMS·메일 설정','config_sms.html'),('결제 설정','config_pay.html')]),
+    ('시스템', [('보안·파일','config_security.html'),('백업','config_backup.html'),('로그','config_log.html'),('시스템 정보','config_system.html')]),
+]
+
+
+def head(title, css='admin'):
+    return f'''<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} - 이지워크 ERP</title>
+{FA}
+<link rel="stylesheet" href="../assets/css/reset.css">
+<link rel="stylesheet" href="../assets/css/{css}.css">
+</head>
+<body>
+'''
+
+
+def header(active):
+    lis = []
+    for key, name, href in GNB:
+        on = ' class="on"' if key == active else ''
+        lis.append(f'\t\t<li{on}><a href="{href}">{name}</a></li>')
+    cfg_on = ' on' if active == 'config' else ''
+    lis.append(f'\t\t<li class="config{cfg_on}"><a href="config_default.html"><i class="fa-regular fa-gear"></i> 설정</a></li>')
+    gnb = '\n'.join(lis)
+    return f'''<!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
+<header id="header">
+	<a href="index.html" class="logo">EasyWork<span>이그리프 ERP</span></a>
+	<ul class="gnb">
+{gnb}
+	</ul>
+	<ul class="util">
+		<li class="panel-btn"><button type="button" data-panel-toggle="lpanel" title="좌측 패널"><i class="fa-regular fa-table-columns"></i></button></li>
+		<li><button type="button" data-dropdown><i class="fa-regular fa-bell"></i><span class="badge-cnt">5</span></button>
+			<div class="dropdown">
+				<div class="dd-tit">알림 5건</div>
+				<a href="as_view.html"><b>AS요청</b> 대한학원 게시판 첨부 오류 <small class="fc-gray">10분 전</small></a>
+				<a href="project_view.html"><b>결재</b> 한빛교육 2차 시안 승인 요청</a>
+				<a href="hosting_list.html"><b>만료</b> abc-academy.co.kr 도메인 7일 전</a>
+				<a href="books_list.html"><b>입금</b> 3,300,000원 미분류 입금</a>
+				<div class="divider"></div>
+				<a href="my_work.html">알림 전체보기</a>
+			</div>
+		</li>
+		<li><button type="button" data-dropdown><i class="fa-regular fa-comments"></i><span>커뮤니티</span></button>
+			<div class="dropdown">
+				<div class="dd-tit">사내 게시판</div>
+				<a href="board_list.html">공지사항</a>
+				<a href="board_list.html?ca=rule">업무규정</a>
+				<a href="board_list.html?ca=schedule">회사 일정</a>
+				<a href="board_list.html?ca=company">회사자료</a>
+				<div class="divider"></div>
+				<div class="dd-tit">업무 자료실</div>
+				<a href="board_list.html?ca=plan">기획</a>
+				<a href="board_list.html?ca=design">디자인</a>
+				<a href="board_list.html?ca=publishing">퍼블리싱</a>
+				<a href="board_list.html?ca=program">프로그램</a>
+				<a href="board_list.html?ca=marketing">마케팅</a>
+				<a href="board_list.html?ca=text">텍스트</a>
+			</div>
+		</li>
+		<li><a href="my_work.html"><i class="fa-regular fa-list-check"></i><span>나의 업무</span></a></li>
+		<li><button type="button" class="profile" data-dropdown><img src="../assets/img/user.svg" alt=""><span>김기태</span></button>
+			<div class="dropdown">
+				<div class="dd-tit">개발팀 · 과장</div>
+				<a href="my_info.html">내 정보 수정</a>
+				<a href="my_commute.html">출퇴근 · 연차</a>
+				<a href="#" data-pop="#pop-widget">패널 · 위젯 설정</a>
+				<div class="divider"></div>
+				<a href="login.html">로그아웃</a>
+			</div>
+		</li>
+		<li class="panel-btn"><button type="button" data-panel-toggle="rpanel" title="우측 패널"><i class="fa-regular fa-table-columns fa-flip-horizontal"></i></button></li>
+	</ul>
+	<button type="button" class="m-toggle"><i></i></button>
+</header>
+'''
+
+
+LPANEL = '''<!-- #lpanel : 개인 패널 (좌) -->
+<aside id="lpanel">
+	<div class="panel-head">나의 현황 <button type="button" data-pop="#pop-widget"><i class="fa-regular fa-sliders"></i></button></div>
+	<div class="widget" data-widget="my-project">
+		<div class="widget-tit">나의 프로젝트 <a href="my_project.html">전체</a></div>
+		<div class="widget-con">
+			<ul class="item-list">
+				<li class="on"><a href="project_view.html">한빛교육그룹 홈페이지<small>디자인</small></a></li>
+				<li><a href="project_view.html">ABC산업 리뉴얼<small>개발</small></a></li>
+				<li><a href="project_view.html">새하늘병원<small>퍼블리싱</small></a></li>
+				<li><a href="project_view.html">국립예술단체연합회<small>기획</small></a></li>
+				<li><a href="project_view.html">호랑이굴 엔터테인먼트<small>디자인</small></a></li>
+			</ul>
+		</div>
+	</div>
+	<div class="widget" data-widget="my-maintenance">
+		<div class="widget-tit">나의 유지보수 <a href="maintenance_list.html">전체</a></div>
+		<div class="widget-con">
+			<ul class="item-list">
+				<li><a href="as_view.html">대한학원 첨부파일 오류<span class="d-day">D-1</span></a></li>
+				<li><a href="as_view.html">케미코 메인 문구 수정<span class="d-day">D-3</span></a></li>
+				<li><a href="as_view.html">넥스필 제품페이지 추가<small>작업중</small></a></li>
+			</ul>
+		</div>
+	</div>
+	<div class="widget" data-widget="my-work">
+		<div class="widget-tit">나의 업무 <a href="my_work.html">전체</a></div>
+		<div class="widget-con">
+			<ul class="item-list">
+				<li><a href="my_work.html">결재 대기<b class="fc-red">2</b></a></li>
+				<li><a href="my_work.html">배정된 요청<b class="fc-main">4</b></a></li>
+				<li><a href="my_work.html">오늘 일정<b>3</b></a></li>
+			</ul>
+		</div>
+	</div>
+</aside>
+'''
+
+RPANEL = '''<!-- #rpanel : 개인 패널 (우) -->
+<aside id="rpanel">
+	<div class="panel-head">개인 도구 <button type="button" data-pop="#pop-widget"><i class="fa-regular fa-sliders"></i></button></div>
+	<div class="widget" data-widget="favorite">
+		<div class="widget-tit">즐겨찾기 <a href="#" data-pop="#pop-widget">편집</a></div>
+		<div class="widget-con">
+			<div class="fav-list">
+				<a href="project_form.html"><i class="fa-regular fa-folder-plus"></i>프로젝트 등록</a>
+				<a href="tax_form.html"><i class="fa-regular fa-file-invoice"></i>계산서 발행</a>
+				<a href="hosting_list.html"><i class="fa-regular fa-server"></i>호스팅 만료</a>
+				<a href="books_list.html"><i class="fa-regular fa-won-sign"></i>입금 장부</a>
+			</div>
+		</div>
+	</div>
+	<div class="widget" data-widget="memo">
+		<div class="widget-tit">메모</div>
+		<div class="widget-con">
+			<div class="memo-write"><input type="text" id="memo-input" placeholder="메모 입력 후 Enter"><button type="button" class="btn-navy small" data-memo-add>추가</button></div>
+			<ul class="memo-list" id="memo-list"></ul>
+		</div>
+	</div>
+	<div class="widget" data-widget="schedule">
+		<div class="widget-tit">오늘 일정 <a href="my_schedule.html">전체</a></div>
+		<div class="widget-con">
+			<ul class="sch-list">
+				<li><b>10:00</b><span>한빛교육 2차 시안 미팅</span></li>
+				<li><b>14:00</b><span>국립예술연합회 유지보수 계약</span></li>
+				<li><b>17:00</b><span>주간 업무 회의</span></li>
+			</ul>
+		</div>
+	</div>
+</aside>
+'''
+
+POP_WIDGET = '''<!-- 패널·위젯 설정 팝업 (개인별 저장) -->
+<div class="popup-wrap" id="pop-widget">
+	<div class="popup-bg"></div>
+	<div class="popup-box">
+		<div class="pop-head"><h3>패널 · 위젯 설정</h3><button type="button" class="pop-close">&times;</button></div>
+		<div class="pop-content">
+			<p class="notice-box info mb20">좌·우 패널과 위젯은 직원별로 저장됩니다. 체크를 해제하면 해당 위젯이 숨겨집니다.</p>
+			<div class="widget-opt">
+				<div class="opt-col">
+					<h4><label><input type="checkbox" name="use_lpanel" checked> 좌측 패널 사용</label></h4>
+					<label><input type="checkbox" data-widget-id="my-project" checked> 나의 프로젝트 <i class="fa-regular fa-grip-lines"></i></label>
+					<label><input type="checkbox" data-widget-id="my-maintenance" checked> 나의 유지보수 <i class="fa-regular fa-grip-lines"></i></label>
+					<label><input type="checkbox" data-widget-id="my-work" checked> 나의 업무 <i class="fa-regular fa-grip-lines"></i></label>
+				</div>
+				<div class="opt-col">
+					<h4><label><input type="checkbox" name="use_rpanel" checked> 우측 패널 사용</label></h4>
+					<label><input type="checkbox" data-widget-id="favorite" checked> 즐겨찾기 <i class="fa-regular fa-grip-lines"></i></label>
+					<label><input type="checkbox" data-widget-id="memo" checked> 메모 <i class="fa-regular fa-grip-lines"></i></label>
+					<label><input type="checkbox" data-widget-id="schedule" checked> 일정 <i class="fa-regular fa-grip-lines"></i></label>
+				</div>
+			</div>
+		</div>
+		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>취소</button><button type="button" class="btn-main" data-widget-save>저장</button></div>
+	</div>
+</div>
+'''
+
+FOOT = '''<footer id="footer">© (주)이그리프 · EasyWork ERP v0.1 (프론트 데모)</footer>
+<script src="../assets/js/ui.js"></script>
+</body>
+</html>
+'''
+
+
+def subtab(active, current_file):
+    tabs = SUBTABS.get(active, [])
+    if not tabs:
+        return ''
+    lis = []
+    for name, href in tabs:
+        on = ' class="on"' if href.split('?')[0] == current_file else ''
+        lis.append(f'\t\t<li{on}><a href="{href}">{name}</a></li>')
+    return '\t<ul class="sub-tab">\n' + '\n'.join(lis) + '\n\t</ul>\n'
+
+
+def page(filename, title, active, body, h2=None, h2_small='', actions='', extra_pop='', no_subtab=False):
+    h2 = h2 or title
+    sub = '' if no_subtab else subtab(active, filename)
+    html = head(title) + header(active)
+    html += '<div id="container">\n' + LPANEL
+    html += '<!-- #content : 본문 -->\n<main id="content">\n'
+    html += f'\t<div class="page-head"><h2>{h2}<small>{h2_small}</small></h2><div class="actions">{actions}</div></div>\n'
+    html += sub
+    html += body
+    html += '</main>\n' + RPANEL + '</div>\n' + POP_WIDGET + extra_pop + FOOT
+    with open(os.path.join(OUT, 'admin', filename), 'w', encoding='utf-8') as f:
+        f.write(html)
+    print('  admin/' + filename)
+
+
+# ---------------- 조각 생성 헬퍼 ----------------
+
+def table(headers, rows, check=False, cls='table-list'):
+    """headers: [str|(str,attrs)] rows: [[cell|(cell,attrs)]] - td에 data-th 자동"""
+    th = ''
+    names = []
+    if check:
+        th += '\t\t\t<th style="width:36px"><input type="checkbox" data-chk-all="chk"></th>\n'
+    for h in headers:
+        if isinstance(h, tuple):
+            th += f'\t\t\t<th {h[1]}>{h[0]}</th>\n'; names.append(h[0])
+        else:
+            th += f'\t\t\t<th>{h}</th>\n'; names.append(h)
+    tr = ''
+    for r in rows:
+        tr += '\t\t<tr>\n'
+        if check:
+            tr += '\t\t\t<td class="chk-cell"><input type="checkbox" name="chk"></td>\n'
+        for i, c in enumerate(r):
+            name = names[i] if i < len(names) else ''
+            if isinstance(c, tuple):
+                tr += f'\t\t\t<td data-th="{name}" {c[1]}>{c[0]}</td>\n'
+            else:
+                tr += f'\t\t\t<td data-th="{name}">{c}</td>\n'
+        tr += '\t\t</tr>\n'
+    return f'\t<table class="{cls}">\n\t\t<thead><tr>\n{th}\t\t</tr></thead>\n\t\t<tbody>\n{tr}\t\t</tbody>\n\t</table>\n'
+
+
+def form_table(rows, col2=False):
+    """rows: [(label, html)] or [(l1,h1,l2,h2)] for col2"""
+    cls = 'table-form col2' if col2 else 'table-form'
+    out = f'\t<table class="{cls}">\n\t\t<colgroup>'
+    out += '<col style="width:140px"><col><col style="width:140px"><col>' if col2 else '<col style="width:160px"><col>'
+    out += '</colgroup>\n\t\t<tbody>\n'
+    for r in rows:
+        if col2 and len(r) == 4:
+            out += f'\t\t<tr><th>{r[0]}</th><td>{r[1]}</td><th>{r[2]}</th><td>{r[3]}</td></tr>\n'
+        elif col2:
+            out += f'\t\t<tr><th>{r[0]}</th><td colspan="3">{r[1]}</td></tr>\n'
+        else:
+            out += f'\t\t<tr><th>{r[0]}</th><td>{r[1]}</td></tr>\n'
+    out += '\t\t</tbody>\n\t</table>\n'
+    return out
+
+
+def stats(items, col5=False):
+    cls = 'stat-grid col5' if col5 else 'stat-grid'
+    out = f'\t<div class="{cls}">\n'
+    for it in items:
+        label, val = it[0], it[1]
+        extra = it[2] if len(it) > 2 else ''
+        main = ' main' if len(it) > 3 and it[3] else ''
+        out += f'\t\t<div class="stat{main}"><span>{label}</span><strong>{val}<small>{extra}</small></strong></div>\n'
+    out += '\t</div>\n'
+    return out
+
+
+def box(title, inner, small='', right='', nopad=True):
+    pad = ' nopad' if nopad else ''
+    sm = f'<small>{small}</small>' if small else ''
+    return f'\t<div class="box">\n\t\t<div class="box-head"><h3>{title}{sm}</h3><div class="inline">{right}</div></div>\n\t\t<div class="box-body{pad}">\n{inner}\t\t</div>\n\t</div>\n'
+
+
+def search_bar(fields, grow_placeholder='검색어'):
+    out = '\t\t<form class="search-bar" data-demo>\n'
+    for f in fields:
+        if isinstance(f, list):
+            out += '\t\t\t<select class="sm">' + ''.join(f'<option>{o}</option>' for o in f) + '</select>\n'
+        elif f == '|':
+            out += '\t\t\t<span class="sep"></span>\n'
+        else:
+            out += f'\t\t\t{f}\n'
+    out += f'\t\t\t<input type="text" class="grow" placeholder="{grow_placeholder}">\n'
+    out += '\t\t\t<button type="submit" class="btn-navy small"><i class="fa-regular fa-magnifying-glass"></i> 검색</button>\n\t\t</form>\n'
+    return out
+
+
+def list_info(total, extra=''):
+    return f'\t\t<div class="list-info"><span>총 <b>{total}</b>건</span><span>{extra}</span></div>\n'
+
+
+def paging():
+    return '\t\t<div class="pg-wrap"><a href="#">&laquo;</a><strong>1</strong><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#">5</a><a href="#">&raquo;</a></div>\n'
+
+
+def list_btn(left='', right=''):
+    return f'\t\t<div class="list-btn"><div class="left">{left}</div><div class="right">{right}</div></div>\n'
+
+
+def badge(txt, color='gray'):
+    return f'<span class="badge {color}">{txt}</span>'
+
+
+def btn(txt, cls='btn-white small', href='#', attrs=''):
+    return f'<a href="{href}" class="{cls}" {attrs}>{txt}</a>'
+
+
+def inp(name='', val='', cls='', ph='', typ='text'):
+    c = f' class="{cls}"' if cls else ''
+    return f'<input type="{typ}" name="{name}" value="{val}"{c} placeholder="{ph}">'
+
+
+def sel(opts, cls='sm', name=''):
+    return f'<select name="{name}" class="{cls}">' + ''.join(f'<option>{o}</option>' for o in opts) + '</select>'
+
+
+def steps(names, current):
+    out = '<div class="step-flow">'
+    for i, n in enumerate(names):
+        c = 'done' if i < current else ('on' if i == current else '')
+        out += f'<span class="{c}">{n}</span>'
+        if i < len(names) - 1:
+            out += '<i class="fa-regular fa-chevron-right"></i>'
+    return out + '</div>'
+
+
+def tabs(items):
+    """items: [(id, name, html)]"""
+    ul = '\t<div class="box">\n\t<ul class="tab">\n'
+    con = ''
+    for i, (tid, name, html) in enumerate(items):
+        on = ' class="on"' if i == 0 else ''
+        ul += f'\t\t<li{on}><a href="#" data-tab="#{tid}">{name}</a></li>\n'
+        con += f'\t<div class="tab-con{" on" if i == 0 else ""}" id="{tid}">\n{html}\t</div>\n'
+    return ul + '\t</ul>\n' + con + '\t</div>\n'
+
+
+def popup(pid, title, inner, foot='', size=''):
+    s = f' {size}' if size else ''
+    f = foot or '<button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main">저장</button>'
+    return f'''<div class="popup-wrap" id="{pid}">
+	<div class="popup-bg"></div>
+	<div class="popup-box{s}">
+		<div class="pop-head"><h3>{title}</h3><button type="button" class="pop-close">&times;</button></div>
+		<div class="pop-content">
+{inner}		</div>
+		<div class="pop-foot">{f}</div>
+	</div>
+</div>
+'''

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세금계산서 - 이지워크 ERP</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../assets/css/reset.css">
+<link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+<!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
+<header id="header">
+	<a href="index.html" class="logo">EasyWork<span>이그리프 ERP</span></a>
+	<ul class="gnb">
+		<li><a href="project_list.html">프로젝트</a></li>
+		<li><a href="inquiry_list.html">견적문의</a></li>
+		<li><a href="estimate_list.html">견적서</a></li>
+		<li><a href="as_list.html">AS·수정요청</a></li>
+		<li><a href="maintenance_list.html">유지보수</a></li>
+		<li><a href="hosting_list.html">호스팅·도메인</a></li>
+		<li><a href="ssl_list.html">SSL·앱</a></li>
+		<li><a href="customer_list.html">고객</a></li>
+		<li class="on"><a href="tax_list.html">계산서·장부</a></li>
+		<li><a href="business_list.html">지원사업</a></li>
+		<li><a href="ai_list.html">AI글쓰기</a></li>
+		<li><a href="seo_list.html">SEO</a></li>
+		<li class="config"><a href="config_default.html"><i class="fa-regular fa-gear"></i> 설정</a></li>
+	</ul>
+	<ul class="util">
+		<li class="panel-btn"><button type="button" data-panel-toggle="lpanel" title="좌측 패널"><i class="fa-regular fa-table-columns"></i></button></li>
+		<li><button type="button" data-dropdown><i class="fa-regular fa-bell"></i><span class="badge-cnt">5</span></button>
+			<div class="dropdown">
+				<div class="dd-tit">알림 5건</div>
+				<a href="as_view.html"><b>AS요청</b> 대한학원 게시판 첨부 오류 <small class="fc-gray">10분 전</small></a>
+				<a href="project_view.html"><b>결재</b> 한빛교육 2차 시안 승인 요청</a>
+				<a href="hosting_list.html"><b>만료</b> abc-academy.co.kr 도메인 7일 전</a>
+				<a href="books_list.html"><b>입금</b> 3,300,000원 미분류 입금</a>
+				<div class="divider"></div>
+				<a href="my_work.html">알림 전체보기</a>
+			</div>
+		</li>
+		<li><button type="button" data-dropdown><i class="fa-regular fa-comments"></i><span>커뮤니티</span></button>
+			<div class="dropdown">
+				<div class="dd-tit">사내 게시판</div>
+				<a href="board_list.html">공지사항</a>
+				<a href="board_list.html?ca=rule">업무규정</a>
+				<a href="board_list.html?ca=schedule">회사 일정</a>
+				<a href="board_list.html?ca=company">회사자료</a>
+				<div class="divider"></div>
+				<div class="dd-tit">업무 자료실</div>
+				<a href="board_list.html?ca=plan">기획</a>
+				<a href="board_list.html?ca=design">디자인</a>
+				<a href="board_list.html?ca=publishing">퍼블리싱</a>
+				<a href="board_list.html?ca=program">프로그램</a>
+				<a href="board_list.html?ca=marketing">마케팅</a>
+				<a href="board_list.html?ca=text">텍스트</a>
+			</div>
+		</li>
+		<li><a href="my_work.html"><i class="fa-regular fa-list-check"></i><span>나의 업무</span></a></li>
+		<li><button type="button" class="profile" data-dropdown><img src="../assets/img/user.svg" alt=""><span>김기태</span></button>
+			<div class="dropdown">
+				<div class="dd-tit">개발팀 · 과장</div>
+				<a href="my_info.html">내 정보 수정</a>
+				<a href="my_commute.html">출퇴근 · 연차</a>
+				<a href="#" data-pop="#pop-widget">패널 · 위젯 설정</a>
+				<div class="divider"></div>
+				<a href="login.html">로그아웃</a>
+			</div>
+		</li>
+		<li class="panel-btn"><button type="button" data-panel-toggle="rpanel" title="우측 패널"><i class="fa-regular fa-table-columns fa-flip-horizontal"></i></button></li>
+	</ul>
+	<button type="button" class="m-toggle"><i></i></button>
+</header>
+<div id="container">
+<!-- #lpanel : 개인 패널 (좌) -->
+<aside id="lpanel">
+	<div class="panel-head">나의 현황 <button type="button" data-pop="#pop-widget"><i class="fa-regular fa-sliders"></i></button></div>
+	<div class="widget" data-widget="my-project">
+		<div class="widget-tit">나의 프로젝트 <a href="my_project.html">전체</a></div>
+		<div class="widget-con">
+			<ul class="item-list">
+				<li class="on"><a href="project_view.html">한빛교육그룹 홈페이지<small>디자인</small></a></li>
+				<li><a href="project_view.html">ABC산업 리뉴얼<small>개발</small></a></li>
+				<li><a href="project_view.html">새하늘병원<small>퍼블리싱</small></a></li>
+				<li><a href="project_view.html">국립예술단체연합회<small>기획</small></a></li>
+				<li><a href="project_view.html">호랑이굴 엔터테인먼트<small>디자인</small></a></li>
+			</ul>
+		</div>
+	</div>
+	<div class="widget" data-widget="my-maintenance">
+		<div class="widget-tit">나의 유지보수 <a href="maintenance_list.html">전체</a></div>
+		<div class="widget-con">
+			<ul class="item-list">
+				<li><a href="as_view.html">대한학원 첨부파일 오류<span class="d-day">D-1</span></a></li>
+				<li><a href="as_view.html">케미코 메인 문구 수정<span class="d-day">D-3</span></a></li>
+				<li><a href="as_view.html">넥스필 제품페이지 추가<small>작업중</small></a></li>
+			</ul>
+		</div>
+	</div>
+	<div class="widget" data-widget="my-work">
+		<div class="widget-tit">나의 업무 <a href="my_work.html">전체</a></div>
+		<div class="widget-con">
+			<ul class="item-list">
+				<li><a href="my_work.html">결재 대기<b class="fc-red">2</b></a></li>
+				<li><a href="my_work.html">배정된 요청<b class="fc-main">4</b></a></li>
+				<li><a href="my_work.html">오늘 일정<b>3</b></a></li>
+			</ul>
+		</div>
+	</div>
+</aside>
+<!-- #content : 본문 -->
+<main id="content">
+	<div class="page-head"><h2>세금계산서<small></small></h2><div class="actions"><a href="tax_form.html" class="btn-main" >계산서 작성</a></div></div>
+	<ul class="sub-tab">
+		<li class="on"><a href="tax_list.html">세금계산서</a></li>
+		<li><a href="tax_form.html">계산서 발행</a></li>
+		<li><a href="books_list.html">입금 장부</a></li>
+		<li><a href="sales_list.html">매출 현황</a></li>
+	</ul>
+	<div class="stat-grid">
+		<div class="stat main"><span>이달 발행</span><strong>18<small>건</small></strong></div>
+		<div class="stat"><span>이달 공급가</span><strong>31,250,000<small>원</small></strong></div>
+		<div class="stat"><span>미입금</span><strong>3,432,000<small>원</small></strong></div>
+		<div class="stat"><span>발행 대기</span><strong>4<small>건</small></strong></div>
+	</div>
+	<div class="box">
+		<div class="box-head"><h3>세금계산서 목록<small>팝빌 연동 · 국세청 전송</small></h3><div class="inline"></div></div>
+		<div class="box-body nopad">
+		<form class="search-bar" data-demo>
+			<select class="sm"><option>상태 전체</option><option>대기</option><option>발행</option><option>전송완료</option><option>취소</option></select>
+			<select class="sm"><option>입금 전체</option><option>입금</option><option>미입금</option></select>
+			<select class="sm"><option>구분 전체</option><option>프로젝트</option><option>호스팅</option><option>도메인</option><option>유지보수</option><option>SSL</option><option>기타</option></select>
+			<span class="sep"></span>
+			<input type="date" name="" value="2026-12-01" class="sm" placeholder="">
+			<span>~</span>
+			<input type="date" name="" value="2026-12-31" class="sm" placeholder="">
+			<input type="text" class="grow" placeholder="사업자명, 사업자번호, 품목">
+			<button type="submit" class="btn-navy small"><i class="fa-regular fa-magnifying-glass"></i> 검색</button>
+		</form>
+		<div class="list-info"><span>총 <b>412</b>건</span><span>이달 발행 <b>18</b>건 · 공급가 <b>31,250,000</b> · 미입금 <b class="fc-red">3,432,000</b></span></div>
+	<table class="table-list">
+		<thead><tr>
+			<th style="width:36px"><input type="checkbox" data-chk-all="chk"></th>
+			<th>번호</th>
+			<th>작성일</th>
+			<th>사업자</th>
+			<th>품목</th>
+			<th>구분</th>
+			<th>공급가</th>
+			<th>세액</th>
+			<th>합계</th>
+			<th>발행</th>
+			<th>입금</th>
+			<th>담당</th>
+			<th>관리</th>
+		</tr></thead>
+		<tbody>
+		<tr>
+			<td class="chk-cell"><input type="checkbox" name="chk"></td>
+			<td data-th="번호">T2026-0412</td>
+			<td data-th="작성일">2026-12-13</td>
+			<td data-th="사업자" class="l"><a href="tax_form.html" class="tit">한빛교육(주)</a><span class="sub">123-45-67890</span></td>
+			<td data-th="품목" class="l">홈페이지 제작 중도금</td>
+			<td data-th="구분">프로젝트</td>
+			<td data-th="공급가" class="r">2,640,000</td>
+			<td data-th="세액" class="r">264,000</td>
+			<td data-th="합계" class="r fw-b">2,904,000</td>
+			<td data-th="발행"><span class="badge green">발행</span></td>
+			<td data-th="입금"><span class="badge green">전송완료</span></td>
+			<td data-th="담당">유양희</td>
+			<td data-th="관리"><a href="tax_form.html" class="btn-white mini" >보기</a></td>
+		</tr>
+		<tr>
+			<td class="chk-cell"><input type="checkbox" name="chk"></td>
+			<td data-th="번호">T2026-0411</td>
+			<td data-th="작성일">2026-12-12</td>
+			<td data-th="사업자" class="l"><a href="tax_form.html" class="tit">의료법인 XYZ</a><span class="sub">345-67-89012</span></td>
+			<td data-th="품목" class="l">홈페이지 제작 잔금</td>
+			<td data-th="구분">프로젝트</td>
+			<td data-th="공급가" class="r">3,000,000</td>
+			<td data-th="세액" class="r">300,000</td>
+			<td data-th="합계" class="r fw-b">3,300,000</td>
+			<td data-th="발행"><span class="badge green">발행</span></td>
+			<td data-th="입금"><span class="badge red">미입금</span></td>
+			<td data-th="담당">유양희</td>
+			<td data-th="관리"><a href="tax_form.html" class="btn-white mini" >보기</a></td>
+		</tr>
+		<tr>
+			<td class="chk-cell"><input type="checkbox" name="chk"></td>
+			<td data-th="번호">T2026-0410</td>
+			<td data-th="작성일">2026-12-10</td>
+			<td data-th="사업자" class="l"><a href="tax_form.html" class="tit">대한학원</a><span class="sub">456-78-90123</span></td>
+			<td data-th="품목" class="l">호스팅·도메인 1년</td>
+			<td data-th="구분">호스팅</td>
+			<td data-th="공급가" class="r">120,000</td>
+			<td data-th="세액" class="r">12,000</td>
+			<td data-th="합계" class="r fw-b">132,000</td>
+			<td data-th="발행"><span class="badge gray">대기</span></td>
+			<td data-th="입금"><span class="badge red">미입금</span></td>
+			<td data-th="담당">-</td>
+			<td data-th="관리"><a href="tax_form.html" class="btn-navy mini" >발행</a></td>
+		</tr>
+		<tr>
+			<td class="chk-cell"><input type="checkbox" name="chk"></td>
+			<td data-th="번호">T2026-0409</td>
+			<td data-th="작성일">2026-12-08</td>
+			<td data-th="사업자" class="l"><a href="tax_form.html" class="tit">새하늘병원</a><span class="sub">567-89-01234</span></td>
+			<td data-th="품목" class="l">유지보수 (12월)</td>
+			<td data-th="구분">유지보수</td>
+			<td data-th="공급가" class="r">1,500,000</td>
+			<td data-th="세액" class="r">150,000</td>
+			<td data-th="합계" class="r fw-b">1,650,000</td>
+			<td data-th="발행"><span class="badge green">발행</span></td>
+			<td data-th="입금"><span class="badge green">입금</span></td>
+			<td data-th="담당">유양희</td>
+			<td data-th="관리"><a href="tax_form.html" class="btn-white mini" >보기</a></td>
+		</tr>
+		<tr>
+			<td class="chk-cell"><input type="checkbox" name="chk"></td>
+			<td data-th="번호">T2026-0408</td>
+			<td data-th="작성일">2026-12-05</td>
+			<td data-th="사업자" class="l"><a href="tax_form.html" class="tit">케미코무역</a><span class="sub">678-90-12345</span></td>
+			<td data-th="품목" class="l">홈페이지 제작 잔금</td>
+			<td data-th="구분">프로젝트</td>
+			<td data-th="공급가" class="r">1,320,000</td>
+			<td data-th="세액" class="r">132,000</td>
+			<td data-th="합계" class="r fw-b">1,452,000</td>
+			<td data-th="발행"><span class="badge green">발행</span></td>
+			<td data-th="입금"><span class="badge green">입금</span></td>
+			<td data-th="담당">유양희</td>
+			<td data-th="관리"><a href="tax_form.html" class="btn-white mini" >보기</a></td>
+		</tr>
+		</tbody>
+	</table>
+		<div class="list-btn"><div class="left"><a href="#" class="btn-navy small" >선택 발행 (팝빌)</a><a href="#" class="btn-white small" >선택 입금 처리</a><a href="#" class="btn-white small" >엑셀</a></div><div class="right"><a href="tax_form.html" class="btn-main small" >계산서 작성</a></div></div>
+		<div class="pg-wrap"><a href="#">&laquo;</a><strong>1</strong><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#">5</a><a href="#">&raquo;</a></div>
+		</div>
+	</div>
+</main>
+<!-- #rpanel : 개인 패널 (우) -->
+<aside id="rpanel">
+	<div class="panel-head">개인 도구 <button type="button" data-pop="#pop-widget"><i class="fa-regular fa-sliders"></i></button></div>
+	<div class="widget" data-widget="favorite">
+		<div class="widget-tit">즐겨찾기 <a href="#" data-pop="#pop-widget">편집</a></div>
+		<div class="widget-con">
+			<div class="fav-list">
+				<a href="project_form.html"><i class="fa-regular fa-folder-plus"></i>프로젝트 등록</a>
+				<a href="tax_form.html"><i class="fa-regular fa-file-invoice"></i>계산서 발행</a>
+				<a href="hosting_list.html"><i class="fa-regular fa-server"></i>호스팅 만료</a>
+				<a href="books_list.html"><i class="fa-regular fa-won-sign"></i>입금 장부</a>
+			</div>
+		</div>
+	</div>
+	<div class="widget" data-widget="memo">
+		<div class="widget-tit">메모</div>
+		<div class="widget-con">
+			<div class="memo-write"><input type="text" id="memo-input" placeholder="메모 입력 후 Enter"><button type="button" class="btn-navy small" data-memo-add>추가</button></div>
+			<ul class="memo-list" id="memo-list"></ul>
+		</div>
+	</div>
+	<div class="widget" data-widget="schedule">
+		<div class="widget-tit">오늘 일정 <a href="my_schedule.html">전체</a></div>
+		<div class="widget-con">
+			<ul class="sch-list">
+				<li><b>10:00</b><span>한빛교육 2차 시안 미팅</span></li>
+				<li><b>14:00</b><span>국립예술연합회 유지보수 계약</span></li>
+				<li><b>17:00</b><span>주간 업무 회의</span></li>
+			</ul>
+		</div>
+	</div>
+</aside>
+</div>
+<!-- 패널·위젯 설정 팝업 (개인별 저장) -->
+<div class="popup-wrap" id="pop-widget">
+	<div class="popup-bg"></div>
+	<div class="popup-box">
+		<div class="pop-head"><h3>패널 · 위젯 설정</h3><button type="button" class="pop-close">&times;</button></div>
+		<div class="pop-content">
+			<p class="notice-box info mb20">좌·우 패널과 위젯은 직원별로 저장됩니다. 체크를 해제하면 해당 위젯이 숨겨집니다.</p>
+			<div class="widget-opt">
+				<div class="opt-col">
+					<h4><label><input type="checkbox" name="use_lpanel" checked> 좌측 패널 사용</label></h4>
+					<label><input type="checkbox" data-widget-id="my-project" checked> 나의 프로젝트 <i class="fa-regular fa-grip-lines"></i></label>
+					<label><input type="checkbox" data-widget-id="my-maintenance" checked> 나의 유지보수 <i class="fa-regular fa-grip-lines"></i></label>
+					<label><input type="checkbox" data-widget-id="my-work" checked> 나의 업무 <i class="fa-regular fa-grip-lines"></i></label>
+				</div>
+				<div class="opt-col">
+					<h4><label><input type="checkbox" name="use_rpanel" checked> 우측 패널 사용</label></h4>
+					<label><input type="checkbox" data-widget-id="favorite" checked> 즐겨찾기 <i class="fa-regular fa-grip-lines"></i></label>
+					<label><input type="checkbox" data-widget-id="memo" checked> 메모 <i class="fa-regular fa-grip-lines"></i></label>
+					<label><input type="checkbox" data-widget-id="schedule" checked> 일정 <i class="fa-regular fa-grip-lines"></i></label>
+				</div>
+			</div>
+		</div>
+		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>취소</button><button type="button" class="btn-main" data-widget-save>저장</button></div>
+	</div>
+</div>
+<footer id="footer">© (주)이그리프 · EasyWork ERP v0.1 (프론트 데모)</footer>
+<script src="../assets/js/ui.js"></script>
+</body>
+</html>
