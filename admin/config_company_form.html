@@ -155,15 +155,18 @@
 		</div>
 	</div>
 	<div class="box">
-		<div class="box-head"><h3>세금계산서 · 입금</h3><div class="inline"></div></div>
+		<div class="box-head"><h3>연동 (사업자별 값)</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
 	<table class="table-form">
 		<colgroup><col style="width:160px"><col></colgroup>
 		<tbody>
-		<tr><th>계산서 발행</th><td><div class="chk-group"><label><input type="radio" name="tx" checked> 팝빌 연동</label><label><input type="radio" name="tx"> 외부 발행 (이력만 등록)</label><label><input type="radio" name="tx"> 발행 안 함</label></div></td></tr>
-		<tr><th>팝빌 사업자</th><td><span class="readonly">설정 > 계산서 설정의 연동 계정에 이 사업자번호를 등록해야 발행됩니다</span> <span class="badge green">등록됨</span></td></tr>
+		<tr><th>팝빌 세금계산서</th><td><div class="inline"><select name="" class="md"><option>팝빌 연동회원 등록됨</option><option>미등록 → 등록 요청</option><option>외부 발행 (이력만)</option><option>발행 안 함</option></select><input type="text" name="" value="egreef_tax" class="sm" placeholder="팝빌 담당자 ID"><a href="#" class="btn-white small" >연동 확인</a></div><span class="help">LinkID·SecretKey는 설정 > 계산서 설정의 공통 계정을 씁니다. 사업자는 팝빌 연동회원으로 추가만 하면 됩니다.</span></td></tr>
 		<tr><th>계산서 담당자</th><td><div class="inline"><input type="text" name="" value="유양희" class="sm" placeholder=""><input type="text" name="" value="010-0000-0000" class="sm" placeholder=""><input type="text" name="" value="tax@egreef.com" class="md" placeholder=""></div></td></tr>
-		<tr><th>입금 계좌</th><td><div class="inline"><select name="" class="sm"><option>국민은행</option><option>기업은행</option><option>신한은행</option><option>우리은행</option><option>하나은행</option><option>농협</option></select><input type="text" name="" value="000-000-000000" class="md" placeholder=""><input type="text" name="" value="(주)이그리프" class="sm" placeholder="예금주"></div><span class="help">만료 안내·계산서에 표시되는 입금 계좌입니다. 계좌 수집 연동은 계산서 설정에서.</span></td></tr>
+		<tr><th>PG 결제</th><td><div class="inline"><select name="" class="sm"><option>나이스페이</option><option>토스페이먼츠</option><option>사용 안 함</option></select><input type="text" name="" value="egreef01m" class="sm" placeholder="상점 ID"><input type="password" name="" value="" class="md" placeholder="시크릿키"></div><span class="help">PG 계약은 사업자번호 단위라 사업자마다 상점 ID가 다릅니다. 결제수단·정기결제 옵션은 설정 > 결제 설정.</span></td></tr>
+		<tr><th>알림톡 발신 프로필</th><td><div class="inline"><input type="text" name="" value="@egreef" class="sm" placeholder=""><span class="badge green">심사 완료</span></div><span class="help">카카오 채널은 사업자 단위. API 키는 설정 > 알림톡 설정 공통.</span></td></tr>
+		<tr><th>SMS 발신번호</th><td><div class="inline"><input type="text" name="" value="02-000-0000" class="sm" placeholder=""><span class="badge green">등록됨</span></div><span class="help">발신번호 사전등록은 사업자별로 아이코드에 해야 합니다.</span></td></tr>
+		<tr><th>메일 발신</th><td><div class="inline"><input type="text" name="" value="(주)이그리프" class="sm" placeholder="발신자명"><input type="text" name="" value="noreply@egreef.com" class="md" placeholder="발신 주소"></div></td></tr>
+		<tr><th>입금 계좌</th><td><div class="inline"><select name="" class="sm"><option>국민은행</option><option>기업은행</option><option>신한은행</option><option>우리은행</option><option>하나은행</option><option>농협</option></select><input type="text" name="" value="000-000-000000" class="md" placeholder=""><input type="text" name="" value="(주)이그리프" class="sm" placeholder="예금주"></div><span class="help">만료 안내·계산서에 표시되는 계좌. 팝빌 계좌 수집 대상으로 등록하려면 설정 > 계산서 설정.</span></td></tr>
 		</tbody>
 	</table>
 		</div>
