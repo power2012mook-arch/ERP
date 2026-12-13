@@ -149,8 +149,63 @@
 		<tr><th>부서</th><td><select name="" class="sm"><option>대표</option><option>기획</option><option>디자인</option><option>개발</option></select></td><th>직급 / 직책</th><td><div class="inline"><select name="" class="sm"><option>사원</option><option>대리</option><option>과장</option><option>차장</option><option>부장</option><option>수석</option><option>대표이사</option></select><input type="text" name="" value="팀장" class="sm" placeholder=""></div></td></tr>
 		<tr><th>고용형태</th><td><select name="" class="sm"><option>정규직</option><option>계약직</option><option>프리랜서</option></select></td><th>입사일 / 퇴사일</th><td><div class="inline"><input type="date" name="" value="2023-03-02" class="sm" placeholder=""><input type="date" name="" value="" class="sm" placeholder=""></div></td></tr>
 		<tr><th>이메일</th><td><input type="text" name="" value="kimkt@egreef.com" class="md" placeholder=""></td><th>휴대전화</th><td><input type="text" name="" value="010-0000-0000" class="sm" placeholder=""></td></tr>
-		<tr><th>담당 업무</th><td colspan="3"><div class="chk-group"><label><input type="checkbox"> 기획</label><label><input type="checkbox" checked> 디자인</label><label><input type="checkbox" checked> 퍼블리싱</label><label><input type="checkbox"> 개발</label></div></td></tr>
-		<tr><th>권한</th><td colspan="3"><div class="chk-group"><label><input type="checkbox" checked> 프로젝트</label><label><input type="checkbox" checked> 견적문의</label><label><input type="checkbox" checked> AS·요청</label><label><input type="checkbox" checked> 호스팅·도메인</label><label><input type="checkbox"> 고객</label><label><input type="checkbox"> 계산서·장부</label><label><input type="checkbox"> 설정</label><label><input type="checkbox"> 사내게시판 글쓰기</label></div></td></tr>
+		<tr><th>담당 업무</th><td colspan="3"><div class="chk-group"><label><input type="checkbox"> 기획</label><label><input type="checkbox" checked> 디자인</label><label><input type="checkbox" checked> 퍼블리싱</label><label><input type="checkbox"> 개발</label><label><input type="checkbox"> 영상</label></div><span class="help">목록은 설정 > 업무 설정 > 담당 업무 코드에서 관리. 프로젝트 담당 배정에 같은 목록이 쓰입니다.</span></td></tr>
+		<tr><th>역할</th><td colspan="3"><div class="inline"><select name="" class="sm"><option>관리자</option><option>최고관리자</option><option>직원</option><option>외주</option></select><span>역할을 고르면 아래 모듈 권한이 기본값으로 채워집니다 (설정 > 권한 관리)</span></div></td></tr>
+		<tr><th>모듈 권한</th><td colspan="3">	<table class="table-list">
+		<thead><tr>
+			<th>모듈</th>
+			<th>권한</th>
+			<th>비고</th>
+		</tr></thead>
+		<tbody>
+		<tr>
+			<td data-th="모듈" class="l">프로젝트</td>
+			<td data-th="권한"><select name="" class="sm"><option>전체</option><option>담당 건만</option><option>읽기</option><option>없음</option></select></td>
+			<td data-th="비고" class="l fc-gray fs-xs">역할 기본: 전체</td>
+		</tr>
+		<tr>
+			<td data-th="모듈" class="l">견적문의·견적서</td>
+			<td data-th="권한"><select name="" class="sm"><option>전체</option><option>읽기</option><option>없음</option></select></td>
+			<td data-th="비고" class="l fc-gray fs-xs">역할 기본: 전체</td>
+		</tr>
+		<tr>
+			<td data-th="모듈" class="l">AS·요청</td>
+			<td data-th="권한"><select name="" class="sm"><option>전체</option><option>담당 건만</option><option>읽기</option><option>없음</option></select></td>
+			<td data-th="비고" class="l fc-gray fs-xs">역할 기본: 전체</td>
+		</tr>
+		<tr>
+			<td data-th="모듈" class="l">호스팅·도메인·SSL</td>
+			<td data-th="권한"><select name="" class="sm"><option>전체</option><option>읽기</option><option>없음</option></select></td>
+			<td data-th="비고" class="l fc-gray fs-xs">역할 기본: 전체</td>
+		</tr>
+		<tr>
+			<td data-th="모듈" class="l">고객</td>
+			<td data-th="권한"><select name="" class="sm"><option>읽기</option><option>전체</option><option>없음</option></select></td>
+			<td data-th="비고" class="l fs-xs"><b class="fc-orange">개별 조정</b> (역할 기본: 전체)</td>
+		</tr>
+		<tr>
+			<td data-th="모듈" class="l">계산서·장부</td>
+			<td data-th="권한"><select name="" class="sm"><option>읽기</option><option>전체</option><option>없음</option></select></td>
+			<td data-th="비고" class="l fc-gray fs-xs">역할 기본: 읽기</td>
+		</tr>
+		<tr>
+			<td data-th="모듈" class="l">AI글쓰기·SEO</td>
+			<td data-th="권한"><select name="" class="sm"><option>전체</option><option>읽기</option><option>없음</option></select></td>
+			<td data-th="비고" class="l fc-gray fs-xs">역할 기본: 전체</td>
+		</tr>
+		<tr>
+			<td data-th="모듈" class="l">사내게시판</td>
+			<td data-th="권한"><select name="" class="sm"><option>읽기+쓰기</option><option>읽기</option><option>없음</option></select></td>
+			<td data-th="비고" class="l fc-gray fs-xs">역할 기본: 읽기+쓰기</td>
+		</tr>
+		<tr>
+			<td data-th="모듈" class="l">설정</td>
+			<td data-th="권한"><select name="" class="sm"><option>일부</option><option>전체</option><option>없음</option></select></td>
+			<td data-th="비고" class="l fc-gray fs-xs">역할 기본: 일부</td>
+		</tr>
+		</tbody>
+	</table>
+<span class="help">모듈 목록은 설치된 모듈이 스스로 등록합니다. 협회·병원 모듈을 설치하면 여기에 자동으로 줄이 생깁니다.</span></td></tr>
 		<tr><th>파일</th><td colspan="3"><div class="filebox"><input type="text" class="upload-name" readonly placeholder="이력서, 계약서"><label class="btn-white" for="f6">파일 선택</label><input type="file" id="f6" multiple></div></td></tr>
 		<tr><th>메모</th><td colspan="3"><textarea style="height:60px"></textarea></td></tr>
 		</tbody>

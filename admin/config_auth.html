@@ -137,10 +137,11 @@
 		<li><a href="config_system.html">시스템 정보</a></li>
 	</ul>
 <div>
+<form data-demo>
 	<div class="box">
-		<div class="box-head"><h3>역할별 권한<small>직원 등록에서 개별 조정 가능</small></h3><div class="inline"></div></div>
+		<div class="box-head"><h3>역할별 기본 권한<small>역할 = 기본값 묶음 · 개별 조정은 직원 등록에서</small></h3><div class="inline"></div></div>
 		<div class="box-body nopad">
-<div class="box-body nopad">	<table class="table-list">
+	<table class="table-list">
 		<thead><tr>
 			<th>모듈</th>
 			<th>최고관리자</th>
@@ -151,43 +152,125 @@
 		<tbody>
 		<tr>
 			<td data-th="모듈" class="l">프로젝트</td>
-			<td data-th="최고관리자">전체</td>
-			<td data-th="관리자">전체</td>
-			<td data-th="직원">담당 건</td>
-			<td data-th="외주">담당 건(읽기)</td>
+			<td data-th="최고관리자"><span class="readonly">전체</span></td>
+			<td data-th="관리자"><select name="" class="sm"><option>전체</option><option>담당 건만</option><option>읽기</option><option>없음</option></select></td>
+			<td data-th="직원"><select name="" class="sm"><option>담당 건만</option><option>전체</option><option>읽기</option><option>없음</option></select></td>
+			<td data-th="외주"><select name="" class="sm"><option>담당 건만(읽기)</option><option>없음</option></select></td>
 		</tr>
 		<tr>
 			<td data-th="모듈" class="l">견적문의·견적서</td>
-			<td data-th="최고관리자">전체</td>
-			<td data-th="관리자">전체</td>
-			<td data-th="직원">읽기</td>
-			<td data-th="외주">-</td>
+			<td data-th="최고관리자"><span class="readonly">전체</span></td>
+			<td data-th="관리자"><select name="" class="sm"><option>전체</option><option>읽기</option><option>없음</option></select></td>
+			<td data-th="직원"><select name="" class="sm"><option>읽기</option><option>전체</option><option>없음</option></select></td>
+			<td data-th="외주"><select name="" class="sm"><option>없음</option><option>읽기</option></select></td>
+		</tr>
+		<tr>
+			<td data-th="모듈" class="l">AS·요청</td>
+			<td data-th="최고관리자"><span class="readonly">전체</span></td>
+			<td data-th="관리자"><select name="" class="sm"><option>전체</option><option>담당 건만</option><option>읽기</option><option>없음</option></select></td>
+			<td data-th="직원"><select name="" class="sm"><option>담당 건만</option><option>전체</option><option>읽기</option><option>없음</option></select></td>
+			<td data-th="외주"><select name="" class="sm"><option>담당 건만</option><option>없음</option></select></td>
+		</tr>
+		<tr>
+			<td data-th="모듈" class="l">호스팅·도메인·SSL</td>
+			<td data-th="최고관리자"><span class="readonly">전체</span></td>
+			<td data-th="관리자"><select name="" class="sm"><option>전체</option><option>읽기</option><option>없음</option></select></td>
+			<td data-th="직원"><select name="" class="sm"><option>읽기</option><option>전체</option><option>없음</option></select></td>
+			<td data-th="외주"><select name="" class="sm"><option>없음</option><option>읽기</option></select></td>
 		</tr>
 		<tr>
 			<td data-th="모듈" class="l">고객</td>
-			<td data-th="최고관리자">전체</td>
-			<td data-th="관리자">전체</td>
-			<td data-th="직원">읽기</td>
-			<td data-th="외주">-</td>
+			<td data-th="최고관리자"><span class="readonly">전체</span></td>
+			<td data-th="관리자"><select name="" class="sm"><option>전체</option><option>읽기</option><option>없음</option></select></td>
+			<td data-th="직원"><select name="" class="sm"><option>읽기</option><option>전체</option><option>없음</option></select></td>
+			<td data-th="외주"><select name="" class="sm"><option>없음</option><option>읽기</option></select></td>
 		</tr>
 		<tr>
 			<td data-th="모듈" class="l">계산서·장부</td>
-			<td data-th="최고관리자">전체</td>
-			<td data-th="관리자">읽기</td>
-			<td data-th="직원">-</td>
-			<td data-th="외주">-</td>
+			<td data-th="최고관리자"><span class="readonly">전체</span></td>
+			<td data-th="관리자"><select name="" class="sm"><option>읽기</option><option>전체</option><option>없음</option></select></td>
+			<td data-th="직원"><select name="" class="sm"><option>없음</option><option>읽기</option></select></td>
+			<td data-th="외주"><select name="" class="sm"><option>없음</option></select></td>
+		</tr>
+		<tr>
+			<td data-th="모듈" class="l">지원사업</td>
+			<td data-th="최고관리자"><span class="readonly">전체</span></td>
+			<td data-th="관리자"><select name="" class="sm"><option>전체</option><option>읽기</option><option>없음</option></select></td>
+			<td data-th="직원"><select name="" class="sm"><option>읽기</option><option>없음</option></select></td>
+			<td data-th="외주"><select name="" class="sm"><option>없음</option></select></td>
+		</tr>
+		<tr>
+			<td data-th="모듈" class="l">AI글쓰기·SEO</td>
+			<td data-th="최고관리자"><span class="readonly">전체</span></td>
+			<td data-th="관리자"><select name="" class="sm"><option>전체</option><option>읽기</option><option>없음</option></select></td>
+			<td data-th="직원"><select name="" class="sm"><option>전체</option><option>읽기</option><option>없음</option></select></td>
+			<td data-th="외주"><select name="" class="sm"><option>없음</option><option>읽기</option></select></td>
+		</tr>
+		<tr>
+			<td data-th="모듈" class="l">사내게시판</td>
+			<td data-th="최고관리자"><span class="readonly">전체</span></td>
+			<td data-th="관리자"><select name="" class="sm"><option>읽기+쓰기</option><option>읽기</option><option>없음</option></select></td>
+			<td data-th="직원"><select name="" class="sm"><option>읽기+쓰기</option><option>읽기</option><option>없음</option></select></td>
+			<td data-th="외주"><select name="" class="sm"><option>없음</option><option>읽기</option></select></td>
 		</tr>
 		<tr>
 			<td data-th="모듈" class="l">설정</td>
-			<td data-th="최고관리자">전체</td>
-			<td data-th="관리자">일부</td>
-			<td data-th="직원">-</td>
-			<td data-th="외주">-</td>
+			<td data-th="최고관리자"><span class="readonly">전체</span></td>
+			<td data-th="관리자"><select name="" class="sm"><option>일부</option><option>전체</option><option>없음</option></select></td>
+			<td data-th="직원"><select name="" class="sm"><option>없음</option><option>일부</option></select></td>
+			<td data-th="외주"><select name="" class="sm"><option>없음</option></select></td>
 		</tr>
 		</tbody>
 	</table>
-</div>		</div>
+		<div class="list-btn"><div class="left"><a href="#" class="btn-white small" >+ 역할 추가</a></div><div class="right"><span class="fs-xs fc-gray">직원 등록 시 역할을 고르면 이 값이 기본으로 들어가고, 직원별로 개별 조정할 수 있습니다 · 모듈 목록은 설치된 모듈이 자동 등록</span></div></div>
+		</div>
 	</div>
+	<div class="box">
+		<div class="box-head"><h3>역할</h3><div class="inline"></div></div>
+		<div class="box-body nopad">
+	<table class="table-list">
+		<thead><tr>
+			<th>코드</th>
+			<th>역할명</th>
+			<th>설명</th>
+			<th>직원 수</th>
+			<th></th>
+		</tr></thead>
+		<tbody>
+		<tr>
+			<td data-th="코드">super</td>
+			<td data-th="역할명" class="l">최고관리자</td>
+			<td data-th="설명" class="l">모든 권한 · 설정 전체 · 삭제 가능</td>
+			<td data-th="직원 수">1</td>
+			<td data-th=""></td>
+		</tr>
+		<tr>
+			<td data-th="코드">admin</td>
+			<td data-th="역할명" class="l">관리자</td>
+			<td data-th="설명" class="l">업무 모듈 전체 · 설정 일부</td>
+			<td data-th="직원 수">2</td>
+			<td data-th=""><a href="#" class="btn-white mini" >수정</a></td>
+		</tr>
+		<tr>
+			<td data-th="코드">staff</td>
+			<td data-th="역할명" class="l">직원</td>
+			<td data-th="설명" class="l">담당 건 중심 · 계산서 읽기 불가</td>
+			<td data-th="직원 수">0</td>
+			<td data-th=""><a href="#" class="btn-white mini" >수정</a></td>
+		</tr>
+		<tr>
+			<td data-th="코드">partner</td>
+			<td data-th="역할명" class="l">외주</td>
+			<td data-th="설명" class="l">배정된 프로젝트·요청만</td>
+			<td data-th="직원 수">0</td>
+			<td data-th=""><a href="#" class="btn-white mini" >수정</a></td>
+		</tr>
+		</tbody>
+	</table>
+		</div>
+	</div>
+<div class="btn-group"><button type="submit" class="btn-main">저장</button></div>
+</form>
 </div>
 </div>
 </main>
