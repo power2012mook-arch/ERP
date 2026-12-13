@@ -73,7 +73,7 @@ rows = [
     ['E2026-0085', (f'<a href="estimate_form.html" class="tit">한빛교육그룹 홈페이지</a><span class="sub">I2026-0188</span>', 'class="l"'), '한빛교육그룹', ('8,800,000', 'class="r"'), '유양희', '2026-12-08', badge('계약', 'green'), badge('열람 12-08', 'green'), btn('보기', 'btn-white mini', 'estimate_form.html') + ' ' + btn('PDF', 'btn-white mini')],
 ]
 inner = search_bar([['상태 전체', '작성중', '발송', '열람', '계약', '취소'], ['담당 전체', '유양희', '김기태']], '업체명, 제목') + list_info(88) + table(['번호', '제목 / 연결 문의', '업체', '금액(VAT별도)', '담당', '작성일', '상태', '열람', '관리'], rows, check=True) + list_btn(btn('선택 삭제', 'btn-red-line small'), btn('견적서 작성', 'btn-main small', 'estimate_form.html')) + paging()
-page('estimate_list.html', '견적서', 'inquiry', box('견적서 목록', inner, '발송 후 열람 여부 자동 기록 · 계약 시 금액이 프로젝트 계약금으로 그대로 이관'), actions=btn('견적서 작성', 'btn-main', 'estimate_form.html'))
+page('estimate_list.html', '견적서', 'inquiry', box('견적·제안서 목록', inner, '문의에 연결된 견적·제안서 — 간단 견적서와 상세 제안서는 같은 문서(섹션 구성만 다름) · 링크 발송·열람 기록·PDF · 계약 시 금액이 프로젝트로 이관'), actions=btn('견적서 작성', 'btn-main', 'estimate_form.html'))
 
 items = '''\t<table class="table-list">
 \t\t<thead><tr><th style="width:40px">#</th><th>항목</th><th>내용</th><th style="width:80px">수량</th><th style="width:120px">단가</th><th style="width:120px">금액</th><th style="width:50px"></th></tr></thead>
@@ -85,15 +85,7 @@ items += '''\t\t</tbody>
 \t</table>
 \t<div class="list-btn"><div class="left">''' + btn('+ 항목 추가', 'btn-white small') + sel(['템플릿 불러오기', '홈페이지 기본', '쇼핑몰 기본', 'ERP 기본', '유지보수'], 'md') + '''</div><div class="right"><span class="fs-sm">공급가 <b>4,400,000</b> · VAT <b>440,000</b> · 합계 <b class="fc-main" style="font-size:16px">4,840,000원</b></span></div></div>
 '''
-basic = form_table([
-    ('견적번호', '<span class="readonly">E2026-0088 (자동)</span>', '작성일', inp(typ='date', cls='sm', val='2026-12-13')),
-    ('연결 문의', '<div class="inline">' + inp('', 'I2026-0192 · 케미코무역', 'md') + btn('검색', 'btn-white small') + '</div>', '고객', '<div class="inline">' + inp('', '케미코무역 · 한OO', 'md') + btn('검색', 'btn-white small') + '</div>'),
-    ('제목', inp('', '케미코무역 홈페이지 제작 견적서', 'lg'), '유효기간', '<div class="inline">' + inp(typ='date', cls='sm', val='2026-12-31') + '</div>'),
-    ('담당', sel(['유양희', '김기태']), '이전 견적', '<span class="readonly">없음 (수정 견적이면 자동 연결)</span>'),
-], col2=True)
-cond = form_table([('결제 조건', '<textarea style="height:70px">계약금 30% / 중도금 30% / 잔금 40% (오픈 시)</textarea>'), ('특이사항', '<textarea style="height:70px">원고·이미지는 고객사 제공 기준이며, 추가 페이지는 페이지당 100,000원입니다.</textarea>'), ('발송', '<div class="chk-group"><label><input type="checkbox" checked> 이메일 (chemiko@naver.com)</label><label><input type="checkbox" checked> 알림톡 (열람 링크)</label><label><input type="checkbox"> 마이페이지</label></div>')])
-body = '<form data-demo>\n' + box('기본 정보', basic) + box('견적 항목', items) + box('조건·발송', cond) + '<div class="btn-group">' + btn('목록', 'btn-white', 'estimate_list.html') + '<button type="submit" class="btn-white">임시저장</button>' + btn('미리보기(PDF)', 'btn-navy') + '<button type="submit" class="btn-main">저장 후 발송</button></div>\n</form>\n'
-page('estimate_form.html', '견적서 작성', 'inquiry', body)
+# estimate_form.html 은 gen_admin_7 의 build_doc_form('estimate') 로 생성 (제안서와 같은 문서 엔진)
 
 # ---------------- 제안관리 : 아웃바운드 (접점 없는 업체에 메일·전화로 제안) ----------------
 pst = {'발굴': 'gray', '제안 발송': 'blue', '회신': 'navy', '미팅': 'orange', '견적 전환': 'green', '보류': 'red'}

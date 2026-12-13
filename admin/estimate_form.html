@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>견적서 작성 - 이지워크 ERP</title>
+<title>견적·제안서 작성 - 이지워크 ERP</title>
 <link rel="stylesheet" href="../assets/tabler-icons/tabler-icons.min.css">
 <link rel="stylesheet" href="../assets/css/reset.css">
 <link rel="stylesheet" href="../assets/css/admin.css">
@@ -137,12 +137,11 @@
 </aside>
 <!-- #content : 본문 -->
 <main id="content">
-	<div class="page-head"><h2>견적서 작성<small></small></h2><div class="actions"></div></div>
+	<div class="page-head"><h2>견적·제안서 작성<small>문의에 연결 · 간단 견적서 ↔ 상세 제안서 같은 문서</small></h2><div class="actions"></div></div>
 	<ul class="sub-tab">
 		<li><a href="inquiry_list.html">견적문의</a></li>
 		<li><a href="inquiry_view.html">문의 상세</a></li>
-		<li><a href="estimate_list.html">견적서</a></li>
-		<li class="on"><a href="estimate_form.html">견적서 작성</a></li>
+		<li class="on"><a href="estimate_list.html">견적·제안서</a></li>
 	</ul>
 <form data-demo>
 	<div class="box">
@@ -151,44 +150,240 @@
 	<table class="table-form col2">
 		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
 		<tbody>
-		<tr><th>견적번호</th><td><span class="readonly">E2026-0088 (자동)</span></td><th>작성일</th><td><input type="date" name="" value="2026-12-13" class="sm" placeholder=""></td></tr>
-		<tr><th>연결 문의</th><td><div class="inline"><input type="text" name="" value="I2026-0192 · 케미코무역" class="md" placeholder=""><a href="#" class="btn-white small" >검색</a></div></td><th>고객</th><td><div class="inline"><input type="text" name="" value="케미코무역 · 한OO" class="md" placeholder=""><a href="#" class="btn-white small" >검색</a></div></td></tr>
-		<tr><th>제목</th><td><input type="text" name="" value="케미코무역 홈페이지 제작 견적서" class="lg" placeholder=""></td><th>유효기간</th><td><div class="inline"><input type="date" name="" value="2026-12-31" class="sm" placeholder=""></div></td></tr>
-		<tr><th>담당</th><td><select name="" class="sm"><option>유양희</option><option>김기태</option></select></td><th>이전 견적</th><td><span class="readonly">없음 (수정 견적이면 자동 연결)</span></td></tr>
+		<tr><th>문서번호</th><td><span class="readonly">E2026-0088 (자동)</span></td><th>작성일</th><td><input type="date" name="" value="2026-12-13" class="sm" placeholder=""></td></tr>
+		<tr><th>연결</th><td><div class="inline"><input type="text" name="" value="I2026-0192 · 케미코무역 홈페이지 제작 문의" class="md" placeholder=""><a href="#" class="btn-white small" >문의 검색</a></div><span class="help">견적관리 문의에서 열면 자동 연결 · 고객·연락처·요구사항이 아래에 채워짐</span></td><th>담당</th><td><select name="" class="sm"><option>유양희</option><option>김기태</option></select></td></tr>
+		<tr><th>수신</th><td colspan="3"><div class="inline"><input type="text" name="" value="한OO" class="sm" placeholder="담당자"><input type="text" name="" value="chemiko@naver.com" class="md" placeholder="이메일"><input type="text" name="" value="010-1111-2222" class="sm" placeholder="휴대전화"></div></td></tr>
+		<tr><th>제목</th><td><div class="inline"><input type="text" name="" value="케미코무역 홈페이지 제작 견적·제안서" class="lg" placeholder=""><a href="#" class="btn-navy mini" ><i class="ti ti-wand"></i> AI 초안</a></div></td><th>템플릿</th><td><select name="" class="md"><option>홈페이지 제작 제안서</option><option>홈페이지 리뉴얼 제안서</option><option>쇼핑몰 구축 제안서</option><option>ERP 도입 제안서</option><option>회사소개서</option></select> <a href="#" class="btn-white small" >불러오기</a></td></tr>
+		<tr><th>진행상태</th><td><div class="chk-group"><label><input type="radio" name="st" checked> 임시저장</label><label><input type="radio" name="st"> 발송대기</label><label><input type="radio" name="st"> 발송완료</label><label><input type="radio" name="st"> 취소</label></div></td><th>유효기간</th><td><input type="date" name="" value="2027-01-12" class="sm" placeholder=""></td></tr>
+		<tr><th>메모</th><td colspan="3"><input type="text" name="" value="12/12 전화 상담 — 예산 400 정도, 1월 중 시안 희망" class="lg" placeholder=""></td></tr>
 		</tbody>
 	</table>
 		</div>
 	</div>
 	<div class="box">
-		<div class="box-head"><h3>견적 항목</h3><div class="inline"></div></div>
-		<div class="box-body nopad">
-	<table class="table-list">
-		<thead><tr><th style="width:40px">#</th><th>항목</th><th>내용</th><th style="width:80px">수량</th><th style="width:120px">단가</th><th style="width:120px">금액</th><th style="width:50px"></th></tr></thead>
-		<tbody>
-		<tr><td data-th="#">1</td><td data-th="항목"><input type="text" name="" value="기획" placeholder=""></td><td data-th="내용"><input type="text" name="" value="사이트맵·메뉴구조·원고 정리" placeholder=""></td><td data-th="수량"><input type="text" name="" value="1" placeholder=""></td><td data-th="단가"><input type="text" name="" value="500,000" placeholder=""></td><td data-th="금액" class="r"><b>500,000</b></td><td><a href="#" class="btn-red-line mini" >×</a></td></tr>
-		<tr><td data-th="#">2</td><td data-th="항목"><input type="text" name="" value="디자인" placeholder=""></td><td data-th="내용"><input type="text" name="" value="메인 1 + 서브 템플릿 5종" placeholder=""></td><td data-th="수량"><input type="text" name="" value="1" placeholder=""></td><td data-th="단가"><input type="text" name="" value="1,500,000" placeholder=""></td><td data-th="금액" class="r"><b>1,500,000</b></td><td><a href="#" class="btn-red-line mini" >×</a></td></tr>
-		<tr><td data-th="#">3</td><td data-th="항목"><input type="text" name="" value="퍼블리싱" placeholder=""></td><td data-th="내용"><input type="text" name="" value="반응형 코딩 15페이지" placeholder=""></td><td data-th="수량"><input type="text" name="" value="1" placeholder=""></td><td data-th="단가"><input type="text" name="" value="1,200,000" placeholder=""></td><td data-th="금액" class="r"><b>1,200,000</b></td><td><a href="#" class="btn-red-line mini" >×</a></td></tr>
-		<tr><td data-th="#">4</td><td data-th="항목"><input type="text" name="" value="프로그램" placeholder=""></td><td data-th="내용"><input type="text" name="" value="게시판 4개 · 문의폼 · 관리자" placeholder=""></td><td data-th="수량"><input type="text" name="" value="1" placeholder=""></td><td data-th="단가"><input type="text" name="" value="1,000,000" placeholder=""></td><td data-th="금액" class="r"><b>1,000,000</b></td><td><a href="#" class="btn-red-line mini" >×</a></td></tr>
-		<tr><td data-th="#">5</td><td data-th="항목"><input type="text" name="" value="호스팅·도메인" placeholder=""></td><td data-th="내용"><input type="text" name="" value="1년 (디딤 1G + .co.kr)" placeholder=""></td><td data-th="수량"><input type="text" name="" value="1" placeholder=""></td><td data-th="단가"><input type="text" name="" value="200,000" placeholder=""></td><td data-th="금액" class="r"><b>200,000</b></td><td><a href="#" class="btn-red-line mini" >×</a></td></tr>
-		</tbody>
-	</table>
-	<div class="list-btn"><div class="left"><a href="#" class="btn-white small" >+ 항목 추가</a><select name="" class="md"><option>템플릿 불러오기</option><option>홈페이지 기본</option><option>쇼핑몰 기본</option><option>ERP 기본</option><option>유지보수</option></select></div><div class="right"><span class="fs-sm">공급가 <b>4,400,000</b> · VAT <b>440,000</b> · 합계 <b class="fc-main" style="font-size:16px">4,840,000원</b></span></div></div>
-		</div>
-	</div>
-	<div class="box">
-		<div class="box-head"><h3>조건·발송</h3><div class="inline"></div></div>
+		<div class="box-head"><h3>문서 구성<small>견적서와 제안서는 같은 문서 — 섹션 구성만 다름</small></h3><div class="inline"></div></div>
 		<div class="box-body nopad">
 	<table class="table-form">
 		<colgroup><col style="width:160px"><col></colgroup>
 		<tbody>
-		<tr><th>결제 조건</th><td><textarea style="height:70px">계약금 30% / 중도금 30% / 잔금 40% (오픈 시)</textarea></td></tr>
-		<tr><th>특이사항</th><td><textarea style="height:70px">원고·이미지는 고객사 제공 기준이며, 추가 페이지는 페이지당 100,000원입니다.</textarea></td></tr>
-		<tr><th>발송</th><td><div class="chk-group"><label><input type="checkbox" checked> 이메일 (chemiko@naver.com)</label><label><input type="checkbox" checked> 알림톡 (열람 링크)</label><label><input type="checkbox"> 마이페이지</label></div></td></tr>
+		<tr><th>구성</th><td><div class="btn-toggle"><button type="button" class=on>간단 견적서 (메뉴·금액만)</button><button type="button">상세 제안서 (전체)</button><button type="button">회사소개서</button></div><div class="chk-group mt10"><label><input type="checkbox"> 회사소개</label><label><input type="checkbox"> 현 사이트 진단</label><label><input type="checkbox"> 기획·디자인·프로그램 제안</label><label><input type="checkbox" checked> 메뉴 구성·금액</label><label><input type="checkbox"> 서버·부가</label><label><input type="checkbox" checked> 최종 금액</label><label><input type="checkbox"> 레퍼런스(포트폴리오)</label><label><input type="checkbox"> 연혁·납품사례</label><label><input type="checkbox" checked> 문의 폼</label></div><span class="help">체크한 섹션만 HTML·PDF에 나갑니다 · 아래 입력 박스도 체크에 맞춰 열립니다</span></td></tr>
 		</tbody>
 	</table>
 		</div>
 	</div>
-<div class="btn-group"><a href="estimate_list.html" class="btn-white" >목록</a><button type="submit" class="btn-white">임시저장</button><a href="#" class="btn-navy" >미리보기(PDF)</a><button type="submit" class="btn-main">저장 후 발송</button></div>
+	<div class="box">
+		<div class="box-head"><h3>개발 정보</h3><div class="inline"></div></div>
+		<div class="box-body nopad">
+	<table class="table-form col2">
+		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
+		<tbody>
+		<tr><th>개발기간</th><td><div class="chk-group"><label><input type="radio" name="pd" checked> 1~2개월</label><label><input type="radio" name="pd"> 2~3개월</label><label><input type="radio" name="pd"> 3~6개월</label><label><input type="radio" name="pd"> 협의</label></div></td><th>하자보수</th><td><div class="chk-group"><label><input type="radio" name="wr" checked> 1년</label><label><input type="radio" name="wr"> 2년</label><label><input type="radio" name="wr"> 3년</label><label><input type="radio" name="wr"> 협의</label></div></td></tr>
+		<tr><th>서버환경</th><td><input type="text" name="" value="PHP 8.1 / MySQL 8 / Linux" class="md" placeholder=""></td><th>사용 솔루션</th><td><input type="text" name="" value="이지워크 CMS" class="md" placeholder=""></td></tr>
+		<tr><th>디바이스</th><td><div class="chk-group"><label><input type="checkbox" checked> 반응형웹</label><label><input type="checkbox"> PC</label><label><input type="checkbox"> Mobile</label><label><input type="checkbox"> iOS</label><label><input type="checkbox"> Android</label></div></td><th>언어</th><td><div class="chk-group"><label><input type="checkbox" checked> 국문</label><label><input type="checkbox" checked> 영문</label><label><input type="checkbox"> 중문</label><label><input type="checkbox"> 일문</label></div></td></tr>
+		<tr><th>포함사항</th><td><textarea style="height:60px">기획·디자인·반응형 퍼블리싱·관리자·게시판 5개·1년 호스팅·도메인 1개</textarea></td><th>불포함사항</th><td><textarea style="height:60px">원고·사진 촬영·영상 제작·다국어 번역</textarea></td></tr>
+		<tr><th>요구사항</th><td><textarea style="height:60px">글로벌 바이어 대상 영문 콘텐츠 세일즈 페이지, 굿즈 카탈로그(PDF 다운로드), 자사몰</textarea></td><th>벤치마킹</th><td><textarea style="height:60px">https://example-global.com
+https://example-goods.kr</textarea></td></tr>
+		</tbody>
+	</table>
+		</div>
+	</div>
+	<div class="box">
+		<div class="box-head"><h3>제안 내용 (기획 · 디자인 · 프로그램)<small>AI 초안 → 직원이 다듬어서 확정 · 간단 견적이면 건너뜀</small></h3><div class="inline"></div></div>
+		<div class="box-body nopad">
+	<table class="table-form">
+	<tr><th>기획 제안내용</th><td><div class="inline mb10"><a href="#" class="btn-navy mini" ><i class="ti ti-wand"></i> AI로 기획 제안 작성</a><span class="fs-xs fc-gray">타겟 업체 정보 + 회사정보 + 선택한 레퍼런스를 바탕으로 초안 생성</span></div><textarea style="height:90px">현 사이트는 영문 미지원·모바일 깨짐 상태입니다. 바이어가 가장 먼저 찾는 "작품 라인업 → 판권 문의" 동선을 1뎁스로 올리고, 굿즈는 카탈로그와 자사몰을 분리해 B2B·B2C를 나눕니다.</textarea></td></tr>
+	<tr><th>기획 제안이미지</th><td><div class="inline"><div class="filebox"><input type="text" class="upload-name" readonly><label class="btn-white" for="f-기획">파일 선택</label><input type="file" id="f-기획" multiple></div><a href="#" class="btn-white small" >포트폴리오에서 선택</a></div></td></tr>
+	<tr><th>디자인 제안내용</th><td><div class="inline mb10"><a href="#" class="btn-navy mini" ><i class="ti ti-wand"></i> AI로 디자인 제안 작성</a><span class="fs-xs fc-gray">타겟 업체 정보 + 회사정보 + 선택한 레퍼런스를 바탕으로 초안 생성</span></div><textarea style="height:90px">콘텐츠 IP가 주인공이 되도록 흰 배경 + 키비주얼 중심. 굿즈 카탈로그는 썸네일 그리드, 커머스는 상품 중심 레이아웃.</textarea></td></tr>
+	<tr><th>디자인 제안이미지</th><td><div class="inline"><div class="filebox"><input type="text" class="upload-name" readonly><label class="btn-white" for="f-디자인">파일 선택</label><input type="file" id="f-디자인" multiple></div><a href="#" class="btn-white small" >포트폴리오에서 선택</a></div></td></tr>
+	<tr><th>프로그램 제안내용</th><td><div class="inline mb10"><a href="#" class="btn-navy mini" ><i class="ti ti-wand"></i> AI로 프로그램 제안 작성</a><span class="fs-xs fc-gray">타겟 업체 정보 + 회사정보 + 선택한 레퍼런스를 바탕으로 초안 생성</span></div><textarea style="height:90px">이지워크 CMS 기반 3개 사이트 통합 관리자 · 굿즈 PDF 자동 생성 · 자사몰 PG(토스) · 영문 자동 전환</textarea></td></tr>
+	<tr><th>프로그램 제안이미지</th><td><div class="inline"><div class="filebox"><input type="text" class="upload-name" readonly><label class="btn-white" for="f-프로그램">파일 선택</label><input type="file" id="f-프로그램" multiple></div><a href="#" class="btn-white small" >포트폴리오에서 선택</a></div></td></tr>
+	</table>
+		</div>
+	</div>
+	<div class="box">
+		<div class="box-head"><h3>홈페이지 상세 내역 (메뉴 구성 · 금액)<small>텍스트로 메뉴 트리 입력 → 표로 변환</small></h3><div class="inline"></div></div>
+		<div class="box-body nopad">
+	<div class="menu-edit">
+		<div>
+			<div class="inline mb10"><a href="#" class="btn-navy mini" ><i class="ti ti-wand"></i> AI로 메뉴 구성 제안</a><select name="" class="md"><option>업종 템플릿</option><option>제조업 기본</option><option>병원 기본</option><option>교육 기본</option><option>쇼핑몰 기본</option></select></div>
+			<textarea style="height:200px;font-family:monospace">대메뉴1 | 1,000,000 | 디자인 | http://naver.com | 메인 컨설팅, 프로젝트 관리
+대메뉴2 | 1,000,000 | 프로그램 | http://naver.com | 검색+리스트
+대메뉴3
+- 중메뉴1
+  - 소메뉴1 | 1,000,000 | 디자인 | | 고급 디자인 페이지
+  - 소메뉴2 | 1,000,000 | 디자인 | | 고급 디자인 페이지
+- 중메뉴2 | 1,000,000 | 프로그램 | http://naver.com
+- 중메뉴3 | 1,000,000 | 프로그램 | | API 연동, 참고 : http://naver.com</textarea>
+			<div class="list-btn"><div class="left"><a href="#" class="btn-navy small" >적용</a><a href="#" class="btn-white small" >리셋</a></div><div class="right fs-xs fc-gray">합계 <b>7,000,000</b>원</div></div>
+			<ul class="help-rule fs-xs fc-gray">
+				<li>3뎁스까지 · 공백 없으면 대메뉴, "- " 중메뉴, "  - " 소메뉴</li>
+				<li>항목은 " | "로 구분 : 메뉴명 | 금액 | 타입 | 링크 | 설명</li>
+				<li>하위 메뉴가 있으면 상위는 금액·타입·링크·설명 미노출 · 링크·http 단어는 새창</li>
+			</ul>
+		</div>
+		<div>
+			<p class="fs-xs fc-gray mb10">적용 결과 (제안서에 이 표로 노출)</p>
+	<table class="table-list">
+		<thead><tr>
+			<th>1Depth</th>
+			<th>2Depth</th>
+			<th>3Depth</th>
+			<th>금액</th>
+			<th>타입</th>
+			<th>링크</th>
+			<th>설명</th>
+		</tr></thead>
+		<tbody>
+		<tr>
+			<td data-th="1Depth" class="l">대메뉴1</td>
+			<td data-th="2Depth"></td>
+			<td data-th="3Depth"></td>
+			<td data-th="금액" class="r">1,000,000</td>
+			<td data-th="타입"><span class="badge line">디자인</span></td>
+			<td data-th="링크"><a href="#" class="fc-main">링크</a></td>
+			<td data-th="설명" class="l">메인 컨설팅, 프로젝트 관리</td>
+		</tr>
+		<tr>
+			<td data-th="1Depth" class="l">대메뉴2</td>
+			<td data-th="2Depth"></td>
+			<td data-th="3Depth"></td>
+			<td data-th="금액" class="r">1,000,000</td>
+			<td data-th="타입"><span class="badge navy">프로그램</span></td>
+			<td data-th="링크"><a href="#" class="fc-main">링크</a></td>
+			<td data-th="설명" class="l">검색+리스트</td>
+		</tr>
+		<tr>
+			<td data-th="1Depth" class="l">대메뉴3</td>
+			<td data-th="2Depth"></td>
+			<td data-th="3Depth"></td>
+			<td data-th="금액"></td>
+			<td data-th="타입"></td>
+			<td data-th="링크"></td>
+			<td data-th="설명"></td>
+		</tr>
+		<tr>
+			<td data-th="1Depth"></td>
+			<td data-th="2Depth" class="l">중메뉴1</td>
+			<td data-th="3Depth"></td>
+			<td data-th="금액"></td>
+			<td data-th="타입"></td>
+			<td data-th="링크"></td>
+			<td data-th="설명"></td>
+		</tr>
+		<tr>
+			<td data-th="1Depth"></td>
+			<td data-th="2Depth"></td>
+			<td data-th="3Depth" class="l">소메뉴1</td>
+			<td data-th="금액" class="r">1,000,000</td>
+			<td data-th="타입"><span class="badge line">디자인</span></td>
+			<td data-th="링크"></td>
+			<td data-th="설명" class="l">고급 디자인 페이지</td>
+		</tr>
+		<tr>
+			<td data-th="1Depth"></td>
+			<td data-th="2Depth"></td>
+			<td data-th="3Depth" class="l">소메뉴2</td>
+			<td data-th="금액" class="r">1,000,000</td>
+			<td data-th="타입"><span class="badge line">디자인</span></td>
+			<td data-th="링크"></td>
+			<td data-th="설명" class="l">고급 디자인 페이지</td>
+		</tr>
+		<tr>
+			<td data-th="1Depth"></td>
+			<td data-th="2Depth" class="l">중메뉴2</td>
+			<td data-th="3Depth"></td>
+			<td data-th="금액" class="r">1,000,000</td>
+			<td data-th="타입"><span class="badge navy">프로그램</span></td>
+			<td data-th="링크"><a href="#" class="fc-main">링크</a></td>
+			<td data-th="설명"></td>
+		</tr>
+		<tr>
+			<td data-th="1Depth"></td>
+			<td data-th="2Depth" class="l">중메뉴3</td>
+			<td data-th="3Depth"></td>
+			<td data-th="금액" class="r">1,000,000</td>
+			<td data-th="타입"><span class="badge navy">프로그램</span></td>
+			<td data-th="링크"></td>
+			<td data-th="설명" class="l">API 연동, 참고 : <a href="#" class="fc-main">http://naver.com</a></td>
+		</tr>
+		</tbody>
+	</table>
+		</div>
+	</div>
+		</div>
+	</div>
+	<div class="box">
+		<div class="box-head"><h3>서버 상세</h3><div class="inline"></div></div>
+		<div class="box-body nopad">
+	<table class="table-form col2">
+		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
+		<tbody>
+		<tr><th>웹호스팅</th><td><div class="chk-group"><label><input type="radio" name="hs" checked> 2G</label><label><input type="radio" name="hs"> 3G</label><label><input type="radio" name="hs"> 5G</label><label><input type="radio" name="hs"> 10G</label><label class="ml10"><input type="checkbox" checked> 1년 무료지원</label></div></td><th>도메인</th><td><div class="chk-group"><label><input type="radio" name="dm" checked> 1개</label><label><input type="radio" name="dm"> 2개</label><label><input type="radio" name="dm"> 3개</label><label class="ml10"><input type="checkbox" checked> 1년 무료지원</label></div></td></tr>
+		<tr><th>부가서비스</th><td><div class="chk-group"><label><input type="checkbox" checked> PG</label><label><input type="checkbox" checked> 보안서버(SSL)</label><label><input type="checkbox"> 알림톡</label><label><input type="checkbox"> 문자(SMS)</label></div></td><th>전자결제</th><td><div class="chk-group"><label><input type="checkbox"> 나이스페이</label><label><input type="checkbox"> 이니시스</label><label><input type="checkbox"> KCP</label><label><input type="checkbox" checked> 토스</label></div></td></tr>
+		</tbody>
+	</table>
+		</div>
+	</div>
+	<div class="box">
+		<div class="box-head"><h3>최종 금액</h3><div class="inline"></div></div>
+		<div class="box-body nopad">
+	<table class="table-form col2">
+		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
+		<tbody>
+		<tr><th>총금액</th><td><div class="inline"><input type="text" name="" value="17,000,000" class="sm" placeholder=""><span>원 (메뉴 합계 7,000,000 + 개발·디자인 10,000,000)</span></div></td><th>부가세</th><td><div class="inline"><input type="text" name="" value="1,700,000" class="sm" placeholder=""><span>원 (10% 자동)</span></div></td></tr>
+		<tr><th>프로모션 할인</th><td><div class="inline"><input type="text" name="" value="-1,000,000" class="sm" placeholder=""><span>원</span><input type="text" name="" value="연말 계약 시" class="md" placeholder="할인 사유"></div></td><th>최종 제안금액</th><td><b class="fc-main" style="font-size:18px">17,700,000원</b> <span class="fs-xs fc-gray">(VAT 포함)</span></td></tr>
+		</tbody>
+	</table>
+		</div>
+	</div>
+	<div class="box">
+		<div class="box-head"><h3>레퍼런스 (포트폴리오)<small>보유 포트폴리오에서 이 업체에 맞는 것만 골라 넣기</small></h3><div class="inline"></div></div>
+		<div class="box-body nopad">
+	<div class="ref-pick">
+		<div>
+			<div class="search-bar"><select name="" class="sm"><option>업종 전체</option><option>엔터·콘텐츠</option><option>제조</option><option>병원</option><option>교육</option><option>쇼핑몰</option></select><input type="text" class="grow" placeholder="사이트명, 태그, 설명"><button type="button" class="btn-navy small">검색</button></div>
+			<p class="fs-xs fc-gray mb10">보유 레퍼런스 <b>142</b>건 — 클릭하면 오른쪽으로 · <a href="#" class="btn-navy mini" ><i class="ti ti-wand"></i> AI 추천 (업종 유사도)</a></p>
+	<ul class="pf-grid">
+		<li><a href="#"><span class="thumb"></span><b>호랑이굴 엔터테인먼트</b><small>엔터·콘텐츠</small></a></li>
+		<li><a href="#"><span class="thumb"></span><b>제이원더</b><small>방송 제작</small></a></li>
+		<li><a href="#"><span class="thumb"></span><b>위매드</b><small>드라마 제작</small></a></li>
+		<li><a href="#"><span class="thumb"></span><b>베이스스토리</b><small>IP 스튜디오</small></a></li>
+		<li><a href="#"><span class="thumb"></span><b>뉴유니버스</b><small>콘텐츠</small></a></li>
+		<li><a href="#"><span class="thumb"></span><b>하일카논</b><small>브랜드·쇼핑몰</small></a></li>
+		<li><a href="#"><span class="thumb"></span><b>넥스필 유럽</b><small>영문 사이트</small></a></li>
+		<li><a href="#"><span class="thumb"></span><b>더랩샵</b><small>쇼핑몰</small></a></li>
+	</ul>
+		<div class="pg-wrap"><a href="#">&laquo;</a><strong>1</strong><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#">5</a><a href="#">&raquo;</a></div>
+		</div>
+		<div>
+			<p class="fs-xs fc-gray mb10">선택된 레퍼런스 <b>3</b>건 — 제안서 "포트폴리오" 섹션에 노출 · 클릭하면 제외</p>
+	<ul class="pf-grid">
+		<li class=on><a href="#"><span class="thumb"></span><b>호랑이굴 엔터테인먼트</b><small>엔터·콘텐츠</small></a></li>
+		<li class=on><a href="#"><span class="thumb"></span><b>하일카논</b><small>브랜드·쇼핑몰</small></a></li>
+		<li class=on><a href="#"><span class="thumb"></span><b>넥스필 유럽</b><small>영문 사이트</small></a></li>
+	</ul>
+		</div>
+	</div>
+		</div>
+	</div>
+	<div class="box">
+		<div class="box-head"><h3>발송</h3><div class="inline"></div></div>
+		<div class="box-body nopad">
+	<table class="table-form">
+		<colgroup><col style="width:160px"><col></colgroup>
+		<tbody>
+		<tr><th>알림 방법</th><td><div class="chk-group"><label><input type="checkbox" checked> 이메일</label><label><input type="checkbox" checked> 알림톡</label><label><input type="checkbox"> 문자</label></div></td></tr>
+		<tr><th>메일 제목</th><td><div class="inline"><input type="text" name="" value="[이그리프] 니즈앤 3종 사이트 제안서를 보내드립니다" class="lg" placeholder=""><a href="#" class="btn-navy mini" ><i class="ti ti-wand"></i> AI 초안</a></div></td></tr>
+		<tr><th>메일 내용</th><td><textarea style="height:90px">안녕하세요, 니즈앤 담당자님. 지난 통화에서 말씀 주신 글로벌 세일즈·굿즈·커머스 3종 사이트 제안서를 아래 링크로 보내드립니다. 링크를 열면 제안 내용과 포트폴리오를 바로 보실 수 있고 PDF로도 받으실 수 있습니다.
+{제안서 링크}</textarea></td></tr>
+		<tr><th>알림톡 내용</th><td><textarea style="height:60px">[이그리프] 니즈앤님께 홈페이지 제안서를 보내드립니다. {제안서 링크}</textarea></td></tr>
+		<tr><th>문자 내용</th><td><textarea style="height:50px">[이그리프] 제안서 {제안서 링크}</textarea></td></tr>
+		<tr><th>제안서 링크</th><td><span class="readonly">https://erp.egreef.com/p/aB3kZ9 (발송 시 생성 · 열람 시 수신 기록 · 유효 30일)</span></td></tr>
+		</tbody>
+	</table>
+		</div>
+	</div>
+<div class="btn-group"><a href="estimate_list.html" class="btn-white" >목록</a><button type="submit" class="btn-white">임시저장</button><a href="../proposal/index.html" class="btn-navy" >미리보기 (HTML)</a><a href="#" class="btn-white" >PDF</a><button type="submit" class="btn-main">발송하기</button></div>
 </form>
 </main>
 <!-- #rpanel : 개인 패널 (우) -->

@@ -120,17 +120,37 @@ send = form_table([
     ('문자 내용', '<textarea style="height:50px">[이그리프] 제안서 {제안서 링크}</textarea>'),
     ('제안서 링크', '<span class="readonly">https://erp.egreef.com/p/aB3kZ9 (발송 시 생성 · 열람 시 수신 기록 · 유효 30일)</span>'),
 ])
-body = '<form data-demo>\n'
-body += box('일반 정보', gen_info)
-body += box('개발 정보', dev_info)
-body += box('제안 내용 (기획 · 디자인 · 프로그램)', sec_prop, 'AI 초안 → 직원이 다듬어서 확정')
-body += box('홈페이지 상세 내역 (메뉴 구성 · 금액)', site_detail, '텍스트로 메뉴 트리 입력 → 표로 변환')
-body += box('서버 상세', server_detail)
-body += box('최종 제안금액', price)
-body += box('레퍼런스 제안 (포트폴리오)', ref, '보유 포트폴리오에서 이 업체에 맞는 것만 골라 넣기')
-body += box('발송', send)
-body += '<div class="btn-group">' + btn('목록', 'btn-white', 'proposal_doc_list.html') + '<button type="submit" class="btn-white">임시저장</button>' + btn('미리보기 (HTML)', 'btn-navy', '../proposal/index.html') + btn('PDF', 'btn-white') + '<button type="submit" class="btn-main">발송하기</button></div>\n</form>\n'
-page('proposal_doc_form.html', '제안서 작성', 'estimate', body)
+def doc_compose(mode):
+    """문서 구성 체크 — 간단 견적이면 메뉴·금액만, 제안서면 전부"""
+    full = mode == 'proposal'
+    secs = [('회사소개', True), ('현 사이트 진단', True), ('기획·디자인·프로그램 제안', True), ('메뉴 구성·금액', True), ('서버·부가', True), ('최종 금액', True), ('레퍼런스(포트폴리오)', True), ('연혁·납품사례', True), ('문의 폼', True)]
+    simple = {'메뉴 구성·금액', '최종 금액', '문의 폼'}
+    chk = ''.join(f'<label><input type="checkbox"{" checked" if (full or n in simple) else ""}> {n}</label>' for n, _ in secs)
+    presets = '<div class="btn-toggle">' + f'<button type="button"{"" if full else " class=on"}>간단 견적서 (메뉴·금액만)</button>' + f'<button type="button"{" class=on" if full else ""}>상세 제안서 (전체)</button>' + '<button type="button">회사소개서</button></div>'
+    return box('문서 구성', form_table([('구성', presets + '<div class="chk-group mt10">' + chk + '</div><span class="help">체크한 섹션만 HTML·PDF에 나갑니다 · 아래 입력 박스도 체크에 맞춰 열립니다</span>')]), '견적서와 제안서는 같은 문서 — 섹션 구성만 다름')
+
+def build_doc_form(mode):
+    inbound = mode == 'estimate'
+    head = form_table([
+        ('문서번호', '<span class="readonly">' + ('E2026-0088' if inbound else 'PR2026-0031') + ' (자동)</span>', '작성일', inp(typ='date', cls='sm', val='2026-12-13')),
+        ('연결', '<div class="inline">' + (inp('', 'I2026-0192 · 케미코무역 홈페이지 제작 문의', 'md') + btn('문의 검색', 'btn-white small') if inbound else inp('', '니즈앤 (P2026-0015)', 'md') + btn('타겟 검색', 'btn-white small')) + '</div><span class="help">' + ('견적관리 문의에서 열면 자동 연결 · 고객·연락처·요구사항이 아래에 채워짐' if inbound else '제안관리 타겟에서 열면 자동 연결') + '</span>', '담당', sel(['유양희', '김기태'])),
+        ('수신', '<div class="inline">' + inp('', '한OO' if inbound else '', 'sm', '담당자') + inp('', 'chemiko@naver.com' if inbound else 'info@neezn.com', 'md', '이메일') + inp('', '010-1111-2222' if inbound else '', 'sm', '휴대전화') + '</div>'),
+        ('제목', '<div class="inline">' + inp('', '케미코무역 홈페이지 제작 견적·제안서' if inbound else '니즈앤 글로벌 콘텐츠 세일즈 · 굿즈 · 커머스 3종 사이트 제안', 'lg') + ai_btn() + '</div>', '템플릿', sel(['홈페이지 제작 제안서', '홈페이지 리뉴얼 제안서', '쇼핑몰 구축 제안서', 'ERP 도입 제안서', '회사소개서'], 'md') + ' ' + btn('불러오기', 'btn-white small')),
+        ('진행상태', '<div class="chk-group"><label><input type="radio" name="st" checked> 임시저장</label><label><input type="radio" name="st"> 발송대기</label><label><input type="radio" name="st"> 발송완료</label><label><input type="radio" name="st"> 취소</label></div>', '유효기간', inp(typ='date', cls='sm', val='2027-01-12')),
+        ('메모', inp('', '12/12 전화 상담 — 예산 400 정도, 1월 중 시안 희망' if inbound else '12/07 메일 회신 — 굿즈 시안 먼저 보고 싶다고 함', 'lg')),
+    ], col2=True)
+    b = '<form data-demo>\n' + box('기본 정보', head) + doc_compose('estimate' if inbound else 'proposal')
+    b += box('개발 정보', dev_info)
+    b += box('제안 내용 (기획 · 디자인 · 프로그램)', sec_prop, 'AI 초안 → 직원이 다듬어서 확정 · 간단 견적이면 건너뜀')
+    b += box('홈페이지 상세 내역 (메뉴 구성 · 금액)', site_detail, '텍스트로 메뉴 트리 입력 → 표로 변환')
+    b += box('서버 상세', server_detail)
+    b += box('최종 금액', price)
+    b += box('레퍼런스 (포트폴리오)', ref, '보유 포트폴리오에서 이 업체에 맞는 것만 골라 넣기')
+    b += box('발송', send)
+    b += '<div class="btn-group">' + btn('목록', 'btn-white', 'estimate_list.html' if inbound else 'proposal_doc_list.html') + '<button type="submit" class="btn-white">임시저장</button>' + btn('미리보기 (HTML)', 'btn-navy', '../proposal/index.html') + btn('PDF', 'btn-white') + '<button type="submit" class="btn-main">발송하기</button></div>\n</form>\n'
+    return b
+page('proposal_doc_form.html', '제안서 작성', 'estimate', build_doc_form('proposal'))
+page('estimate_form.html', '견적·제안서 작성', 'inquiry', build_doc_form('estimate'), h2_small='문의에 연결 · 간단 견적서 ↔ 상세 제안서 같은 문서')
 
 # ---------------- 리포트 (수신·조회·공유·문의) ----------------
 vh = '''\t<div class="box">
