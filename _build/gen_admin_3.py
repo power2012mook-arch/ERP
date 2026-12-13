@@ -328,3 +328,77 @@ config_page('config_security.html', '보안·파일', '<form data-demo>\n' + box
 config_page('config_backup.html', '백업', box('백업', form_table([('자동 백업', '<div class="chk-group"><label><input type="checkbox" checked> 매일 03:00 DB</label><label><input type="checkbox" checked> 매주 일 03:30 data 폴더</label></div>'), ('보관', '<div class="inline">' + inp('', '30', 'sm') + '<span>일</span></div>'), ('외부 저장', sel(['없음', 'FTP', 'S3 호환'], 'sm')), ('즉시 백업', btn('DB 백업', 'btn-navy small') + ' ' + btn('DB + 파일 백업', 'btn-white small'))])) + box('백업 이력', table(['일시', '구분', '용량', '결과', ''], [['2026-12-13 03:00', 'DB', '48MB', badge('성공', 'green'), btn('다운', 'btn-white mini')], ['2026-12-12 03:00', 'DB', '48MB', badge('성공', 'green'), btn('다운', 'btn-white mini')], ['2026-12-07 03:30', 'DB+파일', '2.1GB', badge('성공', 'green'), btn('다운', 'btn-white mini')]])))
 config_page('config_log.html', '로그', box('접속·작업 로그', search_bar([['구분 전체', '로그인', '등록', '수정', '삭제', '발송', '설정'], ['직원 전체', '유양희', '김기태', '묵']], '내용, IP') + table(['일시', '직원', '구분', '내용', 'IP'], [['12-13 11:02', '김기태', badge('수정', 'blue'), ('프로젝트 P2026-0031 디자인 단계 변경', 'class="l"'), '121.x.x.x'], ['12-13 10:40', '유양희', badge('발송', 'navy'), ('만료 안내 알림톡 4건', 'class="l"'), '121.x.x.x'], ['12-13 09:01', '김기태', badge('로그인', 'gray'), ('관리자 로그인', 'class="l"'), '121.x.x.x'], ['12-12 18:20', '묵', badge('삭제', 'red'), ('AS R2026-0399 삭제', 'class="l"'), '121.x.x.x']]) + paging()))
 config_page('config_system.html', '시스템 정보', box('시스템', form_table([('버전', 'EasyWork 0.1.0 · 최신 0.1.0 ' + badge('최신', 'green')), ('PHP', '8.2.14 · pdo_mysql, gd, zip, curl, mbstring ' + badge('정상', 'green')), ('DB', 'MariaDB 10.11 · 68 테이블 · 412MB'), ('디스크', 'data 2.1GB / 여유 48GB'), ('크론', '마지막 실행 2026-12-13 06:00 (SEO 점검, 만료 알림, 계좌 수집)'), ('data 실행 차단', badge('확인됨', 'green'))])))
+
+# ---------------- 연동 : 소셜 로그인 ----------------
+soc = ''
+for name, cid, note, used, slug in [('구글', 'Client ID / Client Secret', 'Google Cloud Console > OAuth 2.0 · 리디렉션 URI 등록', True, 'google'), ('카카오', 'REST API 키 / Client Secret', 'Kakao Developers > 앱 > 카카오 로그인 활성화 · 동의항목(이메일)', True, 'kakao'), ('네이버', 'Client ID / Client Secret', 'NAVER Developers > 애플리케이션 > 네이버 로그인 · 서비스 URL·Callback', False, 'naver')]:
+    a, b = cid.split(' / ')
+    soc += box(name + ' 로그인', form_table([
+        ('사용', '<div class="chk-group"><label><input type="checkbox"' + (' checked' if used else '') + '> 사용</label><label><input type="checkbox" checked> 고객 마이페이지</label><label><input type="checkbox"> 직원 로그인</label><label><input type="checkbox"> 홈페이지 회원</label></div>'),
+        (cid, '<div class="inline">' + inp('', '', 'md', a) + inp('', '', 'md', b, 'password') + '</div>'),
+        ('Callback URL', '<span class="readonly">https://erp.egreef.com/plugin/social/' + slug + '/callback.php</span> ' + btn('복사', 'btn-white mini') + '<span class="help">' + note + '</span>'),
+        ('상태', '<span class="dot-st' + ('' if used else ' off') + '"></span>' + ('정상 · 이달 로그인 48회' if used else '미설정') + ' ' + btn('연결 테스트', 'btn-white mini')),
+    ]))
+config_page('config_social.html', '소셜 로그인', '<form data-demo>\n' + box('공통', form_table([('연동 방식', '<div class="chk-group"><label><input type="radio" name="sc" checked> 기존 계정에 소셜 연결 (이메일 일치 시 자동)</label><label><input type="radio" name="sc"> 소셜로만 신규 가입 허용</label></div>'), ('키 범위', '<span class="readonly">전역 (설치 1개 = 앱 1개) · 사업자별 분리 필요 시 사업자 관리에서 덮어쓰기</span>')])) + soc + '<div class="btn-group"><button type="submit" class="btn-main">저장</button></div>\n</form>\n')
+
+# ---------------- 연동 : AI API ----------------
+ai_rows = []
+for code, name, model, key, use, cost, st in [
+    ('openai', 'OpenAI (GPT)', 'gpt-4.1 / gpt-4.1-mini', 'sk-••••••••', '제안서 초안 · 메일 문구', '12,400원', 'on'),
+    ('claude', 'Claude (Anthropic)', 'claude-sonnet-4-5', 'sk-ant-••••', '제안서 초안 · 코멘트 요약', '8,200원', 'on'),
+    ('gemini', 'Gemini (Google)', 'gemini-2.5-flash', '', '이미지 설명 · 번역', '-', 'off'),
+    ('deepseek', 'DeepSeek', 'deepseek-chat', '', '대량 홍보 문구 (저비용)', '-', 'off'),
+    ('qwen', 'Qwen (Alibaba)', 'qwen-plus', '', '-', '-', 'off'),
+]:
+    ai_rows.append([inp('', code, 'sm'), (f'<b>{name}</b>', 'class="l"'), inp('', model, 'md'), '<div class="inline">' + inp('', key, 'md', 'API Key', 'password') + btn('확인', 'btn-white mini') + '</div>', (use, 'class="l"'), (cost, 'class="r"'), '<span class="dot-st' + ('' if st == 'on' else ' off') + '"></span>' + ('정상' if st == 'on' else '미설정'), '<input type="checkbox"' + (' checked' if st == 'on' else '') + '>', btn('테스트', 'btn-white mini')])
+usage = form_table([
+    ('제안서 초안 (기획·디자인·프로그램)', '<div class="inline">' + sel(['Claude', 'OpenAI', 'Gemini', 'DeepSeek', '사용 안 함'], 'sm') + '<span class="fs-xs fc-gray">실패 시 →</span>' + sel(['OpenAI', 'Claude', 'Gemini', '없음'], 'sm') + '</div>'),
+    ('메일·알림톡 문구', '<div class="inline">' + sel(['OpenAI', 'Claude', 'Gemini', 'DeepSeek', '사용 안 함'], 'sm') + '</div>'),
+    ('홍보 문구 (대량)', '<div class="inline">' + sel(['DeepSeek', 'OpenAI', 'Claude', 'Gemini', '사용 안 함'], 'sm') + '<span class="fs-xs fc-gray">타겟 업종별 변형 생성</span></div>'),
+    ('포트폴리오·이미지 설명', '<div class="inline">' + sel(['Gemini', 'OpenAI', 'Claude', '사용 안 함'], 'sm') + '</div>'),
+    ('코멘트·문의 요약', '<div class="inline">' + sel(['Claude', 'OpenAI', '사용 안 함'], 'sm') + '</div>'),
+    ('공통 지시문', '<textarea style="height:70px">존댓말, 과장 금지, 입력된 숫자·회사 정보만 사용. 모르는 내용은 [확인 필요]로 표시. 한국어.</textarea>'),
+    ('한도', '<div class="inline">' + inp('', '50,000', 'sm') + '<span>원/월 초과 시 중지 · 직원 1인 1일</span>' + inp('', '30', 'sm') + '<span>회</span></div>'),
+    ('로그', '<div class="chk-group"><label><input type="checkbox" checked> 요청·응답 저장 (30일)</label><label><input type="checkbox" checked> 고객 개인정보는 마스킹 후 전송</label></div>'),
+])
+config_page('config_ai.html', 'AI API', '<form data-demo>\n' + box('AI 제공사', table(['코드', '제공사', '모델', 'API Key', '주 용도', '이달 사용액', '상태', '사용', ''], ai_rows) + list_btn(btn('+ 제공사 추가', 'btn-white small'), '<span class="fs-xs fc-gray">키는 전역 · 사용액은 각 제공사 응답의 토큰 × 단가로 환산 (plugin_status)</span>'), '제안서·메일·홍보 문구 생성에 쓰는 AI — 용도별로 어느 제공사를 쓸지 아래에서 지정') + box('용도별 사용 AI', usage) + '<div class="btn-group"><button type="submit" class="btn-main">저장</button></div>\n</form>\n')
+
+# ---------------- 협력사 관리 (3그룹 공통) ----------------
+prow = [
+    [badge('사용', 'green'), ('<a href="partner_form.html" class="tit">(주)코드랩</a><span class="sub">개발 외주</span>', 'class="l"'), badge('개발', 'navy'), '김OO 팀장', '010-1111-0000', 'dev@codelab.kr', ('프로그램 외주 (영카트·API 연동)', 'class="l"'), '3건', '2026-12-10', btn('수정', 'btn-white mini', 'partner_form.html')],
+    [badge('사용', 'green'), ('<a href="partner_form.html" class="tit">디자인 오브</a><span class="sub">디자인 외주</span>', 'class="l"'), badge('디자인', 'line'), '박OO', '010-2222-0000', 'ob@design-ob.kr', ('메인·서브 디자인 시안', 'class="l"'), '5건', '2026-11-28', btn('수정', 'btn-white mini', 'partner_form.html')],
+    [badge('사용', 'green'), ('<a href="partner_form.html" class="tit">디딤365</a><span class="sub">호스팅</span>', 'class="l"'), badge('호스팅', 'line'), '고객센터', '1544-0000', 'help@didim365.com', ('서버 임대 (디딤 1·2번)', 'class="l"'), '-', '2026-12-01', btn('수정', 'btn-white mini', 'partner_form.html')],
+    [badge('사용', 'green'), ('<a href="partner_form.html" class="tit">가비아</a><span class="sub">도메인</span>', 'class="l"'), badge('도메인', 'line'), '-', '1544-4370', '-', ('도메인 대행 등록·갱신', 'class="l"'), '-', '2026-12-01', btn('수정', 'btn-white mini', 'partner_form.html')],
+    [badge('사용', 'green'), ('<a href="partner_form.html" class="tit">팝빌 (링크허브)</a><span class="sub">API</span>', 'class="l"'), badge('API', 'line'), '-', '1600-9854', 'support@popbill.com', ('세금계산서·알림톡·SMS', 'class="l"'), '-', '2026-12-05', btn('수정', 'btn-white mini', 'partner_form.html')],
+    [badge('사용', 'green'), ('<a href="partner_form.html" class="tit">법무법인 OO</a><span class="sub">법무</span>', 'class="l"'), badge('법무·세무', 'line'), '담당 변호사', '02-000-0000', '-', ('소송 대리 · 계약서 검토', 'class="l"'), '-', '2026-09-17', btn('수정', 'btn-white mini', 'partner_form.html')],
+    [badge('중지', 'gray'), ('<a href="partner_form.html" class="tit">OO영상</a><span class="sub">영상 외주</span>', 'class="l"'), badge('영상·촬영', 'line'), '이OO', '010-3333-0000', '-', ('홍보 영상 촬영', 'class="l"'), '1건', '2025-08-01', btn('수정', 'btn-white mini', 'partner_form.html')],
+]
+inner = search_bar([['구분 전체', '개발', '디자인', '영상·촬영', '호스팅', '도메인', 'API', '법무·세무', '기타'], ['상태 전체', '사용', '중지']], '회사명, 담당자, 연락처, 협력내용')
+inner += list_info(14)
+inner += table(['상태', '회사명', '구분', '담당자', '연락처', '이메일', '협력내용', '외주 건', '최근 거래', '관리'], prow, check=True)
+inner += list_btn(btn('선택 삭제', 'btn-red-line small') + btn('엑셀', 'btn-white small'), btn('협력사 등록', 'btn-main small', 'partner_form.html'))
+inner += paging()
+page('partner_list.html', '협력사', 'partner', stats([('협력사', '14', '곳', True), ('외주 진행중', '3', '건'), ('이달 외주비', '2,400,000', '원'), ('계정 보관', '9', '건')]) + box('협력사 목록', inner, '외주·호스팅·도메인·API·법무 등 거래처 — 거래처 사이트 로그인 계정은 권한 있는 직원만 열람'), actions=btn('협력사 등록', 'btn-main', 'partner_form.html'))
+
+acc = table(['사이트·서비스', 'URL', '아이디', '비밀번호', '메모', ''], [
+    [inp('', '디딤365 관리콘솔', 'md'), inp('', 'https://my.didim365.com', 'md'), inp('', 'egreef', 'sm'), '<div class="inline">' + inp('', '••••••••', 'sm', '', 'password') + btn('보기', 'btn-white mini') + '</div>', inp('', '서버 결제·트래픽 확인', 'md'), btn('삭제', 'btn-red-line mini')],
+    [inp('', '가비아', 'md'), inp('', 'https://www.gabia.com', 'md'), inp('', 'egreef2008', 'sm'), '<div class="inline">' + inp('', '••••••••', 'sm', '', 'password') + btn('보기', 'btn-white mini') + '</div>', inp('', '도메인 갱신', 'md'), btn('삭제', 'btn-red-line mini')],
+]) + list_btn(btn('+ 계정 추가', 'btn-white small'), '<span class="fs-xs fc-gray">비밀번호는 암호화 저장 · 열람 시 로그 기록 · 권한 관리에서 "협력사 계정 열람" 허용 직원만 보기 가능</span>')
+hist = '\t<ul class="comment-list">\n\t\t<li><span class="who">유양희<small>외주</small></span><span>한빛교육 서브 디자인 5종 의뢰 — 1,500,000원, 12/20 납품</span><span class="date">12-10</span></li>\n\t\t<li><span class="who">김기태<small>메모</small></span><span>연말 단가 인상 요청 있었음 (10%) — 내년 1월 재협의</span><span class="date">11-28</span></li>\n\t</ul>\n\t<form class="comment-write" data-demo><textarea placeholder="거래·협의 기록"></textarea><button type="submit" class="btn-navy">등록</button></form>\n'
+body = '<form data-demo>\n' + tabs([
+    ('pt1', '기본 정보', form_table([
+        ('회사명<span class="req">*</span>', inp('', '디자인 오브', 'md'), '구분', sel(['디자인', '개발', '영상·촬영', '호스팅', '도메인', 'API', '법무·세무', '기타'])),
+        ('연락처', inp('', '010-2222-0000', 'sm'), '담당자', inp('', '박OO', 'sm')),
+        ('이메일', inp('', 'ob@design-ob.kr', 'md'), '사업자번호', inp('', '', 'sm')),
+        ('홈페이지', inp('', 'https://design-ob.kr', 'md'), '상태', sel(['사용', '중지'])),
+        ('주소', inp('', '', 'lg')),
+        ('협력내용', '<textarea style="height:90px">메인·서브 디자인 시안 외주. 단가: 메인 500,000 / 서브 템플릿 1종 200,000. 납기 보통 7일.</textarea>'),
+        ('계좌', '<div class="inline">' + sel(['은행', '국민', '신한', '우리', '하나', '농협'], 'sm') + inp('', '', 'md', '계좌번호') + inp('', '', 'sm', '예금주') + '</div>', '세금계산서', '<div class="chk-group"><label><input type="radio" name="tx" checked> 수취(매입)</label><label><input type="radio" name="tx"> 원천징수</label></div>'),
+        ('서류함', '<div class="filebox"><input type="text" class="upload-name" readonly value="사업자등록증.pdf, 계약서.pdf"><label class="btn-white" for="pt-f">파일 선택</label><input type="file" id="pt-f" multiple></div>'),
+        ('메모', inp('', '', 'lg')),
+    ], col2=True)),
+    ('pt2', '로그인 계정', acc),
+    ('pt3', '거래·협의 기록', hist),
+    ('pt4', '외주 건', table(['일자', '프로젝트', '내용', '금액', '상태', '계산서'], [['12-10', ('<a href="project_view.html">한빛교육그룹 홈페이지</a>', 'class="l"'), ('서브 디자인 5종', 'class="l"'), ('1,500,000', 'class="r"'), badge('진행중', 'blue'), '-'], ['11-05', ('<a href="project_view.html">제이원더 리뉴얼</a>', 'class="l"'), ('메인 시안 2종', 'class="l"'), ('1,000,000', 'class="r"'), badge('완료', 'green'), badge('수취', 'green')]]) + list_btn('', '<span class="fs-xs fc-gray">외주비는 장부 > 매입에 자동 반영</span>')),
+]) + '<div class="btn-group">' + btn('목록', 'btn-white', 'partner_list.html') + '<button type="submit" class="btn-main">저장</button>' + btn('삭제', 'btn-red-line') + '</div>\n</form>\n'
+page('partner_form.html', '협력사 등록', 'partner', body)
