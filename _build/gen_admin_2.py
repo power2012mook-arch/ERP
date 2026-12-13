@@ -108,9 +108,9 @@ rows = [[badge(r[6], pst[r[6]]), r[0], (f'<a href="proposal_form.html" class="ti
 inner = search_bar([['상태 전체'] + list(pst), ['채널 전체', '메일', '전화', '방문', '소개'], ['업종 전체', '제조', '병원', '물류', '교육', '콘텐츠 유통'], ['담당 전체', '유양희', '김기태']], '업체명, 사이트, 메모')
 inner += list_info(42, '이달 발송 <b>11</b>건 · 회신 <b>3</b>건 · 견적 전환 <b>1</b>건')
 inner += table(['상태', '번호', '업체명 / 사이트', '업종', '채널', '최근 접촉', '최근 메모', '다음 액션', '담당', '관리'], rows, check=True)
-inner += list_btn(btn('선택 삭제', 'btn-red-line small') + btn('엑셀 업로드(업체 일괄)', 'btn-white small') + btn('엑셀', 'btn-white small'), btn('제안 업체 등록', 'btn-main small', 'proposal_form.html'))
+inner += list_btn(btn('선택 삭제', 'btn-red-line small') + btn('엑셀 업로드(업체 일괄)', 'btn-white small') + btn('선택 → 타겟 그룹 저장', 'btn-white small') + btn('엑셀', 'btn-white small'), btn('타겟 업체 등록', 'btn-main small', 'proposal_form.html'))
 inner += paging()
-page('proposal_list.html', '제안관리', 'estimate', stats([('발굴 업체', '42', '곳'), ('이달 제안 발송', '11', '건'), ('회신', '3', '건'), ('견적 전환', '1', '건', True)]) + box('제안 업체 목록', inner, '우리와 접점 없는 업체에 메일·전화로 먼저 제안하는 아웃바운드 영업 — 회신이 오면 「견적관리로」 넘겨 문의로 전환'), actions=btn('제안 업체 등록', 'btn-main', 'proposal_form.html'))
+page('proposal_list.html', '타겟 업체', 'estimate', stats([('발굴 업체', '42', '곳'), ('이달 제안 발송', '11', '건'), ('회신', '3', '건'), ('견적 전환', '1', '건', True)]) + box('타겟 업체 목록', inner, '접점 없는 업체를 발굴해 등록 → 업체에 맞춘 제안서(HTML) 발송 → 회신 오면 「견적관리로」 전환 · 타겟 그룹으로 묶으면 홍보 일괄 발송'), actions=btn('제안 업체 등록', 'btn-main', 'proposal_form.html'))
 
 # 제안 업체 등록·상세
 pbasic = form_table([
@@ -130,10 +130,10 @@ plog = '''\t<ul class="comment-list">
 \t</ul>
 \t<form class="comment-write" data-demo>''' + sel(['메일', '전화', '방문', '기타'], 'sm') + '''<textarea placeholder="접촉 내용"></textarea><button type="submit" class="btn-navy">등록</button></form>
 '''
-pside = box('제안서 발송', '<div style="padding:12px 16px;display:grid;gap:6px">' + sel(['제안서 템플릿', '홈페이지 리뉴얼 제안', '쇼핑몰 구축 제안', 'ERP 도입 제안']) + btn('메일로 제안서 발송', 'btn-main') + btn('PDF 다운로드', 'btn-white') + '</div>' + table(['발송일', '템플릿', '열람'], [['12-02', '홈페이지 리뉴얼', badge('열람 12-03', 'green')]]), '발송 후 열람 여부 자동 기록', nopad=True)
+pside = box('제안서', '<div style="padding:12px 16px;display:grid;gap:6px">' + btn('이 업체용 제안서 작성', 'btn-main', 'proposal_doc_form.html') + '</div>' + table(['번호', '발송', '수신', '조회', '문의', ''], [['PR2026-0031', '-', badge('임시저장', 'gray'), '-', '-', btn('수정', 'btn-white mini', 'proposal_doc_form.html')], ['PR2026-0022', '12-02', badge('수신완료', 'green'), '5', '1', btn('리포트', 'btn-navy mini', 'proposal_report.html')]]), 'DB 내용으로 HTML 제안서 생성 → 링크 발송 → 열람 시 수신 기록', nopad=True)
 pside += box('빠른 처리', '<div style="padding:12px 16px;display:grid;gap:6px">' + btn('견적관리로 전환', 'btn-navy', 'inquiry_view.html') + btn('회원(고객) 등록', 'btn-white', 'customer_form.html') + '</div>', nopad=True)
 body = '<form data-demo>\n<div class="grid-side">\n<div>\n' + box('업체 정보', pbasic) + box('접촉 이력', plog) + '</div>\n<div>\n' + pside + '</div>\n</div>\n<div class="btn-group">' + btn('목록', 'btn-white', 'proposal_list.html') + '<button type="submit" class="btn-main">저장</button>' + btn('삭제', 'btn-red-line') + '</div>\n</form>\n'
-page('proposal_form.html', '제안 업체 상세', 'estimate', body)
+page('proposal_form.html', '타겟 상세', 'estimate', body)
 
 # ---------------- AS·수정요청 ----------------
 rows = [

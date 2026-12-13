@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>제안 업체 상세 - 이지워크 ERP</title>
+<title>타겟 상세 - 이지워크 ERP</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="../assets/css/reset.css">
 <link rel="stylesheet" href="../assets/css/admin.css">
@@ -113,10 +113,18 @@
 </aside>
 <!-- #content : 본문 -->
 <main id="content">
-	<div class="page-head"><h2>제안 업체 상세<small></small></h2><div class="actions"></div></div>
+	<div class="page-head"><h2>타겟 상세<small></small></h2><div class="actions"></div></div>
 	<ul class="sub-tab">
-		<li><a href="proposal_list.html">제안 업체</a></li>
-		<li class="on"><a href="proposal_form.html">제안 업체 등록</a></li>
+		<li><a href="proposal_list.html">타겟 업체</a></li>
+		<li class="on"><a href="proposal_form.html">타겟 상세</a></li>
+		<li><a href="proposal_doc_list.html">제안서</a></li>
+		<li><a href="proposal_doc_form.html">제안서 작성</a></li>
+		<li><a href="proposal_report.html">리포트</a></li>
+		<li><a href="proposal_promo.html">홍보 발송</a></li>
+		<li><a href="proposal_template.html">템플릿</a></li>
+		<li><a href="portfolio_list.html">포트폴리오</a></li>
+		<li><a href="company_profile.html">회사 정보</a></li>
+		<li><a href="proposal_stats.html">영업 통계</a></li>
 	</ul>
 <form data-demo>
 <div class="grid-side">
@@ -153,19 +161,33 @@
 </div>
 <div>
 	<div class="box">
-		<div class="box-head"><h3>제안서 발송<small>발송 후 열람 여부 자동 기록</small></h3><div class="inline"></div></div>
+		<div class="box-head"><h3>제안서<small>DB 내용으로 HTML 제안서 생성 → 링크 발송 → 열람 시 수신 기록</small></h3><div class="inline"></div></div>
 		<div class="box-body nopad">
-<div style="padding:12px 16px;display:grid;gap:6px"><select name="" class="sm"><option>제안서 템플릿</option><option>홈페이지 리뉴얼 제안</option><option>쇼핑몰 구축 제안</option><option>ERP 도입 제안</option></select><a href="#" class="btn-main" >메일로 제안서 발송</a><a href="#" class="btn-white" >PDF 다운로드</a></div>	<table class="table-list">
+<div style="padding:12px 16px;display:grid;gap:6px"><a href="proposal_doc_form.html" class="btn-main" >이 업체용 제안서 작성</a></div>	<table class="table-list">
 		<thead><tr>
-			<th>발송일</th>
-			<th>템플릿</th>
-			<th>열람</th>
+			<th>번호</th>
+			<th>발송</th>
+			<th>수신</th>
+			<th>조회</th>
+			<th>문의</th>
+			<th></th>
 		</tr></thead>
 		<tbody>
 		<tr>
-			<td data-th="발송일">12-02</td>
-			<td data-th="템플릿">홈페이지 리뉴얼</td>
-			<td data-th="열람"><span class="badge green">열람 12-03</span></td>
+			<td data-th="번호">PR2026-0031</td>
+			<td data-th="발송">-</td>
+			<td data-th="수신"><span class="badge gray">임시저장</span></td>
+			<td data-th="조회">-</td>
+			<td data-th="문의">-</td>
+			<td data-th=""><a href="proposal_doc_form.html" class="btn-white mini" >수정</a></td>
+		</tr>
+		<tr>
+			<td data-th="번호">PR2026-0022</td>
+			<td data-th="발송">12-02</td>
+			<td data-th="수신"><span class="badge green">수신완료</span></td>
+			<td data-th="조회">5</td>
+			<td data-th="문의">1</td>
+			<td data-th=""><a href="proposal_report.html" class="btn-navy mini" >리포트</a></td>
 		</tr>
 		</tbody>
 	</table>

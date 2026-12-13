@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>제안관리 - 이지워크 ERP</title>
+<title>타겟 업체 - 이지워크 ERP</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="../assets/css/reset.css">
 <link rel="stylesheet" href="../assets/css/admin.css">
@@ -113,10 +113,18 @@
 </aside>
 <!-- #content : 본문 -->
 <main id="content">
-	<div class="page-head"><h2>제안관리<small></small></h2><div class="actions"><a href="proposal_form.html" class="btn-main" >제안 업체 등록</a></div></div>
+	<div class="page-head"><h2>타겟 업체<small></small></h2><div class="actions"><a href="proposal_form.html" class="btn-main" >제안 업체 등록</a></div></div>
 	<ul class="sub-tab">
-		<li class="on"><a href="proposal_list.html">제안 업체</a></li>
-		<li><a href="proposal_form.html">제안 업체 등록</a></li>
+		<li class="on"><a href="proposal_list.html">타겟 업체</a></li>
+		<li><a href="proposal_form.html">타겟 상세</a></li>
+		<li><a href="proposal_doc_list.html">제안서</a></li>
+		<li><a href="proposal_doc_form.html">제안서 작성</a></li>
+		<li><a href="proposal_report.html">리포트</a></li>
+		<li><a href="proposal_promo.html">홍보 발송</a></li>
+		<li><a href="proposal_template.html">템플릿</a></li>
+		<li><a href="portfolio_list.html">포트폴리오</a></li>
+		<li><a href="company_profile.html">회사 정보</a></li>
+		<li><a href="proposal_stats.html">영업 통계</a></li>
 	</ul>
 	<div class="stat-grid">
 		<div class="stat"><span>발굴 업체</span><strong>42<small>곳</small></strong></div>
@@ -125,7 +133,7 @@
 		<div class="stat main"><span>견적 전환</span><strong>1<small>건</small></strong></div>
 	</div>
 	<div class="box">
-		<div class="box-head"><h3>제안 업체 목록<small>우리와 접점 없는 업체에 메일·전화로 먼저 제안하는 아웃바운드 영업 — 회신이 오면 「견적관리로」 넘겨 문의로 전환</small></h3><div class="inline"></div></div>
+		<div class="box-head"><h3>타겟 업체 목록<small>접점 없는 업체를 발굴해 등록 → 업체에 맞춘 제안서(HTML) 발송 → 회신 오면 「견적관리로」 전환 · 타겟 그룹으로 묶으면 홍보 일괄 발송</small></h3><div class="inline"></div></div>
 		<div class="box-body nopad">
 		<form class="search-bar" data-demo>
 			<select class="sm"><option>상태 전체</option><option>발굴</option><option>제안 발송</option><option>회신</option><option>미팅</option><option>견적 전환</option><option>보류</option></select>
@@ -218,7 +226,7 @@
 		</tr>
 		</tbody>
 	</table>
-		<div class="list-btn"><div class="left"><a href="#" class="btn-red-line small" >선택 삭제</a><a href="#" class="btn-white small" >엑셀 업로드(업체 일괄)</a><a href="#" class="btn-white small" >엑셀</a></div><div class="right"><a href="proposal_form.html" class="btn-main small" >제안 업체 등록</a></div></div>
+		<div class="list-btn"><div class="left"><a href="#" class="btn-red-line small" >선택 삭제</a><a href="#" class="btn-white small" >엑셀 업로드(업체 일괄)</a><a href="#" class="btn-white small" >선택 → 타겟 그룹 저장</a><a href="#" class="btn-white small" >엑셀</a></div><div class="right"><a href="proposal_form.html" class="btn-main small" >타겟 업체 등록</a></div></div>
 		<div class="pg-wrap"><a href="#">&laquo;</a><strong>1</strong><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#">5</a><a href="#">&raquo;</a></div>
 		</div>
 	</div>
