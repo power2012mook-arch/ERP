@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>홈페이지 견적문의 - 이지워크 ERP</title>
+<title>견적문의 - 이지워크 ERP</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="../assets/css/reset.css">
 <link rel="stylesheet" href="../assets/css/admin.css">
@@ -113,11 +113,9 @@
 </aside>
 <!-- #content : 본문 -->
 <main id="content">
-	<div class="page-head"><h2>홈페이지 견적문의<small></small></h2><div class="actions"><a href="inquiry_view.html" class="btn-main" >문의 등록</a></div></div>
+	<div class="page-head"><h2>견적문의<small></small></h2><div class="actions"><a href="inquiry_view.html" class="btn-main" >문의 등록</a></div></div>
 	<ul class="sub-tab">
 		<li class="on"><a href="inquiry_list.html">견적문의</a></li>
-		<li><a href="erp_list.html">ERP·솔루션 문의</a></li>
-		<li><a href="flash_list.html">긴급 문의</a></li>
 		<li><a href="inquiry_view.html">문의 상세</a></li>
 		<li><a href="estimate_list.html">견적서</a></li>
 		<li><a href="estimate_form.html">견적서 작성</a></li>
@@ -129,12 +127,14 @@
 		<div class="stat main"><span>계약 전환</span><strong>3<small>건</small></strong></div>
 	</div>
 	<div class="box">
-		<div class="box-head"><h3>홈페이지 견적문의<small>홈페이지 제작·리뉴얼 문의</small></h3><div class="inline"></div></div>
+		<div class="box-head"><h3>견적문의 목록<small>홈페이지 문의폼·전화로 들어온 인바운드 문의 — 구분(홈페이지·쇼핑몰·ERP·앱)은 체크로 필터</small></h3><div class="inline"></div></div>
 		<div class="box-body nopad">
 		<form class="search-bar" data-demo>
+			<div class="chk-group"><label><input type="checkbox" checked> 홈페이지</label><label><input type="checkbox" checked> 쇼핑몰</label><label><input type="checkbox" checked> ERP·솔루션</label><label><input type="checkbox" checked> 앱</label><label><input type="checkbox" checked> 기타</label></div>
+			<span class="sep"></span>
 			<select class="sm"><option>진행단계 전체</option><option>접수</option><option>상담중</option><option>견적발송</option><option>협의</option><option>계약</option><option>프로젝트 전환</option><option>종료</option></select>
-			<select class="sm"><option>구분 전체</option><option>신규</option><option>리뉴얼</option><option>유지보수</option><option>기타</option></select>
-			<select class="sm"><option>유입 전체</option><option>홈페이지</option><option>전화</option><option>소개</option><option>네이버</option><option>정부지원</option></select>
+			<select class="sm"><option>유형 전체</option><option>신규</option><option>리뉴얼</option><option>유지보수</option><option>기타</option></select>
+			<select class="sm"><option>유입 전체</option><option>홈페이지 폼</option><option>전화</option><option>소개</option><option>네이버</option><option>정부지원</option></select>
 			<select class="sm"><option>담당 전체</option><option>유양희</option><option>김기태</option><option>묵</option></select>
 			<input type="text" class="grow" placeholder="업체명, 고객명, 이메일, 연락처">
 			<button type="submit" class="btn-navy small"><i class="fa-regular fa-magnifying-glass"></i> 검색</button>
@@ -145,6 +145,7 @@
 			<th style="width:36px"><input type="checkbox" data-chk-all="chk"></th>
 			<th>진행단계</th>
 			<th>구분</th>
+			<th>유형</th>
 			<th>접수일</th>
 			<th>업체명 / 이메일</th>
 			<th>고객명</th>
@@ -159,7 +160,8 @@
 		<tr>
 			<td class="chk-cell"><input type="checkbox" name="chk"></td>
 			<td data-th="진행단계"><span class="badge blue">상담중</span></td>
-			<td data-th="구분"><span class="badge line">신규</span></td>
+			<td data-th="구분"><span class="badge line">홈페이지</span></td>
+			<td data-th="유형">신규</td>
 			<td data-th="접수일">2026-12-12</td>
 			<td data-th="업체명 / 이메일" class="l"><a href="inquiry_view.html" class="tit">케미코무역</a><span class="sub">chemiko@naver.com</span></td>
 			<td data-th="고객명">한OO</td>
@@ -173,7 +175,8 @@
 		<tr>
 			<td class="chk-cell"><input type="checkbox" name="chk"></td>
 			<td data-th="진행단계"><span class="badge navy">견적발송</span></td>
-			<td data-th="구분"><span class="badge line">리뉴얼</span></td>
+			<td data-th="구분"><span class="badge line">쇼핑몰</span></td>
+			<td data-th="유형">리뉴얼</td>
 			<td data-th="접수일">2026-12-11</td>
 			<td data-th="업체명 / 이메일" class="l"><a href="inquiry_view.html" class="tit">덕산종합개발</a><span class="sub">dslab@dslab.co.kr</span></td>
 			<td data-th="고객명">정OO</td>
@@ -187,7 +190,8 @@
 		<tr>
 			<td class="chk-cell"><input type="checkbox" name="chk"></td>
 			<td data-th="진행단계"><span class="badge gray">접수</span></td>
-			<td data-th="구분"><span class="badge line">신규</span></td>
+			<td data-th="구분"><span class="badge line">ERP·솔루션</span></td>
+			<td data-th="유형">신규</td>
 			<td data-th="접수일">2026-12-10</td>
 			<td data-th="업체명 / 이메일" class="l"><a href="inquiry_view.html" class="tit">뉴유니버스</a><span class="sub">nu@newuniverse.kr</span></td>
 			<td data-th="고객명">오OO</td>
@@ -201,7 +205,8 @@
 		<tr>
 			<td class="chk-cell"><input type="checkbox" name="chk"></td>
 			<td data-th="진행단계"><span class="badge green">계약</span></td>
-			<td data-th="구분"><span class="badge line">리뉴얼</span></td>
+			<td data-th="구분"><span class="badge line">홈페이지</span></td>
+			<td data-th="유형">리뉴얼</td>
 			<td data-th="접수일">2026-12-09</td>
 			<td data-th="업체명 / 이메일" class="l"><a href="inquiry_view.html" class="tit">제이원더</a><span class="sub">jw@jwonder.co.kr</span></td>
 			<td data-th="고객명">윤OO</td>
@@ -215,7 +220,8 @@
 		<tr>
 			<td class="chk-cell"><input type="checkbox" name="chk"></td>
 			<td data-th="진행단계"><span class="badge green">프로젝트 전환</span></td>
-			<td data-th="구분"><span class="badge line">신규</span></td>
+			<td data-th="구분"><span class="badge line">홈페이지</span></td>
+			<td data-th="유형">신규</td>
 			<td data-th="접수일">2026-12-05</td>
 			<td data-th="업체명 / 이메일" class="l"><a href="inquiry_view.html" class="tit">한빛교육그룹</a><span class="sub">pjy@hanbit.co.kr</span></td>
 			<td data-th="고객명">박지영</td>
@@ -229,7 +235,8 @@
 		<tr>
 			<td class="chk-cell"><input type="checkbox" name="chk"></td>
 			<td data-th="진행단계"><span class="badge red">종료</span></td>
-			<td data-th="구분"><span class="badge line">신규</span></td>
+			<td data-th="구분"><span class="badge line">앱</span></td>
+			<td data-th="유형">신규</td>
 			<td data-th="접수일">2026-12-03</td>
 			<td data-th="업체명 / 이메일" class="l"><a href="inquiry_view.html" class="tit">위매드</a><span class="sub">wemad@wemadenter.com</span></td>
 			<td data-th="고객명">임OO</td>

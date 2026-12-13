@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>제안서 - 이지워크 ERP</title>
+<title>제안관리 - 이지워크 ERP</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="../assets/css/reset.css">
 <link rel="stylesheet" href="../assets/css/admin.css">
@@ -113,48 +113,112 @@
 </aside>
 <!-- #content : 본문 -->
 <main id="content">
-	<div class="page-head"><h2>제안서<small></small></h2><div class="actions"></div></div>
+	<div class="page-head"><h2>제안관리<small></small></h2><div class="actions"><a href="proposal_form.html" class="btn-main" >제안 업체 등록</a></div></div>
 	<ul class="sub-tab">
-		<li class="on"><a href="proposal_list.html">제안서 목록</a></li>
-		<li><a href="estimate_form.html">제안서 작성</a></li>
+		<li class="on"><a href="proposal_list.html">제안 업체</a></li>
+		<li><a href="proposal_form.html">제안 업체 등록</a></li>
 	</ul>
+	<div class="stat-grid">
+		<div class="stat"><span>발굴 업체</span><strong>42<small>곳</small></strong></div>
+		<div class="stat"><span>이달 제안 발송</span><strong>11<small>건</small></strong></div>
+		<div class="stat"><span>회신</span><strong>3<small>건</small></strong></div>
+		<div class="stat main"><span>견적 전환</span><strong>1<small>건</small></strong></div>
+	</div>
 	<div class="box">
-		<div class="box-head"><h3>제안서 목록</h3><div class="inline"></div></div>
+		<div class="box-head"><h3>제안 업체 목록<small>우리와 접점 없는 업체에 메일·전화로 먼저 제안하는 아웃바운드 영업 — 회신이 오면 「견적관리로」 넘겨 문의로 전환</small></h3><div class="inline"></div></div>
 		<div class="box-body nopad">
 		<form class="search-bar" data-demo>
-			<select class="sm"><option>상태 전체</option><option>작성중</option><option>발송</option><option>열람</option><option>계약</option></select>
-			<input type="text" class="grow" placeholder="업체명, 제목">
+			<select class="sm"><option>상태 전체</option><option>발굴</option><option>제안 발송</option><option>회신</option><option>미팅</option><option>견적 전환</option><option>보류</option></select>
+			<select class="sm"><option>채널 전체</option><option>메일</option><option>전화</option><option>방문</option><option>소개</option></select>
+			<select class="sm"><option>업종 전체</option><option>제조</option><option>병원</option><option>물류</option><option>교육</option><option>콘텐츠 유통</option></select>
+			<select class="sm"><option>담당 전체</option><option>유양희</option><option>김기태</option></select>
+			<input type="text" class="grow" placeholder="업체명, 사이트, 메모">
 			<button type="submit" class="btn-navy small"><i class="fa-regular fa-magnifying-glass"></i> 검색</button>
 		</form>
-		<div class="list-info"><span>총 <b>12</b>건</span><span></span></div>
+		<div class="list-info"><span>총 <b>42</b>건</span><span>이달 발송 <b>11</b>건 · 회신 <b>3</b>건 · 견적 전환 <b>1</b>건</span></div>
 	<table class="table-list">
 		<thead><tr>
 			<th style="width:36px"><input type="checkbox" data-chk-all="chk"></th>
-			<th>번호</th>
-			<th>제목</th>
-			<th>업체</th>
-			<th>금액</th>
-			<th>담당</th>
-			<th>작성일</th>
 			<th>상태</th>
-			<th>열람</th>
+			<th>번호</th>
+			<th>업체명 / 사이트</th>
+			<th>업종</th>
+			<th>채널</th>
+			<th>최근 접촉</th>
+			<th>최근 메모</th>
+			<th>다음 액션</th>
+			<th>담당</th>
 			<th>관리</th>
 		</tr></thead>
 		<tbody>
 		<tr>
 			<td class="chk-cell"><input type="checkbox" name="chk"></td>
-			<td data-th="번호">E2026-0086</td>
-			<td data-th="제목" class="l"><a href="estimate_form.html" class="tit">니즈앤 3종 사이트 제안</a><span class="sub">I2026-0185</span></td>
-			<td data-th="업체">니즈앤</td>
-			<td data-th="금액" class="r">18,700,000</td>
+			<td data-th="상태"><span class="badge navy">회신</span></td>
+			<td data-th="번호">P2026-0015</td>
+			<td data-th="업체명 / 사이트" class="l"><a href="proposal_form.html" class="tit">니즈앤</a><span class="sub">neez.n</span></td>
+			<td data-th="업종">콘텐츠 유통</td>
+			<td data-th="채널"><span class="badge line">메일</span></td>
+			<td data-th="최근 접촉">2026-12-07</td>
+			<td data-th="최근 메모" class="l">12-07 메일 회신 → 3종 사이트 요청</td>
+			<td data-th="다음 액션" class="l">12-14 견적 발송</td>
 			<td data-th="담당">유양희</td>
-			<td data-th="작성일">2026-12-07</td>
-			<td data-th="상태"><span class="badge blue">발송</span></td>
-			<td data-th="열람"><span class="badge orange">미열람</span></td>
-			<td data-th="관리"><a href="estimate_form.html" class="btn-white mini" >수정</a> <a href="#" class="btn-white mini" >PDF</a></td>
+			<td data-th="관리"><a href="inquiry_view.html" class="btn-navy mini" >견적관리로</a></td>
+		</tr>
+		<tr>
+			<td class="chk-cell"><input type="checkbox" name="chk"></td>
+			<td data-th="상태"><span class="badge blue">제안 발송</span></td>
+			<td data-th="번호">P2026-0014</td>
+			<td data-th="업체명 / 사이트" class="l"><a href="proposal_form.html" class="tit">(주)한결물류</a><span class="sub">hangyul.co.kr</span></td>
+			<td data-th="업종">물류</td>
+			<td data-th="채널"><span class="badge line">전화</span></td>
+			<td data-th="최근 접촉">2026-12-05</td>
+			<td data-th="최근 메모" class="l">대표 통화, 리뉴얼 관심 있음</td>
+			<td data-th="다음 액션" class="l">12-16 재통화</td>
+			<td data-th="담당">김기태</td>
+			<td data-th="관리"><a href="proposal_form.html" class="btn-white mini" >이력</a></td>
+		</tr>
+		<tr>
+			<td class="chk-cell"><input type="checkbox" name="chk"></td>
+			<td data-th="상태"><span class="badge gray">발굴</span></td>
+			<td data-th="번호">P2026-0013</td>
+			<td data-th="업체명 / 사이트" class="l"><a href="proposal_form.html" class="tit">서울치과네트워크</a><span class="sub">seouldent.kr</span></td>
+			<td data-th="업종">병원</td>
+			<td data-th="채널"><span class="badge line">메일</span></td>
+			<td data-th="최근 접촉">2026-12-03</td>
+			<td data-th="최근 메모" class="l">구사이트 2019년 제작 (비반응형)</td>
+			<td data-th="다음 액션" class="l">12-15 메일 발송</td>
+			<td data-th="담당">김기태</td>
+			<td data-th="관리"><a href="proposal_form.html" class="btn-white mini" >이력</a></td>
+		</tr>
+		<tr>
+			<td class="chk-cell"><input type="checkbox" name="chk"></td>
+			<td data-th="상태"><span class="badge orange">미팅</span></td>
+			<td data-th="번호">P2026-0012</td>
+			<td data-th="업체명 / 사이트" class="l"><a href="proposal_form.html" class="tit">대한금속</a><span class="sub">daehanmetal.co.kr</span></td>
+			<td data-th="업종">제조</td>
+			<td data-th="채널"><span class="badge line">메일</span></td>
+			<td data-th="최근 접촉">2026-11-28</td>
+			<td data-th="최근 메모" class="l">12-10 방문 미팅 완료</td>
+			<td data-th="다음 액션" class="l">제안서 보완 후 재발송</td>
+			<td data-th="담당">유양희</td>
+			<td data-th="관리"><a href="inquiry_view.html" class="btn-navy mini" >견적관리로</a></td>
+		</tr>
+		<tr>
+			<td class="chk-cell"><input type="checkbox" name="chk"></td>
+			<td data-th="상태"><span class="badge red">보류</span></td>
+			<td data-th="번호">P2026-0011</td>
+			<td data-th="업체명 / 사이트" class="l"><a href="proposal_form.html" class="tit">그린에너지텍</a><span class="sub">greenet.kr</span></td>
+			<td data-th="업종">태양광</td>
+			<td data-th="채널"><span class="badge line">전화</span></td>
+			<td data-th="최근 접촉">2026-11-20</td>
+			<td data-th="최근 메모" class="l">내년 예산 확정 후 연락 요청</td>
+			<td data-th="다음 액션" class="l">2027-02 재접촉</td>
+			<td data-th="담당">김기태</td>
+			<td data-th="관리"><a href="proposal_form.html" class="btn-white mini" >이력</a></td>
 		</tr>
 		</tbody>
 	</table>
+		<div class="list-btn"><div class="left"><a href="#" class="btn-red-line small" >선택 삭제</a><a href="#" class="btn-white small" >엑셀 업로드(업체 일괄)</a><a href="#" class="btn-white small" >엑셀</a></div><div class="right"><a href="proposal_form.html" class="btn-main small" >제안 업체 등록</a></div></div>
 		<div class="pg-wrap"><a href="#">&laquo;</a><strong>1</strong><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#">5</a><a href="#">&raquo;</a></div>
 		</div>
 	</div>

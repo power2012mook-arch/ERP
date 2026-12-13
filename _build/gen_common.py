@@ -27,8 +27,8 @@ GNB3 = [
 
 SUBTABS = {
     'project':     [('프로젝트 목록','project_list.html'),('신규등록','project_form.html'),('프로젝트 상세','project_view.html'),('일정표','project_schedule.html'),('프로젝트 설정','project_config.html')],
-    'inquiry':     [('견적문의','inquiry_list.html'),('ERP·솔루션 문의','erp_list.html'),('긴급 문의','flash_list.html'),('문의 상세','inquiry_view.html'),('견적서','estimate_list.html'),('견적서 작성','estimate_form.html')],
-    'estimate':    [('제안서 목록','proposal_list.html'),('제안서 작성','estimate_form.html')],
+    'inquiry':     [('견적문의','inquiry_list.html'),('문의 상세','inquiry_view.html'),('견적서','estimate_list.html'),('견적서 작성','estimate_form.html')],
+    'estimate':    [('제안 업체','proposal_list.html'),('제안 업체 등록','proposal_form.html')],
     'maintenance': [('정액 계약','maintenance_list.html'),('건별 요청 (AS·수정)','as_list.html'),('요청 상세','as_view.html'),('요청 등록','as_form.html'),('만료 예정','maintenance_expire.html'),('요금표','maintenance_price.html'),('유지보수 설정','as_config.html')],
     'hosting':     [('호스팅','hosting_list.html'),('도메인','domain_list.html'),('SSL','ssl_list.html'),('앱','app_list.html'),('요금표','hosting_price.html'),('만료 안내 발송','notice_send.html')],
     'notice':      [('안내 발송','notice_send.html'),('안내 템플릿','notice_template.html'),('자동 안내 규칙','notice_auto.html'),('발송 이력','notice_log.html')],

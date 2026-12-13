@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>긴급 문의 - 이지워크 ERP</title>
+<title>제안 업체 상세 - 이지워크 ERP</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="../assets/css/reset.css">
 <link rel="stylesheet" href="../assets/css/admin.css">
@@ -14,8 +14,8 @@
 	<a href="index.html" class="logo">EasyWork<span>이그리프 ERP</span></a>
 	<ul class="gnb">
 		<li><a href="project_list.html">프로젝트</a></li>
-		<li class="on"><a href="inquiry_list.html">견적관리</a></li>
-		<li><a href="proposal_list.html">제안관리</a></li>
+		<li><a href="inquiry_list.html">견적관리</a></li>
+		<li class="on"><a href="proposal_list.html">제안관리</a></li>
 		<li><a href="maintenance_list.html">유지보수</a></li>
 		<li><a href="hosting_list.html">서버관리</a></li>
 		<li class="sep"></li>
@@ -113,139 +113,73 @@
 </aside>
 <!-- #content : 본문 -->
 <main id="content">
-	<div class="page-head"><h2>긴급 문의<small></small></h2><div class="actions"><a href="inquiry_view.html" class="btn-main" >문의 등록</a></div></div>
+	<div class="page-head"><h2>제안 업체 상세<small></small></h2><div class="actions"></div></div>
 	<ul class="sub-tab">
-		<li><a href="inquiry_list.html">견적문의</a></li>
-		<li><a href="erp_list.html">ERP·솔루션 문의</a></li>
-		<li class="on"><a href="flash_list.html">긴급 문의</a></li>
-		<li><a href="inquiry_view.html">문의 상세</a></li>
-		<li><a href="estimate_list.html">견적서</a></li>
-		<li><a href="estimate_form.html">견적서 작성</a></li>
+		<li><a href="proposal_list.html">제안 업체</a></li>
+		<li class="on"><a href="proposal_form.html">제안 업체 등록</a></li>
 	</ul>
-	<div class="stat-grid">
-		<div class="stat"><span>이달 접수</span><strong>9<small>건</small></strong></div>
-		<div class="stat"><span>상담중</span><strong>4<small>건</small></strong></div>
-		<div class="stat"><span>견적 발송</span><strong>3<small>건</small></strong></div>
-		<div class="stat main"><span>계약 전환</span><strong>3<small>건</small></strong></div>
+<form data-demo>
+<div class="grid-side">
+<div>
+	<div class="box">
+		<div class="box-head"><h3>업체 정보</h3><div class="inline"></div></div>
+		<div class="box-body nopad">
+	<table class="table-form col2">
+		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
+		<tbody>
+		<tr><th>업체명</th><td><input type="text" name="" value="니즈앤" class="md" placeholder=""></td><th>업종</th><td><select name="" class="sm"><option>콘텐츠 유통</option><option>제조</option><option>병원</option><option>물류</option><option>교육</option><option>기타</option></select></td></tr>
+		<tr><th>현재 사이트</th><td><input type="text" name="" value="neez.n" class="md" placeholder=""></td><th>사이트 상태</th><td><select name="" class="sm"><option>비반응형(구형)</option><option>없음</option><option>반응형</option><option>쇼핑몰</option><option>모름</option></select></td></tr>
+		<tr><th>대표자</th><td><input type="text" name="" value="" class="sm" placeholder=""></td><th>담당자</th><td><input type="text" name="" value="" class="sm" placeholder=""></td></tr>
+		<tr><th>전화</th><td><input type="text" name="" value="02-000-0000" class="sm" placeholder=""></td><th>이메일</th><td><input type="text" name="" value="info@neezn.com" class="md" placeholder=""></td></tr>
+		<tr><th>주소</th><td colspan="3"><input type="text" name="" value="" class="lg" placeholder=""></td></tr>
+		<tr><th>발굴 경로</th><td><select name="" class="sm"><option>검색</option><option>소개</option><option>전시회</option><option>구 고객</option><option>기타</option></select></td><th>담당</th><td><select name="" class="sm"><option>유양희</option><option>김기태</option></select></td></tr>
+		<tr><th>상태</th><td><select name="" class="sm"><option>발굴</option><option>제안 발송</option><option>회신</option><option>미팅</option><option>견적 전환</option><option>보류</option></select></td><th>다음 액션</th><td><div class="inline"><input type="date" name="" value="2026-12-14" class="sm" placeholder=""><input type="text" name="" value="견적 발송" class="md" placeholder=""></div></td></tr>
+		<tr><th>제안 포인트</th><td colspan="3"><textarea style="height:80px">글로벌 콘텐츠 세일즈 사이트 + 굿즈 카탈로그 + 커머스 3종 — 현 사이트 영문 미지원, 모바일 깨짐</textarea></td></tr>
+		</tbody>
+	</table>
+		</div>
 	</div>
 	<div class="box">
-		<div class="box-head"><h3>긴급 문의<small>당일 처리 요청 · 장애</small></h3><div class="inline"></div></div>
+		<div class="box-head"><h3>접촉 이력</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
-		<form class="search-bar" data-demo>
-			<select class="sm"><option>진행단계 전체</option><option>접수</option><option>상담중</option><option>견적발송</option><option>협의</option><option>계약</option><option>프로젝트 전환</option><option>종료</option></select>
-			<select class="sm"><option>구분 전체</option><option>신규</option><option>리뉴얼</option><option>유지보수</option><option>기타</option></select>
-			<select class="sm"><option>유입 전체</option><option>홈페이지</option><option>전화</option><option>소개</option><option>네이버</option><option>정부지원</option></select>
-			<select class="sm"><option>담당 전체</option><option>유양희</option><option>김기태</option><option>묵</option></select>
-			<input type="text" class="grow" placeholder="업체명, 고객명, 이메일, 연락처">
-			<button type="submit" class="btn-navy small"><i class="fa-regular fa-magnifying-glass"></i> 검색</button>
-		</form>
-		<div class="list-info"><span>총 <b>188</b>건</span><span>이달 접수 <b>9</b>건 · 전환율 <b>33%</b></span></div>
-	<table class="table-list">
+	<ul class="comment-list">
+		<li><span class="who">유양희<small>메일</small></span><span>회신 — 3종 사이트 견적 요청. 굿즈 시안 먼저 보고 싶다고 함.</span><span class="date">12-07 15:20</span></li>
+		<li><span class="who">유양희<small>메일</small></span><span>제안서(PDF) 발송 — 포트폴리오 5건 첨부</span><span class="date">12-02 10:00</span></li>
+		<li><span class="who">유양희<small>전화</small></span><span>대표 부재, 담당자 메일 확보</span><span class="date">11-28 14:10</span></li>
+	</ul>
+	<form class="comment-write" data-demo><select name="" class="sm"><option>메일</option><option>전화</option><option>방문</option><option>기타</option></select><textarea placeholder="접촉 내용"></textarea><button type="submit" class="btn-navy">등록</button></form>
+		</div>
+	</div>
+</div>
+<div>
+	<div class="box">
+		<div class="box-head"><h3>제안서 발송<small>발송 후 열람 여부 자동 기록</small></h3><div class="inline"></div></div>
+		<div class="box-body nopad">
+<div style="padding:12px 16px;display:grid;gap:6px"><select name="" class="sm"><option>제안서 템플릿</option><option>홈페이지 리뉴얼 제안</option><option>쇼핑몰 구축 제안</option><option>ERP 도입 제안</option></select><a href="#" class="btn-main" >메일로 제안서 발송</a><a href="#" class="btn-white" >PDF 다운로드</a></div>	<table class="table-list">
 		<thead><tr>
-			<th style="width:36px"><input type="checkbox" data-chk-all="chk"></th>
-			<th>진행단계</th>
-			<th>구분</th>
-			<th>접수일</th>
-			<th>업체명 / 이메일</th>
-			<th>고객명</th>
-			<th>휴대전화</th>
-			<th>예산</th>
-			<th>담당</th>
-			<th>종료일</th>
-			<th>프로젝트</th>
-			<th>견적서</th>
+			<th>발송일</th>
+			<th>템플릿</th>
+			<th>열람</th>
 		</tr></thead>
 		<tbody>
 		<tr>
-			<td class="chk-cell"><input type="checkbox" name="chk"></td>
-			<td data-th="진행단계"><span class="badge blue">상담중</span></td>
-			<td data-th="구분"><span class="badge line">신규</span></td>
-			<td data-th="접수일">2026-12-12</td>
-			<td data-th="업체명 / 이메일" class="l"><a href="inquiry_view.html" class="tit">케미코무역</a><span class="sub">chemiko@naver.com</span></td>
-			<td data-th="고객명">한OO</td>
-			<td data-th="휴대전화">010-1111-2222</td>
-			<td data-th="예산">300~500만</td>
-			<td data-th="담당">유양희</td>
-			<td data-th="종료일">-</td>
-			<td data-th="프로젝트"><a href="project_form.html" class="btn-navy mini" >전환</a></td>
-			<td data-th="견적서"><a href="estimate_form.html" class="btn-white mini" >작성</a></td>
-		</tr>
-		<tr>
-			<td class="chk-cell"><input type="checkbox" name="chk"></td>
-			<td data-th="진행단계"><span class="badge navy">견적발송</span></td>
-			<td data-th="구분"><span class="badge line">리뉴얼</span></td>
-			<td data-th="접수일">2026-12-11</td>
-			<td data-th="업체명 / 이메일" class="l"><a href="inquiry_view.html" class="tit">덕산종합개발</a><span class="sub">dslab@dslab.co.kr</span></td>
-			<td data-th="고객명">정OO</td>
-			<td data-th="휴대전화">010-3333-4444</td>
-			<td data-th="예산">500만 이상</td>
-			<td data-th="담당">유양희</td>
-			<td data-th="종료일">-</td>
-			<td data-th="프로젝트"><a href="project_form.html" class="btn-navy mini" >전환</a></td>
-			<td data-th="견적서"><a href="estimate_form.html" class="btn-white mini" >견적서</a> <span class="badge green">발송</span></td>
-		</tr>
-		<tr>
-			<td class="chk-cell"><input type="checkbox" name="chk"></td>
-			<td data-th="진행단계"><span class="badge gray">접수</span></td>
-			<td data-th="구분"><span class="badge line">신규</span></td>
-			<td data-th="접수일">2026-12-10</td>
-			<td data-th="업체명 / 이메일" class="l"><a href="inquiry_view.html" class="tit">뉴유니버스</a><span class="sub">nu@newuniverse.kr</span></td>
-			<td data-th="고객명">오OO</td>
-			<td data-th="휴대전화">010-5555-6666</td>
-			<td data-th="예산">미정</td>
-			<td data-th="담당">김기태</td>
-			<td data-th="종료일">-</td>
-			<td data-th="프로젝트"><a href="project_form.html" class="btn-navy mini" >전환</a></td>
-			<td data-th="견적서"><a href="estimate_form.html" class="btn-white mini" >작성</a></td>
-		</tr>
-		<tr>
-			<td class="chk-cell"><input type="checkbox" name="chk"></td>
-			<td data-th="진행단계"><span class="badge green">계약</span></td>
-			<td data-th="구분"><span class="badge line">리뉴얼</span></td>
-			<td data-th="접수일">2026-12-09</td>
-			<td data-th="업체명 / 이메일" class="l"><a href="inquiry_view.html" class="tit">제이원더</a><span class="sub">jw@jwonder.co.kr</span></td>
-			<td data-th="고객명">윤OO</td>
-			<td data-th="휴대전화">010-7777-8888</td>
-			<td data-th="예산">300~500만</td>
-			<td data-th="담당">유양희</td>
-			<td data-th="종료일">12-12</td>
-			<td data-th="프로젝트"><a href="project_form.html" class="btn-navy mini" >전환</a></td>
-			<td data-th="견적서"><a href="estimate_form.html" class="btn-white mini" >견적서</a> <span class="badge green">발송</span></td>
-		</tr>
-		<tr>
-			<td class="chk-cell"><input type="checkbox" name="chk"></td>
-			<td data-th="진행단계"><span class="badge green">프로젝트 전환</span></td>
-			<td data-th="구분"><span class="badge line">신규</span></td>
-			<td data-th="접수일">2026-12-05</td>
-			<td data-th="업체명 / 이메일" class="l"><a href="inquiry_view.html" class="tit">한빛교육그룹</a><span class="sub">pjy@hanbit.co.kr</span></td>
-			<td data-th="고객명">박지영</td>
-			<td data-th="휴대전화">010-1234-5678</td>
-			<td data-th="예산">500만 이상</td>
-			<td data-th="담당">유양희</td>
-			<td data-th="종료일">12-08</td>
-			<td data-th="프로젝트"><a href="project_view.html" class="btn-white mini" >프로젝트</a></td>
-			<td data-th="견적서"><a href="estimate_form.html" class="btn-white mini" >견적서</a> <span class="badge green">발송</span></td>
-		</tr>
-		<tr>
-			<td class="chk-cell"><input type="checkbox" name="chk"></td>
-			<td data-th="진행단계"><span class="badge red">종료</span></td>
-			<td data-th="구분"><span class="badge line">신규</span></td>
-			<td data-th="접수일">2026-12-03</td>
-			<td data-th="업체명 / 이메일" class="l"><a href="inquiry_view.html" class="tit">위매드</a><span class="sub">wemad@wemadenter.com</span></td>
-			<td data-th="고객명">임OO</td>
-			<td data-th="휴대전화">010-9999-0000</td>
-			<td data-th="예산">100~300만</td>
-			<td data-th="담당">김기태</td>
-			<td data-th="종료일">12-04</td>
-			<td data-th="프로젝트"><a href="project_view.html" class="btn-white mini" >프로젝트</a></td>
-			<td data-th="견적서"><a href="estimate_form.html" class="btn-white mini" >견적서</a> <span class="badge green">발송</span></td>
+			<td data-th="발송일">12-02</td>
+			<td data-th="템플릿">홈페이지 리뉴얼</td>
+			<td data-th="열람"><span class="badge green">열람 12-03</span></td>
 		</tr>
 		</tbody>
 	</table>
-		<div class="list-btn"><div class="left"><a href="#" class="btn-red-line small" >선택 삭제</a><a href="#" class="btn-white small" >엑셀</a></div><div class="right"><a href="inquiry_view.html" class="btn-main small" >문의 직접 등록</a></div></div>
-		<div class="pg-wrap"><a href="#">&laquo;</a><strong>1</strong><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#">5</a><a href="#">&raquo;</a></div>
 		</div>
 	</div>
+	<div class="box">
+		<div class="box-head"><h3>빠른 처리</h3><div class="inline"></div></div>
+		<div class="box-body nopad">
+<div style="padding:12px 16px;display:grid;gap:6px"><a href="inquiry_view.html" class="btn-navy" >견적관리로 전환</a><a href="customer_form.html" class="btn-white" >회원(고객) 등록</a></div>		</div>
+	</div>
+</div>
+</div>
+<div class="btn-group"><a href="proposal_list.html" class="btn-white" >목록</a><button type="submit" class="btn-main">저장</button><a href="#" class="btn-red-line" >삭제</a></div>
+</form>
 </main>
 <!-- #rpanel : 개인 패널 (우) -->
 <aside id="rpanel">

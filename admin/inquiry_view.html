@@ -116,15 +116,13 @@
 	<div class="page-head"><h2>문의 상세<small></small></h2><div class="actions"></div></div>
 	<ul class="sub-tab">
 		<li><a href="inquiry_list.html">견적문의</a></li>
-		<li><a href="erp_list.html">ERP·솔루션 문의</a></li>
-		<li><a href="flash_list.html">긴급 문의</a></li>
 		<li class="on"><a href="inquiry_view.html">문의 상세</a></li>
 		<li><a href="estimate_list.html">견적서</a></li>
 		<li><a href="estimate_form.html">견적서 작성</a></li>
 	</ul>
 	<div class="box">
 		<div class="view-head">
-			<div class="inline mb10"><span class="badge blue">상담중</span><span class="badge line">신규</span><span class="badge line">홈페이지</span><span class="fc-gray fs-xs">I2026-0192 · 접수 2026-12-12 10:05 · 유입 홈페이지</span></div>
+			<div class="inline mb10"><span class="badge blue">상담중</span><span class="badge line">홈페이지</span><span class="badge line">신규</span><span class="fc-gray fs-xs">I2026-0192 · 접수 2026-12-12 10:05 · 유입 홈페이지 폼</span></div>
 			<h3>케미코무역 홈페이지 제작 문의</h3>
 			<div class="meta"><span><b>고객</b> 한OO · 010-1111-2222 · chemiko@naver.com</span><span><b>예산</b> 300~500만원</span><span><b>희망 오픈</b> 2027-02</span><span><b>담당</b> 유양희</span></div>
 		</div>
@@ -142,9 +140,10 @@
 		<tr><th>업체명</th><td><input type="text" name="" value="케미코무역" class="md" placeholder=""></td><th>담당자</th><td><input type="text" name="" value="한OO" class="sm" placeholder=""></td></tr>
 		<tr><th>휴대전화</th><td><input type="text" name="" value="010-1111-2222" class="sm" placeholder=""></td><th>일반전화</th><td><input type="text" name="" value="02-555-1234" class="sm" placeholder=""></td></tr>
 		<tr><th>이메일</th><td><input type="text" name="" value="chemiko@naver.com" class="md" placeholder=""></td><th>현재 사이트</th><td><input type="text" name="" value="chemiko.co.kr" class="md" placeholder=""></td></tr>
-		<tr><th>구분</th><td><select name="" class="sm"><option>신규</option><option>리뉴얼</option><option>유지보수</option><option>기타</option></select></td><th>예산</th><td><select name="" class="sm"><option>미정</option><option>100~300만</option><option>300~500만</option><option>500만 이상</option></select></td></tr>
-		<tr><th>페이지 수</th><td><select name="" class="sm"><option>10페이지 이하</option><option>10~20</option><option>20~30</option><option>30 이상</option></select></td><th>희망 오픈</th><td><input type="date" name="" value="2027-02-01" class="sm" placeholder=""></td></tr>
-		<tr><th>벤치마킹</th><td><input type="text" name="" value="https://example.com" class="lg" placeholder=""></td><th>유입 경로</th><td><select name="" class="sm"><option>홈페이지</option><option>전화</option><option>소개</option><option>네이버</option><option>정부지원</option></select></td></tr>
+		<tr><th>구분</th><td><select name="" class="sm"><option>홈페이지</option><option>쇼핑몰</option><option>ERP·솔루션</option><option>앱</option><option>기타</option></select></td><th>유형</th><td><select name="" class="sm"><option>신규</option><option>리뉴얼</option><option>유지보수</option><option>기타</option></select></td></tr>
+		<tr><th>예산</th><td><select name="" class="sm"><option>미정</option><option>100~300만</option><option>300~500만</option><option>500만 이상</option></select></td><th>희망 오픈</th><td><input type="date" name="" value="2027-02-01" class="sm" placeholder=""></td></tr>
+		<tr><th>페이지 수</th><td><select name="" class="sm"><option>10페이지 이하</option><option>10~20</option><option>20~30</option><option>30 이상</option></select></td><th>유입 경로</th><td><select name="" class="sm"><option>홈페이지 폼</option><option>전화</option><option>소개</option><option>네이버</option><option>정부지원</option></select></td></tr>
+		<tr><th>벤치마킹</th><td colspan="3"><input type="text" name="" value="https://example.com" class="lg" placeholder=""></td></tr>
 		<tr><th>필요 기능</th><td colspan="3"><div class="chk-group"><label><input type="checkbox" checked> 반응형</label><label><input type="checkbox" checked> 게시판</label><label><input type="checkbox"> 다국어</label><label><input type="checkbox"> 쇼핑몰</label><label><input type="checkbox"> 회원제</label><label><input type="checkbox"> 예약</label></div></td></tr>
 		<tr><th>문의 내용</th><td colspan="3"><textarea readonly style="height:120px">화학 원료 무역회사 홈페이지입니다. 영문 페이지도 나중에 추가하고 싶고, 제품 카탈로그를 PDF로 다운로드 받을 수 있게 하고 싶습니다. 티나스타일 사이트처럼 깔끔한 느낌을 원합니다.</textarea></td></tr>
 		<tr><th>진행단계</th><td colspan="3"><div class="inline"><select name="" class="sm"><option>접수</option><option>상담중</option><option>견적발송</option><option>협의</option><option>계약</option><option>프로젝트 전환</option><option>종료</option></select><select name="" class="sm"><option>담당 유양희</option><option>김기태</option><option>묵</option></select><input type="date" name="" value="" class="sm" placeholder="종료일"></div></td></tr>
@@ -166,11 +165,11 @@
 </div>
 <div>
 	<div class="box">
-		<div class="box-head"><h3>견적서·제안서</h3><div class="inline"></div></div>
+		<div class="box-head"><h3>견적서<small>한 문의에 견적서 여러 번 가능 (수정 견적)</small></h3><div class="inline"></div></div>
 		<div class="box-body nopad">
 	<table class="table-list">
 		<thead><tr>
-			<th>구분</th>
+			<th>번호</th>
 			<th>금액</th>
 			<th>발송</th>
 			<th>열람</th>
@@ -178,18 +177,11 @@
 		</tr></thead>
 		<tbody>
 		<tr>
-			<td data-th="구분"><span class="badge navy">견적서</span></td>
+			<td data-th="번호">E2026-0088</td>
 			<td data-th="금액">4,400,000</td>
 			<td data-th="발송">-</td>
 			<td data-th="열람">-</td>
 			<td data-th=""><a href="estimate_form.html" class="btn-main mini" >작성</a></td>
-		</tr>
-		<tr>
-			<td data-th="구분"><span class="badge gray">제안서</span></td>
-			<td data-th="금액">-</td>
-			<td data-th="발송">-</td>
-			<td data-th="열람">-</td>
-			<td data-th=""><a href="estimate_form.html" class="btn-white mini" >작성</a></td>
 		</tr>
 		</tbody>
 	</table>
@@ -203,7 +195,7 @@
 	<div class="box">
 		<div class="box-head"><h3>빠른 처리</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
-<div style="padding:12px 16px;display:grid;gap:6px"><a href="estimate_form.html" class="btn-main" >견적서 작성</a><a href="project_form.html" class="btn-navy" >프로젝트로 전환</a><a href="customer_form.html" class="btn-white" >고객 등록</a><a href="#" class="btn-white" >상담 안내 발송</a></div>		</div>
+<div style="padding:12px 16px;display:grid;gap:6px"><a href="estimate_form.html" class="btn-main" >견적서 작성</a><a href="project_form.html" class="btn-navy" >프로젝트로 전환</a><a href="customer_form.html" class="btn-white" >회원(고객) 등록</a><a href="notice_send.html" class="btn-white" >상담 안내 발송</a></div>		</div>
 	</div>
 </div>
 </div>
