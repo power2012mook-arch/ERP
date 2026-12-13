@@ -20,6 +20,7 @@ body.pop-open{overflow:hidden;}
 #header .gnb > li.on > a{color:#fff;font-weight:700;border-bottom-color:#fff;}
 #header .gnb > li.config > a{color:#9fb0c0;}
 #header .gnb > li.sep{width:1px;background:#3b4b5c;margin:14px 6px;}
+@media (min-width:1000px) and (max-width:1500px){#header .gnb > li > a{padding:0 8px;font-size:12px;} #header .gnb > li.sep{margin:14px 3px;} #header .util > li > a,#header .util > li > button{padding:0 8px;}}
 #header .util{flex:0 0 auto;display:flex;align-items:center;gap:2px;padding:0 10px;background:var(--navy-dark);}
 #header .util > li{position:relative;}
 #header .util > li > a,#header .util > li > button{display:flex;align-items:center;gap:6px;height:36px;padding:0 8px;color:#d5dee6;font-size:var(--fs-xs);border:0;}

@@ -143,8 +143,13 @@
 	</ul>
 <div>
 	<div class="box">
-		<div class="box-head"><h3>접속·작업 로그</h3><div class="inline"></div></div>
-		<div class="box-body nopad">
+	<ul class="tab">
+		<li class="on"><a href="#" data-tab="#lg1">작업 로그</a></li>
+		<li><a href="#" data-tab="#lg2">개인정보 열람 로그</a></li>
+		<li><a href="#" data-tab="#lg3">로그인·인증</a></li>
+		<li><a href="#" data-tab="#lg4">시스템</a></li>
+	</ul>
+	<div class="tab-con on" id="lg1">
 		<form class="search-bar" data-demo>
 			<select class="sm"><option>구분 전체</option><option>로그인</option><option>등록</option><option>수정</option><option>삭제</option><option>발송</option><option>설정</option></select>
 			<select class="sm"><option>직원 전체</option><option>유양희</option><option>김기태</option><option>묵</option></select>
@@ -191,7 +196,198 @@
 		</tbody>
 	</table>
 		<div class="pg-wrap"><a href="#">&laquo;</a><strong>1</strong><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#">5</a><a href="#">&raquo;</a></div>
-		</div>
+	</div>
+	<div class="tab-con" id="lg2">
+		<form class="search-bar" data-demo>
+			<select class="sm"><option>종류 전체</option><option>고객 상세</option><option>엑셀 다운로드</option><option>FTP·계정 열람</option><option>급여 열람</option><option>협력사 계정</option></select>
+			<select class="sm"><option>직원 전체</option><option>유양희</option><option>김기태</option><option>묵</option></select>
+			<div class="inline"><input type="date" name="" value="" class="sm" placeholder=""><span>~</span><input type="date" name="" value="" class="sm" placeholder=""></div>
+			<input type="text" class="grow" placeholder="대상, 사유">
+			<button type="submit" class="btn-navy small"><i class="fa-regular fa-magnifying-glass"></i> 검색</button>
+		</form>
+		<div class="list-info"><span>총 <b>14</b>건</span><span>이달 · 법정 보관 1년 · 삭제 불가</span></div>
+	<table class="table-list">
+		<thead><tr>
+			<th>일시</th>
+			<th>직원</th>
+			<th>종류</th>
+			<th>대상</th>
+			<th>건수</th>
+			<th>사유</th>
+			<th>IP</th>
+			<th>기기</th>
+		</tr></thead>
+		<tbody>
+		<tr>
+			<td data-th="일시">12-13 10:12</td>
+			<td data-th="직원">김기태</td>
+			<td data-th="종류"><span class="badge red">FTP·계정 열람</span></td>
+			<td data-th="대상" class="l">한빛교육그룹 · FTP 비밀번호 보기</td>
+			<td data-th="건수">1</td>
+			<td data-th="사유">서브페이지 업로드</td>
+			<td data-th="IP">121.x.x.x</td>
+			<td data-th="기기">PC · Chrome</td>
+		</tr>
+		<tr>
+			<td data-th="일시">12-13 09:30</td>
+			<td data-th="직원">유양희</td>
+			<td data-th="종류"><span class="badge orange">엑셀 다운로드</span></td>
+			<td data-th="대상" class="l">회원 목록 (유지보수 계약중)</td>
+			<td data-th="건수">86</td>
+			<td data-th="사유">만료 안내 대상 확인</td>
+			<td data-th="IP">121.x.x.x</td>
+			<td data-th="기기">PC · Chrome</td>
+		</tr>
+		<tr>
+			<td data-th="일시">12-12 17:45</td>
+			<td data-th="직원">유양희</td>
+			<td data-th="종류"><span class="badge red">급여 열람</span></td>
+			<td data-th="대상" class="l">직원 김기태 · 계약·급여 탭</td>
+			<td data-th="건수">1</td>
+			<td data-th="사유">-</td>
+			<td data-th="IP">175.x.x.x</td>
+			<td data-th="기기">PC · Safari</td>
+		</tr>
+		<tr>
+			<td data-th="일시">12-12 14:20</td>
+			<td data-th="직원">묵</td>
+			<td data-th="종류"><span class="badge line">고객 상세</span></td>
+			<td data-th="대상" class="l">대한학원 · 회원 상세</td>
+			<td data-th="건수">1</td>
+			<td data-th="사유">-</td>
+			<td data-th="IP">121.x.x.x</td>
+			<td data-th="기기">PC · Chrome</td>
+		</tr>
+		<tr>
+			<td data-th="일시">12-11 23:10</td>
+			<td data-th="직원">김기태</td>
+			<td data-th="종류"><span class="badge line">고객 상세</span></td>
+			<td data-th="대상" class="l">케미코무역 · 회원 상세</td>
+			<td data-th="건수">1</td>
+			<td data-th="사유">-</td>
+			<td data-th="IP" class="l">210.x.x.x <b class="fc-red">(허용 외 IP)</b></td>
+			<td data-th="기기">모바일 · Safari</td>
+		</tr>
+		<tr>
+			<td data-th="일시">12-11 09:05</td>
+			<td data-th="직원">유양희</td>
+			<td data-th="종류"><span class="badge red">협력사 계정</span></td>
+			<td data-th="대상" class="l">디딤365 관리콘솔 · 비밀번호 보기</td>
+			<td data-th="건수">1</td>
+			<td data-th="사유">서버 결제</td>
+			<td data-th="IP">121.x.x.x</td>
+			<td data-th="기기">PC · Chrome</td>
+		</tr>
+		</tbody>
+	</table>
+		<div class="list-btn"><div class="left"><a href="#" class="btn-white small" >월간 점검 보고서</a><a href="#" class="btn-white small" >엑셀 (관리자)</a></div><div class="right"></div></div>
+		<div class="pg-wrap"><a href="#">&laquo;</a><strong>1</strong><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#">5</a><a href="#">&raquo;</a></div>
+	</div>
+	<div class="tab-con" id="lg3">
+		<form class="search-bar" data-demo>
+			<select class="sm"><option>결과 전체</option><option>성공</option><option>실패</option><option>잠금</option><option>OTP 실패</option><option>차단 IP</option></select>
+			<select class="sm"><option>직원 전체</option><option>유양희</option><option>김기태</option><option>묵</option></select>
+			<input type="text" class="grow" placeholder="아이디, IP">
+			<button type="submit" class="btn-navy small"><i class="fa-regular fa-magnifying-glass"></i> 검색</button>
+		</form>
+	<table class="table-list">
+		<thead><tr>
+			<th>일시</th>
+			<th>아이디</th>
+			<th>결과</th>
+			<th>IP</th>
+			<th>기기</th>
+			<th>비고</th>
+		</tr></thead>
+		<tbody>
+		<tr>
+			<td data-th="일시">12-13 09:01</td>
+			<td data-th="아이디">kim</td>
+			<td data-th="결과"><span class="badge green">성공</span></td>
+			<td data-th="IP">121.x.x.x</td>
+			<td data-th="기기">PC · Chrome</td>
+			<td data-th="비고">등록 기기</td>
+		</tr>
+		<tr>
+			<td data-th="일시">12-13 02:14</td>
+			<td data-th="아이디">admin</td>
+			<td data-th="결과"><span class="badge red">실패</span></td>
+			<td data-th="IP" class="l">45.x.x.x <b class="fc-red">(해외)</b></td>
+			<td data-th="기기">-</td>
+			<td data-th="비고">5회 → 10분 잠금</td>
+		</tr>
+		<tr>
+			<td data-th="일시">12-13 02:13</td>
+			<td data-th="아이디">admin</td>
+			<td data-th="결과"><span class="badge red">실패</span></td>
+			<td data-th="IP">45.x.x.x</td>
+			<td data-th="기기">-</td>
+			<td data-th="비고"></td>
+		</tr>
+		<tr>
+			<td data-th="일시">12-12 20:30</td>
+			<td data-th="아이디">yu</td>
+			<td data-th="결과"><span class="badge orange">OTP 실패</span></td>
+			<td data-th="IP">175.x.x.x</td>
+			<td data-th="기기">모바일 · Safari</td>
+			<td data-th="비고">2회 후 성공</td>
+		</tr>
+		<tr>
+			<td data-th="일시">12-12 20:31</td>
+			<td data-th="아이디">yu</td>
+			<td data-th="결과"><span class="badge green">성공</span></td>
+			<td data-th="IP">175.x.x.x</td>
+			<td data-th="기기">모바일 · Safari</td>
+			<td data-th="비고">새 기기 등록</td>
+		</tr>
+		</tbody>
+	</table>
+		<div class="list-btn"><div class="left"><a href="#" class="btn-white small" >IP 차단 목록</a><a href="#" class="btn-red-line small" >선택 IP 차단</a></div><div class="right"></div></div>
+		<div class="pg-wrap"><a href="#">&laquo;</a><strong>1</strong><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#">5</a><a href="#">&raquo;</a></div>
+	</div>
+	<div class="tab-con" id="lg4">
+	<table class="table-list">
+		<thead><tr>
+			<th>일시</th>
+			<th>구분</th>
+			<th>내용</th>
+			<th>상태</th>
+		</tr></thead>
+		<tbody>
+		<tr>
+			<td data-th="일시">12-13 03:00</td>
+			<td data-th="구분"><span class="badge line">백업</span></td>
+			<td data-th="내용" class="l">DB+DATA 백업 → 외부 저장소 (1.2GB)</td>
+			<td data-th="상태"><span class="badge green">성공</span></td>
+		</tr>
+		<tr>
+			<td data-th="일시">12-13 03:00</td>
+			<td data-th="구분"><span class="badge line">보안 점검</span></td>
+			<td data-th="내용" class="l">자동 점검 · 미등록 OTP 직원 2명</td>
+			<td data-th="상태"><span class="badge orange">주의</span></td>
+		</tr>
+		<tr>
+			<td data-th="일시">12-13 00:00</td>
+			<td data-th="구분"><span class="badge line">크론</span></td>
+			<td data-th="내용" class="l">만료 안내 · 플러그인 상태 수집</td>
+			<td data-th="상태"><span class="badge green">성공</span></td>
+		</tr>
+		<tr>
+			<td data-th="일시">12-12 03:00</td>
+			<td data-th="구분"><span class="badge line">백업</span></td>
+			<td data-th="내용" class="l">DB+DATA 백업</td>
+			<td data-th="상태"><span class="badge green">성공</span></td>
+		</tr>
+		<tr>
+			<td data-th="일시">12-11 15:22</td>
+			<td data-th="구분"><span class="badge red">오류</span></td>
+			<td data-th="내용" class="l">팝빌 알림톡 발송 실패 (잔여 포인트 부족)</td>
+			<td data-th="상태"><span class="badge red">실패</span></td>
+		</tr>
+		</tbody>
+	</table>
+		<div class="pg-wrap"><a href="#">&laquo;</a><strong>1</strong><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#">5</a><a href="#">&raquo;</a></div>
+	</div>
 	</div>
 </div>
 </div>
