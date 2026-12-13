@@ -322,7 +322,10 @@ def table(headers, rows, check=False, cls='table-list'):
             th += f'\t\t\t<th>{h}</th>\n'; names.append(h)
     tr = ''
     for r in rows:
-        tr += '\t\t<tr>\n'
+        attrs = ''
+        if isinstance(r, dict):
+            attrs = ' ' + r.get('attrs', ''); r = r['cells']
+        tr += f'\t\t<tr{attrs}>\n'
         if check:
             tr += '\t\t\t<td class="chk-cell"><input type="checkbox" name="chk"></td>\n'
         for i, c in enumerate(r):

@@ -332,6 +332,23 @@ body.help-on .help{display:block;}
    모바일 (~999px)
    ------------------------------------------------------------ */
 
+tr[data-href]{cursor:pointer;}
+.table-list td .svc{display:flex;flex-wrap:wrap;gap:2px;width:150px;}
+.table-list td .svc .badge{font-size:10px;padding:0 4px;line-height:16px;}
+.memo-edit{display:inline-block;min-width:60px;padding:2px 4px;border:1px dashed transparent;cursor:text;}
+.memo-edit:focus,.memo-edit.on{border-color:var(--main);background:#fff;outline:0;}
+.btn-toggle{display:flex;flex-wrap:wrap;gap:4px;}
+.btn-toggle button{height:30px;padding:0 12px;border:1px solid var(--line);background:#fff;font-size:var(--fs-sm);cursor:pointer;}
+.btn-toggle button.on{background:var(--main);border-color:var(--main);color:#fff;font-weight:700;}
+.comment-list li.cus{background:var(--sky);}
+.comment-list li.private{background:var(--light);}
+.comment-list li.sys .who{color:var(--gray);}
+.cmt-ico{position:relative;display:inline-block;font-size:16px;color:var(--gray);}
+.cmt-ico.new{color:var(--red);animation:blink 1s step-start infinite;}
+@keyframes blink{50%{opacity:.2;}}
+.cmt-ico small{font-size:11px;margin-left:3px;color:var(--gray);}
+.pay-row{display:grid;grid-template-columns:110px 150px 150px 1fr 40px;gap:6px;align-items:center;margin-bottom:6px;}
+
 /* on/off 스위치 */
 .switch{position:relative;display:inline-block;width:40px;height:22px;vertical-align:middle;}
 .switch input{position:absolute;opacity:0;width:0;height:0;}

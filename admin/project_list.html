@@ -146,142 +146,144 @@
 		<li><a href="project_config.html">프로젝트 설정</a></li>
 	</ul>
 	<div class="box">
-		<div class="box-head"><h3>프로젝트 목록<small>H 호스팅 · D 도메인 · M 유지보수</small></h3><div class="inline"></div></div>
+		<div class="box-head"><h3>프로젝트 목록<small>코멘트 아이콘: 빨간 깜박임 = 고객이 남긴 코멘트 미확인 · 회색 + N일전 = 담당자 마지막 코멘트</small></h3><div class="inline"></div></div>
 		<div class="box-body nopad">
 		<form class="search-bar" data-demo>
 			<select class="sm"><option>진행단계 전체</option><option>계약</option><option>기획</option><option>디자인</option><option>퍼블리싱</option><option>개발</option><option>검수</option><option>완료</option><option>보류</option></select>
 			<select class="sm"><option>담당자 전체</option><option>김기태</option><option>묵</option><option>유양희</option></select>
-			<select class="sm"><option>구분 전체</option><option>홈페이지</option><option>쇼핑몰</option><option>ERP·솔루션</option><option>앱</option><option>유지보수</option></select>
+			<select class="sm"><option>구분 전체</option><option>홈페이지</option><option>쇼핑몰</option><option>ERP·솔루션</option><option>앱</option><option>이전·호스팅만</option></select>
+			<select class="sm"><option>이용서비스</option><option>유지보수 정액</option><option>호스팅</option><option>SSL</option><option>앱</option><option>PG</option><option>SMS</option><option>알림톡</option></select>
+			<select class="sm"><option>코멘트</option><option>고객 코멘트 미확인</option><option>7일 이상 코멘트 없음</option></select>
 			<span class="sep"></span>
 			<input type="date" name="" value="" class="sm" placeholder="">
 			<span>~</span>
 			<input type="date" name="" value="" class="sm" placeholder="">
-			<input type="text" class="grow" placeholder="업체명, 프로젝트명, 도메인, 담당자">
+			<input type="text" class="grow" placeholder="업체명, 도메인, 고객명, 연락처">
 			<button type="submit" class="btn-navy small"><i class="ti ti-search"></i> 검색</button>
 		</form>
-		<div class="list-info"><span>총 <b>286</b>건</span><span>정렬: <select name="" class="sm"><option>최근등록순</option><option>오픈일순</option><option>업체명순</option></select></span></div>
+		<div class="list-info"><span>총 <b>286</b>건</span><span>정렬: <select name="" class="sm"><option>최근등록순</option><option>오픈일순</option><option>업체명순</option><option>코멘트 오래된순</option></select> <span class="fs-xs fc-gray ml10">행 클릭 → 상세</span></span></div>
 	<table class="table-list">
 		<thead><tr>
 			<th style="width:36px"><input type="checkbox" data-chk-all="chk"></th>
 			<th>번호</th>
-			<th>프로젝트 / 업체</th>
-			<th>고객담당</th>
 			<th>단계</th>
+			<th>업체명 / 사이트</th>
+			<th>고객명 / 연락처</th>
 			<th>담당</th>
-			<th>시작일</th>
-			<th>오픈예정</th>
 			<th>계약금액</th>
-			<th>부가서비스</th>
-			<th>관리</th>
+			<th>계약일 / 오픈일</th>
+			<th>이용서비스</th>
+			<th>코멘트</th>
+			<th>비고 (클릭 수정)</th>
 		</tr></thead>
 		<tbody>
-		<tr>
+		<tr data-href="project_view.html">
 			<td class="chk-cell"><input type="checkbox" name="chk"></td>
-			<td data-th="번호"><a href="project_view.html" class="tit">P2026-0031</a></td>
-			<td data-th="프로젝트 / 업체" class="l"><a href="project_view.html" class="tit">한빛교육그룹 홈페이지</a> <span class="plabel" style="color:#fff;background:#1d4ed8">중소성장서비스</span><span class="sub">한빛교육그룹 · hanbit.co.kr</span></td>
-			<td data-th="고객담당">박지영</td>
+			<td data-th="번호">P2026-0031</td>
 			<td data-th="단계"><span class="badge blue">디자인</span></td>
+			<td data-th="업체명 / 사이트" class="l"><b>한빛교육그룹</b> <span class="plabel" style="color:#fff;background:#1d4ed8">중소성장서비스</span><span class="sub"><a href="https://hanbit.co.kr" target="_blank" class="fc-main fs-xs">hanbit.co.kr</a></span></td>
+			<td data-th="고객명 / 연락처" class="l">박지영 <span class="badge navy">VIP</span><span class="sub">010-1234-5678 · 02-123-4567</span></td>
 			<td data-th="담당">김기태</td>
-			<td data-th="시작일">2026-11-20</td>
-			<td data-th="오픈예정">2027-01-15</td>
 			<td data-th="계약금액" class="r">8,800,000</td>
-			<td data-th="부가서비스"><span class="inline"><span class="badge line">H</span><span class="badge line">D</span><span class="badge line">M</span></span></td>
-			<td data-th="관리"><a href="project_view.html" class="btn-white small" >상세</a> <a href="project_form.html" class="btn-white small" >수정</a></td>
+			<td data-th="계약일 / 오픈일" class="l">2026-11-20<span class="sub">오픈 2027-01-15</span></td>
+			<td data-th="이용서비스" class="l"><span class="svc"><span class="badge navy">홈페이지</span><span class="badge line">호스팅</span><span class="badge line">SSL</span><span class="badge line">알림톡</span></span></td>
+			<td data-th="코멘트"><span class="cmt-ico new" title="고객 코멘트 (미확인)"><i class="ti ti-message-circle-2"></i></span></td>
+			<td data-th="비고 (클릭 수정)" class="l fs-xs"><span class="memo-edit" title="클릭하여 수정">2차 시안 확인중</span></td>
 		</tr>
-		<tr>
+		<tr data-href="project_view.html">
 			<td class="chk-cell"><input type="checkbox" name="chk"></td>
-			<td data-th="번호"><a href="project_view.html" class="tit">P2026-0030</a></td>
-			<td data-th="프로젝트 / 업체" class="l"><a href="project_view.html" class="tit">ABC산업 리뉴얼</a> <span class="plabel" style="color:#fff;background:#dc2626">긴급</span><span class="sub">ABC산업 · abc-ind.co.kr</span></td>
-			<td data-th="고객담당">김민수</td>
+			<td data-th="번호">P2026-0030</td>
 			<td data-th="단계"><span class="badge navy">개발</span></td>
+			<td data-th="업체명 / 사이트" class="l"><b>ABC산업</b> <span class="plabel" style="color:#fff;background:#dc2626">긴급</span><span class="sub"><a href="https://abc-ind.co.kr" target="_blank" class="fc-main fs-xs">abc-ind.co.kr</a></span></td>
+			<td data-th="고객명 / 연락처" class="l">김민수 <span class="badge line">일반</span><span class="sub">010-2222-3333</span></td>
 			<td data-th="담당">묵</td>
-			<td data-th="시작일">2026-11-05</td>
-			<td data-th="오픈예정">2026-12-30</td>
 			<td data-th="계약금액" class="r">6,600,000</td>
-			<td data-th="부가서비스"><span class="inline"><span class="badge line">H</span><span class="badge line">D</span><span class="badge line">M</span></span></td>
-			<td data-th="관리"><a href="project_view.html" class="btn-white small" >상세</a> <a href="project_form.html" class="btn-white small" >수정</a></td>
+			<td data-th="계약일 / 오픈일" class="l">2026-11-05<span class="sub">오픈 2026-12-30</span></td>
+			<td data-th="이용서비스" class="l"><span class="svc"><span class="badge navy">홈페이지</span><span class="badge line">호스팅</span><span class="badge blue">유지보수</span><span class="badge line">PG</span></span></td>
+			<td data-th="코멘트"><span class="cmt-ico" title="담당자 코멘트"><i class="ti ti-message-circle"></i><small>3일전</small></span></td>
+			<td data-th="비고 (클릭 수정)" class="l fs-xs"><span class="memo-edit" title="클릭하여 수정"><i class=fc-gray>-</i></span></td>
 		</tr>
-		<tr>
+		<tr data-href="project_view.html">
 			<td class="chk-cell"><input type="checkbox" name="chk"></td>
-			<td data-th="번호"><a href="project_view.html" class="tit">P2026-0029</a></td>
-			<td data-th="프로젝트 / 업체" class="l"><a href="project_view.html" class="tit">새하늘병원 홈페이지</a> <span class="plabel" style="color:#fff;background:#15803d">바우처</span><span class="sub">새하늘병원 · saehaneul.kr</span></td>
-			<td data-th="고객담당">이OO</td>
+			<td data-th="번호">P2026-0029</td>
 			<td data-th="단계"><span class="badge orange">퍼블리싱</span></td>
+			<td data-th="업체명 / 사이트" class="l"><b>새하늘병원</b> <span class="plabel" style="color:#fff;background:#15803d">바우처</span><span class="sub"><a href="https://saehaneul.kr" target="_blank" class="fc-main fs-xs">saehaneul.kr</a></span></td>
+			<td data-th="고객명 / 연락처" class="l">이OO <span class="badge green">우수</span><span class="sub">010-3333-4444 · 02-555-1111</span></td>
 			<td data-th="담당">김기태</td>
-			<td data-th="시작일">2026-11-01</td>
-			<td data-th="오픈예정">2027-01-08</td>
 			<td data-th="계약금액" class="r">5,500,000</td>
-			<td data-th="부가서비스"><span class="inline"><span class="badge line">H</span><span class="badge line">D</span><span class="badge line">M</span></span></td>
-			<td data-th="관리"><a href="project_view.html" class="btn-white small" >상세</a> <a href="project_form.html" class="btn-white small" >수정</a></td>
+			<td data-th="계약일 / 오픈일" class="l">2026-11-01<span class="sub">오픈 2027-01-08</span></td>
+			<td data-th="이용서비스" class="l"><span class="svc"><span class="badge navy">홈페이지</span><span class="badge line">호스팅</span><span class="badge line">SSL</span><span class="badge blue">유지보수</span></span></td>
+			<td data-th="코멘트"><span class="cmt-ico" title="담당자 코멘트"><i class="ti ti-message-circle"></i><small>12일전</small></span></td>
+			<td data-th="비고 (클릭 수정)" class="l fs-xs"><span class="memo-edit" title="클릭하여 수정">의료광고 심의 대기</span></td>
 		</tr>
-		<tr>
+		<tr data-href="project_view.html">
 			<td class="chk-cell"><input type="checkbox" name="chk"></td>
-			<td data-th="번호"><a href="project_view.html" class="tit">P2026-0028</a></td>
-			<td data-th="프로젝트 / 업체" class="l"><a href="project_view.html" class="tit">호랑이굴 홈페이지</a><span class="sub">호랑이굴 엔터테인먼트 · -</span></td>
-			<td data-th="고객담당">정OO</td>
+			<td data-th="번호">P2026-0028</td>
 			<td data-th="단계"><span class="badge gray">기획</span></td>
+			<td data-th="업체명 / 사이트" class="l"><b>호랑이굴 엔터테인먼트</b><span class="sub"><span class="fc-gray fs-xs">사이트 미정</span></span></td>
+			<td data-th="고객명 / 연락처" class="l">정OO <span class="badge line">일반</span><span class="sub">010-5555-6666</span></td>
 			<td data-th="담당">유양희</td>
-			<td data-th="시작일">2026-12-01</td>
-			<td data-th="오픈예정">2027-02-01</td>
 			<td data-th="계약금액" class="r">4,400,000</td>
-			<td data-th="부가서비스"><span class="inline"><span class="badge line">H</span><span class="badge line">D</span><span class="badge line">M</span></span></td>
-			<td data-th="관리"><a href="project_view.html" class="btn-white small" >상세</a> <a href="project_form.html" class="btn-white small" >수정</a></td>
+			<td data-th="계약일 / 오픈일" class="l">2026-12-01<span class="sub">오픈 2027-02-01</span></td>
+			<td data-th="이용서비스" class="l"><span class="svc"><span class="badge navy">홈페이지</span></span></td>
+			<td data-th="코멘트"><span class="cmt-ico" style="opacity:.3"><i class="ti ti-message-circle"></i></span></td>
+			<td data-th="비고 (클릭 수정)" class="l fs-xs"><span class="memo-edit" title="클릭하여 수정"><i class=fc-gray>-</i></span></td>
 		</tr>
-		<tr>
+		<tr data-href="project_view.html">
 			<td class="chk-cell"><input type="checkbox" name="chk"></td>
-			<td data-th="번호"><a href="project_view.html" class="tit">P2026-0027</a></td>
-			<td data-th="프로젝트 / 업체" class="l"><a href="project_view.html" class="tit">공연일정 달력 게시판</a> <span class="plabel" style="color:#1e2d3b;background:#fde68a">정부지원</span><span class="sub">국립예술단체연합회 · nafa.or.kr</span></td>
-			<td data-th="고객담당">최OO</td>
+			<td data-th="번호">P2026-0027</td>
 			<td data-th="단계"><span class="badge green">검수</span></td>
+			<td data-th="업체명 / 사이트" class="l"><b>국립예술단체연합회</b> <span class="plabel" style="color:#1e2d3b;background:#fde68a">정부지원</span><span class="sub"><a href="https://nafa.or.kr" target="_blank" class="fc-main fs-xs">nafa.or.kr</a></span></td>
+			<td data-th="고객명 / 연락처" class="l">최OO <span class="badge navy">VIP</span><span class="sub">010-7777-8888 · 02-777-0000</span></td>
 			<td data-th="담당">묵</td>
-			<td data-th="시작일">2026-10-10</td>
-			<td data-th="오픈예정">2026-12-20</td>
 			<td data-th="계약금액" class="r">2,200,000</td>
-			<td data-th="부가서비스"><span class="inline"><span class="badge line">H</span><span class="badge line">D</span><span class="badge line">M</span></span></td>
-			<td data-th="관리"><a href="project_view.html" class="btn-white small" >상세</a> <a href="project_form.html" class="btn-white small" >수정</a></td>
+			<td data-th="계약일 / 오픈일" class="l">2026-10-10<span class="sub">오픈 2026-12-20</span></td>
+			<td data-th="이용서비스" class="l"><span class="svc"><span class="badge navy">홈페이지</span><span class="badge line">호스팅</span><span class="badge blue">유지보수</span><span class="badge line">SMS</span></span></td>
+			<td data-th="코멘트"><span class="cmt-ico new" title="고객 코멘트 (미확인)"><i class="ti ti-message-circle-2"></i></span></td>
+			<td data-th="비고 (클릭 수정)" class="l fs-xs"><span class="memo-edit" title="클릭하여 수정"><i class=fc-gray>-</i></span></td>
 		</tr>
-		<tr>
+		<tr data-href="project_view.html">
 			<td class="chk-cell"><input type="checkbox" name="chk"></td>
-			<td data-th="번호"><a href="project_view.html" class="tit">P2026-0026</a></td>
-			<td data-th="프로젝트 / 업체" class="l"><a href="project_view.html" class="tit">케미코 메인 리뉴얼</a><span class="sub">케미코무역 · chemiko.co.kr</span></td>
-			<td data-th="고객담당">한OO</td>
+			<td data-th="번호">P2026-0026</td>
 			<td data-th="단계"><span class="badge green">완료</span></td>
+			<td data-th="업체명 / 사이트" class="l"><b>케미코무역</b><span class="sub"><a href="https://chemiko.co.kr" target="_blank" class="fc-main fs-xs">chemiko.co.kr</a></span></td>
+			<td data-th="고객명 / 연락처" class="l">한OO <span class="badge line">일반</span><span class="sub">010-1111-2222 · 02-555-1234</span></td>
 			<td data-th="담당">김기태</td>
-			<td data-th="시작일">2026-09-01</td>
-			<td data-th="오픈예정">2026-11-28</td>
 			<td data-th="계약금액" class="r">3,300,000</td>
-			<td data-th="부가서비스"><span class="inline"><span class="badge line">H</span><span class="badge line">D</span><span class="badge line">M</span></span></td>
-			<td data-th="관리"><a href="project_view.html" class="btn-white small" >상세</a> <a href="project_form.html" class="btn-white small" >수정</a></td>
+			<td data-th="계약일 / 오픈일" class="l">2026-09-01<span class="sub">오픈 2026-11-28</span></td>
+			<td data-th="이용서비스" class="l"><span class="svc"><span class="badge navy">홈페이지</span><span class="badge line">호스팅</span><span class="badge line">SSL</span></span></td>
+			<td data-th="코멘트"><span class="cmt-ico" title="담당자 코멘트"><i class="ti ti-message-circle"></i><small>55일전</small></span></td>
+			<td data-th="비고 (클릭 수정)" class="l fs-xs"><span class="memo-edit" title="클릭하여 수정"><i class=fc-gray>-</i></span></td>
 		</tr>
-		<tr>
+		<tr data-href="project_view.html">
 			<td class="chk-cell"><input type="checkbox" name="chk"></td>
-			<td data-th="번호"><a href="project_view.html" class="tit">P2026-0025</a></td>
-			<td data-th="프로젝트 / 업체" class="l"><a href="project_view.html" class="tit">넥스필 유럽 영문 사이트</a><span class="sub">넥스필 · nexfileu.com</span></td>
-			<td data-th="고객담당">송OO</td>
+			<td data-th="번호">P2026-0025</td>
 			<td data-th="단계"><span class="badge navy">개발</span></td>
+			<td data-th="업체명 / 사이트" class="l"><b>넥스필</b><span class="sub"><a href="https://nexfileu.com" target="_blank" class="fc-main fs-xs">nexfileu.com</a></span></td>
+			<td data-th="고객명 / 연락처" class="l">송OO <span class="badge green">우수</span><span class="sub">010-9999-0000</span></td>
 			<td data-th="담당">묵</td>
-			<td data-th="시작일">2026-10-15</td>
-			<td data-th="오픈예정">2026-12-22</td>
 			<td data-th="계약금액" class="r">7,700,000</td>
-			<td data-th="부가서비스"><span class="inline"><span class="badge line">H</span><span class="badge line">D</span><span class="badge line">M</span></span></td>
-			<td data-th="관리"><a href="project_view.html" class="btn-white small" >상세</a> <a href="project_form.html" class="btn-white small" >수정</a></td>
+			<td data-th="계약일 / 오픈일" class="l">2026-10-15<span class="sub">오픈 2026-12-22</span></td>
+			<td data-th="이용서비스" class="l"><span class="svc"><span class="badge navy">홈페이지</span><span class="badge line">호스팅</span><span class="badge line">앱</span><span class="badge blue">유지보수</span></span></td>
+			<td data-th="코멘트"><span class="cmt-ico" title="담당자 코멘트"><i class="ti ti-message-circle"></i><small>1일전</small></span></td>
+			<td data-th="비고 (클릭 수정)" class="l fs-xs"><span class="memo-edit" title="클릭하여 수정">영문 원고 대기</span></td>
 		</tr>
-		<tr>
+		<tr data-href="project_view.html">
 			<td class="chk-cell"><input type="checkbox" name="chk"></td>
-			<td data-th="번호"><a href="project_view.html" class="tit">P2026-0024</a></td>
-			<td data-th="프로젝트 / 업체" class="l"><a href="project_view.html" class="tit">사이트 재구축</a><span class="sub">소망스터드용접 · smstud.com</span></td>
-			<td data-th="고객담당">강OO</td>
+			<td data-th="번호">P2026-0024</td>
 			<td data-th="단계"><span class="badge green">완료</span></td>
+			<td data-th="업체명 / 사이트" class="l"><b>소망스터드용접</b><span class="sub"><a href="https://smstud.com" target="_blank" class="fc-main fs-xs">smstud.com</a></span></td>
+			<td data-th="고객명 / 연락처" class="l">강OO <span class="badge line">일반</span><span class="sub">010-1212-3434</span></td>
 			<td data-th="담당">김기태</td>
-			<td data-th="시작일">2026-08-20</td>
-			<td data-th="오픈예정">2026-10-30</td>
 			<td data-th="계약금액" class="r">2,750,000</td>
-			<td data-th="부가서비스"><span class="inline"><span class="badge line">H</span><span class="badge line">D</span><span class="badge line">M</span></span></td>
-			<td data-th="관리"><a href="project_view.html" class="btn-white small" >상세</a> <a href="project_form.html" class="btn-white small" >수정</a></td>
+			<td data-th="계약일 / 오픈일" class="l">2026-08-20<span class="sub">오픈 2026-10-30</span></td>
+			<td data-th="이용서비스" class="l"><span class="svc"><span class="badge navy">홈페이지</span><span class="badge line">호스팅</span><span class="badge line">SSL</span></span></td>
+			<td data-th="코멘트"><span class="cmt-ico" style="opacity:.3"><i class="ti ti-message-circle"></i></span></td>
+			<td data-th="비고 (클릭 수정)" class="l fs-xs"><span class="memo-edit" title="클릭하여 수정"><i class=fc-gray>-</i></span></td>
 		</tr>
 		</tbody>
 	</table>
-		<div class="list-btn"><div class="left"><a href="#" class="btn-red-line small" >선택 삭제</a><a href="#" class="btn-white small" >엑셀 다운로드</a></div><div class="right"><a href="project_form.html" class="btn-main small" >신규 프로젝트</a></div></div>
+		<div class="list-btn"><div class="left"><div class="inline"><a href="#" class="btn-red-line small" >선택 삭제</a><span class="fs-xs fc-gray">|</span><select name="" class="md"><option>선택 → 단계 일괄변경</option><option>계약</option><option>기획</option><option>디자인</option><option>퍼블리싱</option><option>개발</option><option>검수</option><option>완료</option><option>보류</option></select><a href="#" class="btn-white small" >적용</a><a href="#" class="btn-navy small" data-pop="#pop-bulk-cmt">선택 → 코멘트 남기기</a><a href="#" class="btn-white small" >엑셀</a></div></div><div class="right"><a href="project_form.html" class="btn-main small" >신규 프로젝트</a></div></div>
 		<div class="pg-wrap"><a href="#">&laquo;</a><strong>1</strong><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#">5</a><a href="#">&raquo;</a></div>
 		</div>
 	</div>
@@ -356,6 +358,24 @@
 			</div><div class="right"><span class="fs-xs fc-gray">최대 12개 · 아이콘은 Tabler 클래스명 (ti-xxx · tabler.io/icons)</span></div></div>
 		</div>
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
+	</div>
+</div>
+<div class="popup-wrap" id="pop-bulk-cmt">
+	<div class="popup-bg"></div>
+	<div class="popup-box sm">
+		<div class="pop-head"><h3>선택 프로젝트에 코멘트 남기기 (3건)</h3><button type="button" class="pop-close">&times;</button></div>
+		<div class="pop-content">
+<form data-demo>	<table class="table-form">
+		<colgroup><col style="width:160px"><col></colgroup>
+		<tbody>
+		<tr><th>대상</th><td><span class="readonly">한빛교육그룹 · ABC산업 · 새하늘병원</span></td></tr>
+		<tr><th>코멘트</th><td><textarea style="height:90px">연말 휴무 안내: 12/31~1/2 휴무이며, 긴급 장애는 010-0000-0000으로 연락 주세요.</textarea></td></tr>
+		<tr><th>고객 공개</th><td><div class="chk-group"><label><input type="checkbox" checked> 마이페이지 코멘트에 공개</label></div></td></tr>
+		<tr><th>동시 발송</th><td><div class="chk-group"><label><input type="checkbox" checked> 알림톡</label><label><input type="checkbox"> SMS</label><label><input type="checkbox" checked> 메일</label></div><span class="help">코멘트 본문이 그대로 발송 · 템플릿은 안내 모듈의 "코멘트 알림"</span></td></tr>
+		</tbody>
+	</table>
+</form>		</div>
+		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main">등록 · 발송</button></div>
 	</div>
 </div>
 <footer id="footer">© (주)이그리프 · EasyWork ERP v0.1 (프론트 데모)</footer>

@@ -294,6 +294,30 @@
 	document.addEventListener('dragend', function(){ dragRow = null; });
 	renderFav();
 
+	/* ---------- 비고 인라인 수정 (.memo-edit) ---------- */
+	document.addEventListener('click', function(e){
+		var m = e.target.closest('.memo-edit'); if(!m || m.isContentEditable) return;
+		e.stopPropagation(); m.contentEditable = 'true'; m.classList.add('on'); if(m.querySelector('i')) m.textContent = ''; m.focus();
+	});
+	document.addEventListener('focusout', function(e){
+		var m = e.target.closest && e.target.closest('.memo-edit'); if(!m) return;
+		m.contentEditable = 'false'; m.classList.remove('on'); if(!m.textContent.trim()) m.innerHTML = '<i class="fc-gray">-</i>';
+	});
+	document.addEventListener('keydown', function(e){ if(e.key === 'Enter' && e.target.closest && e.target.closest('.memo-edit')){ e.preventDefault(); e.target.blur(); } });
+
+	/* ---------- 버튼 토글 (.btn-toggle button.on) ---------- */
+	document.addEventListener('click', function(e){
+		var b = e.target.closest('.btn-toggle button'); if(!b) return;
+		e.preventDefault(); $$('.btn-toggle button', b.parentNode).forEach(function(x){ x.classList.toggle('on', x === b); });
+	});
+
+	/* ---------- 행 클릭 → 상세 : tr[data-href] (링크·버튼·입력 클릭은 제외) ---------- */
+	document.addEventListener('click', function(e){
+		var tr = e.target.closest('tr[data-href]'); if(!tr) return;
+		if(e.target.closest('a,button,input,select,label,textarea')) return;
+		location.href = tr.getAttribute('data-href');
+	});
+
 	/* ---------- 타입 선택 카드 (.type-pick label.on) ---------- */
 	document.addEventListener('change', function(e){
 		var l = e.target.closest('.type-pick label'); if(!l) return;
