@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSL (유서트 API) - 이지워크 ERP</title>
+<link rel="stylesheet" href="../assets/tabler-icons/tabler-icons.min.css">
+<link rel="stylesheet" href="../assets/css/reset.css">
+<link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+<!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
+<header id="header">
+	<a href="index.html" class="logo">EasyWork<span>이그리프 ERP</span></a>
+	<ul class="gnb">
+		<li><a href="project_list.html">프로젝트</a></li>
+		<li><a href="inquiry_list.html">견적관리</a></li>
+		<li><a href="proposal_list.html">제안관리</a></li>
+		<li><a href="maintenance_list.html">유지보수</a></li>
+		<li><a href="hosting_list.html">서버관리</a></li>
+		<li class="sep"></li>
+		<li><a href="customer_list.html">회원관리</a></li>
+		<li class="sep"></li>
+		<li><a href="notice_send.html">안내</a></li>
+		<li><a href="approval_list.html">결재</a></li>
+		<li><a href="business_list.html">지원사업</a></li>
+		<li><a href="partner_list.html">협력사</a></li>
+		<li><a href="books_list.html">장부</a></li>
+		<li><a href="site_default.html">사이트설정</a></li>
+		<li class="on"><a href="config_default.html">시스템설정</a></li>
+	</ul>
+	<div class="gsearch">
+		<form data-demo><i class="ti ti-search"></i><input type="text" id="gsearch" placeholder="통합검색 — 업체명, 도메인, 전화번호, 프로젝트, 문서번호  ( / )" autocomplete="off"><kbd>/</kbd></form>
+		<div class="gs-result">
+			<div class="gs-head"><span>"한빛" 검색 결과 <b>9</b>건</span><span class="fc-gray">↑↓ 이동 · Enter 열기 · Esc 닫기</span></div>
+			<div class="gs-grp"><h4>프로젝트 <small>2</small></h4><ul>
+				<li><a href="project_view.html"><i class="ti ti-folder"></i><b>한빛교육그룹 홈페이지</b><span>P2026-0031 · hanbit.co.kr · 디자인 단계 · 담당 유양희</span></a></li>
+				<li><a href="project_view.html"><i class="ti ti-folder"></i><b>한빛교육그룹 입학상담 앱</b><span>P2024-0102 · 완료</span></a></li>
+			</ul></div>
+			<div class="gs-grp"><h4>회원·사업자 <small>1</small></h4><ul>
+				<li><a href="customer_view.html"><i class="ti ti-building"></i><b>한빛교육그룹 (주)</b><span>박지영 · 010-1234-5678 · pjy@hanbit.co.kr · 유지보수 정액 계약중</span></a></li>
+			</ul></div>
+			<div class="gs-grp"><h4>서버·도메인 <small>2</small></h4><ul>
+				<li><a href="hosting_list.html"><i class="ti ti-server"></i><b>hanbit.co.kr</b><span>디딤 2번 · 호스팅 1G · 2027-11-30 만료</span></a></li>
+				<li><a href="domain_list.html"><i class="ti ti-world"></i><b>hanbit.co.kr</b><span>도메인 · 이그리프 대행 · 2027-11-30 만료</span></a></li>
+			</ul></div>
+			<div class="gs-grp"><h4>요청·문의·문서 <small>4</small></h4><ul>
+				<li><a href="as_view.html"><i class="ti ti-tool"></i><b>한빛교육 메인 배너 교체</b><span>R2026-0412 · 처리중 · 김기태</span></a></li>
+				<li><a href="inquiry_view.html"><i class="ti ti-mail"></i><b>한빛교육그룹 홈페이지 문의</b><span>I2026-0188 · 프로젝트 전환</span></a></li>
+				<li><a href="estimate_form.html"><i class="ti ti-file-text"></i><b>한빛교육그룹 홈페이지 견적서</b><span>E2026-0085 · 8,800,000 · 계약</span></a></li>
+				<li><a href="approval_view.html"><i class="ti ti-rubber-stamp"></i><b>한빛교육 외주 디자인비 지출 결의</b><span>결재 대기</span></a></li>
+			</ul></div>
+			<div class="gs-foot"><span>바로가기 :</span><a href="project_form.html">+ 프로젝트 등록</a><a href="customer_form.html">+ 회원 등록</a><a href="as_form.html">+ 요청 등록</a><a href="service_estimate_form.html">+ 견적서</a></div>
+		</div>
+	</div>
+	<ul class="util">
+		<li><button type="button" data-help-toggle title="입력 도움말 보기/숨기기"><i class="ti ti-help-circle"></i></button></li>
+		<li><button type="button" data-dropdown><i class="ti ti-bell"></i><span class="badge-cnt">5</span></button>
+			<div class="dropdown">
+				<div class="dd-tit">알림 5건</div>
+				<a href="as_view.html"><b>AS요청</b> 대한학원 게시판 첨부 오류 <small class="fc-gray">10분 전</small></a>
+				<a href="project_view.html"><b>결재</b> 한빛교육 2차 시안 승인 요청</a>
+				<a href="hosting_list.html"><b>만료</b> abc-academy.co.kr 도메인 7일 전</a>
+				<a href="books_list.html"><b>입금</b> 3,300,000원 미분류 입금</a>
+				<div class="divider"></div>
+				<a href="my_work.html">알림 전체보기</a>
+			</div>
+		</li>
+		<li><button type="button" data-dropdown><i class="ti ti-messages"></i><span>커뮤니티</span></button>
+			<div class="dropdown">
+				<div class="dd-tit">사내 게시판</div>
+				<a href="board_list.html">공지사항</a>
+				<a href="board_list.html?ca=rule">업무규정</a>
+				<a href="board_list.html?ca=schedule">회사 일정</a>
+				<a href="board_list.html?ca=company">회사자료</a>
+				<div class="divider"></div>
+				<div class="dd-tit">업무 자료실</div>
+				<a href="board_list.html?ca=plan">기획</a>
+				<a href="board_list.html?ca=design">디자인</a>
+				<a href="board_list.html?ca=publishing">퍼블리싱</a>
+				<a href="board_list.html?ca=program">프로그램</a>
+				<a href="board_list.html?ca=marketing">마케팅</a>
+				<a href="board_list.html?ca=text">텍스트</a>
+			</div>
+		</li>
+		<li class="hover"><button type="button" class="profile" data-dropdown><img src="../assets/img/user.svg" alt=""><span>김기태</span></button>
+			<div class="dropdown">
+				<a href="my_work.html">나의 업무</a>
+				<a href="my_commute.html">출퇴근 · 연차</a>
+				<a href="#" data-pop="#pop-fav">즐겨찾기 편집</a>
+				<a href="#" data-pop="#pop-widget">패널 · 위젯 설정</a>
+				<div class="divider"></div>
+				<a href="my_info.html">내 정보 수정</a>
+				<a href="login.html">로그아웃</a>
+			</div>
+		</li>
+		<li><button type="button" data-pop="#pop-widget" title="패널·위젯 설정"><i class="ti ti-settings"></i></button></li>
+	</ul>
+	<button type="button" class="m-toggle"><i></i></button>
+</header>
+<div id="container">
+<!-- #lpanel : 개인 패널 (좌) -->
+<aside id="lpanel">
+	<div class="panel-head">나의 현황 <button type="button" data-pop="#pop-widget"><i class="ti ti-adjustments-horizontal"></i></button></div>
+	<div class="widget" data-widget="my-project">
+		<div class="widget-tit" draggable="true">나의 프로젝트 <a href="my_project.html">전체</a><span class="w-move"><button type="button" data-widget-up title="위로">▲</button><button type="button" data-widget-down title="아래로">▼</button><button type="button" data-widget-swap title="반대쪽 패널로">⇄</button></span></div>
+		<div class="widget-con">
+			<ul class="item-list">
+				<li class="on"><a href="project_view.html">한빛교육그룹 홈페이지<small>디자인</small></a></li>
+				<li><a href="project_view.html">ABC산업 리뉴얼<small>개발</small></a></li>
+				<li><a href="project_view.html">새하늘병원<small>퍼블리싱</small></a></li>
+				<li><a href="project_view.html">국립예술단체연합회<small>기획</small></a></li>
+				<li><a href="project_view.html">호랑이굴 엔터테인먼트<small>디자인</small></a></li>
+			</ul>
+		</div>
+	</div>
+	<div class="widget" data-widget="my-maintenance">
+		<div class="widget-tit" draggable="true">나의 유지보수 <a href="maintenance_list.html">전체</a><span class="w-move"><button type="button" data-widget-up title="위로">▲</button><button type="button" data-widget-down title="아래로">▼</button><button type="button" data-widget-swap title="반대쪽 패널로">⇄</button></span></div>
+		<div class="widget-con">
+			<ul class="item-list">
+				<li><a href="as_view.html">대한학원 첨부파일 오류<span class="d-day">D-1</span></a></li>
+				<li><a href="as_view.html">케미코 메인 문구 수정<span class="d-day">D-3</span></a></li>
+				<li><a href="as_view.html">넥스필 제품페이지 추가<small>작업중</small></a></li>
+			</ul>
+		</div>
+	</div>
+	<div class="widget" data-widget="my-work">
+		<div class="widget-tit" draggable="true">나의 업무 <a href="my_work.html">전체</a><span class="w-move"><button type="button" data-widget-up title="위로">▲</button><button type="button" data-widget-down title="아래로">▼</button><button type="button" data-widget-swap title="반대쪽 패널로">⇄</button></span></div>
+		<div class="widget-con">
+			<ul class="item-list">
+				<li><a href="my_work.html">결재 대기<b class="fc-red">2</b></a></li>
+				<li><a href="my_work.html">배정된 요청<b class="fc-main">4</b></a></li>
+				<li><a href="my_work.html">오늘 일정<b>3</b></a></li>
+			</ul>
+		</div>
+	</div>
+</aside>
+<!-- #content : 본문 -->
+<main id="content">
+	<div class="page-head"><h2>시스템설정<small>SSL (유서트 API)</small></h2><div class="actions"></div></div>
+<div class="settings">
+	<ul class="settings-menu">
+		<li class="menu-tit">기본</li>
+		<li><a href="config_default.html">기본설정</a></li>
+		<li><a href="config_company.html">사업자 관리</a></li>
+		<li><a href="config_staff.html">직원 관리</a></li>
+		<li><a href="config_dept.html">부서·직급 관리</a></li>
+		<li><a href="config_auth.html">권한 관리</a></li>
+		<li class="menu-tit">업무</li>
+		<li><a href="config_personnel.html">인사·연차 설정</a></li>
+		<li><a href="config_work.html">업무 설정</a></li>
+		<li><a href="config_doc.html">서류 설정</a></li>
+		<li><a href="config_board.html">사내게시판 설정</a></li>
+		<li class="menu-tit">연동</li>
+		<li><a href="config_tax.html">팝빌 (계산서·알림톡·SMS)</a></li>
+		<li><a href="config_sms.html">메일 설정</a></li>
+		<li><a href="config_pay.html">결제 설정</a></li>
+		<li class="on"><a href="config_ssl.html">SSL (유서트 API)</a></li>
+		<li><a href="config_social.html">소셜 로그인</a></li>
+		<li><a href="config_ai.html">AI API</a></li>
+		<li><a href="config_public.html">공공데이터 API</a></li>
+		<li class="menu-tit">모듈</li>
+		<li><a href="config_module.html">모듈 설정</a></li>
+		<li class="menu-tit">시스템</li>
+		<li><a href="config_security.html">보안·파일</a></li>
+		<li><a href="config_backup.html">백업</a></li>
+		<li><a href="config_log.html">로그</a></li>
+		<li><a href="config_system.html">시스템 정보</a></li>
+	</ul>
+<div>
+<form data-demo>
+	<div class="box">
+		<div class="box-head"><h3>유서트 파트너 API</h3><div class="inline"></div></div>
+		<div class="box-body nopad">
+	<table class="table-form col2">
+		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
+		<tbody>
+		<tr><th>사용</th><td><div class="chk-group"><label><input type="checkbox" checked> 사용</label></div></td><th>상태</th><td><span class="dot-st"></span>정상 · 마지막 호출 12-13 14:10</td></tr>
+		<tr><th>파트너 ID / API Key</th><td colspan="3"><div class="inline"><input type="text" name="" value="egreef" class="sm" placeholder=""><input type="password" name="" value="••••••••••••" class="md" placeholder="API Key"><a href="#" class="btn-white small" >연결 테스트</a></div><span class="help">partner.ucert.co.kr 파트너 담당자에게 발급 · 전역 설정(사업자별 분리 없음)</span></td></tr>
+		<tr><th>기본 상품</th><td><select name="" class="sm"><option>DV 1년</option><option>DV 2년</option><option>OV 1년</option><option>와일드카드</option></select></td><th>기본 검증</th><td><select name="" class="md"><option>HTTP 파일 (FTP 자동)</option><option>DNS TXT</option><option>이메일</option></select></td></tr>
+		<tr><th>CSR</th><td colspan="3"><div class="inline"><select name="" class="sm"><option>RSA 2048</option><option>RSA 4096</option><option>ECDSA P-256</option></select><input type="text" name="" value="KR / Seoul / Geumcheon-gu" class="md" placeholder=""><input type="text" name="" value="(주)이그리프" class="sm" placeholder="조직"></div><span class="help">개인키는 AES 암호화 저장 · 열람 로그</span></td></tr>
+		<tr><th>자동 갱신</th><td colspan="3"><div class="inline"><span>만료</span><input type="text" name="" value="30" class="xs" placeholder=""><span>일 전 자동 재발급 ·</span><select name="" class="md"><option>청구 입금 확인 후</option><option>즉시 (후청구)</option></select></div></td></tr>
+		<tr><th>설치 방식 (서버별)</th><td colspan="3">	<table class="table-list">
+		<thead><tr>
+			<th>서버</th>
+			<th>설치</th>
+			<th>방법</th>
+		</tr></thead>
+		<tbody>
+		<tr>
+			<td data-th="서버">디딤 1·2번 (공용)</td>
+			<td data-th="설치"><span class="badge orange">수동</span></td>
+			<td data-th="방법">관리콘솔 업로드 · 체크리스트 안내 · 디딤 API 확인 필요</td>
+		</tr>
+		<tr>
+			<td data-th="서버">루트 서버 (SSH)</td>
+			<td data-th="설치"><span class="badge green">자동</span></td>
+			<td data-th="방법">scp → nginx/apache 설정 → reload</td>
+		</tr>
+		<tr>
+			<td data-th="서버">카페24</td>
+			<td data-th="설치"><span class="badge orange">수동</span></td>
+			<td data-th="방법">카페24 관리자 SSL 메뉴</td>
+		</tr>
+		<tr>
+			<td data-th="서버">고객 자체</td>
+			<td data-th="설치"><span class="badge gray">전달</span></td>
+			<td data-th="방법">crt·key·체인 다운로드 링크 알림톡</td>
+		</tr>
+		</tbody>
+	</table>
+</td></tr>
+		<tr><th>무료 인증서</th><td colspan="3"><div class="chk-group"><label><input type="checkbox" checked> Let's Encrypt (ACME) 사용 — 루트 서버만 · 90일 자동 갱신</label></div></td></tr>
+		<tr><th>알림</th><td colspan="3"><div class="chk-group"><label><input type="checkbox" checked> 발급 완료 담당자 알림</label><label><input type="checkbox" checked> 검증 실패 시 알림</label><label><input type="checkbox" checked> 고객 설치 완료 알림톡</label></div></td></tr>
+		</tbody>
+	</table>
+		</div>
+	</div>
+	<div class="box">
+		<div class="box-head"><h3>발급 이력</h3><div class="inline"></div></div>
+		<div class="box-body nopad">
+	<table class="table-list">
+		<thead><tr>
+			<th>일시</th>
+			<th>도메인</th>
+			<th>상품</th>
+			<th>단계</th>
+			<th>주문번호</th>
+			<th>담당</th>
+		</tr></thead>
+		<tbody>
+		<tr>
+			<td data-th="일시">12-13 14:10</td>
+			<td data-th="도메인">chemiko.co.kr</td>
+			<td data-th="상품">DV 1년</td>
+			<td data-th="단계"><span class="badge blue">도메인 검증 중</span></td>
+			<td data-th="주문번호">UC-2026-88213</td>
+			<td data-th="담당">김기태</td>
+		</tr>
+		<tr>
+			<td data-th="일시">12-08 10:30</td>
+			<td data-th="도메인">smstud.com</td>
+			<td data-th="상품">DV 1년</td>
+			<td data-th="단계"><span class="badge orange">설치 대기</span></td>
+			<td data-th="주문번호">UC-2026-88102</td>
+			<td data-th="담당">김기태</td>
+		</tr>
+		<tr>
+			<td data-th="일시">11-28 09:00</td>
+			<td data-th="도메인">saehaneul.kr</td>
+			<td data-th="상품">DV 1년</td>
+			<td data-th="단계"><span class="badge green">완료</span></td>
+			<td data-th="주문번호">UC-2026-87990</td>
+			<td data-th="담당">유양희</td>
+		</tr>
+		</tbody>
+	</table>
+		</div>
+	</div>
+<div class="btn-group"><button type="submit" class="btn-main">저장</button></div>
+</form>
+</div>
+</div>
+</main>
+<!-- #rpanel : 개인 패널 (우) -->
+<aside id="rpanel">
+	<div class="panel-head">개인 도구 <button type="button" data-pop="#pop-widget"><i class="ti ti-adjustments-horizontal"></i></button></div>
+	<div class="widget" data-widget="favorite">
+		<div class="widget-tit" draggable="true">즐겨찾기 <a href="#" data-pop="#pop-fav">편집</a><span class="w-move"><button type="button" data-widget-up title="위로">▲</button><button type="button" data-widget-down title="아래로">▼</button><button type="button" data-widget-swap title="반대쪽 패널로">⇄</button></span></div>
+		<div class="widget-con">
+			<div class="fav-list" id="fav-list"></div>
+		</div>
+	</div>
+	<div class="widget" data-widget="memo">
+		<div class="widget-tit" draggable="true">메모<span class="w-move"><button type="button" data-widget-up title="위로">▲</button><button type="button" data-widget-down title="아래로">▼</button><button type="button" data-widget-swap title="반대쪽 패널로">⇄</button></span></div>
+		<div class="widget-con">
+			<div class="memo-write"><input type="text" id="memo-input" placeholder="메모 입력 후 Enter"><button type="button" class="btn-navy small" data-memo-add>추가</button></div>
+			<ul class="memo-list" id="memo-list"></ul>
+		</div>
+	</div>
+	<div class="widget" data-widget="schedule">
+		<div class="widget-tit" draggable="true">오늘 일정 <a href="my_schedule.html">전체</a><span class="w-move"><button type="button" data-widget-up title="위로">▲</button><button type="button" data-widget-down title="아래로">▼</button><button type="button" data-widget-swap title="반대쪽 패널로">⇄</button></span></div>
+		<div class="widget-con">
+			<ul class="sch-list">
+				<li><b>10:00</b><span>한빛교육 2차 시안 미팅</span></li>
+				<li><b>14:00</b><span>국립예술연합회 유지보수 계약</span></li>
+				<li><b>17:00</b><span>주간 업무 회의</span></li>
+			</ul>
+		</div>
+	</div>
+</aside>
+</div>
+<!-- 패널·위젯 설정 팝업 (개인별 저장) -->
+<div class="popup-wrap" id="pop-widget">
+	<div class="popup-bg"></div>
+	<div class="popup-box">
+		<div class="pop-head"><h3>패널 · 위젯 설정</h3><button type="button" class="pop-close">&times;</button></div>
+		<div class="pop-content">
+			<p class="notice-box info mb20">좌·우 패널과 위젯은 직원별로 저장됩니다. 체크하면 바로 반영됩니다. 순서·좌우 이동은 패널의 위젯 제목 옆 ▲▼⇄ 버튼 또는 드래그.</p>
+			<div class="widget-opt">
+				<div class="opt-col">
+					<h4><label><input type="checkbox" name="use_lpanel" checked> 좌측 패널 사용</label></h4>
+					<label><input type="checkbox" data-widget-id="my-project" checked> 나의 프로젝트 <i class="ti ti-grip-vertical"></i></label>
+					<label><input type="checkbox" data-widget-id="my-maintenance" checked> 나의 유지보수 <i class="ti ti-grip-vertical"></i></label>
+					<label><input type="checkbox" data-widget-id="my-work" checked> 나의 업무 <i class="ti ti-grip-vertical"></i></label>
+				</div>
+				<div class="opt-col">
+					<h4><label><input type="checkbox" name="use_rpanel" checked> 우측 패널 사용</label></h4>
+					<label><input type="checkbox" data-widget-id="favorite" checked> 즐겨찾기 <i class="ti ti-grip-vertical"></i></label>
+					<label><input type="checkbox" data-widget-id="memo" checked> 메모 <i class="ti ti-grip-vertical"></i></label>
+					<label><input type="checkbox" data-widget-id="schedule" checked> 일정 <i class="ti ti-grip-vertical"></i></label>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- 즐겨찾기 편집 팝업 (개인별 저장) -->
+<div class="popup-wrap" id="pop-fav">
+	<div class="popup-bg"></div>
+	<div class="popup-box">
+		<div class="pop-head"><h3>즐겨찾기 편집</h3><button type="button" class="pop-close">&times;</button></div>
+		<div class="pop-content">
+			<p class="notice-box info mb20">우측 패널 "즐겨찾기" 버튼을 직접 구성합니다. 메뉴에서 고르거나 현재 화면을 바로 추가하고, 이름을 바꾸고, 드래그로 순서를 바꿀 수 있습니다.</p>
+			<table class="table-list" id="fav-edit">
+				<thead><tr><th style="width:30px"></th><th style="width:40px">아이콘</th><th style="width:160px">이름</th><th>주소</th><th style="width:60px"></th></tr></thead>
+				<tbody></tbody>
+			</table>
+			<div class="list-btn"><div class="left">
+				<select class="md" id="fav-menu"><option value="">메뉴에서 추가…</option></select>
+				<button type="button" class="btn-white small" data-fav-add-menu>추가</button>
+				<button type="button" class="btn-white small" data-fav-add-current>+ 현재 화면</button>
+			</div><div class="right"><span class="fs-xs fc-gray">최대 12개 · 아이콘은 Tabler 클래스명 (ti-xxx · tabler.io/icons)</span></div></div>
+		</div>
+		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
+	</div>
+</div>
+<footer id="footer">© (주)이그리프 · EasyWork ERP v0.1 (프론트 데모)</footer>
+<script src="../assets/js/ui.js"></script>
+</body>
+</html>

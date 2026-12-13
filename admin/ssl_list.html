@@ -137,7 +137,7 @@
 </aside>
 <!-- #content : 본문 -->
 <main id="content">
-	<div class="page-head"><h2>SSL<small></small></h2><div class="actions"></div></div>
+	<div class="page-head"><h2>SSL<small></small></h2><div class="actions"><a href="#" class="btn-main" data-pop="#pop-ssl-auto">자동 발급</a></div></div>
 	<ul class="sub-tab">
 		<li><a href="server_list.html">서버</a></li>
 		<li><a href="hosting_list.html">호스팅</a></li>
@@ -155,7 +155,7 @@
 		<div class="stat"><span>만료 임박</span><strong>3<small>건</small></strong></div>
 	</div>
 	<div class="box">
-		<div class="box-head"><h3>SSL 인증서 목록</h3><div class="inline"></div></div>
+		<div class="box-head"><h3>SSL 인증서 목록<small>유료는 유서트 파트너 API로 신청~발급 자동 · 도메인 검증은 프로젝트 FTP로 파일 자동 업로드 · 설치는 서버 종류별</small></h3><div class="inline"></div></div>
 		<div class="box-body nopad">
 		<form class="search-bar" data-demo>
 			<select class="sm"><option>종류 전체</option><option>Let's Encrypt</option><option>Sectigo DV</option><option>Sectigo OV</option><option>카페24 SSL</option></select>
@@ -303,6 +303,27 @@
 			</div><div class="right"><span class="fs-xs fc-gray">최대 12개 · 아이콘은 Tabler 클래스명 (ti-xxx · tabler.io/icons)</span></div></div>
 		</div>
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
+	</div>
+</div>
+<div class="popup-wrap" id="pop-ssl-auto">
+	<div class="popup-bg"></div>
+	<div class="popup-box md">
+		<div class="pop-head"><h3>SSL 자동 발급 · chemiko.co.kr (유서트 DV 1년)</h3><button type="button" class="pop-close">&times;</button></div>
+		<div class="pop-content">
+<form data-demo><div class="step-flow"><span class="done">CSR 생성</span><i class="ti ti-chevron-right"></i><span class="done">유서트 신청</span><i class="ti ti-chevron-right"></i><span class="on">도메인 검증</span><i class="ti ti-chevron-right"></i><span class="">발급·다운로드</span><i class="ti ti-chevron-right"></i><span class="">서버 설치</span><i class="ti ti-chevron-right"></i><span class="">완료</span></div>	<table class="table-form">
+		<colgroup><col style="width:160px"><col></colgroup>
+		<tbody>
+		<tr><th>대상</th><td><div class="inline"><input type="text" name="" value="chemiko.co.kr" class="md" placeholder=""><div class="chk-group"><label><input type="checkbox" checked> www 포함</label></div><select name="" class="md"><option>유서트 DV 1년 (110,000)</option><option>유서트 DV 2년</option><option>유서트 OV 1년</option><option>와일드카드</option><option>Let's Encrypt (무료·90일 자동)</option></select></div></td></tr>
+		<tr><th>1. CSR · 개인키</th><td><span class="dot-st"></span>생성 완료 (RSA 2048 · CN=chemiko.co.kr) · 개인키 암호화 저장 <a href="#" class="btn-white mini" >CSR 보기</a></td></tr>
+		<tr><th>2. 유서트 신청</th><td><span class="dot-st"></span>주문번호 UC-2026-88213 · 12-13 14:10 · 파트너 API</td></tr>
+		<tr><th>3. 도메인 검증</th><td><div class="chk-group"><label><input type="radio" name="dv" checked> HTTP 파일 — 프로젝트 FTP(디딤 2번 · /home/chemiko)에 <code>.well-known/pki-validation/…txt</code> 자동 업로드</label><label><input type="radio" name="dv"> DNS TXT — 도메인이 이그리프 대행이면 자동, 고객 명의면 안내 발송</label><label><input type="radio" name="dv"> 이메일 (admin@도메인)</label></div><span class="dot-st" style="margin-top:8px"></span><span class="fs-sm">검증 파일 업로드 완료 · 인증기관 확인 대기 (보통 5~30분) <a href="#" class="btn-white mini" >지금 확인</a></span></td></tr>
+		<tr><th>4. 발급·다운로드</th><td><span class="dot-st off"></span>대기 — 발급되면 crt·체인·pfx 자동 저장 (서류함)</td></tr>
+		<tr><th>5. 서버 설치</th><td><div class="chk-group"><label><input type="radio" name="ins" checked> 디딤 공용호스팅 — 관리콘솔 업로드 (수동 · 체크리스트 안내)</label><label><input type="radio" name="ins"> 루트 서버 — SSH로 자동 설치 + 웹서버 재시작</label><label><input type="radio" name="ins"> 카페24 — 수동</label><label><input type="radio" name="ins"> 고객 자체 서버 — 파일만 전달</label></div></td></tr>
+		<tr><th>6. 완료 처리</th><td><div class="chk-group"><label><input type="checkbox" checked> SSL 목록 만료일 갱신 (2027-12-13)</label><label><input type="checkbox" checked> 만료 30일 전 자동 재발급</label><label><input type="checkbox" checked> 고객 알림톡 (설치 완료)</label><label><input type="checkbox" checked> 장부 청구와 연결 (B2026-0189)</label></div></td></tr>
+		</tbody>
+	</table>
+</form>		</div>
+		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-white">중단</button><button type="button" class="btn-main">다음 단계 실행</button></div>
 	</div>
 </div>
 <footer id="footer">© (주)이그리프 · EasyWork ERP v0.1 (프론트 데모)</footer>

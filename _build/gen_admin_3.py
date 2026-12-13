@@ -516,3 +516,15 @@ mod_body = '<form data-demo>\n' + box('1그룹 · 실무 모듈 <small>업종별
     ('업종 프리셋', '<div class="inline">' + sel(['웹에이전시 (현재)', '병원', '학원·교육', '제조', '협회·단체', '직접 구성'], 'md') + btn('프리셋 적용', 'btn-white small') + '</div><span class="help">프리셋 = 1그룹 모듈 조합 + 기본 메뉴명 · 납품 시 설치 단계에서도 선택</span>'),
 ])) + '<div class="btn-group"><button type="submit" class="btn-main">저장</button></div>\n</form>\n'
 config_page('config_module.html', '모듈 설정', stats([('사용 중 모듈', '13', '개', True), ('꺼진 모듈', '0', '개'), ('업데이트 가능', '1', '개'), ('업종 프리셋', '웹에이전시', '')]) + mod_body)
+
+# ---------------- 연동 : SSL (유서트 파트너 API) ----------------
+config_page('config_ssl.html', 'SSL (유서트 API)', '<form data-demo>\n' + box('유서트 파트너 API', form_table([
+    ('사용', '<div class="chk-group"><label><input type="checkbox" checked> 사용</label></div>', '상태', '<span class="dot-st"></span>정상 · 마지막 호출 12-13 14:10'),
+    ('파트너 ID / API Key', '<div class="inline">' + inp('', 'egreef', 'sm') + inp('', '••••••••••••', 'md', 'API Key', 'password') + btn('연결 테스트', 'btn-white small') + '</div><span class="help">partner.ucert.co.kr 파트너 담당자에게 발급 · 전역 설정(사업자별 분리 없음)</span>'),
+    ('기본 상품', sel(['DV 1년', 'DV 2년', 'OV 1년', '와일드카드'], 'sm'), '기본 검증', sel(['HTTP 파일 (FTP 자동)', 'DNS TXT', '이메일'], 'md')),
+    ('CSR', '<div class="inline">' + sel(['RSA 2048', 'RSA 4096', 'ECDSA P-256'], 'sm') + inp('', 'KR / Seoul / Geumcheon-gu', 'md') + inp('', '(주)이그리프', 'sm', '조직') + '</div><span class="help">개인키는 AES 암호화 저장 · 열람 로그</span>'),
+    ('자동 갱신', '<div class="inline"><span>만료</span>' + inp('', '30', 'xs') + '<span>일 전 자동 재발급 ·</span>' + sel(['청구 입금 확인 후', '즉시 (후청구)'], 'md') + '</div>'),
+    ('설치 방식 (서버별)', table(['서버', '설치', '방법'], [['디딤 1·2번 (공용)', badge('수동', 'orange'), '관리콘솔 업로드 · 체크리스트 안내 · 디딤 API 확인 필요'], ['루트 서버 (SSH)', badge('자동', 'green'), 'scp → nginx/apache 설정 → reload'], ['카페24', badge('수동', 'orange'), '카페24 관리자 SSL 메뉴'], ['고객 자체', badge('전달', 'gray'), 'crt·key·체인 다운로드 링크 알림톡']])),
+    ('무료 인증서', '<div class="chk-group"><label><input type="checkbox" checked> Let\'s Encrypt (ACME) 사용 — 루트 서버만 · 90일 자동 갱신</label></div>'),
+    ('알림', '<div class="chk-group"><label><input type="checkbox" checked> 발급 완료 담당자 알림</label><label><input type="checkbox" checked> 검증 실패 시 알림</label><label><input type="checkbox" checked> 고객 설치 완료 알림톡</label></div>'),
+], col2=True)) + box('발급 이력', table(['일시', '도메인', '상품', '단계', '주문번호', '담당'], [['12-13 14:10', 'chemiko.co.kr', 'DV 1년', badge('도메인 검증 중', 'blue'), 'UC-2026-88213', '김기태'], ['12-08 10:30', 'smstud.com', 'DV 1년', badge('설치 대기', 'orange'), 'UC-2026-88102', '김기태'], ['11-28 09:00', 'saehaneul.kr', 'DV 1년', badge('완료', 'green'), 'UC-2026-87990', '유양희']])) + '<div class="btn-group"><button type="submit" class="btn-main">저장</button></div>\n</form>\n')
