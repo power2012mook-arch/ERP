@@ -482,3 +482,37 @@ body = '<form data-demo>\n' + tabs([
     ('pt4', '외주 건', table(['일자', '프로젝트', '내용', '금액', '상태', '계산서'], [['12-10', ('<a href="project_view.html">한빛교육그룹 홈페이지</a>', 'class="l"'), ('서브 디자인 5종', 'class="l"'), ('1,500,000', 'class="r"'), badge('진행중', 'blue'), '-'], ['11-05', ('<a href="project_view.html">제이원더 리뉴얼</a>', 'class="l"'), ('메인 시안 2종', 'class="l"'), ('1,000,000', 'class="r"'), badge('완료', 'green'), badge('수취', 'green')]]) + list_btn('', '<span class="fs-xs fc-gray">외주비는 장부 > 매입에 자동 반영</span>')),
 ]) + '<div class="btn-group">' + btn('목록', 'btn-white', 'partner_list.html') + '<button type="submit" class="btn-main">저장</button>' + btn('삭제', 'btn-red-line') + '</div>\n</form>\n'
 page('partner_form.html', '협력사 등록', 'partner', body)
+
+# ---------------- 모듈 설정 (on/off · 순서 · 메뉴명) ----------------
+def mod_rows(items):
+    rows = []
+    for i, (code, name, desc, ver, on, lock, dep) in enumerate(items, 1):
+        sw = '<label class="switch"><input type="checkbox"' + (' checked' if on else '') + (' disabled' if lock else '') + '><i></i></label>'
+        rows.append([inp('', str(i), 'xs'), sw, (f'<b>{name}</b><span class="sub">{code}</span>', 'class="l"'), inp('', name, 'sm'), (desc, 'class="l fs-xs"'), ver, (dep, 'class="l fs-xs fc-gray"'), btn('설정', 'btn-white mini', {'webagency.project': 'project_config.html', 'webagency.maintenance': 'as_config.html', 'core.approval': 'approval_config.html', 'core.notice': 'notice_auto.html', 'core.site': 'site_default.html', 'core.member': 'member_level.html'}.get(code, '#')) + ('' if lock else ' ' + btn('삭제', 'btn-red-line mini'))])
+    return rows
+HDR = ['순서', '사용', '모듈', '메뉴명', '설명', '버전', '의존', '']
+g1 = table(HDR, mod_rows([
+    ('webagency.project', '프로젝트', '홈페이지 제작 단위 · 계약 건 · 호스팅 연결', '1.0.3', True, False, '회원관리'),
+    ('webagency.inquiry', '견적관리', '인바운드 문의 · 견적서', '1.0.3', True, False, '회원관리'),
+    ('webagency.proposal', '제안관리', '아웃바운드 제안서(특허) · 포트폴리오 · 회사정보', '1.0.1', True, False, 'AI API(선택)'),
+    ('webagency.maintenance', '유지보수', '정액·건별 요청 · 요금표', '1.0.3', True, False, '프로젝트'),
+    ('webagency.hosting', '서버관리', '서버·호스팅·도메인·SSL·앱 · 서비스 견적', '1.0.3', True, False, '프로젝트 · 장부'),
+])) + list_btn(btn('+ 모듈 설치 (zip)', 'btn-white small') + btn('모듈 스토어', 'btn-white small'), '<span class="fs-xs fc-gray">업종별 모듈 — 다른 업종(병원·학원·제조)에 납품할 땐 이 그룹만 교체</span>')
+g2 = table(HDR, mod_rows([
+    ('core.member', '회원관리', '회원·사업자·담당자·서류함·코멘트 (이그리프는 회원=고객)', '1.0.3', True, False, '-'),
+]))
+g3 = table(HDR, mod_rows([
+    ('core.notice', '안내', '알림톡·SMS·메일·푸시 템플릿 · 자동 안내', '1.0.3', True, False, '팝빌'),
+    ('core.approval', '결재', '전자결재 양식·결재선', '1.0.0', True, False, '-'),
+    ('core.business', '지원사업', '정부지원사업 관리', '1.0.0', True, False, '-'),
+    ('core.partner', '협력사', '거래처·외주·로그인 계정', '1.0.0', True, False, '-'),
+    ('core.books', '장부', '청구·입금·계산서·매출', '1.0.3', True, True, '팝빌 · PG'),
+    ('core.site', '사이트설정', '홈페이지 메뉴·콘텐츠·디자인', '1.0.3', True, False, '-'),
+    ('core.config', '시스템설정', '직원·권한·연동·보안', '1.0.3', True, True, '-'),
+])) + list_btn('', '<span class="fs-xs fc-gray">잠긴 모듈(장부·시스템설정)은 끌 수 없음 · 끄면 상단 메뉴·통합검색·권한에서 사라지고 데이터는 보존</span>')
+mod_body = '<form data-demo>\n' + box('1그룹 · 실무 모듈 <small>업종별 — 현재: 웹에이전시</small>', g1) + box('2그룹 · 준공통', g2) + box('3그룹 · 공통', g3) + box('공통 옵션', form_table([
+    ('상단 메뉴', '<div class="chk-group"><label><input type="checkbox" checked> 그룹 사이 구분선</label><label><input type="checkbox"> 3그룹을 "더보기"로 접기</label></div>'),
+    ('모듈 끌 때', '<div class="chk-group"><label><input type="radio" name="mo" checked> 메뉴·권한만 숨김 (데이터 보존)</label><label><input type="radio" name="mo"> 숨김 + 크론·알림 중지</label></div>'),
+    ('업종 프리셋', '<div class="inline">' + sel(['웹에이전시 (현재)', '병원', '학원·교육', '제조', '협회·단체', '직접 구성'], 'md') + btn('프리셋 적용', 'btn-white small') + '</div><span class="help">프리셋 = 1그룹 모듈 조합 + 기본 메뉴명 · 납품 시 설치 단계에서도 선택</span>'),
+])) + '<div class="btn-group"><button type="submit" class="btn-main">저장</button></div>\n</form>\n'
+config_page('config_module.html', '모듈 설정', stats([('사용 중 모듈', '13', '개', True), ('꺼진 모듈', '0', '개'), ('업데이트 가능', '1', '개'), ('업종 프리셋', '웹에이전시', '')]) + mod_body)

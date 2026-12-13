@@ -332,6 +332,15 @@ body.help-on .help{display:block;}
    모바일 (~999px)
    ------------------------------------------------------------ */
 
+/* on/off 스위치 */
+.switch{position:relative;display:inline-block;width:40px;height:22px;vertical-align:middle;}
+.switch input{position:absolute;opacity:0;width:0;height:0;}
+.switch i{position:absolute;inset:0;background:#c3ccd5;border-radius:11px;transition:.15s;}
+.switch i:before{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%;transition:.15s;}
+.switch input:checked + i{background:var(--main);}
+.switch input:checked + i:before{left:20px;}
+.switch input:disabled + i{opacity:.5;}
+
 /* 프로젝트 라벨 (아이콘명·글자색·배경색·이미지) */
 .plabel{display:inline-block;vertical-align:middle;padding:1px 6px;font-size:11px;font-weight:700;line-height:16px;border-radius:2px;white-space:nowrap;}
 .plabel img{height:16px;vertical-align:top;}

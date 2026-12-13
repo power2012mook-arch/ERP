@@ -49,6 +49,7 @@ CONFIG_MENU = [
     ('기본', [('기본설정','config_default.html'),('사업자 관리','config_company.html'),('직원 관리','config_staff.html'),('부서·직급 관리','config_dept.html'),('권한 관리','config_auth.html')]),
     ('업무', [('인사·연차 설정','config_personnel.html'),('업무 설정','config_work.html'),('서류 설정','config_doc.html'),('사내게시판 설정','config_board.html')]),
     ('연동', [('팝빌 (계산서·알림톡·SMS)','config_tax.html'),('메일 설정','config_sms.html'),('결제 설정','config_pay.html'),('소셜 로그인','config_social.html'),('AI API','config_ai.html'),('공공데이터 API','config_public.html')]),
+    ('모듈', [('모듈 설정','config_module.html')]),
     ('시스템', [('보안·파일','config_security.html'),('백업','config_backup.html'),('로그','config_log.html'),('시스템 정보','config_system.html')]),
 ]
 
