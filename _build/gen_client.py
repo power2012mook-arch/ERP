@@ -218,7 +218,7 @@ body += '<div class="tab-con on" id="pay-1">' + cards([
     card('#', badge('입금 완료', 'green'), '호스팅·도메인 1년', ['2026-12-01', '계좌이체'], '223,850', 'VAT 포함'),
     card('#', badge('입금 완료', 'green'), '홈페이지 제작 계약금', ['2026-11-20', '계좌이체'], '2,904,000', 'VAT 포함'),
     card('#', badge('예정', 'gray'), '홈페이지 제작 잔금', ['오픈 시 (2027-01 예정)'], '3,872,000', 'VAT 포함'),
-]) + '</div>\n'
+]) + '<div style="padding:0 16px 16px"><button type="button" class="btn-navy block" data-pop="#pop-bill">청구서 요청</button><p class="fs-xs fc-gray" style="margin-top:6px">세금계산서·청구서가 필요하면 요청하세요. 등록되면 알림톡으로 청구서 링크(카드결제·입금 안내)가 갑니다.</p></div></div>\n'
 body += '<div class="tab-con" id="pay-2">' + cards([
     card('#', badge('발행', 'green') + ' ' + badge('한빛교육(주)', 'line'), '홈페이지 제작 중도금', ['2026-12-05', 'T2026-0401'], '2,904,000', '<span class="fc-main">PDF</span>'),
     card('#', badge('발행', 'green') + ' ' + badge('한빛교육(주)', 'line'), '호스팅·도메인 1년', ['2026-12-01', 'T2026-0398'], '223,850', '<span class="fc-main">PDF</span>'),
@@ -226,7 +226,8 @@ body += '<div class="tab-con" id="pay-2">' + cards([
 ]) + '<p class="notice-box" style="margin:12px 16px">계산서 수신 이메일: tax@hanbit.co.kr · 변경은 <a href="profile.html" class="fc-main">내 정보</a>에서</p></div>\n'
 body += '<div class="tab-con" id="pay-3"><div class="empty">등록된 정기결제가 없습니다.<br><br><button type="button" class="btn-white small">카드 정기결제 등록</button></div></div>\n'
 body += '</div>\n'
-cpage('payment_list.html', '결제·계산서', 'payment', body)
+bill_pop = popup('pop-bill', '청구서 요청', '<form data-demo><div class="form-list"><label>청구 항목 <small class="fc-gray">여러 개 선택 가능</small></label><div class="chk-group"><label><input type="checkbox" checked> 홈페이지 제작 잔금 3,872,000</label><label><input type="checkbox" checked> 호스팅·도메인 연장 (2027-11-30 만료)</label><label><input type="checkbox"> SSL 갱신</label><label><input type="checkbox"> 기타 (아래에 적어주세요)</label></div><label>결제 방법</label><div class="chk-group"><label><input type="radio" name="pm" checked> 무통장 입금</label><label><input type="radio" name="pm"> 카드 결제</label></div><label>세금계산서</label><div class="chk-group"><label><input type="radio" name="tx" checked> 발행 요청 (tax@hanbit.co.kr)</label><label><input type="radio" name="tx"> 필요 없음</label></div><label>요청 내용</label><textarea style="height:70px" placeholder="예: 12월 20일까지 입금 예정입니다 / 계산서는 11월 말 일자로"></textarea></div></form>', foot='<button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main">요청 보내기</button>')
+cpage('payment_list.html', '결제·계산서', 'payment', body, extra_pop=bill_pop)
 
 # 알림·공지
 body = '<div class="box"><ul class="tab"><li class="on"><a href="#" data-tab="#n-1">알림 (2)</a></li><li><a href="#" data-tab="#n-2">공지·안내</a></li></ul>\n'

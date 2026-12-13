@@ -21,7 +21,7 @@ GNB3 = [
     ('approval',    '결재',         'approval_list.html'),
     ('business',    '지원사업',     'business_list.html'),
     ('partner',     '협력사',       'partner_list.html'),
-    ('tax',         '장부',         'tax_list.html'),
+    ('tax',         '장부',         'billing_list.html'),
     ('site',        '사이트설정',   'site_default.html'),
     ('config',      '시스템설정',   'config_default.html'),
 ]
@@ -37,7 +37,7 @@ SUBTABS = {
     'member':      [('회원(고객) 목록','customer_list.html'),('회원 등록','customer_form.html'),('회원 상세','customer_view.html'),('회원 등급','member_level.html'),('탈퇴·휴면','member_leave.html')],
     'business':    [('지원사업 목록','business_list.html'),('지원사업 등록','business_form.html')],
     'partner':     [('협력사 목록','partner_list.html'),('협력사 등록','partner_form.html')],
-    'tax':         [('세금계산서','tax_list.html'),('계산서 발행','tax_form.html'),('입금 장부','books_list.html'),('매출 현황','sales_list.html')],
+    'tax':         [('청구 관리','billing_list.html'),('청구 등록','billing_form.html'),('입금 장부','books_list.html'),('세금계산서','tax_list.html'),('계산서 발행','tax_form.html'),('매출 현황','sales_list.html')],
     'site':        [('기본정보','site_default.html'),('디자인 관리','site_design.html'),('메뉴 관리','site_menu.html'),('게시판 관리','site_board.html'),('게시판 등록','site_board_form.html'),('페이지 관리','site_page.html'),('스팸·차단','site_spam.html')],
     'config':      [],
     'board':       [('공지사항','board_list.html'),('업무규정','board_list.html?ca=rule'),('기획','board_list.html?ca=plan'),('디자인','board_list.html?ca=design'),('퍼블리싱','board_list.html?ca=publishing'),('프로그램','board_list.html?ca=program'),('마케팅','board_list.html?ca=marketing'),('텍스트','board_list.html?ca=text'),('회사자료','board_list.html?ca=company'),('일정','board_list.html?ca=schedule')],

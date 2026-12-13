@@ -213,6 +213,8 @@ body.help-on .help{display:block;}
 .table-form td{word-break:break-all;}
 .table-form td input,.table-form td select,.table-form td textarea{max-width:100%;}
 .table-form td .inline{flex-wrap:wrap;}
+.table-form td .table-list{table-layout:auto;border-top:1px solid var(--line);}
+.table-form td .table-list td{white-space:normal;word-break:keep-all;}
 .table-form th{width:160px;padding:10px 14px;background:var(--light);border-bottom:1px solid var(--line-light);text-align:left;font-weight:700;color:var(--dark);vertical-align:middle;}
 .table-form td{padding:8px 14px;border-bottom:1px solid var(--line-light);vertical-align:middle;}
 .table-form.col2 th{width:140px;}

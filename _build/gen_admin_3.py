@@ -109,24 +109,15 @@ body += box('발행', form_table([('발행 방법', '<div class="chk-group"><lab
 body += '<div class="btn-group">' + btn('목록', 'btn-white', 'tax_list.html') + '<button type="submit" class="btn-white">임시저장</button><button type="submit" class="btn-main">발행</button></div>\n</form>\n'
 page('tax_form.html', '계산서 발행', 'tax', body)
 
-rows = [
-    ['2026-12-13', badge('국민', 'line'), ('한빛교육(주)', 'class="l"'), ('2,640,000', 'class="r fw-b"'), (f'<a href="project_view.html" class="fc-main">P2026-0031</a> 중도금', 'class="l"'), badge('자동매칭', 'green'), ('한빛교육(주) · 123-45-67890', 'class="l"'), badge('발행', 'green'), ('-', 'class="l"'), btn('수정', 'btn-white mini')],
-    ['2026-12-13', badge('국민', 'line'), ('홍길동', 'class="l"'), ('132,000', 'class="r fw-b"'), ('<span class="fc-red">미분류</span> → 호스팅 132,000 (대한학원) ' + badge('자동제안', 'orange'), 'class="l"'), badge('미분류', 'red'), ('-', 'class="l"'), badge('대기', 'gray'), ('입금자명 상이', 'class="l"'), btn('분류', 'btn-navy mini', attrs='data-pop="#pop-match"')],
-    ['2026-12-12', badge('기업', 'line'), ('새하늘병원', 'class="l"'), ('1,650,000', 'class="r fw-b"'), ('유지보수 12월', 'class="l"'), badge('자동매칭', 'green'), ('새하늘병원 · 567-89-01234', 'class="l"'), badge('발행', 'green'), ('-', 'class="l"'), btn('수정', 'btn-white mini')],
-    ['2026-12-11', badge('국민', 'line'), ('(주)케미코무역', 'class="l"'), ('1,452,000', 'class="r fw-b"'), (f'<a href="project_view.html" class="fc-main">P2026-0026</a> 잔금', 'class="l"'), badge('수동', 'blue'), ('케미코무역 · 678-90-12345', 'class="l"'), badge('발행', 'green'), ('-', 'class="l"'), btn('수정', 'btn-white mini')],
-    ['2026-12-10', badge('국민', 'line'), ('소망스터드', 'class="l"'), ('121,000', 'class="r fw-b"'), ('SSL 1년 갱신', 'class="l"'), badge('수동', 'blue'), ('소망스터드용접 · 789-01-23456', 'class="l"'), badge('미발행', 'orange'), ('현금영수증 요청', 'class="l"'), btn('수정', 'btn-white mini')],
-]
-inner = search_bar([['계좌 전체', '국민은행', '기업은행'], ['분류 전체', '자동매칭', '수동', '미분류'], ['계산서 전체', '발행', '미발행', '대기'], '|', inp(typ='date', cls='sm', val='2026-12-01'), '<span>~</span>', inp(typ='date', cls='sm', val='2026-12-31')], '입금자명, 사업자명, 프로젝트') + list_info(1842, '이달 입금 <b>18,420,000</b> · 미분류 <b class="fc-red">7</b>건') + table(['처리일', '계좌', '입금자명', '입금액', '연결 업무', '분류', '사업자등록정보', '계산서', '메모', '관리'], rows, check=True) + list_btn(btn('팝빌 계좌 수집', 'btn-navy small') + btn('엑셀 업로드', 'btn-white small') + btn('엑셀', 'btn-white small'), btn('입금 직접 등록', 'btn-main small')) + paging()
-match = popup('pop-match', '입금 분류 · 홍길동 132,000원', form_table([('자동 제안', '<div class="notice-box info">대한학원 호스팅·도메인 1년 청구 132,000원과 금액 일치 (T2026-0410)</div>'), ('고객', '<div class="inline">' + inp('', '대한학원', 'md') + btn('검색', 'btn-white small') + '</div>'), ('연결 업무', '<div class="inline">' + sel(['호스팅', '프로젝트', '도메인', '유지보수', 'SSL', '기타'], 'sm') + sel(['T2026-0410 호스팅·도메인 1년 132,000'], 'lg') + '</div>'), ('처리', '<div class="chk-group"><label><input type="checkbox" checked> 계산서 입금 처리</label><label><input type="checkbox" checked> 호스팅 기간 1년 연장</label><label><input type="checkbox" checked> 고객 입금확인 안내</label></div>')]))
-page('books_list.html', '입금 장부', 'tax', stats([('이달 입금', '18,420,000', '원', True), ('미분류', '7', '건'), ('미수금', '4,250,000', '원'), ('정기결제(CMS)', '28', '건')]) + box('입금 장부', inner, '계좌 수집 → 자동 매칭 → 계산서·기간 연장 연결'), extra_pop=match)
+exec(open(__file__.replace('gen_admin_3.py', 'gen_books_block.py'), encoding='utf-8').read())
 
 rows = []
 for m, a, b, c, d, e in [('2026-12', '12,600,000', '2,145,000', '1,980,000', '4,350,000', '330,000'), ('2026-11', '18,200,000', '1,650,000', '2,200,000', '4,100,000', '440,000'), ('2026-10', '9,900,000', '2,860,000', '1,760,000', '4,350,000', '220,000'), ('2026-09', '15,400,000', '1,320,000', '2,090,000', '3,900,000', '110,000')]:
     tot = sum(int(x.replace(',', '')) for x in [a, b, c, d, e])
     rows.append([f'<b>{m}</b>', (a, 'class="r"'), (b, 'class="r"'), (c, 'class="r"'), (d, 'class="r"'), (e, 'class="r"'), (f'<b>{tot:,}</b>', 'class="r"'), btn('상세', 'btn-white mini')])
 body = stats([('2026년 누적 매출', '186,450,000', '원', True), ('제작', '128,300,000', '원'), ('호스팅·도메인', '22,150,000', '원'), ('유지보수', '35,200,000', '원')])
-body += box('월별 매출 현황', table(['월', '제작(프로젝트)', '호스팅·도메인', 'SSL·앱', '유지보수', 'AS(유료)', '합계', ''], rows), '세금계산서 발행 기준 · 회계 장부가 아닌 매출 원장', sel(['2026년', '2025년', '2024년'], 'sm') + btn('엑셀', 'btn-white small'))
-body += box('미수금 현황', table(['사업자', '내용', '발행일', '경과', '금액', '안내', ''], [[('의료법인 XYZ', 'class="l"'), ('홈페이지 잔금', 'class="l"'), '2026-11-27', ('16일', 'class="fc-red fw-b"'), ('3,300,000', 'class="r"'), '2회', btn('독촉 안내', 'btn-red-line mini')], [('대한학원', 'class="l"'), ('호스팅·도메인', 'class="l"'), '2026-12-10', '3일', ('132,000', 'class="r"'), '1회', btn('안내', 'btn-white mini')]]))
+body += box('월별 매출 현황', table(['월', '제작(프로젝트)', '호스팅·도메인', 'SSL·앱', '유지보수', 'AS(유료)', '합계', ''], rows), '입금 장부 기준 (계좌·카드·직접입력 합산) · 청구 항목 구분으로 집계', sel(['2026년', '2025년', '2024년'], 'sm') + btn('엑셀', 'btn-white small'))
+body += box('미수금 현황 <small>청구 관리와 동일</small>', table(['사업자', '내용', '청구일', '경과', '금액', '안내', ''], [[('의료법인 XYZ', 'class="l"'), ('홈페이지 잔금', 'class="l"'), '2026-11-27', ('16일', 'class="fc-red fw-b"'), ('3,300,000', 'class="r"'), '2회', btn('독촉 안내', 'btn-red-line mini')], [('대한학원', 'class="l"'), ('호스팅·도메인', 'class="l"'), '2026-12-10', '3일', ('132,000', 'class="r"'), '1회', btn('안내', 'btn-white mini')]]))
 page('sales_list.html', '매출 현황', 'tax', body)
 
 # ---------------- 지원사업 ----------------
@@ -232,6 +223,7 @@ config_page('config_company.html', '사업자 관리', box('사업자 목록', t
 ]) + list_btn(btn('+ 사업자 등록', 'btn-main small', 'config_company_form.html'), '<span class="fs-xs fc-gray">1설치 = 1고객사, 설치 안에서 다중 사업자 지원 · 직원·매출·계산서는 사업자별로 분리됩니다</span>')))
 config_page('config_company_form.html', '사업자 등록', '<form data-demo>\n' + box('사업자 정보', form_table([
     ('사업자명<span class="req">*</span>', inp('', '(주)이그리프', 'md'), '사업자번호<span class="req">*</span>', inp('', '123-45-67890', 'sm')),
+    ('법인번호', inp('', '110111-1234567', 'sm') + '<span class="help">법인만 · 개인사업자는 비움 (지원사업·계약서·전자서명 서류에 사용)</span>', '법인 구분', sel(['주식회사', '유한회사', '개인사업자', '비영리법인', '기타'], 'sm')),
     ('대표자<span class="req">*</span>', inp('', '유양희', 'sm'), '구분', '<select name="co_type" class="sm"><option value="head">본사</option><option value="branch">지점</option><option value="affiliate">별도 법인</option></select>'),
     ('상위 사업자', sel(['없음 (본사)', '(주)이그리프'], 'md') + '<span class="help">지점·별도 법인일 때 소속 본사</span>', '법인 구분', sel(['법인', '개인'])),
     ('업태 / 종목', '<div class="inline">' + inp('', '서비스', 'sm') + inp('', '소프트웨어 개발, 웹호스팅', 'md') + '</div>', '개업일', inp(typ='date', cls='sm', val='2010-01-01')),

@@ -25,7 +25,7 @@
 		<li><a href="approval_list.html">결재</a></li>
 		<li><a href="business_list.html">지원사업</a></li>
 		<li><a href="partner_list.html">협력사</a></li>
-		<li class="on"><a href="tax_list.html">장부</a></li>
+		<li class="on"><a href="billing_list.html">장부</a></li>
 		<li><a href="site_default.html">사이트설정</a></li>
 		<li><a href="config_default.html">시스템설정</a></li>
 	</ul>
@@ -142,9 +142,11 @@
 <main id="content">
 	<div class="page-head"><h2>매출 현황<small></small></h2><div class="actions"></div></div>
 	<ul class="sub-tab">
+		<li><a href="billing_list.html">청구 관리</a></li>
+		<li><a href="billing_form.html">청구 등록</a></li>
+		<li><a href="books_list.html">입금 장부</a></li>
 		<li><a href="tax_list.html">세금계산서</a></li>
 		<li><a href="tax_form.html">계산서 발행</a></li>
-		<li><a href="books_list.html">입금 장부</a></li>
 		<li class="on"><a href="sales_list.html">매출 현황</a></li>
 	</ul>
 	<div class="stat-grid">
@@ -154,7 +156,7 @@
 		<div class="stat"><span>유지보수</span><strong>35,200,000<small>원</small></strong></div>
 	</div>
 	<div class="box">
-		<div class="box-head"><h3>월별 매출 현황<small>세금계산서 발행 기준 · 회계 장부가 아닌 매출 원장</small></h3><div class="inline"><select name="" class="sm"><option>2026년</option><option>2025년</option><option>2024년</option></select><a href="#" class="btn-white small" >엑셀</a></div></div>
+		<div class="box-head"><h3>월별 매출 현황<small>입금 장부 기준 (계좌·카드·직접입력 합산) · 청구 항목 구분으로 집계</small></h3><div class="inline"><select name="" class="sm"><option>2026년</option><option>2025년</option><option>2024년</option></select><a href="#" class="btn-white small" >엑셀</a></div></div>
 		<div class="box-body nopad">
 	<table class="table-list">
 		<thead><tr>
@@ -213,13 +215,13 @@
 		</div>
 	</div>
 	<div class="box">
-		<div class="box-head"><h3>미수금 현황</h3><div class="inline"></div></div>
+		<div class="box-head"><h3>미수금 현황 <small>청구 관리와 동일</small></h3><div class="inline"></div></div>
 		<div class="box-body nopad">
 	<table class="table-list">
 		<thead><tr>
 			<th>사업자</th>
 			<th>내용</th>
-			<th>발행일</th>
+			<th>청구일</th>
 			<th>경과</th>
 			<th>금액</th>
 			<th>안내</th>
@@ -229,7 +231,7 @@
 		<tr>
 			<td data-th="사업자" class="l">의료법인 XYZ</td>
 			<td data-th="내용" class="l">홈페이지 잔금</td>
-			<td data-th="발행일">2026-11-27</td>
+			<td data-th="청구일">2026-11-27</td>
 			<td data-th="경과" class="fc-red fw-b">16일</td>
 			<td data-th="금액" class="r">3,300,000</td>
 			<td data-th="안내">2회</td>
@@ -238,7 +240,7 @@
 		<tr>
 			<td data-th="사업자" class="l">대한학원</td>
 			<td data-th="내용" class="l">호스팅·도메인</td>
-			<td data-th="발행일">2026-12-10</td>
+			<td data-th="청구일">2026-12-10</td>
 			<td data-th="경과">3일</td>
 			<td data-th="금액" class="r">132,000</td>
 			<td data-th="안내">1회</td>
