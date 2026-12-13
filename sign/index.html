@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>근로계약서 전자서명 - (주)이그리프</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../assets/css/reset.css">
+<link rel="stylesheet" href="../assets/css/client.css">
+<style>
+#sign-doc{background:#fff;border:1px solid var(--line);padding:24px;font-size:var(--fs-sm);line-height:1.8;max-height:420px;overflow:auto;}
+#sign-doc h3{font-size:18px;text-align:center;margin-bottom:16px;}
+#sign-doc table{margin:10px 0;}
+#sign-doc th{width:110px;background:var(--light);padding:6px 10px;text-align:left;border:1px solid var(--line);}
+#sign-doc td{padding:6px 10px;border:1px solid var(--line);}
+#sign-doc .clause{margin-top:10px;}
+#sign-pad{border:2px dashed var(--line);background:#fff;height:160px;touch-action:none;display:block;width:100%;}
+#sign-pad.done{border-style:solid;border-color:var(--main);}
+.sign-tools{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:var(--fs-xs);color:var(--gray);}
+.step-flow{margin-bottom:12px;}
+</style>
+</head>
+<body>
+<header id="header"><div class="inner"><span class="logo">EasyWork<span>전자서명</span></span><ul class="util"><li><a href="#" title="도움말"><i class="fa-regular fa-circle-question"></i></a></li></ul></div></header>
+<main id="container">
+	<div class="page-head"><h2>근로계약서 서명<small>(주)이그리프 → 김기태 님 · 링크 유효 2026-12-15 09:40까지</small></h2></div>
+	<div class="step-flow"><span class="done">본인확인</span><i class="fa-regular fa-chevron-right"></i><span class="on">내용 확인</span><i class="fa-regular fa-chevron-right"></i><span>서명</span><i class="fa-regular fa-chevron-right"></i><span>완료</span></div>
+	<div class="box"><div class="box-head"><h3>계약서 내용</h3><a href="#">PDF로 보기</a></div><div class="box-body">
+		<div id="sign-doc">
+			<h3>표준 근로계약서</h3>
+			<p>(주)이그리프(이하 "사용자")와 김기태(이하 "근로자")는 다음과 같이 근로계약을 체결한다.</p>
+			<table><tr><th>계약기간</th><td>2026년 3월 1일 ~ 2027년 2월 28일</td></tr><tr><th>근무장소</th><td>서울시 금천구 가산디지털1로 168 우림라이온스밸리 A-1311</td></tr><tr><th>업무내용</th><td>개발팀 · 웹 디자인·퍼블리싱·개발</td></tr><tr><th>근로시간</th><td>09:00 ~ 18:00 (휴게 12:00~13:00), 주 5일</td></tr><tr><th>임금</th><td>연봉 45,000,000원 (월 3,750,000원), 매월 25일 지급</td></tr><tr><th>4대보험</th><td>국민연금 · 건강보험 · 고용보험 · 산재보험 가입</td></tr></table>
+			<p class="clause"><b>제1조 (연차)</b> 근로기준법에 따른 연차유급휴가를 부여한다.</p>
+			<p class="clause"><b>제2조 (비밀유지)</b> 근로자는 재직 중 및 퇴직 후 사용자의 고객 정보·소스코드·영업비밀을 누설하지 않는다.</p>
+			<p class="clause"><b>제3조 (기타)</b> 본 계약에 정하지 않은 사항은 근로기준법 및 취업규칙에 따른다.</p>
+			<p class="clause">본 계약서는 전자문서로 작성·교부되며, 전자서명법에 따른 전자서명으로 효력이 발생한다.</p>
+			<p class="clause ta-r">2026년 2월 26일<br>사용자 (주)이그리프 대표이사 유양희 (인)<br>근로자 김기태 (서명)</p>
+		</div>
+		<p class="notice-box info mt10">문서 해시 <b>a3f9 2c71 … c21e</b> · 발송 2026-12-12 09:30 · 열람 2026-12-12 09:40</p>
+	</div></div>
+	<div class="box"><div class="box-head"><h3>서명</h3><a href="#" id="sign-clear">지우기</a></div><div class="box-body">
+		<div class="chk-group" style="flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:12px"><label><input type="checkbox" id="agree1"> 계약서 내용을 모두 읽고 이해했습니다.</label><label><input type="checkbox" id="agree2"> 전자서명으로 계약을 체결하는 것에 동의합니다.</label></div>
+		<canvas id="sign-pad"></canvas>
+		<div class="sign-tools"><span>손가락 또는 마우스로 서명하세요</span><span>본인확인: 010-****-0000 (알림톡 수신 번호)</span></div>
+	</div></div>
+	<div class="btn-group col2"><button type="button" class="btn-white">거절 · 수정 요청</button><button type="button" class="btn-main large" id="sign-submit" disabled style="opacity:.5">서명 완료</button></div>
+	<p class="notice-box">서명 완료 후 서명 이미지·일시·IP가 기록된 PDF가 알림톡과 이메일로 교부됩니다. 사용자(회사)에게도 동일한 사본이 전달됩니다.</p>
+</main>
+<footer id="footer">(주)이그리프 · 02-000-0000 · 문의는 인사 담당자에게</footer>
+<script src="../assets/js/ui.js"></script>
+<script>
+(function(){
+	var c=document.getElementById('sign-pad'),x=c.getContext('2d'),d=false,has=false;
+	function fit(){var r=c.getBoundingClientRect();c.width=r.width*2;c.height=r.height*2;x.scale(2,2);x.lineWidth=2;x.lineCap='round';x.strokeStyle='#111';}
+	fit();window.addEventListener('resize',fit);
+	function pos(e){var r=c.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return[t.clientX-r.left,t.clientY-r.top];}
+	function st(e){d=true;var p=pos(e);x.beginPath();x.moveTo(p[0],p[1]);e.preventDefault();}
+	function mv(e){if(!d)return;var p=pos(e);x.lineTo(p[0],p[1]);x.stroke();has=true;c.classList.add('done');chk();e.preventDefault();}
+	function en(){d=false;}
+	c.addEventListener('mousedown',st);c.addEventListener('mousemove',mv);window.addEventListener('mouseup',en);
+	c.addEventListener('touchstart',st,{passive:false});c.addEventListener('touchmove',mv,{passive:false});c.addEventListener('touchend',en);
+	document.getElementById('sign-clear').addEventListener('click',function(e){e.preventDefault();x.clearRect(0,0,c.width,c.height);has=false;c.classList.remove('done');chk();});
+	var b=document.getElementById('sign-submit');
+	function chk(){var ok=has&&document.getElementById('agree1').checked&&document.getElementById('agree2').checked;b.disabled=!ok;b.style.opacity=ok?1:.5;}
+	document.getElementById('agree1').addEventListener('change',chk);document.getElementById('agree2').addEventListener('change',chk);
+	b.addEventListener('click',function(){alert('프론트 데모입니다. 실제로는 서명 이미지 + 시각 + IP + 문서 해시를 저장하고 PDF를 생성합니다.');});
+})();
+</script>
+</body>
+</html>

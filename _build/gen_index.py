@@ -60,6 +60,7 @@ html += '</div>\n<h2>고객 마이페이지 (client/)</h2>\n<div class="grid">\n
 for n, h in client:
     html += f'<li><a href="client/{h}">{n}<code>{h}</code></a></li>'
 html += '''</ul></div>
+<div class="grp"><h3>전자서명 (sign/)</h3><ul><li><a href="sign/index.html">근로계약서 서명 페이지 (직원·고객 공용 엔진)<code>sign/index.html</code></a></li></ul></div>
 </div>
 <h2>폴더 구조</h2>
 <div class="tree">easywork-front/
@@ -72,6 +73,7 @@ html += '''</ul></div>
 │   └─ img/user.svg
 ├─ admin/                     관리자 화면 (63)
 ├─ client/                    고객 마이페이지 (13)
+├─ sign/                      전자서명 페이지 (근로·프로젝트·유지보수 계약 공용)
 └─ _build/                    생성 스크립트 (python3 gen_admin_1.py … gen_client.py) — 수정 후 재생성용
 </div>
 </div>
