@@ -292,6 +292,10 @@ body.help-on .help{display:block;}
    모바일 (~999px)
    ------------------------------------------------------------ */
 
+/* 프로젝트 라벨 (아이콘명·글자색·배경색·이미지) */
+.plabel{display:inline-block;vertical-align:middle;padding:1px 6px;font-size:11px;font-weight:700;line-height:16px;border-radius:2px;white-space:nowrap;}
+.plabel img{height:16px;vertical-align:top;}
+
 /* ---------- 제안관리 ---------- */
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:start;}
 .ml10{margin-left:10px;}

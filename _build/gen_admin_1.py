@@ -2,6 +2,9 @@
 """관리자 1부 : 로그인 / 대시보드 / 프로젝트"""
 from gen_common import *
 
+def plabel(n, fc, bg):
+    return f' <span class="plabel" style="color:{fc};background:{bg}">{n}</span>'
+
 # ---------------- 로그인 ----------------
 login = head('로그인') + '''<div id="login">
 	<div class="login-box">
@@ -52,7 +55,7 @@ exp = table(['구분', '업체명', '대상', '만료일', '잔여', '금액', '
     [badge('유지보수', 'orange'), '국립예술단체연합회', '연간 유지보수', '2026-12-31', 'D-18', '2,400,000', badge('계약진행', 'blue')],
 ])
 proj = table(['프로젝트', '단계', '담당', '오픈예정', '진행률'], [
-    [('한빛교육그룹 홈페이지', 'class="l"'), badge('디자인', 'blue'), '김기태', '2027-01-15', '<div class="progress"><i style="width:45%"></i></div>'],
+    [('한빛교육그룹 홈페이지' + plabel('중소성장서비스', '#fff', '#1d4ed8'), 'class="l"'), badge('디자인', 'blue'), '김기태', '2027-01-15', '<div class="progress"><i style="width:45%"></i></div>'],
     [('ABC산업 리뉴얼', 'class="l"'), badge('개발', 'navy'), '묵', '2026-12-30', '<div class="progress"><i style="width:70%"></i></div>'],
     [('새하늘병원', 'class="l"'), badge('퍼블리싱', 'orange'), '김기태', '2027-01-08', '<div class="progress"><i style="width:60%"></i></div>'],
     [('호랑이굴 엔터테인먼트', 'class="l"'), badge('기획', 'gray'), '유양희', '2027-02-01', '<div class="progress"><i style="width:15%"></i></div>'],
@@ -70,6 +73,7 @@ page('index.html', '대시보드', 'dashboard', body, h2_small='2026-12-13 (일)
 ''', foot='<button type="button" class="btn-white" data-pop-close>닫기</button>', size='sm'))
 
 # ---------------- 프로젝트 목록 ----------------
+LABELS = {'P2026-0031': plabel('중소성장서비스', '#fff', '#1d4ed8'), 'P2026-0029': plabel('바우처', '#fff', '#15803d'), 'P2026-0027': plabel('정부지원', '#1e2d3b', '#fde68a'), 'P2026-0030': plabel('긴급', '#fff', '#dc2626')}
 rows = []
 data = [
     ('P2026-0031', '한빛교육그룹', '한빛교육그룹 홈페이지', 'hanbit.co.kr', '박지영', '디자인', 1, '김기태', '2026-11-20', '2027-01-15', '8,800,000', 'blue'),
@@ -83,7 +87,7 @@ data = [
 ]
 for d in data:
     rows.append([
-        f'<a href="project_view.html" class="tit">{d[0]}</a>', (f'<a href="project_view.html" class="tit">{d[2]}</a><span class="sub">{d[1]} · {d[3]}</span>', 'class="l"'),
+        f'<a href="project_view.html" class="tit">{d[0]}</a>', (f'<a href="project_view.html" class="tit">{d[2]}</a>' + LABELS.get(d[0], '') + f'<span class="sub">{d[1]} · {d[3]}</span>', 'class="l"'),
         d[4], badge(d[5], d[11]), d[7], d[8], d[9], (d[10], 'class="r"'),
         '<span class="inline">' + badge('H', 'line') + badge('D', 'line') + badge('M', 'line') + '</span>',
         btn('상세', href='project_view.html') + ' ' + btn('수정', href='project_form.html'),
@@ -101,6 +105,7 @@ basic = form_table([
     ('프로젝트명<span class="req">*</span>', inp('ip_name', '한빛교육그룹 홈페이지', 'lg')),
     ('구분', '<div class="chk-group"><label><input type="radio" name="ip_ca" checked> 홈페이지</label><label><input type="radio" name="ip_ca"> 쇼핑몰</label><label><input type="radio" name="ip_ca"> ERP·솔루션</label><label><input type="radio" name="ip_ca"> 앱</label><label><input type="radio" name="ip_ca"> 이전·호스팅만</label><label><input type="radio" name="ip_ca"> 기타</label></div>'),
     ('진행단계', sel(['계약', '기획', '디자인', '퍼블리싱', '개발', '검수', '완료', '보류'], 'md')),
+    ('라벨', '<div class="chk-group"><label><input type="checkbox" checked> <span class="plabel" style="color:#fff;background:#1d4ed8">중소성장서비스</span></label><label><input type="checkbox"> <span class="plabel" style="color:#fff;background:#15803d">바우처</span></label><label><input type="checkbox"> <span class="plabel" style="color:#1e2d3b;background:#fde68a">정부지원</span></label><label><input type="checkbox"> <span class="plabel" style="color:#fff;background:#dc2626">긴급</span></label><label><input type="checkbox"> <span class="plabel" style="color:#1e2d3b;background:#e5e7eb">협력사 외주</span></label></div><span class="help">라벨 종류는 프로젝트 설정 > 라벨에서 관리</span>'),
     ('사이트 주소', inp('ip_site', 'https://hanbit.co.kr', 'lg')),
     ('고객 담당자', '<div class="inline">' + inp('ip_charge', '박지영', 'sm', '이름') + inp('ip_hp', '010-1234-5678', 'sm', '휴대전화') + inp('ip_tel', '02-123-4567', 'sm', '일반전화') + inp('ip_email', 'pjy@hanbit.co.kr', 'md', '이메일') + '</div>'),
     ('제작 옵션', '<div class="chk-group"><label><input type="checkbox" checked> 반응형</label><label><input type="checkbox"> 다국어</label><label><input type="checkbox"> 회원제</label><label><input type="checkbox"> 지도 API</label><label><input type="checkbox"> SNS 로그인</label><label><input type="checkbox"> PG 결제</label><label><input type="checkbox"> DB 이전</label><label><input type="checkbox"> 바우처</label></div>'),
@@ -174,7 +179,7 @@ page('project_form.html', '프로젝트 등록', 'project', body, h2_small='P202
 summary = '''\t<div class="box">
 \t\t<div class="view-head">
 \t\t\t<div class="inline mb10">''' + badge('홈페이지', 'navy') + badge('디자인', 'blue') + '''<span class="fc-gray fs-xs">P2026-0031 · 등록 2026-11-20 · 유양희</span></div>
-\t\t\t<h3>한빛교육그룹 홈페이지 <a href="https://hanbit.co.kr" target="_blank" class="fs-sm fc-main"><i class="fa-regular fa-arrow-up-right-from-square"></i> hanbit.co.kr</a></h3>
+\t\t\t<h3>한빛교육그룹 홈페이지 <span class="plabel" style="color:#fff;background:#1d4ed8">중소성장서비스</span> <a href="https://hanbit.co.kr" target="_blank" class="fs-sm fc-main"><i class="fa-regular fa-arrow-up-right-from-square"></i> hanbit.co.kr</a></h3>
 \t\t\t<div class="meta"><span><b>고객</b> 한빛교육그룹 (박지영 · 010-1234-5678)</span><span><b>계약금액</b> 8,800,000원 (VAT별도)</span><span><b>오픈예정</b> 2027-01-15</span><span><b>담당</b> 기획 유양희 · 디자인 김기태 · 개발 묵</span></div>
 \t\t</div>
 \t\t<div class="box-body">''' + steps(['계약', '기획', '디자인', '퍼블리싱', '개발', '검수', '완료'], 2) + '''</div>
