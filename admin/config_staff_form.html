@@ -338,42 +338,50 @@
 			<th>계약기간</th>
 			<th>형태</th>
 			<th>연봉</th>
-			<th>국민</th>
-			<th>건강</th>
-			<th>고용</th>
-			<th>산재</th>
-			<th>근로계약서</th>
+			<th>4대보험</th>
+			<th>계약서</th>
+			<th>서명 상태</th>
+			<th>서명일시</th>
 			<th>메모</th>
 			<th></th>
 		</tr></thead>
 		<tbody>
 		<tr>
+			<td data-th="계약기간">2026-03-01 ~ 2027-02-28</td>
+			<td data-th="형태"><span class="badge navy">정규직</span></td>
+			<td data-th="연봉" class="r">45,000,000</td>
+			<td data-th="4대보험">국민·건강·고용·산재</td>
+			<td data-th="계약서"><a href="../sign/index.html" class="fc-main" target="_blank">표준 근로계약서 v3</a></td>
+			<td data-th="서명 상태"><span class="badge orange">서명 대기</span><span class="sub">알림톡 발송 12-12 · 열람 12-12 09:40</span></td>
+			<td data-th="서명일시">-</td>
+			<td data-th="메모" class="l">연봉 조정</td>
+			<td data-th=""><a href="#" class="btn-white mini" >재발송</a> <a href="#" class="btn-red-line mini" >취소</a></td>
+		</tr>
+		<tr>
 			<td data-th="계약기간">2025-03-01 ~ 2026-02-28</td>
 			<td data-th="형태"><span class="badge navy">정규직</span></td>
 			<td data-th="연봉" class="r">42,000,000</td>
-			<td data-th="국민">V</td>
-			<td data-th="건강">V</td>
-			<td data-th="고용">V</td>
-			<td data-th="산재">V</td>
-			<td data-th="근로계약서"><a href="#" class="fc-main">근로계약서_2025.pdf</a></td>
-			<td data-th="메모" class="l">연봉 조정</td>
-			<td data-th=""><a href="#" class="btn-white mini" >수정</a></td>
+			<td data-th="4대보험">국민·건강·고용·산재</td>
+			<td data-th="계약서"><a href="#" class="fc-main">표준 근로계약서 v2</a></td>
+			<td data-th="서명 상태"><span class="badge green">서명 완료</span><span class="sub">해시 a3f9…c21e</span></td>
+			<td data-th="서명일시">2025-02-26 14:02<span class="sub">IP 121.x.x.x</span></td>
+			<td data-th="메모" class="l"></td>
+			<td data-th=""><a href="#" class="btn-white mini" >PDF</a></td>
 		</tr>
 		<tr>
 			<td data-th="계약기간">2023-03-02 ~ 2025-02-28</td>
 			<td data-th="형태"><span class="badge navy">정규직</span></td>
 			<td data-th="연봉" class="r">38,000,000</td>
-			<td data-th="국민">V</td>
-			<td data-th="건강">V</td>
-			<td data-th="고용">V</td>
-			<td data-th="산재">V</td>
-			<td data-th="근로계약서"><a href="#" class="fc-main">근로계약서_2023.pdf</a></td>
+			<td data-th="4대보험">국민·건강·고용·산재</td>
+			<td data-th="계약서"><a href="#" class="fc-main">근로계약서_2023.pdf</a></td>
+			<td data-th="서명 상태"><span class="badge gray">종이 계약</span><span class="sub">스캔본 업로드</span></td>
+			<td data-th="서명일시">2023-03-02</td>
 			<td data-th="메모" class="l">입사</td>
-			<td data-th=""><a href="#" class="btn-white mini" >수정</a></td>
+			<td data-th=""><a href="#" class="btn-white mini" >PDF</a></td>
 		</tr>
 		</tbody>
 	</table>
-		<div class="list-btn"><div class="left"><a href="#" class="btn-main small" data-pop="#pop-contract">+ 계약 등록</a></div><div class="right"><span class="fs-xs fc-gray">연봉이 바뀌면 새 계약을 등록합니다 (이력 보존)</span></div></div>
+		<div class="list-btn"><div class="left"><a href="#" class="btn-main small" data-pop="#pop-contract">+ 계약 등록 · 서명 요청</a></div><div class="right"><span class="fs-xs fc-gray">연봉이 바뀌면 새 계약을 등록합니다 (이력 보존) · 서명 완료 문서는 수정 불가</span></div></div>
 	<table class="table-form">
 		<colgroup><col style="width:160px"><col></colgroup>
 		<tbody>
@@ -479,21 +487,22 @@
 <div class="popup-wrap" id="pop-contract">
 	<div class="popup-bg"></div>
 	<div class="popup-box sm">
-		<div class="pop-head"><h3>계약 등록</h3><button type="button" class="pop-close">&times;</button></div>
+		<div class="pop-head"><h3>계약 등록 · 전자서명 요청</h3><button type="button" class="pop-close">&times;</button></div>
 		<div class="pop-content">
 	<table class="table-form">
 		<colgroup><col style="width:160px"><col></colgroup>
 		<tbody>
-		<tr><th>계약기간</th><td><div class="inline"><input type="date" name="" value="" class="sm" placeholder=""><span>~</span><input type="date" name="" value="" class="sm" placeholder=""></div></td></tr>
+		<tr><th>계약기간</th><td><div class="inline"><input type="date" name="" value="2026-03-01" class="sm" placeholder=""><span>~</span><input type="date" name="" value="2027-02-28" class="sm" placeholder=""></div></td></tr>
 		<tr><th>계약형태</th><td><select name="" class="sm"><option>정규직</option><option>계약직</option><option>아르바이트</option><option>프리랜서</option></select></td></tr>
-		<tr><th>연봉</th><td><div class="inline"><input type="text" name="" value="" class="sm" placeholder=""><span>원</span></div></td></tr>
+		<tr><th>연봉</th><td><div class="inline"><input type="text" name="" value="45,000,000" class="sm" placeholder=""><span>원</span></div></td></tr>
 		<tr><th>4대보험</th><td><div class="chk-group"><label><input type="checkbox" checked> 국민연금</label><label><input type="checkbox" checked> 건강보험</label><label><input type="checkbox" checked> 고용보험</label><label><input type="checkbox" checked> 산재보험</label></div></td></tr>
-		<tr><th>근로계약서</th><td><div class="filebox"><input type="text" class="upload-name" readonly><label class="btn-white" for="fs4">파일</label><input type="file" id="fs4"></div></td></tr>
-		<tr><th>메모</th><td><input type="text" name="" value="" class="lg" placeholder=""></td></tr>
+		<tr><th>계약서</th><td><div class="chk-group"><label><input type="radio" name="ct" checked> 템플릿으로 생성 → 전자서명</label><label><input type="radio" name="ct"> 종이 계약 스캔본 업로드</label></div><div class="inline mt10"><select name="" class="md"><option>표준 근로계약서 v3</option><option>기간제 근로계약서</option><option>프리랜서 용역계약서</option></select><a href="#" class="btn-white small" >미리보기</a></div><span class="help">템플릿의 {이름} {기간} {연봉} 등 변수가 위 값으로 자동 채워집니다. 템플릿은 설정 > 서류 설정 > 계약서 템플릿</span></td></tr>
+		<tr><th>서명 요청</th><td><div class="chk-group"><label><input type="checkbox" checked> 알림톡 (010-0000-0000)</label><label><input type="checkbox"> 이메일</label></div><div class="inline mt10"><span>링크 유효</span><select name="" class="sm"><option>72시간</option><option>24시간</option><option>7일</option></select></div></td></tr>
+		<tr><th>메모</th><td><input type="text" name="" value="연봉 조정" class="lg" placeholder=""></td></tr>
 		</tbody>
 	</table>
 		</div>
-		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main">저장</button></div>
+		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>취소</button><button type="button" class="btn-main">생성 후 서명 요청 발송</button></div>
 	</div>
 </div>
 </div>
