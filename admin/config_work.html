@@ -119,6 +119,7 @@
 		<li><a href="config_default.html">기본설정</a></li>
 		<li><a href="config_company.html">사업자 관리</a></li>
 		<li><a href="config_staff.html">직원 관리</a></li>
+		<li><a href="config_dept.html">부서·직급 관리</a></li>
 		<li><a href="config_auth.html">권한 관리</a></li>
 		<li class="menu-tit">업무</li>
 		<li><a href="config_personnel.html">인사·연차 설정</a></li>
@@ -156,57 +157,57 @@
 		<div class="box-body nopad">
 	<table class="table-list">
 		<thead><tr>
+			<th>순서</th>
 			<th>코드</th>
 			<th>업무명</th>
 			<th>프로젝트 배정</th>
-			<th>포인트 배분</th>
 			<th>사용</th>
 			<th></th>
 		</tr></thead>
 		<tbody>
 		<tr>
+			<td data-th="순서"><div class="inline"><i class="fa-regular fa-grip-lines fc-gray"></i><input type="text" name="" value="1" class="sm" placeholder=""></div></td>
 			<td data-th="코드"><input type="text" name="" value="plan" class="sm" placeholder=""></td>
 			<td data-th="업무명"><input type="text" name="" value="기획" class="md" placeholder=""></td>
 			<td data-th="프로젝트 배정"><input type="checkbox" checked></td>
-			<td data-th="포인트 배분"><div class="inline"><input type="text" name="" value="20" class="sm" placeholder=""><span>%</span></div></td>
-			<td data-th="사용"><span class="badge green">사용</span></td>
+			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		<tr>
+			<td data-th="순서"><div class="inline"><i class="fa-regular fa-grip-lines fc-gray"></i><input type="text" name="" value="2" class="sm" placeholder=""></div></td>
 			<td data-th="코드"><input type="text" name="" value="design" class="sm" placeholder=""></td>
 			<td data-th="업무명"><input type="text" name="" value="디자인" class="md" placeholder=""></td>
 			<td data-th="프로젝트 배정"><input type="checkbox" checked></td>
-			<td data-th="포인트 배분"><div class="inline"><input type="text" name="" value="30" class="sm" placeholder=""><span>%</span></div></td>
-			<td data-th="사용"><span class="badge green">사용</span></td>
+			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		<tr>
+			<td data-th="순서"><div class="inline"><i class="fa-regular fa-grip-lines fc-gray"></i><input type="text" name="" value="3" class="sm" placeholder=""></div></td>
 			<td data-th="코드"><input type="text" name="" value="publish" class="sm" placeholder=""></td>
 			<td data-th="업무명"><input type="text" name="" value="퍼블리싱" class="md" placeholder=""></td>
 			<td data-th="프로젝트 배정"><input type="checkbox" checked></td>
-			<td data-th="포인트 배분"><div class="inline"><input type="text" name="" value="20" class="sm" placeholder=""><span>%</span></div></td>
-			<td data-th="사용"><span class="badge green">사용</span></td>
+			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		<tr>
+			<td data-th="순서"><div class="inline"><i class="fa-regular fa-grip-lines fc-gray"></i><input type="text" name="" value="4" class="sm" placeholder=""></div></td>
 			<td data-th="코드"><input type="text" name="" value="dev" class="sm" placeholder=""></td>
 			<td data-th="업무명"><input type="text" name="" value="개발" class="md" placeholder=""></td>
 			<td data-th="프로젝트 배정"><input type="checkbox" checked></td>
-			<td data-th="포인트 배분"><div class="inline"><input type="text" name="" value="30" class="sm" placeholder=""><span>%</span></div></td>
-			<td data-th="사용"><span class="badge green">사용</span></td>
+			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		<tr>
+			<td data-th="순서"><div class="inline"><i class="fa-regular fa-grip-lines fc-gray"></i><input type="text" name="" value="5" class="sm" placeholder=""></div></td>
 			<td data-th="코드"><input type="text" name="" value="video" class="sm" placeholder=""></td>
 			<td data-th="업무명"><input type="text" name="" value="영상" class="md" placeholder=""></td>
 			<td data-th="프로젝트 배정"><input type="checkbox" checked></td>
-			<td data-th="포인트 배분"><div class="inline"><input type="text" name="" value="0" class="sm" placeholder=""><span>%</span></div></td>
-			<td data-th="사용"><span class="badge green">사용</span></td>
+			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		</tbody>
 	</table>
-		<div class="list-btn"><div class="left"><a href="#" class="btn-white small" >+ 업무 추가</a></div><div class="right"><span class="fs-xs fc-gray">직원 관리의 담당 업무, 프로젝트 등록의 담당 배정·포인트 배분에 공통으로 쓰입니다</span></div></div>
+		<div class="list-btn"><div class="left"><a href="#" class="btn-white small" >+ 업무 추가</a></div><div class="right"><span class="fs-xs fc-gray">직원 관리의 담당 업무, 프로젝트 등록의 담당 배정에 공통으로 쓰입니다 · 순서는 드래그 또는 숫자</span></div></div>
 		</div>
 	</div>
 	<div class="box">
