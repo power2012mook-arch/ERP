@@ -19,6 +19,7 @@ GNB = [
     ('business',    '지원사업',     'business_list.html'),
     ('ai',          'AI글쓰기',     'ai_list.html'),
     ('seo',         'SEO',          'seo_list.html'),
+    ('approval',    '결재',         'approval_list.html'),
 ]
 
 SUBTABS = {
@@ -34,6 +35,7 @@ SUBTABS = {
     'business':    [('지원사업 목록','business_list.html'),('지원사업 등록','business_form.html')],
     'ai':          [('AI 콘텐츠 목록','ai_list.html'),('AI 글쓰기','ai_form.html'),('자동 발행 설정','ai_config.html')],
     'seo':         [('SEO 현황','seo_list.html'),('키워드 순위','seo_rank.html')],
+    'approval':    [('결재함','approval_list.html'),('기안 작성','approval_form.html'),('기안 보기','approval_view.html'),('양식 관리','approval_template.html'),('결재선 관리','approval_line.html'),('결재 설정','approval_config.html')],
     'config':      [],
     'board':       [('공지사항','board_list.html'),('업무규정','board_list.html?ca=rule'),('기획','board_list.html?ca=plan'),('디자인','board_list.html?ca=design'),('퍼블리싱','board_list.html?ca=publishing'),('프로그램','board_list.html?ca=program'),('마케팅','board_list.html?ca=marketing'),('텍스트','board_list.html?ca=text'),('회사자료','board_list.html?ca=company'),('일정','board_list.html?ca=schedule')],
     'my':          [('나의 업무','my_work.html'),('나의 프로젝트','my_project.html'),('나의 메모','my_memo.html'),('나의 일정','my_schedule.html')],
