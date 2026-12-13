@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """루트 index.html — 전체 화면 목록 (사이트맵)"""
 from gen_common import *
-GNB_ALL = GNB + GNB2
+GNB_ALL = GNB + GNB2 + GNB3
 
 groups = [
     ('공통', [('로그인', 'login.html'), ('대시보드', 'index.html')]),

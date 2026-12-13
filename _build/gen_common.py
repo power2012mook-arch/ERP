@@ -14,11 +14,14 @@ GNB = [
     ('hosting',     '서버관리',     'hosting_list.html'),
 ]
 GNB2 = [
-    ('approval',    '결재',         'approval_list.html'),
     ('member',      '회원관리',     'customer_list.html'),
+]
+GNB3 = [
+    ('approval',    '결재',         'approval_list.html'),
     ('business',    '지원사업',     'business_list.html'),
     ('tax',         '장부',         'tax_list.html'),
     ('site',        '사이트설정',   'site_default.html'),
+    ('config',      '시스템설정',   'config_default.html'),
 ]
 
 SUBTABS = {
@@ -66,12 +69,11 @@ def header(active):
     for key, name, href in GNB:
         on = ' class="on"' if key == active else ''
         lis.append(f'\t\t<li{on}><a href="{href}">{name}</a></li>')
-    lis.append('\t\t<li class="sep"></li>')
-    for key, name, href in GNB2:
-        on = ' class="on"' if key == active else ''
-        lis.append(f'\t\t<li{on}><a href="{href}">{name}</a></li>')
-    cfg_on = ' on' if active == 'config' else ''
-    lis.append(f'\t\t<li class="config{cfg_on}"><a href="config_default.html"><i class="fa-regular fa-gear"></i> 설정</a></li>')
+    for grp in (GNB2, GNB3):
+        lis.append('\t\t<li class="sep"></li>')
+        for key, name, href in grp:
+            on = ' class="on"' if key == active else ''
+            lis.append(f'\t\t<li{on}><a href="{href}">{name}</a></li>')
     gnb = '\n'.join(lis)
     return f'''<!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
 <header id="header">
