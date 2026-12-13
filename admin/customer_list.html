@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>고객 - 이지워크 ERP</title>
+<title>회원관리 - 이지워크 ERP</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="../assets/css/reset.css">
 <link rel="stylesheet" href="../assets/css/admin.css">
@@ -18,11 +18,9 @@
 		<li><a href="proposal_list.html">제안관리</a></li>
 		<li><a href="maintenance_list.html">유지보수</a></li>
 		<li><a href="hosting_list.html">서버관리</a></li>
-		<li class="on"><a href="customer_list.html">고객</a></li>
-		<li><a href="ai_list.html">마케팅</a></li>
 		<li class="sep"></li>
 		<li><a href="approval_list.html">결재</a></li>
-		<li><a href="member_list.html">회원관리</a></li>
+		<li class="on"><a href="customer_list.html">회원관리</a></li>
 		<li><a href="business_list.html">지원사업</a></li>
 		<li><a href="tax_list.html">장부</a></li>
 		<li><a href="site_default.html">사이트설정</a></li>
@@ -113,11 +111,13 @@
 </aside>
 <!-- #content : 본문 -->
 <main id="content">
-	<div class="page-head"><h2>고객<small></small></h2><div class="actions"><a href="customer_form.html" class="btn-main" >고객 등록</a></div></div>
+	<div class="page-head"><h2>회원관리<small></small></h2><div class="actions"><a href="customer_form.html" class="btn-main" >회원 등록</a></div></div>
 	<ul class="sub-tab">
-		<li class="on"><a href="customer_list.html">고객 목록</a></li>
-		<li><a href="customer_form.html">고객 등록</a></li>
-		<li><a href="customer_view.html">고객 상세</a></li>
+		<li class="on"><a href="customer_list.html">회원(고객) 목록</a></li>
+		<li><a href="customer_form.html">회원 등록</a></li>
+		<li><a href="customer_view.html">회원 상세</a></li>
+		<li><a href="member_level.html">회원 등급</a></li>
+		<li><a href="member_leave.html">탈퇴·휴면</a></li>
 	</ul>
 	<div class="stat-grid">
 		<div class="stat main"><span>전체 고객</span><strong>703<small>개사</small></strong></div>
@@ -125,9 +125,9 @@
 		<div class="stat"><span>마이페이지 가입</span><strong>465<small>개사</small></strong></div>
 		<div class="stat"><span>미수금 고객</span><strong>8<small>개사</small></strong></div>
 	</div>
-<p class="notice-box info mb10">구조: <b>고객 계정 1개 → 사업자 N개 → 프로젝트(사이트) N개</b>. 고객 계정은 마이페이지 로그인 단위, 사업자는 세금계산서 단위입니다.</p>
+<p class="notice-box info mb10">이그리프에서 <b>회원 = 고객</b>입니다. 회원 계정 1개(마이페이지 로그인) → 사업자 N개(계산서 단위) → 프로젝트 N개. 직원은 설정 > 직원 관리로 분리.</p>
 	<div class="box">
-		<div class="box-head"><h3>고객 목록</h3><div class="inline"></div></div>
+		<div class="box-head"><h3>회원(고객) 목록</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
 		<form class="search-bar" data-demo>
 			<select class="sm"><option>유형 전체</option><option>기업</option><option>기관·협회</option><option>병원</option><option>학원</option><option>개인</option></select>

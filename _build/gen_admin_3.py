@@ -11,8 +11,8 @@ rows = [
     [(f'<a href="customer_view.html" class="tit">엠지코리아</a><span class="sub">ID mgkorea</span>', 'class="l"'), ('(주)엠지코리아', 'class="l"'), '문OO', '010-7171-7272', '1', '-', ('0', 'class="r"'), '2025-06-10', badge('휴면', 'gray'), btn('상세', 'btn-white mini', 'customer_view.html')],
 ]
 inner = search_bar([['유형 전체', '기업', '기관·협회', '병원', '학원', '개인'], ['상태 전체', '거래중', '휴면', '해지'], ['이용서비스', '호스팅', '도메인', '유지보수', 'SSL', '앱']], '업체명, 사업자명, 사업자번호, 담당자, 연락처') + list_info(703, '거래중 <b>512</b> · 휴면 <b>191</b>') + table(['고객 / 로그인ID', '사업자', '담당자', '휴대전화', '프로젝트', '이용서비스', '미수금', '최근 접속', '상태', '관리'], rows, check=True) + list_btn(btn('선택 안내 발송', 'btn-white small') + btn('엑셀', 'btn-white small'), btn('고객 등록', 'btn-main small', 'customer_form.html')) + paging()
-body = stats([('전체 고객', '703', '개사', True), ('거래중', '512', '개사'), ('마이페이지 가입', '465', '개사'), ('미수금 고객', '8', '개사')]) + '<p class="notice-box info mb10">구조: <b>고객 계정 1개 → 사업자 N개 → 프로젝트(사이트) N개</b>. 고객 계정은 마이페이지 로그인 단위, 사업자는 세금계산서 단위입니다.</p>\n' + box('고객 목록', inner)
-page('customer_list.html', '고객', 'customer', body, actions=btn('고객 등록', 'btn-main', 'customer_form.html'))
+body = stats([('전체 고객', '703', '개사', True), ('거래중', '512', '개사'), ('마이페이지 가입', '465', '개사'), ('미수금 고객', '8', '개사')]) + '<p class="notice-box info mb10">이그리프에서 <b>회원 = 고객</b>입니다. 회원 계정 1개(마이페이지 로그인) → 사업자 N개(계산서 단위) → 프로젝트 N개. 직원은 설정 > 직원 관리로 분리.</p>\n' + box('회원(고객) 목록', inner)
+page('customer_list.html', '회원관리', 'member', body, actions=btn('회원 등록', 'btn-main', 'customer_form.html'))
 
 acc = form_table([
     ('고객명(업체)<span class="req">*</span>', inp('', '한빛교육그룹', 'md'), '로그인 ID<span class="req">*</span>', '<div class="inline">' + inp('', 'hanbit01', 'sm') + btn('중복 확인', 'btn-white small') + '</div>'),
@@ -41,8 +41,8 @@ docs = table(['사업자', '종류', '제목', '파일', '발급일', '유효기
     [sel(['한빛교육(주)', '한빛어학원'], 'sm'), sel(['중소기업확인서', '사업자등록증', '법인등기부등본', '통장사본', '4대보험 가입자명부', '재무제표', '납세증명서', '직접 입력'], 'md'), inp('', '중소기업확인서 2026', 'md'), '<a href="#" class="fc-main">중소기업확인서_2026.pdf</a>', inp(typ='date', cls='sm', val='2026-04-01'), inp(typ='date', cls='sm', val='2027-03-31'), badge('유효', 'green'), inp('', 'AI바우처 제출용', 'sm'), btn('삭제', 'btn-red-line mini')],
     [sel(['한빛교육(주)', '한빛어학원'], 'sm'), sel(['4대보험 가입자명부', '사업자등록증', '법인등기부등본', '통장사본', '재무제표', '중소기업확인서', '납세증명서', '직접 입력'], 'md'), inp('', '4대보험 명부 10월', 'md'), '<a href="#" class="fc-main">4대보험_202610.pdf</a>', inp(typ='date', cls='sm', val='2026-10-08'), inp(typ='date', cls='sm', val='2026-11-08'), badge('만료', 'red'), inp('', '', 'sm'), btn('삭제', 'btn-red-line mini')],
 ]) + list_btn(btn('+ 서류 추가', 'btn-white small') + '<div class="filebox" style="width:320px"><input type="text" class="upload-name" readonly placeholder="파일 선택 후 행이 추가됩니다"><label class="btn-navy small" for="f10">파일 선택</label><input type="file" id="f10" multiple></div>', btn('선택 서류 zip', 'btn-white small') + '<span class="fs-xs fc-gray">고객 마이페이지에서 고객이 직접 올린 서류도 여기에 쌓입니다</span>')
-body = '<form data-demo>\n' + tabs([('c-acc', '고객 계정', acc), ('c-biz', '사업자 (2)', biz), ('c-con', '담당자 (2)', contacts), ('c-doc', '서류함 (3)', docs)]) + '<div class="btn-group">' + btn('목록', 'btn-white', 'customer_list.html') + '<button type="submit" class="btn-main">저장</button></div>\n</form>\n'
-page('customer_form.html', '고객 등록', 'customer', body, h2_small='한빛교육그룹 수정')
+body = '<form data-demo>\n' + tabs([('c-acc', '회원 계정', acc), ('c-biz', '사업자 (2)', biz), ('c-con', '담당자 (2)', contacts), ('c-doc', '서류함 (3)', docs)]) + '<div class="btn-group">' + btn('목록', 'btn-white', 'customer_list.html') + '<button type="submit" class="btn-main">저장</button></div>\n</form>\n'
+page('customer_form.html', '회원 등록', 'member', body, h2_small='한빛교육그룹 수정')
 
 vh = '''\t<div class="box">
 \t\t<div class="view-head">
@@ -76,7 +76,7 @@ body += tabs([
     ('cv-contact', '담당자·사업자', form_table([('대표 담당', '박지영 · 010-1234-5678 · pjy@hanbit.co.kr · 알림톡/이메일'), ('기술 담당', '이기술 · 010-2323-4545 · it@hanbit.co.kr · 이메일'), ('사업자 1 (기본)', '한빛교육(주) · 123-45-67890 · 박대표 · 교육서비스/학원 · tax@hanbit.co.kr'), ('사업자 2', '한빛어학원 · 234-56-78901 · 박대표 · 교육서비스/어학원')])),
     ('cv-log', '활동 로그', table(['일시', '구분', '내용'], [['12-12 09:10', badge('로그인', 'gray'), ('마이페이지 로그인 (121.x.x.x)', 'class="l"')], ['12-10 14:20', badge('요청', 'blue'), ('AS 요청 등록 R2026-0405', 'class="l"')], ['12-05 11:00', badge('입금', 'green'), ('중도금 입금 확인', 'class="l"')]])),
 ])
-page('customer_view.html', '고객 상세', 'customer', body, actions=btn('안내 발송', 'btn-white') + btn('마이페이지로 로그인', 'btn-white', '../client/index.html') + btn('수정', 'btn-navy', 'customer_form.html') + btn('목록', 'btn-white', 'customer_list.html'))
+page('customer_view.html', '회원 상세', 'member', body, actions=btn('안내 발송', 'btn-white') + btn('마이페이지로 로그인', 'btn-white', '../client/index.html') + btn('수정', 'btn-navy', 'customer_form.html') + btn('목록', 'btn-white', 'customer_list.html'))
 
 # ---------------- 세금계산서 / 장부 / 매출 ----------------
 rows = [
@@ -147,7 +147,7 @@ rows = [
     [badge('초안', 'gray'), '2026-12-11 15:20', (f'<a href="project_view.html">소망스터드용접</a><span class="sub">smstud.com · 기술자료</span>', 'class="l"'), (f'<a href="ai_form.html" class="tit">스터드 용접과 아크 용접의 차이</a>', 'class="l"'), '블로그', '980자', badge('수동', 'blue'), '-', btn('편집', 'btn-white mini', 'ai_form.html')],
 ]
 inner = search_bar([['상태 전체', '초안', '검수대기', '발행', '예약'], ['유형 전체', '블로그', '칼럼', '공지', '제품소개', 'SNS'], ['생성 전체', '자동', '수동'], ['고객 전체', '케미코무역', '새하늘병원', '대한학원']], '제목, 고객명, 키워드') + list_info(318, '이달 발행 <b>42</b>건 · 자동 발행 고객 <b>11</b>곳') + table(['상태', '일시', '고객 / 게시판', '제목', '유형', '분량', '생성', '조회', '관리'], rows, check=True) + list_btn(btn('선택 발행', 'btn-navy small') + btn('선택 삭제', 'btn-red-line small'), btn('AI 글쓰기', 'btn-main small', 'ai_form.html')) + paging()
-page('ai_list.html', 'AI 글쓰기', 'ai', stats([('자동 발행 고객', '11', '곳', True), ('이달 생성', '58', '건'), ('이달 발행', '42', '건'), ('검수 대기', '3', '건')]) + box('AI 콘텐츠 목록', inner, '고객 홈페이지 게시판에 자동 글 등록 · 모니터링'), actions=btn('AI 글쓰기', 'btn-main', 'ai_form.html'))
+if False: page('ai_list.html', 'AI 글쓰기', 'ai', stats([('자동 발행 고객', '11', '곳', True), ('이달 생성', '58', '건'), ('이달 발행', '42', '건'), ('검수 대기', '3', '건')]) + box('AI 콘텐츠 목록', inner, '고객 홈페이지 게시판에 자동 글 등록 · 모니터링'), actions=btn('AI 글쓰기', 'btn-main', 'ai_form.html'))
 
 left = box('생성 조건', form_table([
     ('고객 / 게시판', '<div class="inline">' + sel(['케미코무역 (chemiko.co.kr)', '새하늘병원', '대한학원', '소망스터드용접'], 'md') + sel(['뉴스', '공지', '블로그'], 'sm') + '</div>'),
@@ -159,14 +159,14 @@ left = box('생성 조건', form_table([
 ]), right=btn('AI 생성', 'btn-main small') + btn('다시 생성', 'btn-white small'))
 right = box('생성 결과 · 편집', '<div style="padding:16px">' + inp('', '화학 원료 수입 시 알아야 할 통관 절차 5가지', 'w100') + '<textarea class="mt10" style="height:320px">화학 원료를 해외에서 수입할 때는 일반 수입 통관과 다른 절차가 추가됩니다. 특히 화학물질관리법(화관법) 대상 물질은 사전 확인이 필수입니다.\n\n1. HS코드 확인 및 품목 분류\n...\n\n2. 화학물질 확인명세서 제출\n...</textarea><div class="inline mt10"><span>메타 설명</span>' + inp('', '화학 원료 수입 통관 절차를 5단계로 정리했습니다. HS코드, 화관법, MSDS 준비까지 한 번에 확인하세요.', 'w100') + '</div></div>', right=badge('초안', 'gray'))
 pub = box('발행', form_table([('발행 방법', '<div class="chk-group"><label><input type="radio" name="pb" checked> 즉시 발행</label><label><input type="radio" name="pb"> 예약 ' + inp(typ='date', cls='sm') + '</label><label><input type="radio" name="pb"> 검수 요청</label></div>'), ('발행 대상', '<div class="chk-group"><label><input type="checkbox" checked> 고객 홈페이지 게시판 (API)</label><label><input type="checkbox"> 네이버 블로그</label><label><input type="checkbox"> 인스타그램 요약</label></div>'), ('고객 알림', '<div class="chk-group"><label><input type="checkbox" checked> 발행 후 마이페이지 알림</label></div>')]))
-page('ai_form.html', 'AI 글쓰기', 'ai', '<form data-demo>\n<div class="grid2">\n<div>\n' + left + pub + '</div>\n<div>\n' + right + '</div>\n</div>\n<div class="btn-group">' + btn('목록', 'btn-white', 'ai_list.html') + '<button type="submit" class="btn-white">초안 저장</button><button type="submit" class="btn-main">발행</button></div>\n</form>\n')
+if False: page('ai_form.html', 'AI 글쓰기', 'ai', '<form data-demo>\n<div class="grid2">\n<div>\n' + left + pub + '</div>\n<div>\n' + right + '</div>\n</div>\n<div class="btn-group">' + btn('목록', 'btn-white', 'ai_list.html') + '<button type="submit" class="btn-white">초안 저장</button><button type="submit" class="btn-main">발행</button></div>\n</form>\n')
 
 rows = [
     [(f'<a href="project_view.html" class="tit">케미코무역</a><span class="sub">chemiko.co.kr</span>', 'class="l"'), '뉴스', '주 2회 (월·목 09:00)', '블로그 · 전문적 · 1,200자', ('화학 원료, 수입, 통관, MSDS', 'class="l"'), badge('연동', 'green'), '12-13', badge('사용', 'green'), btn('설정', 'btn-white mini')],
     [(f'<a href="project_view.html" class="tit">새하늘병원</a><span class="sub">saehaneul.kr</span>', 'class="l"'), '건강정보', '주 1회 (수 08:00)', '칼럼 · 친근한 · 1,500자', ('관절, 척추, 재활, 겨울', 'class="l"'), badge('연동', 'green'), '12-13', badge('검수 후 발행', 'orange'), btn('설정', 'btn-white mini')],
     [(f'<a href="project_view.html" class="tit">대한학원</a><span class="sub">abc-academy.co.kr</span>', 'class="l"'), '공지', '월 2회', '공지 · 공식적 · 600자', ('특강, 방학, 입시', 'class="l"'), badge('미연동', 'red'), '-', badge('중지', 'gray'), btn('설정', 'btn-white mini')],
 ]
-page('ai_config.html', '자동 발행 설정', 'ai', '<p class="notice-box info mb10">대상: 워드프레스·빌더가 아닌 자체 제작 PHP 홈페이지. 고객 사이트에 연동 모듈을 설치하면 게시판 API로 글이 자동 등록되고, 발행 결과·조회수를 이곳에서 모니터링합니다.</p>\n' + box('고객별 자동 발행', table(['고객 / 사이트', '게시판', '주기', '유형·톤·분량', '키워드', '사이트 연동', '최근 발행', '상태', ''], rows) + list_btn(btn('연동 모듈 다운로드', 'btn-white small'), btn('고객 추가', 'btn-main small'))))
+if False: page('ai_config.html', '자동 발행 설정', 'ai', '<p class="notice-box info mb10">대상: 워드프레스·빌더가 아닌 자체 제작 PHP 홈페이지. 고객 사이트에 연동 모듈을 설치하면 게시판 API로 글이 자동 등록되고, 발행 결과·조회수를 이곳에서 모니터링합니다.</p>\n' + box('고객별 자동 발행', table(['고객 / 사이트', '게시판', '주기', '유형·톤·분량', '키워드', '사이트 연동', '최근 발행', '상태', ''], rows) + list_btn(btn('연동 모듈 다운로드', 'btn-white small'), btn('고객 추가', 'btn-main small'))))
 
 # ---------------- SEO ----------------
 rows = [
@@ -175,9 +175,9 @@ rows = [
     [(f'<a href="project_view.html" class="tit">소망스터드용접</a><span class="sub">smstud.com</span>', 'class="l"'), '스터드 용접', '<b>1</b> <span class="fc-gray">-</span>', '<b>2</b> <span class="fc-gray">-</span>', '2,100', '100', badge('정상', 'green'), '12-13 06:00', btn('상세', 'btn-white mini', 'seo_rank.html')],
     [(f'<a href="project_view.html" class="tit">새하늘병원</a><span class="sub">saehaneul.kr</span>', 'class="l"'), '안산 정형외과', '<b>-</b>', '<b>24</b> <span class="fc-red">▼6</span>', '430', '71', badge('sitemap 오류', 'red'), '12-13 06:00', btn('상세', 'btn-white mini', 'seo_rank.html')],
 ]
-page('seo_list.html', 'SEO 현황', 'ai', stats([('SEO 관리 사이트', '38', '곳', True), ('네이버 10위 내', '14', '곳'), ('구글 10위 내', '9', '곳'), ('점검 오류', '2', '곳')]) + box('사이트별 SEO 현황', search_bar([['상태 전체', '정상', '오류'], ['순위 변동', '상승', '하락']], '업체명, 도메인, 키워드') + table(['사이트', '대표 키워드', '네이버', '구글', '월 유입', '점검 점수', '상태', '최근 점검', ''], rows) + paging(), '매일 06:00 자동 점검', btn('지금 점검', 'btn-navy small')))
+if False: page('seo_list.html', 'SEO 현황', 'ai', stats([('SEO 관리 사이트', '38', '곳', True), ('네이버 10위 내', '14', '곳'), ('구글 10위 내', '9', '곳'), ('점검 오류', '2', '곳')]) + box('사이트별 SEO 현황', search_bar([['상태 전체', '정상', '오류'], ['순위 변동', '상승', '하락']], '업체명, 도메인, 키워드') + table(['사이트', '대표 키워드', '네이버', '구글', '월 유입', '점검 점수', '상태', '최근 점검', ''], rows) + paging(), '매일 06:00 자동 점검', btn('지금 점검', 'btn-navy small')))
 rows = [[k, f'<b>{n}</b> <span class="{c}">{d}</span>', f'<b>{g}</b>', v, '<div class="progress"><i style="width:' + str(100 - int(n) * 3 if n != '-' else 0) + '%"></i></div>'] for k, n, c, d, g, v in [('탑팩 포장기계', '3', 'fc-green', '▲2', '5', '620'), ('자동 포장기', '7', 'fc-gray', '-', '11', '310'), ('포장 기계 제조', '15', 'fc-red', '▼4', '22', '180'), ('식품 포장기', '9', 'fc-green', '▲1', '14', '130')]]
-page('seo_rank.html', '키워드 순위', 'ai', box('탑팩 (toppackage.co.kr) · 키워드 순위', table(['키워드', '네이버', '구글', '월 검색량', '추이'], rows) + list_btn(btn('+ 키워드 추가', 'btn-white small'), ''), '12월 13일 06:00 점검', sel(['탑팩', '케미코무역', '소망스터드용접'], 'md')) + box('점검 항목', table(['항목', '상태', '내용'], [['sitemap.xml', badge('정상', 'green'), ('42개 URL · 12-12 제출', 'class="l"')], ['robots.txt', badge('정상', 'green'), ('-', 'class="l"')], ['메타 설명 누락', badge('3건', 'orange'), ('portfolio_view.asp?no=12 외 2', 'class="l"')], ['이미지 alt 누락', badge('18건', 'orange'), ('포트폴리오 이미지', 'class="l"')], ['모바일 속도', badge('71점', 'orange'), ('이미지 압축 권장', 'class="l"')]])))
+if False: page('seo_rank.html', '키워드 순위', 'ai', box('탑팩 (toppackage.co.kr) · 키워드 순위', table(['키워드', '네이버', '구글', '월 검색량', '추이'], rows) + list_btn(btn('+ 키워드 추가', 'btn-white small'), ''), '12월 13일 06:00 점검', sel(['탑팩', '케미코무역', '소망스터드용접'], 'md')) + box('점검 항목', table(['항목', '상태', '내용'], [['sitemap.xml', badge('정상', 'green'), ('42개 URL · 12-12 제출', 'class="l"')], ['robots.txt', badge('정상', 'green'), ('-', 'class="l"')], ['메타 설명 누락', badge('3건', 'orange'), ('portfolio_view.asp?no=12 외 2', 'class="l"')], ['이미지 alt 누락', badge('18건', 'orange'), ('포트폴리오 이미지', 'class="l"')], ['모바일 속도', badge('71점', 'orange'), ('이미지 압축 권장', 'class="l"')]])))
 
 # ---------------- 사내 게시판 ----------------
 rows = [
