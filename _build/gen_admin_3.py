@@ -225,8 +225,8 @@ config_page('config_company.html', '사업자 관리', box('사업자 목록', t
     ['2', ('<a href="config_company_form.html" class="tit">이그리프 디자인</a><span class="sub">개인사업자</span>', 'class="l"'), '234-56-78901', '유양희', badge('별도 법인', 'line'), badge('미연동', 'gray'), '<input type="radio" name="dft">', badge('사용', 'green'), btn('수정', 'btn-white mini', 'config_company_form.html')],
 ]) + list_btn(btn('+ 사업자 등록', 'btn-main small', 'config_company_form.html'), '<span class="fs-xs fc-gray">1설치 = 1고객사, 설치 안에서 다중 사업자 지원 · 직원·매출·계산서는 사업자별로 분리됩니다</span>')))
 config_page('config_company_form.html', '사업자 등록', '<form data-demo>\n' + box('사업자 정보', form_table([
-    ('사업자명<span class="req">*</span>', inp('', '(주)이그리프', 'md'), '사업자번호<span class="req">*</span>', '<div class="inline">' + inp('', '123-45-67890', 'sm') + btn('진위 확인', 'btn-white small') + '</div>'),
-    ('대표자<span class="req">*</span>', inp('', '유양희', 'sm'), '구분', sel(['본사', '지점', '별도 법인'])),
+    ('사업자명<span class="req">*</span>', inp('', '(주)이그리프', 'md'), '사업자번호<span class="req">*</span>', inp('', '123-45-67890', 'sm')),
+    ('대표자<span class="req">*</span>', inp('', '유양희', 'sm'), '구분', '<select name="co_type" class="sm"><option value="head">본사</option><option value="branch">지점</option><option value="affiliate">별도 법인</option></select>'),
     ('상위 사업자', sel(['없음 (본사)', '(주)이그리프'], 'md') + '<span class="help">지점·별도 법인일 때 소속 본사</span>', '법인 구분', sel(['법인', '개인'])),
     ('업태 / 종목', '<div class="inline">' + inp('', '서비스', 'sm') + inp('', '소프트웨어 개발, 웹호스팅', 'md') + '</div>', '개업일', inp(typ='date', cls='sm', val='2010-01-01')),
     ('전화 / 팩스', '<div class="inline">' + inp('', '02-000-0000', 'sm') + inp('', '02-000-0001', 'sm') + '</div>', '대표 이메일', inp('', 'info@egreef.com', 'md')),
