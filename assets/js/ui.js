@@ -255,7 +255,7 @@
 	function renderFav(){
 		var box = $('#fav-list'); if(!box) return;
 		box.innerHTML = getFav().map(function(f){
-			return '<a href="' + f.u + '"><i class="fa-regular ' + (f.i || 'ti-star') + '"></i>' + f.n + '</a>';
+			return '<a href="' + f.u + '"><i class="ti ' + (f.i || 'ti-star') + '"></i>' + f.n + '</a>';
 		}).join('') || '<span class="fs-xs fc-gray" style="grid-column:span 2;padding:6px">편집에서 추가하세요</span>';
 	}
 	function favRow(f){
