@@ -85,6 +85,7 @@ login = f'''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>로그인 - 이지워크 고객센터</title>
 {FA}
 <link rel="stylesheet" href="../assets/css/reset.css">
