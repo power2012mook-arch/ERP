@@ -401,6 +401,8 @@ tr[data-href]{cursor:pointer;}
 .type-pick .pv-webzine i:first-child{grid-row:span 3;}
 .type-pick .pv-custom i{display:flex;align-items:center;justify-content:center;font-style:normal;font-family:monospace;color:var(--main);font-weight:700;}
 
+.map-pv .map-dummy{height:400px;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--light);border:1px solid var(--line);color:var(--gray);line-height:1.8;}
+
 /* 서비스 견적서 */
 .est-total{display:flex;justify-content:flex-end;gap:24px;padding:12px 16px;border-top:1px solid var(--line);font-size:var(--fs-sm);}
 .est-total .final b{font-size:18px;color:var(--main);}
