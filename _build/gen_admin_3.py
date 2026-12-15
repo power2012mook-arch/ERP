@@ -372,10 +372,10 @@ sec_code = form_table([
     ('HTTPS', '<span class="dot-st"></span>강제 리다이렉트 · HSTS · 쿠키 Secure/HttpOnly/SameSite'),
 ])
 sec_priv = form_table([
-    ('개인정보 열람 로그', '<div class="chk-group"><label><input type="checkbox" checked disabled> 고객·회원 상세 열람</label><label><input type="checkbox" checked disabled> 엑셀 다운로드 (어떤 조건으로 몇 건)</label><label><input type="checkbox" checked disabled> FTP·계정·급여 열람</label><label><input type="checkbox" checked> 검색 조건</label></div><span class="help">개인정보보호법 — 접근기록 1년 이상 보관, 월 1회 점검. 회색은 해제 불가</span>'),
+    ('개인정보 열람 로그', '<div class="chk-group"><label><input type="checkbox" checked disabled> 고객·회원 상세 열람</label><label><input type="checkbox" checked disabled> FTP·계정·급여 열람</label><label><input type="checkbox" checked> 검색 조건</label></div><span class="help">개인정보보호법 — 접근기록 1년 이상 보관, 월 1회 점검. 회색은 해제 불가</span>'),
     ('퇴사 처리', '<div class="chk-group"><label><input type="checkbox" checked> 퇴사일 당일 계정 자동 정지</label><label><input type="checkbox" checked> 등록 기기·세션 전부 만료</label><label><input type="checkbox" checked> 담당 프로젝트·요청 재배정 알림</label></div>'),
     ('보관 기간', '<div class="inline"><span>탈퇴 고객</span>' + inp('', '1', 'sm') + '<span>년 · 종료 문의</span>' + inp('', '3', 'sm') + '<span>년 · 로그</span>' + inp('', '2', 'sm') + '<span>년 후 자동 삭제(법정 보관 항목 제외)</span></div>'),
-    ('월간 점검', '<div class="chk-group"><label><input type="checkbox" checked> 매월 1일 관리자에게 접근기록 요약 메일 (열람 많은 직원·시간 외 접속·엑셀 다운로드)</label></div>'),
+    ('월간 점검', '<div class="chk-group"><label><input type="checkbox" checked> 매월 1일 관리자에게 접근기록 요약 메일 (열람 많은 직원·시간 외 접속)</label></div>'),
 ])
 sec_srv = form_table([
     ('백업', '<div class="chk-group"><label><input type="checkbox" checked> 백업 파일 암호화 (zip 비밀번호 + 키)</label><label><input type="checkbox" checked> 서버 밖 별도 저장소로 전송</label><label><input type="checkbox" checked> 복구 테스트 월 1회</label></div><span class="help">같은 서버에만 있는 백업은 백업이 아님 — 백업 메뉴에서 저장소 설정</span>'),
