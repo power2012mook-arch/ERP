@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>게시글 - 이지워크 ERP</title>
 
-<link rel="stylesheet" href="../assets/css/reset.css?v=202612151936">
-<link rel="stylesheet" href="../assets/css/common.css?v=202612151936">
-<link rel="stylesheet" href="../assets/css/layout.css?v=202612151936">
-<link rel="stylesheet" href="../assets/css/module.css?v=202612151936">
+<link rel="stylesheet" href="../assets/css/reset.css?v=202612151938">
+<link rel="stylesheet" href="../assets/css/common.css?v=202612151938">
+<link rel="stylesheet" href="../assets/css/layout.css?v=202612151938">
+<link rel="stylesheet" href="../assets/css/module.css?v=202612151938">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -128,14 +128,20 @@
 <!-- #content : 본문 -->
 <main id="content">
 	<div class="page-head"><h2>게시글<small></small></h2><div class="actions"></div></div>
+	<div class="view-layout">
+	<div class="view-main">
 	<div class="box">
 		<div class="view-head"><div class="inline mb10"><span class="badge red">공지</span></div><h3>12월 휴무 및 연말 업무 안내</h3><div class="meta"><span>유양희</span><span>2026-12-10 09:30</span><span>조회 14</span></div></div>
 		<div class="view-content"><p>12월 25일(목), 1월 1일(목) 휴무입니다.<br>연말 고객사 만료 안내 발송은 12월 20일까지 완료해 주세요.</p><p class="mt10">호스팅·도메인 만료 예정 17건, 유지보수 계약 갱신 4건입니다. 담당자별로 목록 확인 바랍니다.</p></div>
 		<div class="view-file"><b>첨부</b> <a href="#"><svg class="ti ti-file"><use href="../assets/icons/sprite.svg#file"/></svg> 연말업무체크리스트.xlsx</a></div>
 	</div>
-	<div class="box">
-		<ul class="comment-list"><li><span class="who">김기태</span><span>확인했습니다.</span><span class="date">12-10 10:02</span></li><li><span class="who">묵</span><span>서버 점검은 12/23 밤에 진행하겠습니다.</span><span class="date">12-10 11:15</span></li></ul>
-			<div class="comment-box" data-comment-box>
+
+	</div>
+	<div class="form-btn"><a href="board_list.html" class="btn-white" >목록</a><a href="board_form.html" class="btn-navy" >수정</a><a href="#" class="btn-red-line" >삭제</a></div>
+	</div>
+	<aside class="view-side">
+	<div class="box"><div class="box-head"><h3>코멘트</h3><div class="inline"><label><input type="checkbox" checked> 고객</label><label><input type="checkbox" checked> 직원</label><label><input type="checkbox"> 비공개만</label></div></div><div class="box-body nopad">
+	<div class="comment-box top" data-comment-box>
 		<div class="comment-top"><select class="md"><option>코멘트 템플릿</option><option>시안 확인 요청</option><option>원고 요청</option><option>검수 요청</option><option>오픈 안내</option><option>잔금 입금 안내</option><option>수정 완료 안내</option></select><span class="fs-xs fc-gray" data-comment-count>0 바이트 · SMS 90바이트 초과 시 LMS</span></div>
 		<div class="comment-drop" data-comment-drop>
 			<textarea placeholder="코멘트 입력 — 이미지·파일은 여기로 드래그하거나 붙여넣기 (Ctrl+V)"></textarea>
@@ -151,9 +157,11 @@
 		</div>
 		<p class="comment-note fs-xs fc-gray">코멘트 = 고객 마이페이지 공개 · "+ 이메일/알림톡/SMS"는 같은 내용을 그 채널로도 발송 · 비공개는 직원만 봄 · 수신자는 이 건의 고객 담당자</p>
 	</div>
-
+	<div class="box">
+		<ul class="comment-list"><li><span class="who">김기태</span><span>확인했습니다.</span><span class="date">12-10 10:02</span></li><li><span class="who">묵</span><span>서버 점검은 12/23 밤에 진행하겠습니다.</span><span class="date">12-10 11:15</span></li></ul>
+			</div></div>
+	</aside>
 	</div>
-	<div class="form-btn"><a href="board_list.html" class="btn-white" >목록</a><a href="board_form.html" class="btn-navy" >수정</a><a href="#" class="btn-red-line" >삭제</a></div>
 </main>
 <!-- #rpanel : 개인 패널 (우) -->
 <aside id="rpanel">
@@ -258,6 +266,6 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
 	</div>
 </div>
-<script src="../assets/js/ui.js?v=202612151936"></script>
+<script src="../assets/js/ui.js?v=202612151938"></script>
 </body>
 </html>

@@ -395,11 +395,38 @@ def page(filename, title, active, body, h2=None, h2_small='', actions='', extra_
         if left.strip() or right.strip():
             out = f'\t\t<div class="list-btn"><div class="left">{left}</div><div class="right">{right}</div></div>\n'
         return out + notes
-    body = re.sub(r'[ \t]*<div class="list-btn"><div class="left">(.*?)</div><div class="right">(.*?)</div></div>\n', _lift, body, flags=re.S)
+    _cut = body.find('<div class="tab-con')  # 탭 안의 버튼은 제목으로 올리지 않음
+    _head, _tail = (body, '') if _cut < 0 else (body[:_cut], body[_cut:])
+    body = re.sub(r'[ \t]*<div class="list-btn"><div class="left">(.*?)</div><div class="right">(.*?)</div></div>\n', _lift, _head, flags=re.S) + _tail
     # 하단 버튼줄 + 페이징 → 한 줄 (.list-foot : 좌 버튼 | 가운데 페이징 | 우 버튼)
     def _foot(m):
         return (f'\t\t<div class="list-foot"><div class="left">{m.group(1)}</div>{m.group(3)}<div class="right">{m.group(2)}</div></div>\n')
     body = re.sub(r'\t\t<div class="list-btn"><div class="left">(.*?)</div><div class="right">(.*?)</div></div>\n((?:\t\t<p class="note">.*?</p>\n)*)(\t\t<div class="list-paging">.*?</div>\n)', lambda m: _foot(type('M', (), {'group': lambda self, i: {1: m.group(1), 2: m.group(2), 3: m.group(4)}[i]})()) + m.group(3), body, flags=re.S)
+    # 상세·폼 페이지 : 코멘트가 있으면 좌(정보) / 우(코멘트) 2단
+    if 'data-comment-box' in body:
+        side = ''
+        # A) 탭 안의 코멘트 → 탭 제거하고 우측으로
+        m = re.search(r'\t<div class="tab-con" id="([a-z0-9-]*cmt)">\n(.*?)\n\t</div>\n(?=\t<div class="tab-con|\t</div>)', body, flags=re.S)
+        if m:
+            side = m.group(2); body = body.replace(m.group(0), '', 1)
+            body = re.sub(r'\t\t<li[^>]*><a href="#" data-tab="#' + m.group(1) + r'">[^<]*</a></li>\n', '', body)
+            side = re.sub(r'<div class="search-bar"[^>]*>.*?</div>\n', '', side, count=1, flags=re.S)
+        else:
+            # B) 박스 하나가 통째로 코멘트
+            m = re.search(r'\t<div class="box">\n\t\t<div class="box-head"><h3>([^<]*)</h3>.*?\n\t</div>\n', body, flags=re.S)
+            boxes = re.findall(r'\t<div class="box">\n(?:(?!\t<div class="box">\n).)*?data-comment-box(?:(?!\t<div class="box">\n).)*?\n\t</div>\n', body, flags=re.S)
+            if boxes:
+                b = boxes[0]; body = body.replace(b, '', 1)
+                inner = re.search(r'<div class="box-body[^"]*">\n(.*)\n\t\t</div>\n\t</div>\n$', b, flags=re.S)
+                side = inner.group(1) if inner else b
+        if side:
+            # 입력창을 위로, 목록을 아래로
+            cm = re.search(r'\t<div class="comment-box" data-comment-box>.*?\n\t</div>\n', side, flags=re.S)
+            if cm:
+                side = cm.group(0) + side.replace(cm.group(0), '', 1)
+            side = side.replace('\t<div class="comment-box"', '\t<div class="comment-box top"', 1)
+            body = ('\t<div class="view-layout">\n\t<div class="view-main">\n' + body + '\t</div>\n'
+                    '\t<aside class="view-side">\n\t<div class="box"><div class="box-head"><h3>코멘트</h3><div class="inline"><label><input type="checkbox" checked> 고객</label><label><input type="checkbox" checked> 직원</label><label><input type="checkbox"> 비공개만</label></div></div><div class="box-body nopad">\n' + side + '\t</div></div>\n\t</aside>\n\t</div>\n')
     # 통계 타일은 대시보드에서만
     if active != 'dashboard':
         body = re.sub(r'\t<div class="stat-grid[^"]*">\n.*?\t</div>\n', '', body, flags=re.S)

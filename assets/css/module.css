@@ -173,6 +173,20 @@
 .view-list th{height:34px;background:#bcbcbc;border-color:var(--gray-light);color:#fff;}
 .view-list tbody tr:nth-child(odd) td{background:#fff;}
 
+/* 상세 2단 : 좌 정보 / 우 코멘트 */
+.view-layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;align-items:start;}
+.view-layout > .view-main{min-width:0;}
+.view-layout > .view-side{border-left:1px solid var(--line);position:sticky;top:var(--header-h);max-height:calc(100vh - var(--header-h));overflow-y:auto;scrollbar-width:none;}
+.view-layout > .view-side::-webkit-scrollbar{display:none;}
+.view-layout > .view-side > .box{border:0;}
+.view-layout > .view-side .box-head .inline label{font-size:var(--fs-xs);color:var(--gray);}
+.view-side .comment-box.top{border-top:0;border-bottom:1px solid var(--line);}
+.view-side .comment-box .comment-btns button{height:30px;padding:0 10px;font-size:var(--fs-xs);}
+.view-side .comment-list li{grid-template-columns:1fr;gap:5px;padding:10px 20px;}
+.view-side .comment-list li .who{font-size:var(--fs-sm);}
+.view-side .comment-list li .who small{display:inline;margin-left:5px;}
+.view-side .comment-list li .date{font-size:var(--fs-xs);}
+
 /* ------------------------------------------------------------
    pop : 레이어 팝업
    ------------------------------------------------------------ */
@@ -315,6 +329,8 @@
 	.comment-list li{grid-template-columns:1fr;gap:5px;padding:10px 10px;}
 	.comment-write,.comment-box{padding:10px;}
 	.pop .pop-box,.pop .pop-box.lg{width:calc(100% - 20px);}
+	.view-layout{grid-template-columns:1fr;}
+	.view-layout > .view-side{border-left:0;border-top:1px solid var(--line);position:static;max-height:none;}
 	.pop .pop-head{height:56px;padding:0 15px;}
 	.pop .pop-head h3{font-size:16px;}
 	.pop .pop-body{padding:15px;}

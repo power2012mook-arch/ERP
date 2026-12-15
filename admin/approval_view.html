@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>기안 보기 - 이지워크 ERP</title>
 
-<link rel="stylesheet" href="../assets/css/reset.css?v=202612151936">
-<link rel="stylesheet" href="../assets/css/common.css?v=202612151936">
-<link rel="stylesheet" href="../assets/css/layout.css?v=202612151936">
-<link rel="stylesheet" href="../assets/css/module.css?v=202612151936">
+<link rel="stylesheet" href="../assets/css/reset.css?v=202612151938">
+<link rel="stylesheet" href="../assets/css/common.css?v=202612151938">
+<link rel="stylesheet" href="../assets/css/layout.css?v=202612151938">
+<link rel="stylesheet" href="../assets/css/module.css?v=202612151938">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -122,6 +122,8 @@
 <!-- #content : 본문 -->
 <main id="content">
 	<div class="page-head"><h2>기안 보기<small></small></h2><div class="actions"></div></div>
+	<div class="view-layout">
+	<div class="view-main">
 	<div class="box">
 		<div class="view-head">
 			<div class="inline mb10"><span class="badge blue">진행</span><span class="badge orange">지출결의</span><span class="badge red">긴급</span><span class="fc-gray fs-xs">A2026-0187 · 기안 2026-12-11 10:20 · (주)이지워크</span></div>
@@ -170,25 +172,6 @@
 	</table>
 		</div>
 	</div>
-	<div class="box">
-		<div class="box-head"><h3>코멘트</h3><div class="inline"></div></div>
-		<div class="box-body nopad">
-<ul class="comment-list"><li><span class="who">묵<small>기안자</small></span><span>백업 서버도 같이 교체하려고 2개로 잡았습니다.</span><span class="date">12-11 10:22</span></li></ul>	<div class="comment-box" data-comment-box>
-		<div class="comment-top"><select class="md"><option>코멘트 템플릿</option><option>시안 확인 요청</option><option>원고 요청</option><option>검수 요청</option><option>오픈 안내</option><option>잔금 입금 안내</option><option>수정 완료 안내</option></select><span class="fs-xs fc-gray" data-comment-count>0 바이트 · SMS 90바이트 초과 시 LMS</span></div>
-		<div class="comment-drop" data-comment-drop>
-			<textarea placeholder="코멘트 입력 — 이미지·파일은 여기로 드래그하거나 붙여넣기 (Ctrl+V)"></textarea>
-			<ul class="comment-files" data-comment-files></ul>
-			<label class="comment-attach"><svg class="ti ti-paperclip"><use href="../assets/icons/sprite.svg#paperclip"/></svg> 파일 선택<input type="file" multiple hidden data-comment-input></label>
-		</div>
-		<div class="comment-btns">
-			<button type="button" class="btn-navy" data-comment-send="mail"><svg class="ti ti-mail"><use href="../assets/icons/sprite.svg#mail"/></svg> 코멘트 + 이메일</button>
-			<button type="button" class="btn-navy" data-comment-send="talk"><svg class="ti ti-message-circle"><use href="../assets/icons/sprite.svg#message-circle"/></svg> 코멘트 + 알림톡</button>
-			<button type="button" class="btn-navy" data-comment-send="sms"><svg class="ti ti-device-mobile-message"><use href="../assets/icons/sprite.svg#device-mobile-message"/></svg> 코멘트 + SMS</button>
-			<button type="button" class="btn-main" data-comment-send="open"><svg class="ti ti-send"><use href="../assets/icons/sprite.svg#send"/></svg> 코멘트</button>
-			<button type="button" class="btn-white" data-comment-send="private"><svg class="ti ti-lock"><use href="../assets/icons/sprite.svg#lock"/></svg> 비공개 (직원만)</button>
-		</div>
-		<p class="comment-note fs-xs fc-gray">코멘트 = 고객 마이페이지 공개 · "+ 이메일/알림톡/SMS"는 같은 내용을 그 채널로도 발송 · 비공개는 직원만 봄 · 수신자는 이 건의 고객 담당자</p>
-	</div>
 		</div>
 	</div>
 </div><div>	<div class="box">
@@ -213,6 +196,31 @@
 		</div>
 	</div>
 </div></div><div class="form-btn"><a href="approval_list.html" class="btn-white" >목록</a><a href="approval_form.html" class="btn-white" >수정 (기안자, 대기 중만)</a><a href="#" class="btn-red-line" >상신 취소</a></div>
+	</div>
+	<aside class="view-side">
+	<div class="box"><div class="box-head"><h3>코멘트</h3><div class="inline"><label><input type="checkbox" checked> 고객</label><label><input type="checkbox" checked> 직원</label><label><input type="checkbox"> 비공개만</label></div></div><div class="box-body nopad">
+	<div class="comment-box top" data-comment-box>
+		<div class="comment-top"><select class="md"><option>코멘트 템플릿</option><option>시안 확인 요청</option><option>원고 요청</option><option>검수 요청</option><option>오픈 안내</option><option>잔금 입금 안내</option><option>수정 완료 안내</option></select><span class="fs-xs fc-gray" data-comment-count>0 바이트 · SMS 90바이트 초과 시 LMS</span></div>
+		<div class="comment-drop" data-comment-drop>
+			<textarea placeholder="코멘트 입력 — 이미지·파일은 여기로 드래그하거나 붙여넣기 (Ctrl+V)"></textarea>
+			<ul class="comment-files" data-comment-files></ul>
+			<label class="comment-attach"><svg class="ti ti-paperclip"><use href="../assets/icons/sprite.svg#paperclip"/></svg> 파일 선택<input type="file" multiple hidden data-comment-input></label>
+		</div>
+		<div class="comment-btns">
+			<button type="button" class="btn-navy" data-comment-send="mail"><svg class="ti ti-mail"><use href="../assets/icons/sprite.svg#mail"/></svg> 코멘트 + 이메일</button>
+			<button type="button" class="btn-navy" data-comment-send="talk"><svg class="ti ti-message-circle"><use href="../assets/icons/sprite.svg#message-circle"/></svg> 코멘트 + 알림톡</button>
+			<button type="button" class="btn-navy" data-comment-send="sms"><svg class="ti ti-device-mobile-message"><use href="../assets/icons/sprite.svg#device-mobile-message"/></svg> 코멘트 + SMS</button>
+			<button type="button" class="btn-main" data-comment-send="open"><svg class="ti ti-send"><use href="../assets/icons/sprite.svg#send"/></svg> 코멘트</button>
+			<button type="button" class="btn-white" data-comment-send="private"><svg class="ti ti-lock"><use href="../assets/icons/sprite.svg#lock"/></svg> 비공개 (직원만)</button>
+		</div>
+		<p class="comment-note fs-xs fc-gray">코멘트 = 고객 마이페이지 공개 · "+ 이메일/알림톡/SMS"는 같은 내용을 그 채널로도 발송 · 비공개는 직원만 봄 · 수신자는 이 건의 고객 담당자</p>
+	</div>
+	<div class="box">
+		<div class="box-head"><h3>코멘트</h3><div class="inline"></div></div>
+		<div class="box-body nopad">
+<ul class="comment-list"><li><span class="who">묵<small>기안자</small></span><span>백업 서버도 같이 교체하려고 2개로 잡았습니다.</span><span class="date">12-11 10:22</span></li></ul>	</div></div>
+	</aside>
+	</div>
 </main>
 <!-- #rpanel : 개인 패널 (우) -->
 <aside id="rpanel">
@@ -317,6 +325,6 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
 	</div>
 </div>
-<script src="../assets/js/ui.js?v=202612151936"></script>
+<script src="../assets/js/ui.js?v=202612151938"></script>
 </body>
 </html>
