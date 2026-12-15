@@ -411,6 +411,14 @@ def table(headers, rows, check=False, cls='list-table'):
             if isinstance(c, tuple) and 'class="l"' in c[1]:
                 lcols.add(i)
                 if grow < 0: grow = i
+    if grow < 0:  # 좌측정렬 칸이 없으면 제목 성격의 머리글을 가변 열로
+        for i, h in enumerate(headers):
+            nm = h[0] if isinstance(h, tuple) else h
+            if re.search(r'명$|이름|제목|업체|내용|항목|메뉴|도메인|파일|설명|결재자|품명|품목|문서|작업|명칭|회원|사이트|대상|수신|종류|업종|요일|근속|서버|결과', nm) and not re.search(r'아이디|번호|수$|율$', nm):
+                grow = i; break
+    if grow < 0:  # 그래도 없으면 비고·순서·# 제외하고 머리글이 가장 긴 열
+        cand = [(len(h[0] if isinstance(h, tuple) else h), i) for i, h in enumerate(headers) if (h[0] if isinstance(h, tuple) else h) not in ('', '비고', '순서', '#')]
+        if cand: grow = max(cand)[1]
     for i, h in enumerate(headers):
         name = h[0] if isinstance(h, tuple) else h
         attrs = (' ' + h[1]) if isinstance(h, tuple) else ''
@@ -432,7 +440,11 @@ def table(headers, rows, check=False, cls='list-table'):
         for i, c in enumerate(r):
             name = names[i] if i < len(names) else ''
             if isinstance(c, tuple):
-                tr += f'\t\t\t<td data-th="{name}" {c[1]}>{c[0]}</td>\n'
+                a = c[1]
+                if i == grow and 'class=' not in a: a += ' class="l"'
+                tr += f'\t\t\t<td data-th="{name}" {a}>{c[0]}</td>\n'
+            elif i == grow:
+                tr += f'\t\t\t<td data-th="{name}" class="l">{c}</td>\n'
             else:
                 tr += f'\t\t\t<td data-th="{name}">{c}</td>\n'
         tr += '\t\t</tr>\n'

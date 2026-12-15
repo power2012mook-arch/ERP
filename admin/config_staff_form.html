@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>직원 등록 - 이지워크 ERP</title>
 
-<link rel="stylesheet" href="../assets/css/reset.css?v=202612151849">
-<link rel="stylesheet" href="../assets/css/common.css?v=202612151849">
-<link rel="stylesheet" href="../assets/css/layout.css?v=202612151849">
-<link rel="stylesheet" href="../assets/css/module.css?v=202612151849">
+<link rel="stylesheet" href="../assets/css/reset.css?v=202612151851">
+<link rel="stylesheet" href="../assets/css/common.css?v=202612151851">
+<link rel="stylesheet" href="../assets/css/layout.css?v=202612151851">
+<link rel="stylesheet" href="../assets/css/module.css?v=202612151851">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -257,7 +257,7 @@
 		<thead><tr>
 			<th>기간</th>
 			<th>상태</th>
-			<th>학교명</th>
+			<th class="grow">학교명</th>
 			<th>전공</th>
 			<th>증명서</th>
 			<th data-nosort>비고</th>
@@ -266,7 +266,7 @@
 		<tr>
 			<td data-th="기간"><div class="inline"><input type="text" name="" value="2015-03-01" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"><span>~</span><input type="text" name="" value="2019-02-20" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></div></td>
 			<td data-th="상태"><select name="" class="sm"><option>졸업</option><option>재학</option><option>휴학</option><option>중퇴</option><option>수료</option></select></td>
-			<td data-th="학교명"><input type="text" name="" value="OO대학교" class="md" placeholder=""></td>
+			<td data-th="학교명" class="l"><input type="text" name="" value="OO대학교" class="md" placeholder=""></td>
 			<td data-th="전공"><input type="text" name="" value="컴퓨터공학" class="sm" placeholder=""></td>
 			<td data-th="증명서"><a href="#" class="fc-main">졸업증명서.pdf</a></td>
 			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
@@ -277,7 +277,7 @@
 		<thead><tr>
 			<th>기간</th>
 			<th>상태</th>
-			<th>회사명</th>
+			<th class="grow">회사명</th>
 			<th>부서·업무</th>
 			<th>증명서</th>
 			<th data-nosort>비고</th>
@@ -286,7 +286,7 @@
 		<tr>
 			<td data-th="기간"><div class="inline"><input type="text" name="" value="2019-05-01" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"><span>~</span><input type="text" name="" value="2023-02-28" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></div></td>
 			<td data-th="상태"><select name="" class="sm"><option>퇴사</option><option>재직중</option><option>인턴</option><option>프리랜서</option></select></td>
-			<td data-th="회사명"><input type="text" name="" value="OO에이전시" class="md" placeholder=""></td>
+			<td data-th="회사명" class="l"><input type="text" name="" value="OO에이전시" class="md" placeholder=""></td>
 			<td data-th="부서·업무"><input type="text" name="" value="디자인팀 · 웹디자인" class="md" placeholder=""></td>
 			<td data-th="증명서"><a href="#" class="fc-main">경력증명서.pdf</a></td>
 			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
@@ -296,7 +296,7 @@
 <div class="box-head"><h3>자격증</h3></div>	<table class="list-table">
 		<thead><tr>
 			<th>취득일</th>
-			<th>자격증명</th>
+			<th class="grow">자격증명</th>
 			<th>발행처</th>
 			<th>만료일</th>
 			<th>증명서</th>
@@ -305,7 +305,7 @@
 		<tbody>
 		<tr>
 			<td data-th="취득일"><input type="text" name="" value="2018-11-20" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
-			<td data-th="자격증명"><input type="text" name="" value="웹디자인기능사" class="md" placeholder=""></td>
+			<td data-th="자격증명" class="l"><input type="text" name="" value="웹디자인기능사" class="md" placeholder=""></td>
 			<td data-th="발행처"><input type="text" name="" value="한국산업인력공단" class="md" placeholder=""></td>
 			<td data-th="만료일"><input type="text" name="" value="" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
 			<td data-th="증명서"><a href="#" class="fc-main">자격증.jpg</a></td>
@@ -317,7 +317,7 @@
 		<thead><tr>
 			<th>일자</th>
 			<th>구분</th>
-			<th>명칭</th>
+			<th class="grow">명칭</th>
 			<th>기관</th>
 			<th>증명서</th>
 			<th data-nosort>비고</th>
@@ -326,7 +326,7 @@
 		<tr>
 			<td data-th="일자"><input type="text" name="" value="2025-06-10" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
 			<td data-th="구분"><select name="" class="sm"><option>교육</option><option>수상</option></select></td>
-			<td data-th="명칭"><input type="text" name="" value="PHP 8 보안 코딩" class="md" placeholder=""></td>
+			<td data-th="명칭" class="l"><input type="text" name="" value="PHP 8 보안 코딩" class="md" placeholder=""></td>
 			<td data-th="기관"><input type="text" name="" value="OO교육원" class="md" placeholder=""></td>
 			<td data-th="증명서"><a href="#" class="fc-main">수료증.pdf</a></td>
 			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
@@ -413,7 +413,7 @@
 			<th>출근</th>
 			<th>퇴근</th>
 			<th>근무</th>
-			<th>구분</th>
+			<th class="grow">구분</th>
 			<th>비고</th>
 		</tr></thead>
 		<tbody>
@@ -422,7 +422,7 @@
 			<td data-th="출근">09:00</td>
 			<td data-th="퇴근">18:30</td>
 			<td data-th="근무">8.5h</td>
-			<td data-th="구분">정상</td>
+			<td data-th="구분" class="l">정상</td>
 			<td data-th="비고"></td>
 		</tr>
 		<tr>
@@ -430,7 +430,7 @@
 			<td data-th="출근">08:55</td>
 			<td data-th="퇴근">19:10</td>
 			<td data-th="근무">9.2h</td>
-			<td data-th="구분">정상</td>
+			<td data-th="구분" class="l">정상</td>
 			<td data-th="비고"></td>
 		</tr>
 		<tr>
@@ -438,7 +438,7 @@
 			<td data-th="출근">09:10</td>
 			<td data-th="퇴근">18:00</td>
 			<td data-th="근무">7.8h</td>
-			<td data-th="구분"><span class="badge orange">지각</span></td>
+			<td data-th="구분" class="l"><span class="badge orange">지각</span></td>
 			<td data-th="비고">면제</td>
 		</tr>
 		</tbody>
@@ -467,7 +467,7 @@
 	<div class="tab-con" id="s-doc">
 	<table class="list-table">
 		<thead><tr>
-			<th>종류</th>
+			<th class="grow">종류</th>
 			<th>제목</th>
 			<th>파일</th>
 			<th>발급일</th>
@@ -477,7 +477,7 @@
 		</tr></thead>
 		<tbody>
 		<tr>
-			<td data-th="종류"><select name="" class="md"><option>이력서</option><option>자기소개서</option><option>경력기술서</option><option>학력증명서</option><option>경력증명서</option><option>자격증 사본</option><option>근로계약서</option><option>주민등록등본</option><option>통장사본</option><option>보안서약서</option><option>사직서</option><option>직접 입력</option></select></td>
+			<td data-th="종류" class="l"><select name="" class="md"><option>이력서</option><option>자기소개서</option><option>경력기술서</option><option>학력증명서</option><option>경력증명서</option><option>자격증 사본</option><option>근로계약서</option><option>주민등록등본</option><option>통장사본</option><option>보안서약서</option><option>사직서</option><option>직접 입력</option></select></td>
 			<td data-th="제목"><input type="text" name="" value="이력서" class="md" placeholder=""></td>
 			<td data-th="파일"><a href="#" class="fc-main">이력서_김기태.hwp</a></td>
 			<td data-th="발급일"><input type="text" name="" value="2023-02-15" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
@@ -486,7 +486,7 @@
 			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		<tr>
-			<td data-th="종류"><select name="" class="md"><option>보안서약서</option><option>이력서</option><option>자기소개서</option><option>경력기술서</option><option>학력증명서</option><option>경력증명서</option><option>자격증 사본</option><option>근로계약서</option><option>주민등록등본</option><option>통장사본</option><option>사직서</option><option>직접 입력</option></select></td>
+			<td data-th="종류" class="l"><select name="" class="md"><option>보안서약서</option><option>이력서</option><option>자기소개서</option><option>경력기술서</option><option>학력증명서</option><option>경력증명서</option><option>자격증 사본</option><option>근로계약서</option><option>주민등록등본</option><option>통장사본</option><option>사직서</option><option>직접 입력</option></select></td>
 			<td data-th="제목"><input type="text" name="" value="보안서약서" class="md" placeholder=""></td>
 			<td data-th="파일"><a href="#" class="fc-main">보안서약서_20230302.pdf</a></td>
 			<td data-th="발급일"><input type="text" name="" value="2023-03-02" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
@@ -495,7 +495,7 @@
 			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		<tr>
-			<td data-th="종류"><select name="" class="md"><option>주민등록등본</option><option>이력서</option><option>자기소개서</option><option>경력기술서</option><option>학력증명서</option><option>경력증명서</option><option>자격증 사본</option><option>근로계약서</option><option>통장사본</option><option>보안서약서</option><option>사직서</option><option>직접 입력</option></select></td>
+			<td data-th="종류" class="l"><select name="" class="md"><option>주민등록등본</option><option>이력서</option><option>자기소개서</option><option>경력기술서</option><option>학력증명서</option><option>경력증명서</option><option>자격증 사본</option><option>근로계약서</option><option>통장사본</option><option>보안서약서</option><option>사직서</option><option>직접 입력</option></select></td>
 			<td data-th="제목"><input type="text" name="" value="등본 (4대보험 신고)" class="md" placeholder=""></td>
 			<td data-th="파일"><a href="#" class="fc-main">등본_202303.pdf</a></td>
 			<td data-th="발급일"><input type="text" name="" value="2023-03-01" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
@@ -636,6 +636,6 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
 	</div>
 </div>
-<script src="../assets/js/ui.js?v=202612151849"></script>
+<script src="../assets/js/ui.js?v=202612151851"></script>
 </body>
 </html>

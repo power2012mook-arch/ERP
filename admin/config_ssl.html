@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>SSL (유서트 API) - 이지워크 ERP</title>
 
-<link rel="stylesheet" href="../assets/css/reset.css?v=202612151849">
-<link rel="stylesheet" href="../assets/css/common.css?v=202612151849">
-<link rel="stylesheet" href="../assets/css/layout.css?v=202612151849">
-<link rel="stylesheet" href="../assets/css/module.css?v=202612151849">
+<link rel="stylesheet" href="../assets/css/reset.css?v=202612151851">
+<link rel="stylesheet" href="../assets/css/common.css?v=202612151851">
+<link rel="stylesheet" href="../assets/css/layout.css?v=202612151851">
+<link rel="stylesheet" href="../assets/css/module.css?v=202612151851">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -160,28 +160,28 @@
 		<tr><th>자동 갱신</th><td colspan="3"><div class="inline"><span>만료</span><input type="text" name="" value="30" class="xs" placeholder=""><span>일 전 자동 재발급 ·</span><select name="" class="md"><option>청구 입금 확인 후</option><option>즉시 (후청구)</option></select></div></td></tr>
 		<tr><th>설치 방식 (서버별)</th><td colspan="3">	<table class="list-table">
 		<thead><tr>
-			<th>서버</th>
+			<th class="grow">서버</th>
 			<th>설치</th>
 			<th>방법</th>
 		</tr></thead>
 		<tbody>
 		<tr>
-			<td data-th="서버">디딤 1·2번 (공용)</td>
+			<td data-th="서버" class="l">디딤 1·2번 (공용)</td>
 			<td data-th="설치"><span class="badge orange">수동</span></td>
 			<td data-th="방법">관리콘솔 업로드 · 체크리스트 안내 · 디딤 API 확인 필요</td>
 		</tr>
 		<tr>
-			<td data-th="서버">루트 서버 (SSH)</td>
+			<td data-th="서버" class="l">루트 서버 (SSH)</td>
 			<td data-th="설치"><span class="badge green">자동</span></td>
 			<td data-th="방법">scp → nginx/apache 설정 → reload</td>
 		</tr>
 		<tr>
-			<td data-th="서버">카페24</td>
+			<td data-th="서버" class="l">카페24</td>
 			<td data-th="설치"><span class="badge orange">수동</span></td>
 			<td data-th="방법">카페24 관리자 SSL 메뉴</td>
 		</tr>
 		<tr>
-			<td data-th="서버">고객 자체</td>
+			<td data-th="서버" class="l">고객 자체</td>
 			<td data-th="설치"><span class="badge gray">전달</span></td>
 			<td data-th="방법">crt·key·체인 다운로드 링크 알림톡</td>
 		</tr>
@@ -200,7 +200,7 @@
 	<table class="list-table">
 		<thead><tr>
 			<th>일시</th>
-			<th>도메인</th>
+			<th class="grow">도메인</th>
 			<th>상품</th>
 			<th>단계</th>
 			<th>주문번호</th>
@@ -209,7 +209,7 @@
 		<tbody>
 		<tr>
 			<td data-th="일시">12-13 14:10</td>
-			<td data-th="도메인">chemiko.co.kr</td>
+			<td data-th="도메인" class="l">chemiko.co.kr</td>
 			<td data-th="상품">DV 1년</td>
 			<td data-th="단계"><span class="badge blue">도메인 검증 중</span></td>
 			<td data-th="주문번호">UC-2026-88213</td>
@@ -217,7 +217,7 @@
 		</tr>
 		<tr>
 			<td data-th="일시">12-08 10:30</td>
-			<td data-th="도메인">smstud.com</td>
+			<td data-th="도메인" class="l">smstud.com</td>
 			<td data-th="상품">DV 1년</td>
 			<td data-th="단계"><span class="badge orange">설치 대기</span></td>
 			<td data-th="주문번호">UC-2026-88102</td>
@@ -225,7 +225,7 @@
 		</tr>
 		<tr>
 			<td data-th="일시">11-28 09:00</td>
-			<td data-th="도메인">saehaneul.kr</td>
+			<td data-th="도메인" class="l">saehaneul.kr</td>
 			<td data-th="상품">DV 1년</td>
 			<td data-th="단계"><span class="badge green">완료</span></td>
 			<td data-th="주문번호">UC-2026-87990</td>
@@ -341,6 +341,6 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
 	</div>
 </div>
-<script src="../assets/js/ui.js?v=202612151849"></script>
+<script src="../assets/js/ui.js?v=202612151851"></script>
 </body>
 </html>

@@ -100,6 +100,7 @@
 .list-table td:last-child{border-right:0;}
 .list-table tbody tr:nth-child(odd) td{background:var(--light2);}
 .list-table td.l{text-align:left;white-space:normal;}
+.list-table td.l > input[type=text],.list-table td.l > select{width:100%;max-width:420px;}
 .list-table td.l .sub{white-space:normal;}
 .list-table td.r{text-align:right;}
 .list-table td .sub{display:block;white-space:nowrap;font-size:var(--fs-xs);color:var(--gray);}
@@ -111,6 +112,8 @@
 .list-table th.group{background:#e9edf2;}
 .list-table td .image{width:35px;height:35px;overflow:hidden;border-radius:50%;}
 .list-table td input,.list-table td select{height:30px;}
+.list-table td[data-th="순서"] input,.list-table td[data-th="#"] input{width:56px;text-align:center;}
+.list-table td .ti-grip-vertical{color:var(--gray-light);cursor:grab;}
 .list-table td input.full,.list-table td select.full{width:100%;min-width:120px;}
 .list-table td .svc{display:flex;flex-wrap:wrap;gap:2px;width:150px;}
 .list-table td .svc .badge{width:auto;min-width:0;font-size:10px;padding:0 4px;line-height:16px;}

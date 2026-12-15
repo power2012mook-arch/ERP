@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>회원 등록 - 이지워크 ERP</title>
 
-<link rel="stylesheet" href="../assets/css/reset.css?v=202612151849">
-<link rel="stylesheet" href="../assets/css/common.css?v=202612151849">
-<link rel="stylesheet" href="../assets/css/layout.css?v=202612151849">
-<link rel="stylesheet" href="../assets/css/module.css?v=202612151849">
+<link rel="stylesheet" href="../assets/css/reset.css?v=202612151851">
+<link rel="stylesheet" href="../assets/css/common.css?v=202612151851">
+<link rel="stylesheet" href="../assets/css/layout.css?v=202612151851">
+<link rel="stylesheet" href="../assets/css/module.css?v=202612151851">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -152,7 +152,7 @@
 	<div class="tab-con" id="c-con">
 	<table class="list-table">
 		<thead><tr>
-			<th>이름</th>
+			<th class="grow">이름</th>
 			<th>역할</th>
 			<th>휴대전화</th>
 			<th>이메일</th>
@@ -161,7 +161,7 @@
 		</tr></thead>
 		<tbody>
 		<tr>
-			<td data-th="이름"><input type="text" name="" value="박지영" class="sm" placeholder=""></td>
+			<td data-th="이름" class="l"><input type="text" name="" value="박지영" class="sm" placeholder=""></td>
 			<td data-th="역할"><select name="" class="sm"><option>대표 담당</option><option>기술 담당</option><option>세금계산서 담당</option><option>결제 담당</option></select></td>
 			<td data-th="휴대전화"><input type="text" name="" value="010-1234-5678" class="sm" placeholder=""></td>
 			<td data-th="이메일"><input type="text" name="" value="pjy@hanbit.co.kr" class="md" placeholder=""></td>
@@ -169,7 +169,7 @@
 			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		<tr>
-			<td data-th="이름"><input type="text" name="" value="이기술" class="sm" placeholder=""></td>
+			<td data-th="이름" class="l"><input type="text" name="" value="이기술" class="sm" placeholder=""></td>
 			<td data-th="역할"><select name="" class="sm"><option>기술 담당</option><option>대표 담당</option><option>세금계산서 담당</option><option>결제 담당</option></select></td>
 			<td data-th="휴대전화"><input type="text" name="" value="010-2323-4545" class="sm" placeholder=""></td>
 			<td data-th="이메일"><input type="text" name="" value="it@hanbit.co.kr" class="md" placeholder=""></td>
@@ -183,7 +183,7 @@
 	<table class="list-table">
 		<thead><tr>
 			<th>사업자</th>
-			<th>종류</th>
+			<th class="grow">종류</th>
 			<th>제목</th>
 			<th>파일</th>
 			<th>발급일</th>
@@ -195,7 +195,7 @@
 		<tbody>
 		<tr>
 			<td data-th="사업자"><select name="" class="sm"><option>한빛교육(주)</option><option>한빛어학원</option></select></td>
-			<td data-th="종류"><select name="" class="md"><option>사업자등록증</option><option>법인등기부등본</option><option>통장사본</option><option>4대보험 가입자명부</option><option>재무제표</option><option>중소기업확인서</option><option>납세증명서</option><option>직접 입력</option></select></td>
+			<td data-th="종류" class="l"><select name="" class="md"><option>사업자등록증</option><option>법인등기부등본</option><option>통장사본</option><option>4대보험 가입자명부</option><option>재무제표</option><option>중소기업확인서</option><option>납세증명서</option><option>직접 입력</option></select></td>
 			<td data-th="제목"><input type="text" name="" value="사업자등록증" class="md" placeholder=""></td>
 			<td data-th="파일"><a href="#" class="fc-main">사업자등록증_한빛.pdf</a></td>
 			<td data-th="발급일"><input type="text" name="" value="2026-11-20" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
@@ -206,7 +206,7 @@
 		</tr>
 		<tr>
 			<td data-th="사업자"><select name="" class="sm"><option>한빛교육(주)</option><option>한빛어학원</option></select></td>
-			<td data-th="종류"><select name="" class="md"><option>중소기업확인서</option><option>사업자등록증</option><option>법인등기부등본</option><option>통장사본</option><option>4대보험 가입자명부</option><option>재무제표</option><option>납세증명서</option><option>직접 입력</option></select></td>
+			<td data-th="종류" class="l"><select name="" class="md"><option>중소기업확인서</option><option>사업자등록증</option><option>법인등기부등본</option><option>통장사본</option><option>4대보험 가입자명부</option><option>재무제표</option><option>납세증명서</option><option>직접 입력</option></select></td>
 			<td data-th="제목"><input type="text" name="" value="중소기업확인서 2026" class="md" placeholder=""></td>
 			<td data-th="파일"><a href="#" class="fc-main">중소기업확인서_2026.pdf</a></td>
 			<td data-th="발급일"><input type="text" name="" value="2026-04-01" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
@@ -217,7 +217,7 @@
 		</tr>
 		<tr>
 			<td data-th="사업자"><select name="" class="sm"><option>한빛교육(주)</option><option>한빛어학원</option></select></td>
-			<td data-th="종류"><select name="" class="md"><option>4대보험 가입자명부</option><option>사업자등록증</option><option>법인등기부등본</option><option>통장사본</option><option>재무제표</option><option>중소기업확인서</option><option>납세증명서</option><option>직접 입력</option></select></td>
+			<td data-th="종류" class="l"><select name="" class="md"><option>4대보험 가입자명부</option><option>사업자등록증</option><option>법인등기부등본</option><option>통장사본</option><option>재무제표</option><option>중소기업확인서</option><option>납세증명서</option><option>직접 입력</option></select></td>
 			<td data-th="제목"><input type="text" name="" value="4대보험 명부 10월" class="md" placeholder=""></td>
 			<td data-th="파일"><a href="#" class="fc-main">4대보험_202610.pdf</a></td>
 			<td data-th="발급일"><input type="text" name="" value="2026-10-08" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
@@ -338,6 +338,6 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
 	</div>
 </div>
-<script src="../assets/js/ui.js?v=202612151849"></script>
+<script src="../assets/js/ui.js?v=202612151851"></script>
 </body>
 </html>
