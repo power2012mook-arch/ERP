@@ -49,7 +49,7 @@ t_seo = form_table([
 SITE_PAGES = [('site_default.html', '기본정보', t_basic), ('site_branch.html', '지점·연락처', t_branch), ('site_hours.html', '운영시간·휴무일', t_hours), ('site_terms.html', '이용약관', legal('이용약관', 'v1.2', '제1조 (목적) 이 약관은 …')), ('site_privacy.html', '개인정보처리방침', legal('개인정보처리방침', 'v1.3', '(주)이지워크는 개인정보보호법에 따라 …')), ('site_email.html', '이메일수집거부', legal('이메일무단수집거부', 'v1.0', '본 웹사이트에 게시된 이메일 주소가 전자우편 수집 프로그램이나 그 밖의 기술적 장치를 이용하여 무단으로 수집되는 것을 거부하며 …')), ('site_lang.html', '다국어', t_lang), ('site_seo.html', 'SEO', t_seo)]
 map_pop = popup('pop-map', '지도 미리보기 · 본사 (서울)', '<div class="map-pv"><div class="map-dummy">iframe 미리보기 영역<br><small>https://map.naver.com/p/entry/place/00000000</small></div></div><p class="fs-xs fc-gray" style="margin-top:8px">오시는길 페이지에서 이 크기(100% × 400px)로 노출 · 모바일은 높이 260px</p>', foot='<button type="button" class="btn-white" data-pop-close>닫기</button>', size='md')
 for fn, nm, con in SITE_PAGES:
-    body = '<form data-demo data-autosave>\n' + box(nm, con, nopad=False) + '<p class="autosave fs-xs fc-gray"><i class="ti ti-circle-check"></i> 변경하면 바로 저장됩니다</p>\n</form>\n'
+    body = '<form data-demo data-autosave>\n' + box(nm, con, nopad=False) + '</form>\n'
     page(fn, nm, 'site', body, h2_small='사이트설정', extra_pop=map_pop if fn == 'site_branch.html' else '')
 
 
@@ -77,7 +77,7 @@ popup_pop = popup('pop-popup', '팝업 등록·수정', '<form data-demo>' + for
 ], col2=True) + '</form>', size='md')
 b_banner = b_banner.replace('class="btn-white small" >+ 배너 추가', 'class="btn-white small" data-pop="#pop-banner">+ 배너 추가').replace('class="btn-white mini" >수정', 'class="btn-white mini" data-pop="#pop-banner">수정')
 b_popup = b_popup.replace('class="btn-white small" >+ 팝업 추가', 'class="btn-white small" data-pop="#pop-popup">+ 팝업 추가').replace('class="btn-white mini" >수정', 'class="btn-white mini" data-pop="#pop-popup">수정')
-page('site_logo.html', '로고 · 파비콘', 'site', '<form data-demo data-autosave>\n' + b_logo + '<p class="autosave fs-xs fc-gray"><i class="ti ti-circle-check"></i> 변경하면 바로 저장됩니다</p>\n</form>\n', h2_small='디자인관리')
+page('site_logo.html', '로고 · 파비콘', 'site', '<form data-demo data-autosave>\n' + b_logo + '</form>\n', h2_small='디자인관리')
 page('site_banner.html', '배너', 'site', b_banner, h2_small='디자인관리', extra_pop=banner_pop)
 page('site_popup.html', '팝업', 'site', b_popup, h2_small='디자인관리', extra_pop=popup_pop)
 

@@ -113,7 +113,6 @@ body.pop-open{overflow:hidden;}
 /* 본문 직속 박스는 좌우 여백 없이 꽉 차게, 그 외(대시보드 그리드·통계)는 여백 */
 #content > .box{margin-left:0;margin-right:0;border-left:0;border-right:0;}
 .page-head + .box,.page-head + form > .box:first-child{border-top:0;}
-#content > .box:last-child{margin-bottom:0;}
 #content > form > .box{border-left:0;border-right:0;}
 #content > .stat-grid,#content > .grid2,#content > .grid3,#content > .grid-side,#content > .notice-box,#content > .tab-more-btn,#content > .form-tab,#content > form > .stat-grid,#content > form > .grid2,#content > form > .notice-box{margin-left:var(--sp-md);margin-right:var(--sp-md);}
 .page-head + .stat-grid,.page-head + .grid2,.page-head + .grid3,.page-head + .grid-side,.page-head + .notice-box,.page-head + form > :first-child:not(.box){margin-top:var(--sp-sm);}

@@ -36,13 +36,15 @@
 /* ------------------------------------------------------------
    box : 흰 카드 (제목줄 + 내용)
    ------------------------------------------------------------ */
-.box{background:#fff;border:1px solid var(--line);margin-bottom:var(--sp-sm);}
+.box{background:#fff;border:1px solid var(--line);margin-bottom:0;}
+.box + .box,form > .box + .box{border-top:0;}
+.box-head + .box-body > .form-table,.box-head + .box-body > .list-table,.box-head + .box-body > form > .form-table,.box-head + .box-body > form > .list-table{border-top:0;}
 .box-head{display:flex;align-items:center;justify-content:space-between;gap:var(--gap);padding:0 20px;min-height:50px;border-bottom:1px solid var(--line);background:var(--light);}
 .box-head h3{font-size:var(--fs-md);font-weight:700;color:var(--black);padding-left:10px;border-left:3px solid var(--navy);line-height:1.2;}
 .box-head h3 small{font-size:var(--fs-sm);color:var(--gray);font-weight:400;margin-left:8px;}
 .box-body{padding:20px;}
 .box-body.nopad{padding:0;}
-.grid2,.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-sm);align-items:start;}
+.grid2,.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-sm);align-items:start;margin-bottom:var(--sp-sm);}
 .grid2 > *,.grid-2 > *,.grid3 > *,.grid-side > *{min-width:0;}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-sm);}
 .grid-side{display:grid;grid-template-columns:1fr 340px;gap:var(--sp-sm);align-items:start;}
