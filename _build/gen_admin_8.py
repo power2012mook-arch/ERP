@@ -23,7 +23,7 @@ for d in [
 inner = search_bar([['문서 전체', '견적서', '거래명세서'], ['종류 전체'] + [v[0] for v in KIND.values()], ['결제 전체', '미결제', '입금 완료', '카드 결제 완료'], ['계산서 전체', '미발행', '발행'], ['담당 전체', '유양희', '김기태', '묵']], '업체명, 도메인, 제목')
 inner += list_info(212, '이달 발송 <b>18</b> · 미결제 <b class="fc-red">6</b> · 계산서 미발행 <b>3</b>')
 inner += table(['문서', '종류', '번호', '업체 / 사이트', '제목', '금액(VAT 포함)', '발송자', '발송일', '열람', '결제', '계산서', '관리'], rows, check=True)
-inner += list_btn(btn('선택 삭제', 'btn-red-line small') + btn('선택 재발송', 'btn-white small') + btn('엑셀', 'btn-white small'), btn('견적서 작성', 'btn-main small', 'service_estimate_form.html'))
+inner += list_btn(btn('선택삭제', 'btn-red-line small') + btn('선택 재발송', 'btn-white small') + btn('엑셀', 'btn-white small'), btn('견적서 작성', 'btn-main small', 'service_estimate_form.html'))
 inner += paging()
 body = stats([('이달 발송', '18', '건', True), ('미결제', '6', '건'), ('이달 입금', '3,410,000', '원'), ('계산서 미발행', '3', '건')])
 body += box('서비스 견적서·거래명세서', inner, '호스팅·도메인·SSL·앱·유지보수 연장·건별 작업 — 견적서(링크+PDF) 발송 → 결제·입금 → 거래명세서 → 세금계산서')

@@ -139,7 +139,7 @@ rows = [
     [badge('발행', 'green'), '2026-12-12 09:00', (f'<a href="project_view.html">대한학원</a><span class="sub">abc-academy.co.kr · 공지</span>', 'class="l"'), (f'<a href="ai_form.html" class="tit">2027 겨울방학 특강 안내</a>', 'class="l"'), '공지', '620자', badge('수동', 'blue'), '45', btn('보기', 'btn-white mini', 'ai_form.html')],
     [badge('초안', 'gray'), '2026-12-11 15:20', (f'<a href="project_view.html">소망스터드용접</a><span class="sub">smstud.com · 기술자료</span>', 'class="l"'), (f'<a href="ai_form.html" class="tit">스터드 용접과 아크 용접의 차이</a>', 'class="l"'), '블로그', '980자', badge('수동', 'blue'), '-', btn('편집', 'btn-white mini', 'ai_form.html')],
 ]
-inner = search_bar([['상태 전체', '초안', '검수대기', '발행', '예약'], ['유형 전체', '블로그', '칼럼', '공지', '제품소개', 'SNS'], ['생성 전체', '자동', '수동'], ['고객 전체', '케미코무역', '새하늘병원', '대한학원']], '제목, 고객명, 키워드') + list_info(318, '이달 발행 <b>42</b>건 · 자동 발행 고객 <b>11</b>곳') + table(['상태', '일시', '고객 / 게시판', '제목', '유형', '분량', '생성', '조회', '관리'], rows, check=True) + list_btn(btn('선택 발행', 'btn-navy small') + btn('선택 삭제', 'btn-red-line small'), btn('AI 글쓰기', 'btn-main small', 'ai_form.html')) + paging()
+inner = search_bar([['상태 전체', '초안', '검수대기', '발행', '예약'], ['유형 전체', '블로그', '칼럼', '공지', '제품소개', 'SNS'], ['생성 전체', '자동', '수동'], ['고객 전체', '케미코무역', '새하늘병원', '대한학원']], '제목, 고객명, 키워드') + list_info(318, '이달 발행 <b>42</b>건 · 자동 발행 고객 <b>11</b>곳') + table(['상태', '일시', '고객 / 게시판', '제목', '유형', '분량', '생성', '조회', '관리'], rows, check=True) + list_btn(btn('선택 발행', 'btn-navy small') + btn('선택삭제', 'btn-red-line small'), btn('AI 글쓰기', 'btn-main small', 'ai_form.html')) + paging()
 if False: page('ai_list.html', 'AI 글쓰기', 'ai', stats([('자동 발행 고객', '11', '곳', True), ('이달 생성', '58', '건'), ('이달 발행', '42', '건'), ('검수 대기', '3', '건')]) + box('AI 콘텐츠 목록', inner, '고객 홈페이지 게시판에 자동 글 등록 · 모니터링'), actions=btn('AI 글쓰기', 'btn-main', 'ai_form.html'))
 
 left = box('생성 조건', form_table([
@@ -454,7 +454,7 @@ prow = [
 inner = search_bar([['구분 전체', '개발', '디자인', '영상·촬영', '호스팅', '도메인', 'API', '법무·세무', '기타'], ['상태 전체', '사용', '중지']], '회사명, 담당자, 연락처, 협력내용')
 inner += list_info(14)
 inner += table(['상태', '회사명', '구분', '담당자', '연락처', '이메일', '협력내용', '외주 건', '최근 거래', '관리'], prow, check=True)
-inner += list_btn(btn('선택 삭제', 'btn-red-line small') + btn('엑셀', 'btn-white small'), btn('협력사 등록', 'btn-main small', 'partner_form.html'))
+inner += list_btn(btn('선택삭제', 'btn-red-line small') + btn('엑셀', 'btn-white small'), btn('협력사 등록', 'btn-main small', 'partner_form.html'))
 inner += paging()
 page('partner_list.html', '협력사', 'partner', stats([('협력사', '14', '곳', True), ('외주 진행중', '3', '건'), ('이달 외주비', '2,400,000', '원'), ('계정 보관', '9', '건')]) + box('협력사 목록', inner, '외주·호스팅·도메인·API·법무 등 거래처 — 거래처 사이트 로그인 계정은 권한 있는 직원만 열람'), actions=btn('협력사 등록', 'btn-main', 'partner_form.html'))
 

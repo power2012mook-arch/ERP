@@ -93,25 +93,25 @@ data = [
 for d in data:
     site = f'<a href="https://{d[2]}" target="_blank" class="fc-main fs-xs">{d[2]}</a>' if d[2] else '<span class="fc-gray fs-xs">사이트 미정</span>'
     rows.append({'attrs': 'data-href="project_view.html"', 'cells': [
-        d[0], badge(d[12], d[13]),
+        badge(d[12], d[13]),
         (f'<b>{d[1]}</b>' + LABELS.get(d[0], '') + '<span class="sub">' + site + '</span>', 'class="l"'),
         (f'{d[3]} ' + badge(d[4], 'navy' if d[4] == 'VIP' else ('green' if d[4] == '우수' else 'line')) + f'<span class="sub">{d[5]}' + (f' · {d[6]}' if d[6] else '') + '</span>', 'class="l"'),
         d[7], (d[8], 'class="r"'), (f'{d[9]}<span class="sub">오픈 {d[10]}</span>', 'class="l"'),
         ('<span class="svc">' + ''.join(badge(*SVC[s]) for s in d[11]) + '</span>', 'class="l"'),
         cmt_ico(*d[14]),
-        (f'<span class="memo-edit" title="클릭하여 수정">{d[15] or "<i class=fc-gray>-</i>"}</span>', 'class="l fs-xs"'),
+        btn('수정', 'btn-white mini', 'project_form.html'),
     ]})
 inner = search_bar([['진행단계 전체', '계약', '기획', '디자인', '퍼블리싱', '개발', '검수', '완료', '보류'], ['담당자 전체', '김기태', '묵', '유양희'], ['구분 전체', '홈페이지', '쇼핑몰', 'ERP·솔루션', '앱', '이전·호스팅만'], ['이용서비스', '유지보수 정액', '호스팅', 'SSL', '앱', 'PG', 'SMS', '알림톡'], ['코멘트', '고객 코멘트 미확인', '7일 이상 코멘트 없음'], '|', inp(typ='date', cls='sm'), '<span>~</span>', inp(typ='date', cls='sm')], '업체명, 도메인, 고객명, 연락처')
 inner += list_info(286, '<span class="fs-xs fc-gray">제목 클릭 → 정렬 · 행 클릭 → 상세</span>')
-inner += table(['번호', '단계', '업체명 / 사이트', '고객명 / 연락처', '담당', '계약금액', '계약일 / 오픈일', '이용서비스', '코멘트', '비고 (클릭 수정)'], rows, check=True)
-inner += list_btn('<div class="inline">' + btn('선택 삭제', 'btn-red-line small') + '<span class="fs-xs fc-gray">|</span>' + sel(['선택 → 단계 일괄변경', '계약', '기획', '디자인', '퍼블리싱', '개발', '검수', '완료', '보류'], 'md') + btn('적용', 'btn-white small') + btn('선택 → 코멘트 남기기', 'btn-navy small', attrs='data-pop="#pop-bulk-cmt"') + btn('엑셀', 'btn-white small') + '</div>', btn('신규 프로젝트', 'btn-main small', 'project_form.html'))
+inner += table(['단계', '업체명 / 사이트', '고객명 / 연락처', '담당', '계약금액', '계약일 / 오픈일', '이용서비스', '코멘트', ''], rows, check=True)
+inner += list_btn('<div class="inline">' + btn('선택삭제', 'btn-red-line small') + '' + sel(['일괄변경', '계약', '기획', '디자인', '퍼블리싱', '개발', '검수', '완료', '보류'], 'md') + btn('적용', 'btn-white small') + btn('선택코멘트', 'btn-navy small', attrs='data-pop="#pop-bulk-cmt"') + btn('엑셀', 'btn-white small') + '</div>', btn('신규 프로젝트', 'btn-main small', 'project_form.html'))
 inner += paging()
-bulk_cmt = popup('pop-bulk-cmt', '선택 프로젝트에 코멘트 남기기 (3건)', '<form data-demo>' + form_table([
+bulk_cmt = popup('pop-bulk-cmt', '선택코멘트 · 프로젝트 3건', '<form data-demo>' + form_table([
     ('대상', '<span class="readonly">한빛교육그룹 · ABC산업 · 새하늘병원</span>'),
     ('코멘트', '<textarea style="height:90px">연말 휴무 안내: 12/31~1/2 휴무이며, 긴급 장애는 010-0000-0000으로 연락 주세요.</textarea>'),
     ('고객 공개', '<div class="chk-group"><label><input type="checkbox" checked> 마이페이지 코멘트에 공개</label></div>'),
     ('동시 발송', '<div class="chk-group"><label><input type="checkbox" checked> 알림톡</label><label><input type="checkbox"> SMS</label><label><input type="checkbox" checked> 메일</label></div><span class="help">코멘트 본문이 그대로 발송 · 템플릿은 안내 모듈의 "코멘트 알림"</span>'),
-]) + '</form>', foot='<button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main">등록 · 발송</button>', size='sm')
+]) + '</form>', foot='<button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main">등록 · 발송</button>', size='lg')
 page('project_list.html', '프로젝트', 'project', box('프로젝트 목록', inner, '코멘트 아이콘: 빨간 깜박임 = 고객이 남긴 코멘트 미확인 · 회색 + N일전 = 담당자 마지막 코멘트', ''), actions=btn('신규 프로젝트', 'btn-main', 'project_form.html'), extra_pop=bulk_cmt)
 
 # ---------------- 프로젝트 등록/수정 ----------------

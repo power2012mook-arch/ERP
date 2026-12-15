@@ -26,7 +26,7 @@ hdr = ['진행단계', '구분', '유형', '접수일', '업체명 / 이메일',
 inner = search_bar([INQ_KIND, '|', ['진행단계 전체', '접수', '상담중', '견적발송', '협의', '계약', '프로젝트 전환', '종료'], ['유형 전체', '신규', '리뉴얼', '유지보수', '기타'], ['유입 전체', '홈페이지 폼', '전화', '소개', '네이버', '정부지원'], ['담당 전체', '유양희', '김기태', '묵']], '업체명, 고객명, 이메일, 연락처')
 inner += list_info(188, '이달 접수 <b>9</b>건 · 전환율 <b>33%</b>')
 inner += table(hdr, inquiry_rows(), check=True)
-inner += list_btn(btn('선택 삭제', 'btn-red-line small') + btn('엑셀', 'btn-white small'), btn('문의 직접 등록', 'btn-main small', 'inquiry_view.html'))
+inner += list_btn(btn('선택삭제', 'btn-red-line small') + btn('엑셀', 'btn-white small'), btn('문의 직접 등록', 'btn-main small', 'inquiry_view.html'))
 inner += paging()
 page('inquiry_list.html', '견적문의', 'inquiry', stats([('이달 접수', '9', '건'), ('상담중', '4', '건'), ('견적 발송', '3', '건'), ('계약 전환', '3', '건', True)]) + box('견적문의 목록', inner, '홈페이지 문의폼·전화로 들어온 인바운드 문의 — 구분(홈페이지·쇼핑몰·ERP·앱)은 체크로 필터'), actions=btn('문의 등록', 'btn-main', 'inquiry_view.html'))
 
@@ -76,7 +76,7 @@ rows = [
     ['E2026-0086', (f'<a href="estimate_form.html" class="tit">니즈앤 3종 사이트</a><span class="sub">P2026-0012 (제안관리에서 전환)</span>', 'class="l"'), '니즈앤', ('18,700,000', 'class="r"'), '유양희', '2026-12-07', badge('발송', 'blue'), badge('미열람', 'orange'), btn('수정', 'btn-white mini', 'estimate_form.html') + ' ' + btn('PDF', 'btn-white mini')],
     ['E2026-0085', (f'<a href="estimate_form.html" class="tit">한빛교육그룹 홈페이지</a><span class="sub">I2026-0188</span>', 'class="l"'), '한빛교육그룹', ('8,800,000', 'class="r"'), '유양희', '2026-12-08', badge('계약', 'green'), badge('열람 12-08', 'green'), btn('보기', 'btn-white mini', 'estimate_form.html') + ' ' + btn('PDF', 'btn-white mini')],
 ]
-inner = search_bar([['상태 전체', '작성중', '발송', '열람', '계약', '취소'], ['담당 전체', '유양희', '김기태']], '업체명, 제목') + list_info(88) + table(['번호', '제목 / 연결 문의', '업체', '금액(VAT 포함)', '담당', '작성일', '상태', '열람', '관리'], rows, check=True) + list_btn(btn('선택 삭제', 'btn-red-line small'), btn('견적서 작성', 'btn-main small', 'estimate_form.html')) + paging()
+inner = search_bar([['상태 전체', '작성중', '발송', '열람', '계약', '취소'], ['담당 전체', '유양희', '김기태']], '업체명, 제목') + list_info(88) + table(['번호', '제목 / 연결 문의', '업체', '금액(VAT 포함)', '담당', '작성일', '상태', '열람', '관리'], rows, check=True) + list_btn(btn('선택삭제', 'btn-red-line small'), btn('견적서 작성', 'btn-main small', 'estimate_form.html')) + paging()
 page('estimate_list.html', '견적서', 'inquiry', box('견적·제안서 목록', inner, '문의에 연결된 견적·제안서 — 간단 견적서와 상세 제안서는 같은 문서(섹션 구성만 다름) · 링크 발송·열람 기록·PDF · 계약 시 금액이 프로젝트로 이관'), actions=btn('견적서 작성', 'btn-main', 'estimate_form.html'))
 
 items = '''\t<table class="list-table">
@@ -104,7 +104,7 @@ rows = [[badge(r[6], pst[r[6]]), r[0], (f'<a href="proposal_form.html" class="ti
 inner = search_bar([['상태 전체'] + list(pst), ['채널 전체', '메일', '전화', '방문', '소개'], ['업종 전체', '제조', '병원', '물류', '교육', '콘텐츠 유통'], ['담당 전체', '유양희', '김기태']], '업체명, 사이트, 메모')
 inner += list_info(42, '이달 발송 <b>11</b>건 · 회신 <b>3</b>건 · 견적 전환 <b>1</b>건')
 inner += table(['상태', '번호', '업체명 / 사이트', '업종', '채널', '최근 접촉', '최근 메모', '다음 액션', '담당', '관리'], rows, check=True)
-inner += list_btn(btn('선택 삭제', 'btn-red-line small') + btn('엑셀 업로드(업체 일괄)', 'btn-white small') + btn('선택 → 타겟 그룹 저장', 'btn-white small') + btn('엑셀', 'btn-white small'), btn('타겟 업체 등록', 'btn-main small', 'proposal_form.html'))
+inner += list_btn(btn('선택삭제', 'btn-red-line small') + btn('엑셀 업로드(업체 일괄)', 'btn-white small') + btn('선택 → 타겟 그룹 저장', 'btn-white small') + btn('엑셀', 'btn-white small'), btn('타겟 업체 등록', 'btn-main small', 'proposal_form.html'))
 inner += paging()
 page('proposal_list.html', '타겟 업체', 'estimate', stats([('발굴 업체', '42', '곳'), ('이달 제안 발송', '11', '건'), ('회신', '3', '건'), ('견적 전환', '1', '건', True)]) + box('타겟 업체 목록', inner, '접점 없는 업체를 발굴해 등록 → 업체에 맞춘 제안서(HTML) 발송 → 회신 오면 「견적관리로」 전환 · 타겟 그룹으로 묶으면 홍보 일괄 발송'), actions=btn('제안 업체 등록', 'btn-main', 'proposal_form.html'))
 

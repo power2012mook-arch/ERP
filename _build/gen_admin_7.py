@@ -22,7 +22,7 @@ for d in [
 inner = search_bar(['<div class="inline">' + inp(typ='date', cls='sm') + '<span>~</span>' + inp(typ='date', cls='sm') + '</div>', ['진행 전체'] + list(pst), ['수신 전체', '수신전', '수신완료'], ['담당 전체', '유양희', '김기태']], '업체명, 담당자, 연락처, 이메일, 제목')
 inner += list_info(31, '이달 발송 <b>11</b> · 수신 <b>6</b> · 문의 <b class="fc-red">2</b>')
 inner += table(['진행', '번호', '발송일', '수신', '업체 / 제목', '제안금액', '발송자', '조회', '공유', '문의', '관리'], rows, check=True)
-inner += list_btn(btn('선택 삭제', 'btn-red-line small'), btn('제안서 작성', 'btn-main small', 'proposal_doc_form.html'))
+inner += list_btn(btn('선택삭제', 'btn-red-line small'), btn('제안서 작성', 'btn-main small', 'proposal_doc_form.html'))
 inner += paging()
 body = stats([('이달 발송', '11', '건', True), ('수신(열람)', '6', '건'), ('공유', '4', '회'), ('문의 전환', '2', '건')])
 body += box('제안서 목록', inner, '제안서는 파일이 아니라 DB 내용으로 만든 HTML 페이지 — 링크로 발송, 열람 시 수신 기록, PDF 다운로드 가능')
@@ -185,7 +185,7 @@ rows = [
 inner = search_bar([['상태 전체', '대기', '발송', '보류', '취소'], ['담당 전체', '유양희', '김기태']], '제목, 타겟')
 inner += list_info(12, '이달 발송 <b>2</b>건 · 수신처 <b>92</b>곳 · 조회 <b>33</b> · 문의 <b class="fc-red">3</b>')
 inner += table(['상태', '번호', '발송일', '제목', '타겟', '제안서 종류', '발송자', '조회', '공유', '문의', '관리'], rows, check=True)
-inner += list_btn(btn('선택 삭제', 'btn-red-line small'), btn('홍보 등록', 'btn-main small', attrs='data-pop="#pop-promo"'))
+inner += list_btn(btn('선택삭제', 'btn-red-line small'), btn('홍보 등록', 'btn-main small', attrs='data-pop="#pop-promo"'))
 pop = popup('pop-promo', '홍보 등록', '<form data-demo>' + form_table([
     ('진행상태', '<div class="chk-group"><label><input type="radio" name="ps" checked> 대기</label><label><input type="radio" name="ps"> 발송</label><label><input type="radio" name="ps"> 보류</label><label><input type="radio" name="ps"> 취소</label></div>', '발송 직원', sel(['유양희', '김기태'])),
     ('안내 방법', '<div class="chk-group"><label><input type="checkbox" checked> 이메일</label><label><input type="checkbox"> 알림톡</label><label><input type="checkbox"> 문자</label></div>', '제안서 종류', sel(['홈페이지 리뉴얼 제안서', '홈페이지 제작 제안서', '쇼핑몰 구축 제안서', 'ERP 도입 제안서', '회사소개서', '병원 홈페이지 제안서'], 'md')),
@@ -224,7 +224,7 @@ rows = [[THUMB, (f'<a href="#" class="tit">{n}</a><span class="sub">{u}</span>',
 inner = search_bar([['업종 전체', '엔터·콘텐츠', '방송 제작', '병원', '교육', '제조', '브랜드·쇼핑몰', '영문 사이트'], ['노출 전체', '홈페이지 노출', '제안서만']], '사이트명, 태그, 설명')
 inner += list_info(142, '제안서에 가장 많이 쓴 레퍼런스 <b>새하늘병원 11회</b>')
 inner += table(['이미지', '사이트명 / URL', '업종', '태그', '오픈', '제안 사용', '홈페이지 노출', '관리'], rows, check=True)
-inner += list_btn(btn('선택 삭제', 'btn-red-line small') + btn('프로젝트에서 가져오기', 'btn-white small', 'project_list.html'), btn('포트폴리오 등록', 'btn-main small', attrs='data-pop="#pop-pf"'))
+inner += list_btn(btn('선택삭제', 'btn-red-line small') + btn('프로젝트에서 가져오기', 'btn-white small', 'project_list.html'), btn('포트폴리오 등록', 'btn-main small', attrs='data-pop="#pop-pf"'))
 inner += paging()
 pop = popup('pop-pf', '포트폴리오 등록', '<form data-demo>' + form_table([
     ('연결 프로젝트', '<div class="inline">' + inp('', 'P2026-0031 호랑이굴 엔터테인먼트', 'md') + btn('검색', 'btn-white small') + '</div>', '업종', sel(['엔터·콘텐츠', '방송 제작', '병원', '교육', '제조', '브랜드·쇼핑몰', '영문 사이트', '기타'])),
