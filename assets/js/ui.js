@@ -78,10 +78,13 @@
 				if(gsIdx >= 0 && items[gsIdx]){ e.preventDefault(); location.href = items[gsIdx].querySelector('a').getAttribute('href'); }
 			}else if(e.key === 'Escape'){ gsShow(false); gsIn.blur(); }
 		});
+		var gsOpen = function(on){ gs.classList.toggle('open', on); if(on){ gsIn.focus(); gsIn.select(); }else{ gsShow(false); } };
+		gs.querySelector('.gs-btn').addEventListener('click', function(){ gsOpen(!gs.classList.contains('open')); });
 		document.addEventListener('keydown', function(e){
-			if(e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){ e.preventDefault(); gsIn.focus(); gsIn.select(); }
+			if(e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){ e.preventDefault(); gsOpen(true); }
+			if(e.key === 'Escape' && gs.classList.contains('open')) gsOpen(false);
 		});
-		document.addEventListener('click', function(e){ if(!e.target.closest('#header .gsearch')) gsShow(false); });
+		document.addEventListener('click', function(e){ if(!e.target.closest('#header .gsearch')) gsOpen(false); });
 	}
 
 	/* ---------- 전체선택 : input[data-chk-all="name"] ---------- */
@@ -180,58 +183,6 @@
 		});
 		store.set('panel', cfg);
 	}
-	var dragW = null;
-	document.addEventListener('dragstart', function(e){
-		var tit = e.target.closest && e.target.closest('.widget-tit[draggable]');
-		if(!tit) return;
-		dragW = tit.closest('.widget'); dragW.classList.add('dragging');
-		e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dragW.getAttribute('data-widget'));
-	});
-	document.addEventListener('dragend', function(){
-		if(dragW) dragW.classList.remove('dragging'); dragW = null;
-		$$('.widget.drop-before,.widget.drop-after,#lpanel.drop-in,#rpanel.drop-in').forEach(function(x){ x.classList.remove('drop-before','drop-after','drop-in'); });
-	});
-	document.addEventListener('dragover', function(e){
-		if(!dragW) return;
-		var panel = e.target.closest('#lpanel,#rpanel'); if(!panel) return;
-		e.preventDefault(); e.dataTransfer.dropEffect = 'move';
-		$$('.widget.drop-before,.widget.drop-after').forEach(function(x){ x.classList.remove('drop-before','drop-after'); });
-		$$('#lpanel,#rpanel').forEach(function(p){ p.classList.toggle('drop-in', p === panel); });
-		var over = e.target.closest('.widget');
-		if(over && over !== dragW){
-			var r = over.getBoundingClientRect();
-			over.classList.add(e.clientY < r.top + r.height / 2 ? 'drop-before' : 'drop-after');
-		}
-	});
-	document.addEventListener('drop', function(e){
-		if(!dragW) return;
-		var panel = e.target.closest('#lpanel,#rpanel'); if(!panel) return;
-		e.preventDefault();
-		var over = e.target.closest('.widget');
-		if(over && over !== dragW){
-			var r = over.getBoundingClientRect();
-			if(e.clientY < r.top + r.height / 2) panel.insertBefore(dragW, over); else panel.insertBefore(dragW, over.nextSibling);
-		}else{
-			panel.appendChild(dragW);
-		}
-		saveLayout();
-	});
-	document.addEventListener('click', function(e){
-		var b = e.target.closest('[data-widget-up],[data-widget-down],[data-widget-swap]'); if(!b) return;
-		e.preventDefault();
-		var w = b.closest('.widget'), panel = w.closest('#lpanel,#rpanel'); if(!panel) return;
-		if(b.hasAttribute('data-widget-swap')){
-			var other = document.getElementById(panel.id === 'lpanel' ? 'rpanel' : 'lpanel');
-			if(other){ other.appendChild(w); var cfg = store.get('panel', { lpanel:true, rpanel:true, widgets:{} }); if(!cfg[other.id]){ cfg[other.id] = true; store.set('panel', cfg); applyPanels(); } }
-		}else if(b.hasAttribute('data-widget-up')){
-			var prev = w.previousElementSibling; while(prev && !prev.classList.contains('widget')) prev = prev.previousElementSibling;
-			if(prev) panel.insertBefore(w, prev);
-		}else{
-			var next = w.nextElementSibling; while(next && !next.classList.contains('widget')) next = next.nextElementSibling;
-			if(next) panel.insertBefore(next, w);
-		}
-		saveLayout();
-	});
 	applyLayout();
 
 	/* ---------- 즐겨찾기 위젯 + 편집 팝업 (데모 : localStorage) ---------- */
@@ -438,4 +389,51 @@
 	document.addEventListener('DOMContentLoaded', function(){
 		applyPanels(); renderMemo(); applyHelp();
 	});
+
+	/* ---------- 자체 달력 : input[data-date] 클릭 → .datepick ---------- */
+	(function(){
+		var pick = document.createElement('div'); pick.className = 'datepick'; document.body.appendChild(pick);
+		var cur = null, y, m;
+		var pad = function(n){ return (n < 10 ? '0' : '') + n; };
+		var render = function(){
+			var first = new Date(y, m, 1), last = new Date(y, m + 1, 0), today = new Date();
+			var sel = cur && /^\d{4}-\d{2}-\d{2}$/.test(cur.value) ? cur.value : '';
+			var h = '<div class="dp-head"><button type="button" data-dp="py">&laquo;</button><button type="button" data-dp="pm">&lsaquo;</button><b>' + y + '년 ' + (m + 1) + '월</b><button type="button" data-dp="nm">&rsaquo;</button><button type="button" data-dp="ny">&raquo;</button></div>';
+			h += '<table><thead><tr><th class="sun">일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th class="sat">토</th></tr></thead><tbody><tr>';
+			for(var i = 0; i < first.getDay(); i++) h += '<td></td>';
+			for(var d = 1; d <= last.getDate(); d++){
+				var ds = y + '-' + pad(m + 1) + '-' + pad(d), dow = (first.getDay() + d - 1) % 7;
+				var cls = (dow === 0 ? 'sun' : dow === 6 ? 'sat' : '') + (ds === sel ? ' on' : '') + (y === today.getFullYear() && m === today.getMonth() && d === today.getDate() ? ' today' : '');
+				h += '<td><button type="button" class="' + cls.trim() + '" data-dp-day="' + ds + '">' + d + '</button></td>';
+				if(dow === 6 && d < last.getDate()) h += '</tr><tr>';
+			}
+			h += '</tr></tbody></table><div class="dp-foot"><button type="button" data-dp="today">오늘</button><button type="button" data-dp="clear">지우기</button></div>';
+			pick.innerHTML = h;
+		};
+		var open = function(inp){
+			cur = inp; var v = /^(\d{4})-(\d{2})-(\d{2})$/.exec(inp.value), t = new Date();
+			y = v ? +v[1] : t.getFullYear(); m = v ? +v[2] - 1 : t.getMonth();
+			render();
+			var r = inp.getBoundingClientRect();
+			pick.style.top = (r.bottom + window.scrollY + 4) + 'px';
+			pick.style.left = Math.min(r.left + window.scrollX, window.innerWidth - 270) + 'px';
+			pick.classList.add('on');
+		};
+		var close = function(){ pick.classList.remove('on'); cur = null; };
+		document.addEventListener('click', function(e){
+			var inp = e.target.closest('input[data-date]');
+			if(inp){ if(cur === inp) return; open(inp); return; }
+			if(!e.target.closest('.datepick')){ close(); return; }
+			var b = e.target.closest('button'); if(!b) return;
+			var a = b.getAttribute('data-dp'), day = b.getAttribute('data-dp-day');
+			if(day){ cur.value = day; cur.dispatchEvent(new Event('change', { bubbles:true })); close(); }
+			else if(a === 'pm'){ m--; if(m < 0){ m = 11; y--; } render(); }
+			else if(a === 'nm'){ m++; if(m > 11){ m = 0; y++; } render(); }
+			else if(a === 'py'){ y--; render(); }
+			else if(a === 'ny'){ y++; render(); }
+			else if(a === 'today'){ var t = new Date(); cur.value = t.getFullYear() + '-' + pad(t.getMonth() + 1) + '-' + pad(t.getDate()); cur.dispatchEvent(new Event('change', { bubbles:true })); close(); }
+			else if(a === 'clear'){ cur.value = ''; close(); }
+		});
+		document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
+	})();
 })();

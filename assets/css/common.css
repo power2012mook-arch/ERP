@@ -30,6 +30,24 @@ label{cursor:pointer;}
 .req{color:var(--red);margin-left:2px;}
 .readonly{color:var(--dark);}
 
+/* 자체 달력 (input[data-date]) */
+input[data-date]{background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237e7e7e' stroke-width='2'><rect x='3' y='5' width='18' height='16' rx='2'/><path d='M3 10h18M8 3v4M16 3v4'/></svg>") no-repeat right 10px center;padding-right:30px;cursor:pointer;}
+.datepick{display:none;position:absolute;z-index:var(--z-pop);width:260px;background:#fff;border:1px solid var(--line);}
+.datepick.on{display:block;}
+.datepick .dp-head{display:grid;grid-template-columns:30px 30px 1fr 30px 30px;align-items:center;height:40px;background:var(--navy);color:#fff;text-align:center;}
+.datepick .dp-head b{font-size:var(--fs-md);}
+.datepick .dp-head button{height:40px;color:#ccc;font-size:16px;border:0;}
+.datepick table{table-layout:fixed;}
+.datepick th{height:30px;font-size:var(--fs-xs);font-weight:400;color:var(--gray);border-bottom:1px solid var(--line-light);}
+.datepick td{padding:2px;text-align:center;}
+.datepick td button{width:100%;height:30px;border:0;font-size:var(--fs-sm);color:var(--dark);border-radius:var(--rd-xs);}
+.datepick .sun{color:var(--red);}
+.datepick .sat{color:var(--main);}
+.datepick td button.today{border:1px solid var(--line);}
+.datepick td button.on{background:var(--main);color:#fff;}
+.datepick .dp-foot{display:flex;justify-content:space-between;padding:6px 10px;border-top:1px solid var(--line-light);}
+.datepick .dp-foot button{font-size:var(--fs-xs);color:var(--gray);border:0;}
+
 /* 입력 도움말 (헤더 ? 버튼으로 토글) */
 .help{display:none;margin-top:5px;padding:4px 8px;font-size:var(--fs-sm);color:var(--dark);background:var(--yellow);border-left:3px solid var(--orange);}
 body.help-on .help{display:block;}

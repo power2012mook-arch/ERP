@@ -29,11 +29,12 @@
 		<li><a href="business_list.html">지원사업</a></li>
 		<li><a href="partner_list.html">협력사</a></li>
 		<li><a href="books_list.html">장부</a></li>
-		<li><a href="site_default.html">사이트설정</a></li>
-		<li class="on"><a href="config_default.html">시스템설정</a></li>
+		<li class="has-sub"><a href="site_default.html">사이트설정</a><ul class="nav-2depth"><li><ul><li><a href="site_default.html">기본정보</a></li><li><a href="site_design.html">디자인 관리</a></li><li><a href="site_menu.html">메뉴·콘텐츠</a></li><li><a href="site_board.html">게시판 목록</a></li><li><a href="site_spam.html">스팸·차단</a></li></ul></li></ul></li>
+		<li class="has-sub wide on"><a href="config_default.html">시스템설정</a><ul class="nav-2depth"><li><b>기본</b><ul><li><a href="config_default.html">기본설정</a></li><li><a href="config_company.html">사업자 관리</a></li><li><a href="config_staff.html">직원 관리</a></li><li><a href="config_dept.html">부서·직급 관리</a></li><li><a href="config_auth.html">권한 관리</a></li></ul></li><li><b>업무</b><ul><li><a href="config_personnel.html">인사·연차 설정</a></li><li><a href="config_work.html">업무 설정</a></li><li><a href="config_doc.html">서류 설정</a></li><li><a href="config_board.html">사내게시판 설정</a></li></ul></li><li><b>연동</b><ul><li><a href="config_tax.html">팝빌 (계산서·알림톡·SMS)</a></li><li><a href="config_sms.html">메일 설정</a></li><li><a href="config_pay.html">결제 설정</a></li><li><a href="config_ssl.html">SSL (유서트 API)</a></li><li><a href="config_social.html">소셜 로그인</a></li><li><a href="config_ai.html">AI API</a></li><li><a href="config_public.html">공공데이터 API</a></li></ul></li><li><b>모듈</b><ul><li><a href="config_module.html">모듈 설정</a></li></ul></li><li><b>시스템</b><ul><li><a href="config_security.html">보안·파일</a></li><li><a href="config_backup.html">백업</a></li><li><a href="config_log.html">로그</a></li><li><a href="config_system.html">시스템 정보</a></li></ul></li></ul></li>
 	</ul>
 	<div class="gsearch">
-		<form data-demo><i class="ti ti-search"></i><input type="text" id="gsearch" placeholder="통합검색 — 업체명, 도메인, 전화번호, 프로젝트, 문서번호  ( / )" autocomplete="off"><kbd>/</kbd></form>
+		<button type="button" class="gs-btn" title="통합검색 ( / )"><i class="ti ti-search"></i></button>
+		<form data-demo><i class="ti ti-search"></i><input type="text" id="gsearch" placeholder="업체명, 도메인, 전화번호, 프로젝트, 문서번호" autocomplete="off"></form>
 		<div class="gs-result">
 			<div class="gs-head"><span>"한빛" 검색 결과 <b>9</b>건</span><span class="fc-gray">↑↓ 이동 · Enter 열기 · Esc 닫기</span></div>
 			<div class="gs-grp"><h4>프로젝트 <small>2</small></h4><ul>
@@ -58,7 +59,7 @@
 	</div>
 	<ul class="util">
 		<li><button type="button" data-help-toggle title="입력 도움말 보기/숨기기"><i class="ti ti-help-circle"></i></button></li>
-		<li><button type="button" data-dropdown><i class="ti ti-bell"></i><span class="badge-cnt">5</span></button>
+		<li class="hover"><button type="button" data-dropdown><i class="ti ti-bell"></i><span class="badge-cnt">5</span></button>
 			<div class="dropdown">
 				<div class="dd-tit">알림 5건</div>
 				<a href="as_view.html"><b>AS요청</b> 대한학원 게시판 첨부 오류 <small class="fc-gray">10분 전</small></a>
@@ -69,7 +70,7 @@
 				<a href="my_work.html">알림 전체보기</a>
 			</div>
 		</li>
-		<li><button type="button" data-dropdown><i class="ti ti-messages"></i><span>커뮤니티</span></button>
+		<li class="hover"><button type="button" data-dropdown><i class="ti ti-messages"></i><span>커뮤니티</span></button>
 			<div class="dropdown">
 				<div class="dd-tit">사내 게시판</div>
 				<a href="board_list.html">공지사항</a>
@@ -106,7 +107,7 @@
 <aside id="lpanel">
 	<div class="panel-head">나의 현황 <button type="button" data-pop="#pop-widget"><i class="ti ti-adjustments-horizontal"></i></button></div>
 	<div class="widget" data-widget="my-project">
-		<div class="widget-tit" draggable="true">나의 프로젝트 <a href="my_project.html">전체</a><span class="w-move"><button type="button" data-widget-up title="위로">▲</button><button type="button" data-widget-down title="아래로">▼</button><button type="button" data-widget-swap title="반대쪽 패널로">⇄</button></span></div>
+		<div class="widget-tit">나의 프로젝트</div>
 		<div class="widget-con">
 			<ul class="item-list">
 				<li class="on"><a href="project_view.html">한빛교육그룹 홈페이지<small>디자인</small></a></li>
@@ -118,7 +119,7 @@
 		</div>
 	</div>
 	<div class="widget" data-widget="my-maintenance">
-		<div class="widget-tit" draggable="true">나의 유지보수 <a href="as_list.html">전체</a><span class="w-move"><button type="button" data-widget-up title="위로">▲</button><button type="button" data-widget-down title="아래로">▼</button><button type="button" data-widget-swap title="반대쪽 패널로">⇄</button></span></div>
+		<div class="widget-tit">나의 유지보수</div>
 		<div class="widget-con">
 			<ul class="item-list">
 				<li><a href="as_view.html">대한학원 첨부파일 오류<span class="d-day">D-1</span></a></li>
@@ -128,7 +129,7 @@
 		</div>
 	</div>
 	<div class="widget" data-widget="my-work">
-		<div class="widget-tit" draggable="true">나의 업무 <a href="my_work.html">전체</a><span class="w-move"><button type="button" data-widget-up title="위로">▲</button><button type="button" data-widget-down title="아래로">▼</button><button type="button" data-widget-swap title="반대쪽 패널로">⇄</button></span></div>
+		<div class="widget-tit">나의 업무</div>
 		<div class="widget-con">
 			<ul class="item-list">
 				<li><a href="my_work.html">결재 대기<b class="fc-red">2</b></a></li>
@@ -140,37 +141,7 @@
 </aside>
 <!-- #content : 본문 -->
 <main id="content">
-	<div class="page-head"><h2>시스템설정<small>직원 등록</small></h2><div class="actions"></div></div>
-<div class="settings">
-	<ul class="settings-menu">
-		<li class="menu-tit">기본</li>
-		<li><a href="config_default.html">기본설정</a></li>
-		<li><a href="config_company.html">사업자 관리</a></li>
-		<li class="on"><a href="config_staff.html">직원 관리</a></li>
-		<li><a href="config_dept.html">부서·직급 관리</a></li>
-		<li><a href="config_auth.html">권한 관리</a></li>
-		<li class="menu-tit">업무</li>
-		<li><a href="config_personnel.html">인사·연차 설정</a></li>
-		<li><a href="config_work.html">업무 설정</a></li>
-		<li><a href="config_doc.html">서류 설정</a></li>
-		<li><a href="config_board.html">사내게시판 설정</a></li>
-		<li class="menu-tit">연동</li>
-		<li><a href="config_tax.html">팝빌 (계산서·알림톡·SMS)</a></li>
-		<li><a href="config_sms.html">메일 설정</a></li>
-		<li><a href="config_pay.html">결제 설정</a></li>
-		<li><a href="config_ssl.html">SSL (유서트 API)</a></li>
-		<li><a href="config_social.html">소셜 로그인</a></li>
-		<li><a href="config_ai.html">AI API</a></li>
-		<li><a href="config_public.html">공공데이터 API</a></li>
-		<li class="menu-tit">모듈</li>
-		<li><a href="config_module.html">모듈 설정</a></li>
-		<li class="menu-tit">시스템</li>
-		<li><a href="config_security.html">보안·파일</a></li>
-		<li><a href="config_backup.html">백업</a></li>
-		<li><a href="config_log.html">로그</a></li>
-		<li><a href="config_system.html">시스템 정보</a></li>
-	</ul>
-<div>
+	<div class="page-head"><h2>직원 등록<small>시스템설정</small></h2><div class="actions"></div></div>
 <form data-demo data-autosave>
 	<div class="box">
 	<ul class="tab">
@@ -189,11 +160,11 @@
 		<tr><th>사진</th><td><div class="filebox" style="width:320px"><input type="text" class="upload-name" readonly><label class="btn-white" for="fs1">파일 선택</label><input type="file" id="fs1"></div></td><th>사번</th><td><div class="inline"><input type="text" name="" value="E2023-003" class="sm" placeholder=""><span class="fs-xs fc-gray">자동 부여</span></div></td></tr>
 		<tr><th>아이디<span class="req">*</span></th><td><input type="text" name="" value="kimkt" class="sm" placeholder=""></td><th>비밀번호</th><td><input type="password" name="" value="" class="sm" placeholder="변경 시 입력"></td></tr>
 		<tr><th>이름<span class="req">*</span></th><td><input type="text" name="" value="김기태" class="sm" placeholder=""></td><th>상태</th><td><div class="chk-group"><label><input type="radio" name="st" checked> 재직</label><label><input type="radio" name="st"> 휴직</label><label><input type="radio" name="st"> 퇴직</label></div></td></tr>
-		<tr><th>성별 / 생년월일</th><td><div class="inline"><select name="" class="sm"><option>남</option><option>여</option></select><input type="date" name="" value="" class="sm" placeholder=""></div></td><th>이메일</th><td><input type="text" name="" value="kimkt@easywork.kr" class="md" placeholder=""></td></tr>
+		<tr><th>성별 / 생년월일</th><td><div class="inline"><select name="" class="sm"><option>남</option><option>여</option></select><input type="text" name="" value="" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></div></td><th>이메일</th><td><input type="text" name="" value="kimkt@easywork.kr" class="md" placeholder=""></td></tr>
 		<tr><th>휴대전화</th><td><input type="text" name="" value="010-0000-0000" class="sm" placeholder=""></td><th>직통 / 내선</th><td><div class="inline"><input type="text" name="" value="070-0000-0000" class="sm" placeholder=""><input type="text" name="" value="5405" class="sm" placeholder=""></div></td></tr>
 		<tr><th>주소</th><td colspan="3"><div class="inline"><input type="text" name="" value="" class="sm" placeholder="우편번호"><a href="#" class="btn-white small" >주소 검색</a></div><div class="inline mt10"><input type="text" name="" value="" class="lg" placeholder=""><input type="text" name="" value="" class="md" placeholder="상세"></div></td></tr>
 		<tr><th>사업자 / 부서</th><td><div class="inline"><select name="" class="sm"><option>(주)이지워크</option><option>이지워크 디자인</option></select><select name="" class="sm"><option>개발팀</option><option>대표</option><option>기획팀</option><option>디자인팀</option></select></div></td><th>직급 / 직책</th><td><div class="inline"><select name="" class="sm"><option>과장</option><option>사원</option><option>대리</option><option>차장</option><option>부장</option><option>수석</option><option>이사</option><option>대표이사</option></select><select name="" class="sm"><option>팀장</option><option>없음</option><option>실장</option><option>본부장</option></select></div></td></tr>
-		<tr><th>고용형태</th><td><select name="" class="sm"><option>정규직</option><option>계약직</option><option>아르바이트</option><option>프리랜서</option></select></td><th>입사일</th><td><input type="date" name="" value="2023-03-02" class="sm" placeholder=""></td></tr>
+		<tr><th>고용형태</th><td><select name="" class="sm"><option>정규직</option><option>계약직</option><option>아르바이트</option><option>프리랜서</option></select></td><th>입사일</th><td><input type="text" name="" value="2023-03-02" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td></tr>
 		<tr><th>담당 업무</th><td colspan="3"><div class="chk-group"><label><input type="checkbox"> 기획</label><label><input type="checkbox" checked> 디자인</label><label><input type="checkbox" checked> 퍼블리싱</label><label><input type="checkbox"> 개발</label><label><input type="checkbox"> 영상</label></div><span class="help">목록은 설정 > 업무 설정에서 관리. 프로젝트 담당 배정에 같은 목록이 쓰입니다.</span></td></tr>
 		<tr><th>기본 출근일</th><td><div class="chk-group"><label><input type="checkbox" checked> 월</label><label><input type="checkbox" checked> 화</label><label><input type="checkbox" checked> 수</label><label><input type="checkbox" checked> 목</label><label><input type="checkbox" checked> 금</label><label><input type="checkbox"> 토</label><label><input type="checkbox"> 일</label></div></td><th>출퇴근 시간</th><td><div class="inline"><input type="text" name="" value="09:00" class="sm" placeholder=""><span>~</span><input type="text" name="" value="18:00" class="sm" placeholder=""></div></td></tr>
 		<tr><th>연차 기준</th><td colspan="3"><div class="chk-group"><label><input type="radio" name="an" checked> 입사일 기준</label><label><input type="radio" name="an"> 회계연도 기준</label></div><span class="help">기본값은 설정 > 인사·연차 설정. 직원별로 다르게 둘 때만 변경</span></td></tr>
@@ -203,7 +174,7 @@
 <div class="box-head" style="border-top:1px solid var(--line)"><h3>퇴사 정보 <small>상태가 퇴직일 때</small></h3></div>	<table class="form-table col2">
 		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
 		<tbody>
-		<tr><th>퇴사일</th><td><input type="date" name="" value="" class="sm" placeholder=""></td><th>퇴사 구분</th><td><select name="" class="sm"><option>개인 사직</option><option>권고 사직</option><option>계약 만료</option><option>해고</option></select></td></tr>
+		<tr><th>퇴사일</th><td><input type="text" name="" value="" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td><th>퇴사 구분</th><td><select name="" class="sm"><option>개인 사직</option><option>권고 사직</option><option>계약 만료</option><option>해고</option></select></td></tr>
 		<tr><th>퇴사 사유</th><td colspan="3"><input type="text" name="" value="" class="lg" placeholder=""></td></tr>
 		<tr><th>계정 처리</th><td colspan="3"><div class="chk-group"><label><input type="checkbox" checked> 로그인 차단</label><label><input type="checkbox" checked> 담당 프로젝트 재배정 알림</label><label><input type="checkbox"> 기록 보관 3년 후 파기 (설정 > 보안)</label></div></td></tr>
 		</tbody>
@@ -289,7 +260,7 @@
 		</tr></thead>
 		<tbody>
 		<tr>
-			<td data-th="기간"><div class="inline"><input type="date" name="" value="2015-03-01" class="sm" placeholder=""><span>~</span><input type="date" name="" value="2019-02-20" class="sm" placeholder=""></div></td>
+			<td data-th="기간"><div class="inline"><input type="text" name="" value="2015-03-01" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"><span>~</span><input type="text" name="" value="2019-02-20" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></div></td>
 			<td data-th="상태"><select name="" class="sm"><option>졸업</option><option>재학</option><option>휴학</option><option>중퇴</option><option>수료</option></select></td>
 			<td data-th="학교명"><input type="text" name="" value="OO대학교" class="md" placeholder=""></td>
 			<td data-th="전공"><input type="text" name="" value="컴퓨터공학" class="sm" placeholder=""></td>
@@ -310,7 +281,7 @@
 		</tr></thead>
 		<tbody>
 		<tr>
-			<td data-th="기간"><div class="inline"><input type="date" name="" value="2019-05-01" class="sm" placeholder=""><span>~</span><input type="date" name="" value="2023-02-28" class="sm" placeholder=""></div></td>
+			<td data-th="기간"><div class="inline"><input type="text" name="" value="2019-05-01" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"><span>~</span><input type="text" name="" value="2023-02-28" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></div></td>
 			<td data-th="상태"><select name="" class="sm"><option>퇴사</option><option>재직중</option><option>인턴</option><option>프리랜서</option></select></td>
 			<td data-th="회사명"><input type="text" name="" value="OO에이전시" class="md" placeholder=""></td>
 			<td data-th="부서·업무"><input type="text" name="" value="디자인팀 · 웹디자인" class="md" placeholder=""></td>
@@ -331,10 +302,10 @@
 		</tr></thead>
 		<tbody>
 		<tr>
-			<td data-th="취득일"><input type="date" name="" value="2018-11-20" class="sm" placeholder=""></td>
+			<td data-th="취득일"><input type="text" name="" value="2018-11-20" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
 			<td data-th="자격증명"><input type="text" name="" value="웹디자인기능사" class="md" placeholder=""></td>
 			<td data-th="발행처"><input type="text" name="" value="한국산업인력공단" class="md" placeholder=""></td>
-			<td data-th="만료일"><input type="date" name="" value="" class="sm" placeholder=""></td>
+			<td data-th="만료일"><input type="text" name="" value="" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
 			<td data-th="증명서"><a href="#" class="fc-main">자격증.jpg</a></td>
 			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
@@ -352,7 +323,7 @@
 		</tr></thead>
 		<tbody>
 		<tr>
-			<td data-th="일자"><input type="date" name="" value="2025-06-10" class="sm" placeholder=""></td>
+			<td data-th="일자"><input type="text" name="" value="2025-06-10" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
 			<td data-th="구분"><select name="" class="sm"><option>교육</option><option>수상</option></select></td>
 			<td data-th="명칭"><input type="text" name="" value="PHP 8 보안 코딩" class="md" placeholder=""></td>
 			<td data-th="기관"><input type="text" name="" value="OO교육원" class="md" placeholder=""></td>
@@ -429,7 +400,7 @@
 	<table class="form-table col2">
 		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
 		<tbody>
-		<tr><th>근무 형태</th><td><select name="" class="sm"><option>기본 (회사 설정)</option><option>시차출근</option><option>단축근무</option><option>주 4일</option><option>교대</option><option>재택</option></select></td><th>적용 기간</th><td><div class="inline"><input type="date" name="" value="2026-01-01" class="sm" placeholder=""><span>~</span><input type="date" name="" value="" class="sm" placeholder=""></div></td></tr>
+		<tr><th>근무 형태</th><td><select name="" class="sm"><option>기본 (회사 설정)</option><option>시차출근</option><option>단축근무</option><option>주 4일</option><option>교대</option><option>재택</option></select></td><th>적용 기간</th><td><div class="inline"><input type="text" name="" value="2026-01-01" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"><span>~</span><input type="text" name="" value="" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></div></td></tr>
 		<tr><th>출근일</th><td><div class="chk-group"><label><input type="checkbox" checked> 월</label><label><input type="checkbox" checked> 화</label><label><input type="checkbox" checked> 수</label><label><input type="checkbox" checked> 목</label><label><input type="checkbox" checked> 금</label><label><input type="checkbox"> 토</label><label><input type="checkbox"> 일</label></div></td><th>출/퇴근</th><td><div class="inline"><input type="text" name="" value="10:00" class="xs" placeholder=""><span>~</span><input type="text" name="" value="19:00" class="xs" placeholder=""><span class="fs-xs fc-gray">연장 20:00</span></div></td></tr>
 		<tr><th>주 근무시간</th><td><div class="inline"><input type="text" name="" value="40" class="xs" placeholder=""><span>시간 · 지각 기준</span><input type="text" name="" value="10" class="xs" placeholder=""><span>분</span></div></td><th>연차 보정</th><td><div class="inline"><input type="text" name="" value="15" class="xs" placeholder=""><span>일 (입사 2023-03-02 · 자동 계산 15)</span></div></td></tr>
 		<tr><th>메모</th><td colspan="3"><input type="text" name="" value="10시 출근 협의 (2026-01~)" class="lg" placeholder=""></td></tr>
@@ -515,8 +486,8 @@
 			<td data-th="종류"><select name="" class="md"><option>이력서</option><option>자기소개서</option><option>경력기술서</option><option>학력증명서</option><option>경력증명서</option><option>자격증 사본</option><option>근로계약서</option><option>주민등록등본</option><option>통장사본</option><option>보안서약서</option><option>사직서</option><option>직접 입력</option></select></td>
 			<td data-th="제목"><input type="text" name="" value="이력서" class="md" placeholder=""></td>
 			<td data-th="파일"><a href="#" class="fc-main">이력서_김기태.hwp</a></td>
-			<td data-th="발급일"><input type="date" name="" value="2023-02-15" class="sm" placeholder=""></td>
-			<td data-th="유효기간"><input type="date" name="" value="" class="sm" placeholder=""></td>
+			<td data-th="발급일"><input type="text" name="" value="2023-02-15" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
+			<td data-th="유효기간"><input type="text" name="" value="" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
 			<td data-th="상태"><span class="badge green">유효</span></td>
 			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
@@ -524,8 +495,8 @@
 			<td data-th="종류"><select name="" class="md"><option>보안서약서</option><option>이력서</option><option>자기소개서</option><option>경력기술서</option><option>학력증명서</option><option>경력증명서</option><option>자격증 사본</option><option>근로계약서</option><option>주민등록등본</option><option>통장사본</option><option>사직서</option><option>직접 입력</option></select></td>
 			<td data-th="제목"><input type="text" name="" value="보안서약서" class="md" placeholder=""></td>
 			<td data-th="파일"><a href="#" class="fc-main">보안서약서_20230302.pdf</a></td>
-			<td data-th="발급일"><input type="date" name="" value="2023-03-02" class="sm" placeholder=""></td>
-			<td data-th="유효기간"><input type="date" name="" value="" class="sm" placeholder=""></td>
+			<td data-th="발급일"><input type="text" name="" value="2023-03-02" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
+			<td data-th="유효기간"><input type="text" name="" value="" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
 			<td data-th="상태"><span class="badge green">유효</span></td>
 			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
@@ -533,8 +504,8 @@
 			<td data-th="종류"><select name="" class="md"><option>주민등록등본</option><option>이력서</option><option>자기소개서</option><option>경력기술서</option><option>학력증명서</option><option>경력증명서</option><option>자격증 사본</option><option>근로계약서</option><option>통장사본</option><option>보안서약서</option><option>사직서</option><option>직접 입력</option></select></td>
 			<td data-th="제목"><input type="text" name="" value="등본 (4대보험 신고)" class="md" placeholder=""></td>
 			<td data-th="파일"><a href="#" class="fc-main">등본_202303.pdf</a></td>
-			<td data-th="발급일"><input type="date" name="" value="2023-03-01" class="sm" placeholder=""></td>
-			<td data-th="유효기간"><input type="date" name="" value="2023-06-01" class="sm" placeholder=""></td>
+			<td data-th="발급일"><input type="text" name="" value="2023-03-01" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
+			<td data-th="유효기간"><input type="text" name="" value="2023-06-01" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
 			<td data-th="상태"><span class="badge red">만료</span></td>
 			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
@@ -553,7 +524,7 @@
 	<table class="form-table">
 		<colgroup><col style="width:160px"><col></colgroup>
 		<tbody>
-		<tr><th>계약기간</th><td><div class="inline"><input type="date" name="" value="2026-03-01" class="sm" placeholder=""><span>~</span><input type="date" name="" value="2027-02-28" class="sm" placeholder=""></div></td></tr>
+		<tr><th>계약기간</th><td><div class="inline"><input type="text" name="" value="2026-03-01" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"><span>~</span><input type="text" name="" value="2027-02-28" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></div></td></tr>
 		<tr><th>계약형태</th><td><select name="" class="sm"><option>정규직</option><option>계약직</option><option>아르바이트</option><option>프리랜서</option></select></td></tr>
 		<tr><th>연봉</th><td><div class="inline"><input type="text" name="" value="45,000,000" class="sm" placeholder=""><span>원</span></div></td></tr>
 		<tr><th>4대보험</th><td><div class="chk-group"><label><input type="checkbox" checked> 국민연금</label><label><input type="checkbox" checked> 건강보험</label><label><input type="checkbox" checked> 고용보험</label><label><input type="checkbox" checked> 산재보험</label></div></td></tr>
@@ -566,27 +537,25 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>취소</button><button type="button" class="btn-main">생성 후 서명 요청 발송</button></div>
 	</div>
 </div>
-</div>
-</div>
 </main>
 <!-- #rpanel : 개인 패널 (우) -->
 <aside id="rpanel">
 	<div class="panel-head">개인 도구 <button type="button" data-pop="#pop-widget"><i class="ti ti-adjustments-horizontal"></i></button></div>
 	<div class="widget" data-widget="favorite">
-		<div class="widget-tit" draggable="true">즐겨찾기 <a href="#" data-pop="#pop-fav">편집</a><span class="w-move"><button type="button" data-widget-up title="위로">▲</button><button type="button" data-widget-down title="아래로">▼</button><button type="button" data-widget-swap title="반대쪽 패널로">⇄</button></span></div>
+		<div class="widget-tit">즐겨찾기 <a href="#" data-pop="#pop-fav">편집</a></div>
 		<div class="widget-con">
 			<div class="fav-list" id="fav-list"></div>
 		</div>
 	</div>
 	<div class="widget" data-widget="memo">
-		<div class="widget-tit" draggable="true">메모<span class="w-move"><button type="button" data-widget-up title="위로">▲</button><button type="button" data-widget-down title="아래로">▼</button><button type="button" data-widget-swap title="반대쪽 패널로">⇄</button></span></div>
+		<div class="widget-tit">메모</div>
 		<div class="widget-con">
 			<div class="memo-write"><input type="text" id="memo-input" placeholder="메모 입력 후 Enter"><button type="button" class="btn-navy small" data-memo-add>추가</button></div>
 			<ul class="memo-list" id="memo-list"></ul>
 		</div>
 	</div>
 	<div class="widget" data-widget="schedule">
-		<div class="widget-tit" draggable="true">오늘 일정 <a href="my_schedule.html">전체</a><span class="w-move"><button type="button" data-widget-up title="위로">▲</button><button type="button" data-widget-down title="아래로">▼</button><button type="button" data-widget-swap title="반대쪽 패널로">⇄</button></span></div>
+		<div class="widget-tit">오늘 일정</div>
 		<div class="widget-con">
 			<ul class="sch-list">
 				<li><b>10:00</b><span>한빛교육 2차 시안 미팅</span></li>
@@ -641,7 +610,6 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
 	</div>
 </div>
-<footer id="footer">© (주)이지워크 · EasyWork ERP v0.1 (프론트 데모)</footer>
 <script src="../assets/js/ui.js"></script>
 </body>
 </html>

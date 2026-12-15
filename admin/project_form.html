@@ -29,11 +29,12 @@
 		<li><a href="business_list.html">지원사업</a></li>
 		<li><a href="partner_list.html">협력사</a></li>
 		<li><a href="books_list.html">장부</a></li>
-		<li><a href="site_default.html">사이트설정</a></li>
-		<li><a href="config_default.html">시스템설정</a></li>
+		<li class="has-sub"><a href="site_default.html">사이트설정</a><ul class="nav-2depth"><li><ul><li><a href="site_default.html">기본정보</a></li><li><a href="site_design.html">디자인 관리</a></li><li><a href="site_menu.html">메뉴·콘텐츠</a></li><li><a href="site_board.html">게시판 목록</a></li><li><a href="site_spam.html">스팸·차단</a></li></ul></li></ul></li>
+		<li class="has-sub wide"><a href="config_default.html">시스템설정</a><ul class="nav-2depth"><li><b>기본</b><ul><li><a href="config_default.html">기본설정</a></li><li><a href="config_company.html">사업자 관리</a></li><li><a href="config_staff.html">직원 관리</a></li><li><a href="config_dept.html">부서·직급 관리</a></li><li><a href="config_auth.html">권한 관리</a></li></ul></li><li><b>업무</b><ul><li><a href="config_personnel.html">인사·연차 설정</a></li><li><a href="config_work.html">업무 설정</a></li><li><a href="config_doc.html">서류 설정</a></li><li><a href="config_board.html">사내게시판 설정</a></li></ul></li><li><b>연동</b><ul><li><a href="config_tax.html">팝빌 (계산서·알림톡·SMS)</a></li><li><a href="config_sms.html">메일 설정</a></li><li><a href="config_pay.html">결제 설정</a></li><li><a href="config_ssl.html">SSL (유서트 API)</a></li><li><a href="config_social.html">소셜 로그인</a></li><li><a href="config_ai.html">AI API</a></li><li><a href="config_public.html">공공데이터 API</a></li></ul></li><li><b>모듈</b><ul><li><a href="config_module.html">모듈 설정</a></li></ul></li><li><b>시스템</b><ul><li><a href="config_security.html">보안·파일</a></li><li><a href="config_backup.html">백업</a></li><li><a href="config_log.html">로그</a></li><li><a href="config_system.html">시스템 정보</a></li></ul></li></ul></li>
 	</ul>
 	<div class="gsearch">
-		<form data-demo><i class="ti ti-search"></i><input type="text" id="gsearch" placeholder="통합검색 — 업체명, 도메인, 전화번호, 프로젝트, 문서번호  ( / )" autocomplete="off"><kbd>/</kbd></form>
+		<button type="button" class="gs-btn" title="통합검색 ( / )"><i class="ti ti-search"></i></button>
+		<form data-demo><i class="ti ti-search"></i><input type="text" id="gsearch" placeholder="업체명, 도메인, 전화번호, 프로젝트, 문서번호" autocomplete="off"></form>
 		<div class="gs-result">
 			<div class="gs-head"><span>"한빛" 검색 결과 <b>9</b>건</span><span class="fc-gray">↑↓ 이동 · Enter 열기 · Esc 닫기</span></div>
 			<div class="gs-grp"><h4>프로젝트 <small>2</small></h4><ul>
@@ -58,7 +59,7 @@
 	</div>
 	<ul class="util">
 		<li><button type="button" data-help-toggle title="입력 도움말 보기/숨기기"><i class="ti ti-help-circle"></i></button></li>
-		<li><button type="button" data-dropdown><i class="ti ti-bell"></i><span class="badge-cnt">5</span></button>
+		<li class="hover"><button type="button" data-dropdown><i class="ti ti-bell"></i><span class="badge-cnt">5</span></button>
 			<div class="dropdown">
 				<div class="dd-tit">알림 5건</div>
 				<a href="as_view.html"><b>AS요청</b> 대한학원 게시판 첨부 오류 <small class="fc-gray">10분 전</small></a>
@@ -69,7 +70,7 @@
 				<a href="my_work.html">알림 전체보기</a>
 			</div>
 		</li>
-		<li><button type="button" data-dropdown><i class="ti ti-messages"></i><span>커뮤니티</span></button>
+		<li class="hover"><button type="button" data-dropdown><i class="ti ti-messages"></i><span>커뮤니티</span></button>
 			<div class="dropdown">
 				<div class="dd-tit">사내 게시판</div>
 				<a href="board_list.html">공지사항</a>
@@ -106,7 +107,7 @@
 <aside id="lpanel">
 	<div class="panel-head">나의 현황 <button type="button" data-pop="#pop-widget"><i class="ti ti-adjustments-horizontal"></i></button></div>
 	<div class="widget" data-widget="my-project">
-		<div class="widget-tit" draggable="true">나의 프로젝트 <a href="my_project.html">전체</a><span class="w-move"><button type="button" data-widget-up title="위로">▲</button><button type="button" data-widget-down title="아래로">▼</button><button type="button" data-widget-swap title="반대쪽 패널로">⇄</button></span></div>
+		<div class="widget-tit">나의 프로젝트</div>
 		<div class="widget-con">
 			<ul class="item-list">
 				<li class="on"><a href="project_view.html">한빛교육그룹 홈페이지<small>디자인</small></a></li>
@@ -118,7 +119,7 @@
 		</div>
 	</div>
 	<div class="widget" data-widget="my-maintenance">
-		<div class="widget-tit" draggable="true">나의 유지보수 <a href="as_list.html">전체</a><span class="w-move"><button type="button" data-widget-up title="위로">▲</button><button type="button" data-widget-down title="아래로">▼</button><button type="button" data-widget-swap title="반대쪽 패널로">⇄</button></span></div>
+		<div class="widget-tit">나의 유지보수</div>
 		<div class="widget-con">
 			<ul class="item-list">
 				<li><a href="as_view.html">대한학원 첨부파일 오류<span class="d-day">D-1</span></a></li>
@@ -128,7 +129,7 @@
 		</div>
 	</div>
 	<div class="widget" data-widget="my-work">
-		<div class="widget-tit" draggable="true">나의 업무 <a href="my_work.html">전체</a><span class="w-move"><button type="button" data-widget-up title="위로">▲</button><button type="button" data-widget-down title="아래로">▼</button><button type="button" data-widget-swap title="반대쪽 패널로">⇄</button></span></div>
+		<div class="widget-tit">나의 업무</div>
 		<div class="widget-con">
 			<ul class="item-list">
 				<li><a href="my_work.html">결재 대기<b class="fc-red">2</b></a></li>
@@ -140,14 +141,7 @@
 </aside>
 <!-- #content : 본문 -->
 <main id="content">
-	<div class="page-head"><h2>프로젝트 등록<small>P2026-0031 수정</small></h2><div class="actions"></div></div>
-	<ul class="sub-tab">
-		<li><a href="project_list.html">프로젝트 목록</a></li>
-		<li class="on"><a href="project_form.html">신규등록</a></li>
-		<li><a href="project_view.html">프로젝트 상세</a></li>
-		<li><a href="project_schedule.html">일정표</a></li>
-		<li><a href="project_config.html">프로젝트 설정</a></li>
-	</ul>
+	<div class="page-head"><h2>프로젝트 등록<small>P2026-0031 수정</small></h2><div class="page-menu"><a href="project_list.html" class="btn-white small">프로젝트 목록</a> <a href="project_schedule.html" class="btn-white small">일정표</a> <a href="project_config.html" class="btn-white small">프로젝트 설정</a></div><div class="actions"></div></div>
 <form data-demo>
 <div class="form-tab">
 	<div class="box">
@@ -183,9 +177,9 @@
 	<table class="form-table col2">
 		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
 		<tbody>
-		<tr><th>계약일</th><td><input type="date" name="" value="2026-11-20" class="sm" placeholder=""></td><th>개발 완료</th><td><input type="date" name="" value="2027-01-10" class="sm" placeholder=""></td></tr>
-		<tr><th>검수 기간</th><td><div class="inline"><input type="date" name="" value="2027-01-11" class="sm" placeholder=""><span>~</span><input type="date" name="" value="2027-01-14" class="sm" placeholder=""></div></td><th>실제 오픈일</th><td><input type="date" name="" value="" class="sm" placeholder=""></td></tr>
-		<tr><th>오픈 예정일</th><td colspan="3"><input type="date" name="" value="2027-01-15" class="sm" placeholder=""><span class="fs-xs fc-gray ml10">목록·마이페이지 표시용</span></td></tr>
+		<tr><th>계약일</th><td><input type="text" name="" value="2026-11-20" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td><th>개발 완료</th><td><input type="text" name="" value="2027-01-10" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td></tr>
+		<tr><th>검수 기간</th><td><div class="inline"><input type="text" name="" value="2027-01-11" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"><span>~</span><input type="text" name="" value="2027-01-14" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></div></td><th>실제 오픈일</th><td><input type="text" name="" value="" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td></tr>
+		<tr><th>오픈 예정일</th><td colspan="3"><input type="text" name="" value="2027-01-15" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"><span class="fs-xs fc-gray ml10">목록·마이페이지 표시용</span></td></tr>
 		</tbody>
 	</table>
 	</div>
@@ -193,7 +187,7 @@
 	<table class="form-table">
 		<colgroup><col style="width:160px"><col></colgroup>
 		<tbody>
-		<tr><th>금액 항목</th><td><div class="pay-row"><select name="" class="full"><option>계약금</option><option>계약금</option><option>중도금</option><option>추가금</option><option>잔금</option><option>기타</option></select><input type="text" name="" value="2,904,000" class="full" placeholder=""><input type="date" name="" value="2026-11-20" class="full" placeholder=""><span><span class="badge green">입금</span></span><a href="#" class="btn-red-line mini" >×</a></div><div class="pay-row"><select name="" class="full"><option>중도금</option><option>계약금</option><option>중도금</option><option>추가금</option><option>잔금</option><option>기타</option></select><input type="text" name="" value="2,904,000" class="full" placeholder=""><input type="date" name="" value="2026-12-05" class="full" placeholder=""><span><span class="badge green">입금</span></span><a href="#" class="btn-red-line mini" >×</a></div><div class="pay-row"><select name="" class="full"><option>잔금</option><option>계약금</option><option>중도금</option><option>추가금</option><option>잔금</option><option>기타</option></select><input type="text" name="" value="3,872,000" class="full" placeholder=""><input type="date" name="" value="2027-01-15" class="full" placeholder=""><span><span class="badge orange">미입금</span> <a href="billing_form.html" class="btn-white mini" >청구</a></span><a href="#" class="btn-red-line mini" >×</a></div><a href="#" class="btn-white small" >+ 항목 추가</a><span class="help">모든 금액은 <b>부가세 포함</b> · 일자는 예정일, 입금되면 장부에서 자동으로 "입금" 표시</span></td></tr>
+		<tr><th>금액 항목</th><td><div class="pay-row"><select name="" class="full"><option>계약금</option><option>계약금</option><option>중도금</option><option>추가금</option><option>잔금</option><option>기타</option></select><input type="text" name="" value="2,904,000" class="full" placeholder=""><input type="text" name="" value="2026-11-20" class="full date" placeholder="YYYY-MM-DD" data-date autocomplete="off"><span><span class="badge green">입금</span></span><a href="#" class="btn-red-line mini" >×</a></div><div class="pay-row"><select name="" class="full"><option>중도금</option><option>계약금</option><option>중도금</option><option>추가금</option><option>잔금</option><option>기타</option></select><input type="text" name="" value="2,904,000" class="full" placeholder=""><input type="text" name="" value="2026-12-05" class="full date" placeholder="YYYY-MM-DD" data-date autocomplete="off"><span><span class="badge green">입금</span></span><a href="#" class="btn-red-line mini" >×</a></div><div class="pay-row"><select name="" class="full"><option>잔금</option><option>계약금</option><option>중도금</option><option>추가금</option><option>잔금</option><option>기타</option></select><input type="text" name="" value="3,872,000" class="full" placeholder=""><input type="text" name="" value="2027-01-15" class="full date" placeholder="YYYY-MM-DD" data-date autocomplete="off"><span><span class="badge orange">미입금</span> <a href="billing_form.html" class="btn-white mini" >청구</a></span><a href="#" class="btn-red-line mini" >×</a></div><a href="#" class="btn-white small" >+ 항목 추가</a><span class="help">모든 금액은 <b>부가세 포함</b> · 일자는 예정일, 입금되면 장부에서 자동으로 "입금" 표시</span></td></tr>
 		<tr><th>합계</th><td><b class="fc-main" style="font-size:16px">9,680,000원</b> <span class="fc-gray fs-xs">(VAT 포함 · 공급가 8,800,000 · 세액 880,000)</span></td></tr>
 		</tbody>
 	</table>
@@ -204,7 +198,7 @@
 		<tbody>
 		<tr><th>호스팅</th><td><div class="chk-group"><label><input type="radio" name="ho" checked> 이지워크 호스팅</label><label><input type="radio" name="ho"> 고객 자체</label><label><input type="radio" name="ho"> 없음</label></div></td></tr>
 		<tr><th>상품 · 서버</th><td><div class="inline"><select name="" class="md"><option>이지워크 호스팅 1G (132,000)</option><option>2G (198,000)</option><option>3G (264,000)</option><option>5G (396,000)</option><option>10G (660,000)</option><option>카페24 대행</option></select><select name="" class="sm"><option>디딤 2번</option><option>디딤 1번</option><option>카페24</option></select><input type="text" name="" value="/home/hanbit" class="sm" placeholder="경로"></div></td></tr>
-		<tr><th>기간</th><td><div class="inline"><input type="date" name="" value="2026-12-01" class="sm" placeholder=""><span>~</span><input type="date" name="" value="2027-11-30" class="sm" placeholder=""><span class="fs-xs fc-gray">잔여 352일 · 만료 30일 전 안내 자동</span></div></td></tr>
+		<tr><th>기간</th><td><div class="inline"><input type="text" name="" value="2026-12-01" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"><span>~</span><input type="text" name="" value="2027-11-30" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"><span class="fs-xs fc-gray">잔여 352일 · 만료 30일 전 안내 자동</span></div></td></tr>
 		<tr><th>FTP</th><td><div class="inline"><input type="text" name="" value="ftp.hanbit.co.kr" class="md" placeholder="호스트"><input type="text" name="" value="hanbit" class="sm" placeholder="아이디"><input type="password" name="" value="" class="sm" placeholder="비밀번호"><input type="text" name="" value="21" class="xs" placeholder="포트"></div></td></tr>
 		<tr><th>DB</th><td><div class="inline"><input type="text" name="" value="localhost" class="md" placeholder="호스트"><input type="text" name="" value="hanbit" class="sm" placeholder="아이디"><input type="password" name="" value="" class="sm" placeholder="비밀번호"><input type="text" name="" value="hanbit_db" class="sm" placeholder="DB명"></div></td></tr>
 		<tr><th>이전 이력</th><td><span class="fs-xs fc-gray">2021-02 디딤 1번 → 2026-06 디딤 2번 (서버 장애 복구)</span> <a href="#" class="btn-white mini" >+ 이전 기록</a></td></tr>
@@ -232,8 +226,8 @@
 			<td data-th="등록기관"><select name="" class="sm"><option>가비아</option><option>후이즈</option><option>카페24</option><option>고객 자체</option></select></td>
 			<td data-th="명의"><select name="" class="sm"><option>이지워크 대행</option><option>고객 명의</option></select></td>
 			<td data-th="기관 계정"><div class="inline"><input type="text" name="" value="hanbit" class="xs" placeholder="아이디"><input type="password" name="" value="" class="xs" placeholder="비밀번호"></div></td>
-			<td data-th="시작일"><input type="date" name="" value="2026-12-01" class="sm" placeholder=""></td>
-			<td data-th="만료일"><input type="date" name="" value="2027-11-30" class="sm" placeholder=""></td>
+			<td data-th="시작일"><input type="text" name="" value="2026-12-01" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
+			<td data-th="만료일"><input type="text" name="" value="2027-11-30" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
 			<td data-th="금액(원/년)"><input type="text" name="" value="22,000" class="xs" placeholder=""></td>
 			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
@@ -243,8 +237,8 @@
 			<td data-th="등록기관"><select name="" class="sm"><option>가비아</option><option>후이즈</option><option>카페24</option><option>고객 자체</option></select></td>
 			<td data-th="명의"><select name="" class="sm"><option>고객 명의</option><option>이지워크 대행</option></select></td>
 			<td data-th="기관 계정"><div class="inline"><input type="text" name="" value="" class="xs" placeholder="아이디"><input type="password" name="" value="" class="xs" placeholder="비밀번호"></div></td>
-			<td data-th="시작일"><input type="date" name="" value="" class="sm" placeholder=""></td>
-			<td data-th="만료일"><input type="date" name="" value="" class="sm" placeholder=""></td>
+			<td data-th="시작일"><input type="text" name="" value="" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
+			<td data-th="만료일"><input type="text" name="" value="" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
 			<td data-th="금액(원/년)"><input type="text" name="" value="" class="xs" placeholder=""></td>
 			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
@@ -271,8 +265,8 @@
 			<td data-th="도메인"><select name="" class="md"><option>hanbit.co.kr</option><option>hanbit.com</option></select></td>
 			<td data-th="종류"><select name="" class="sm"><option>유서트 DV</option><option>유서트 OV</option><option>와일드카드</option><option>Let's Encrypt</option></select></td>
 			<td data-th="발급처"><input type="text" name="" value="UC-2026-87990" class="sm" placeholder="주문번호"></td>
-			<td data-th="시작일"><input type="date" name="" value="2026-12-01" class="sm" placeholder=""></td>
-			<td data-th="만료일"><input type="date" name="" value="2027-11-30" class="sm" placeholder=""></td>
+			<td data-th="시작일"><input type="text" name="" value="2026-12-01" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
+			<td data-th="만료일"><input type="text" name="" value="2027-11-30" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
 			<td data-th="금액(원/년)"><input type="text" name="" value="110,000" class="xs" placeholder=""></td>
 			<td data-th="자동갱신"><input type="checkbox" checked></td>
 			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
@@ -282,8 +276,8 @@
 			<td data-th="도메인"><select name="" class="md"><option>hanbit.com</option><option>hanbit.co.kr</option></select></td>
 			<td data-th="종류"><select name="" class="sm"><option>Let's Encrypt</option><option>유서트 DV</option></select></td>
 			<td data-th="발급처"><input type="text" name="" value="" class="sm" placeholder=""></td>
-			<td data-th="시작일"><input type="date" name="" value="" class="sm" placeholder=""></td>
-			<td data-th="만료일"><input type="date" name="" value="" class="sm" placeholder=""></td>
+			<td data-th="시작일"><input type="text" name="" value="" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
+			<td data-th="만료일"><input type="text" name="" value="" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
 			<td data-th="금액(원/년)"><input type="text" name="" value="0" class="xs" placeholder=""></td>
 			<td data-th="자동갱신"><input type="checkbox" checked></td>
 			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
@@ -310,8 +304,8 @@
 			<td data-th="앱"><input type="text" name="" value="한빛교육 앱" class="md" placeholder=""></td>
 			<td data-th="플랫폼"><select name="" class="sm"><option>안드로이드 + iOS</option><option>안드로이드</option><option>iOS</option></select></td>
 			<td data-th="스토어 계정"><div class="inline"><input type="text" name="" value="hanbit.dev@gmail.com" class="md" placeholder=""><input type="password" name="" value="" class="xs" placeholder="비밀번호"></div></td>
-			<td data-th="시작일"><input type="date" name="" value="2026-12-01" class="sm" placeholder=""></td>
-			<td data-th="만료일"><input type="date" name="" value="2027-11-30" class="sm" placeholder=""></td>
+			<td data-th="시작일"><input type="text" name="" value="2026-12-01" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
+			<td data-th="만료일"><input type="text" name="" value="2027-11-30" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
 			<td data-th="금액(원/년)"><input type="text" name="" value="440,000" class="xs" placeholder=""></td>
 			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
@@ -323,7 +317,7 @@
 	<table class="form-table">
 		<colgroup><col style="width:160px"><col></colgroup>
 		<tbody>
-		<tr><th>유지보수</th><td><div class="inline"><select name="" class="md"><option>없음</option><option>정액 베이직 (110,000/월)</option><option>정액 스탠다드 (220,000/월)</option><option>정액 프리미엄 (330,000/월)</option><option>정액 엔터프라이즈 (550,000/월)</option><option>건별</option></select><input type="date" name="" value="" class="sm" placeholder=""><span>~</span><input type="date" name="" value="" class="sm" placeholder=""></div></td></tr>
+		<tr><th>유지보수</th><td><div class="inline"><select name="" class="md"><option>없음</option><option>정액 베이직 (110,000/월)</option><option>정액 스탠다드 (220,000/월)</option><option>정액 프리미엄 (330,000/월)</option><option>정액 엔터프라이즈 (550,000/월)</option><option>건별</option></select><input type="text" name="" value="" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"><span>~</span><input type="text" name="" value="" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></div></td></tr>
 		<tr><th>부가 서비스</th><td><div class="chk-group"><label><input type="checkbox"> PG (토스)</label><label><input type="checkbox"> SMS</label><label><input type="checkbox" checked> 알림톡</label><label><input type="checkbox"> 메일호스팅</label></div><span class="help">목록 "이용서비스" 뱃지에 표시</span></td></tr>
 		<tr><th>메모</th><td><textarea style="height:50px"></textarea></td></tr>
 		</tbody>
@@ -355,20 +349,20 @@
 <aside id="rpanel">
 	<div class="panel-head">개인 도구 <button type="button" data-pop="#pop-widget"><i class="ti ti-adjustments-horizontal"></i></button></div>
 	<div class="widget" data-widget="favorite">
-		<div class="widget-tit" draggable="true">즐겨찾기 <a href="#" data-pop="#pop-fav">편집</a><span class="w-move"><button type="button" data-widget-up title="위로">▲</button><button type="button" data-widget-down title="아래로">▼</button><button type="button" data-widget-swap title="반대쪽 패널로">⇄</button></span></div>
+		<div class="widget-tit">즐겨찾기 <a href="#" data-pop="#pop-fav">편집</a></div>
 		<div class="widget-con">
 			<div class="fav-list" id="fav-list"></div>
 		</div>
 	</div>
 	<div class="widget" data-widget="memo">
-		<div class="widget-tit" draggable="true">메모<span class="w-move"><button type="button" data-widget-up title="위로">▲</button><button type="button" data-widget-down title="아래로">▼</button><button type="button" data-widget-swap title="반대쪽 패널로">⇄</button></span></div>
+		<div class="widget-tit">메모</div>
 		<div class="widget-con">
 			<div class="memo-write"><input type="text" id="memo-input" placeholder="메모 입력 후 Enter"><button type="button" class="btn-navy small" data-memo-add>추가</button></div>
 			<ul class="memo-list" id="memo-list"></ul>
 		</div>
 	</div>
 	<div class="widget" data-widget="schedule">
-		<div class="widget-tit" draggable="true">오늘 일정 <a href="my_schedule.html">전체</a><span class="w-move"><button type="button" data-widget-up title="위로">▲</button><button type="button" data-widget-down title="아래로">▼</button><button type="button" data-widget-swap title="반대쪽 패널로">⇄</button></span></div>
+		<div class="widget-tit">오늘 일정</div>
 		<div class="widget-con">
 			<ul class="sch-list">
 				<li><b>10:00</b><span>한빛교육 2차 시안 미팅</span></li>
@@ -468,7 +462,6 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button></div>
 	</div>
 </div>
-<footer id="footer">© (주)이지워크 · EasyWork ERP v0.1 (프론트 데모)</footer>
 <script src="../assets/js/ui.js"></script>
 </body>
 </html>

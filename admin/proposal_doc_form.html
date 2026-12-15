@@ -29,11 +29,12 @@
 		<li><a href="business_list.html">지원사업</a></li>
 		<li><a href="partner_list.html">협력사</a></li>
 		<li><a href="books_list.html">장부</a></li>
-		<li><a href="site_default.html">사이트설정</a></li>
-		<li><a href="config_default.html">시스템설정</a></li>
+		<li class="has-sub"><a href="site_default.html">사이트설정</a><ul class="nav-2depth"><li><ul><li><a href="site_default.html">기본정보</a></li><li><a href="site_design.html">디자인 관리</a></li><li><a href="site_menu.html">메뉴·콘텐츠</a></li><li><a href="site_board.html">게시판 목록</a></li><li><a href="site_spam.html">스팸·차단</a></li></ul></li></ul></li>
+		<li class="has-sub wide"><a href="config_default.html">시스템설정</a><ul class="nav-2depth"><li><b>기본</b><ul><li><a href="config_default.html">기본설정</a></li><li><a href="config_company.html">사업자 관리</a></li><li><a href="config_staff.html">직원 관리</a></li><li><a href="config_dept.html">부서·직급 관리</a></li><li><a href="config_auth.html">권한 관리</a></li></ul></li><li><b>업무</b><ul><li><a href="config_personnel.html">인사·연차 설정</a></li><li><a href="config_work.html">업무 설정</a></li><li><a href="config_doc.html">서류 설정</a></li><li><a href="config_board.html">사내게시판 설정</a></li></ul></li><li><b>연동</b><ul><li><a href="config_tax.html">팝빌 (계산서·알림톡·SMS)</a></li><li><a href="config_sms.html">메일 설정</a></li><li><a href="config_pay.html">결제 설정</a></li><li><a href="config_ssl.html">SSL (유서트 API)</a></li><li><a href="config_social.html">소셜 로그인</a></li><li><a href="config_ai.html">AI API</a></li><li><a href="config_public.html">공공데이터 API</a></li></ul></li><li><b>모듈</b><ul><li><a href="config_module.html">모듈 설정</a></li></ul></li><li><b>시스템</b><ul><li><a href="config_security.html">보안·파일</a></li><li><a href="config_backup.html">백업</a></li><li><a href="config_log.html">로그</a></li><li><a href="config_system.html">시스템 정보</a></li></ul></li></ul></li>
 	</ul>
 	<div class="gsearch">
-		<form data-demo><i class="ti ti-search"></i><input type="text" id="gsearch" placeholder="통합검색 — 업체명, 도메인, 전화번호, 프로젝트, 문서번호  ( / )" autocomplete="off"><kbd>/</kbd></form>
+		<button type="button" class="gs-btn" title="통합검색 ( / )"><i class="ti ti-search"></i></button>
+		<form data-demo><i class="ti ti-search"></i><input type="text" id="gsearch" placeholder="업체명, 도메인, 전화번호, 프로젝트, 문서번호" autocomplete="off"></form>
 		<div class="gs-result">
 			<div class="gs-head"><span>"한빛" 검색 결과 <b>9</b>건</span><span class="fc-gray">↑↓ 이동 · Enter 열기 · Esc 닫기</span></div>
 			<div class="gs-grp"><h4>프로젝트 <small>2</small></h4><ul>
@@ -58,7 +59,7 @@
 	</div>
 	<ul class="util">
 		<li><button type="button" data-help-toggle title="입력 도움말 보기/숨기기"><i class="ti ti-help-circle"></i></button></li>
-		<li><button type="button" data-dropdown><i class="ti ti-bell"></i><span class="badge-cnt">5</span></button>
+		<li class="hover"><button type="button" data-dropdown><i class="ti ti-bell"></i><span class="badge-cnt">5</span></button>
 			<div class="dropdown">
 				<div class="dd-tit">알림 5건</div>
 				<a href="as_view.html"><b>AS요청</b> 대한학원 게시판 첨부 오류 <small class="fc-gray">10분 전</small></a>
@@ -69,7 +70,7 @@
 				<a href="my_work.html">알림 전체보기</a>
 			</div>
 		</li>
-		<li><button type="button" data-dropdown><i class="ti ti-messages"></i><span>커뮤니티</span></button>
+		<li class="hover"><button type="button" data-dropdown><i class="ti ti-messages"></i><span>커뮤니티</span></button>
 			<div class="dropdown">
 				<div class="dd-tit">사내 게시판</div>
 				<a href="board_list.html">공지사항</a>
@@ -106,7 +107,7 @@
 <aside id="lpanel">
 	<div class="panel-head">나의 현황 <button type="button" data-pop="#pop-widget"><i class="ti ti-adjustments-horizontal"></i></button></div>
 	<div class="widget" data-widget="my-project">
-		<div class="widget-tit" draggable="true">나의 프로젝트 <a href="my_project.html">전체</a><span class="w-move"><button type="button" data-widget-up title="위로">▲</button><button type="button" data-widget-down title="아래로">▼</button><button type="button" data-widget-swap title="반대쪽 패널로">⇄</button></span></div>
+		<div class="widget-tit">나의 프로젝트</div>
 		<div class="widget-con">
 			<ul class="item-list">
 				<li class="on"><a href="project_view.html">한빛교육그룹 홈페이지<small>디자인</small></a></li>
@@ -118,7 +119,7 @@
 		</div>
 	</div>
 	<div class="widget" data-widget="my-maintenance">
-		<div class="widget-tit" draggable="true">나의 유지보수 <a href="as_list.html">전체</a><span class="w-move"><button type="button" data-widget-up title="위로">▲</button><button type="button" data-widget-down title="아래로">▼</button><button type="button" data-widget-swap title="반대쪽 패널로">⇄</button></span></div>
+		<div class="widget-tit">나의 유지보수</div>
 		<div class="widget-con">
 			<ul class="item-list">
 				<li><a href="as_view.html">대한학원 첨부파일 오류<span class="d-day">D-1</span></a></li>
@@ -128,7 +129,7 @@
 		</div>
 	</div>
 	<div class="widget" data-widget="my-work">
-		<div class="widget-tit" draggable="true">나의 업무 <a href="my_work.html">전체</a><span class="w-move"><button type="button" data-widget-up title="위로">▲</button><button type="button" data-widget-down title="아래로">▼</button><button type="button" data-widget-swap title="반대쪽 패널로">⇄</button></span></div>
+		<div class="widget-tit">나의 업무</div>
 		<div class="widget-con">
 			<ul class="item-list">
 				<li><a href="my_work.html">결재 대기<b class="fc-red">2</b></a></li>
@@ -140,16 +141,7 @@
 </aside>
 <!-- #content : 본문 -->
 <main id="content">
-	<div class="page-head"><h2>제안서 작성<small></small></h2><div class="actions"></div></div>
-	<ul class="sub-tab">
-		<li><a href="proposal_list.html">타겟 업체</a></li>
-		<li class="on"><a href="proposal_doc_list.html">제안서</a></li>
-		<li><a href="proposal_promo.html">홍보 발송</a></li>
-		<li><a href="proposal_template.html">템플릿</a></li>
-		<li><a href="portfolio_list.html">포트폴리오</a></li>
-		<li><a href="company_profile.html">회사 정보</a></li>
-		<li><a href="proposal_stats.html">영업 통계</a></li>
-	</ul>
+	<div class="page-head"><h2>제안서 작성<small></small></h2><div class="page-menu"><a href="proposal_list.html" class="btn-white small">타겟 업체</a> <a href="proposal_doc_list.html" class="btn-navy small">제안서</a> <a href="proposal_promo.html" class="btn-white small">홍보 발송</a> <a href="proposal_template.html" class="btn-white small">템플릿</a> <a href="portfolio_list.html" class="btn-white small">포트폴리오</a> <a href="company_profile.html" class="btn-white small">회사 정보</a> <a href="proposal_stats.html" class="btn-white small">영업 통계</a></div><div class="actions"></div></div>
 <form data-demo>
 	<div class="box">
 		<div class="box-head"><h3>기본 정보</h3><div class="inline"></div></div>
@@ -157,11 +149,11 @@
 	<table class="form-table col2">
 		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
 		<tbody>
-		<tr><th>문서번호</th><td><span class="readonly">PR2026-0031 (자동)</span></td><th>작성일</th><td><input type="date" name="" value="2026-12-13" class="sm" placeholder=""></td></tr>
+		<tr><th>문서번호</th><td><span class="readonly">PR2026-0031 (자동)</span></td><th>작성일</th><td><input type="text" name="" value="2026-12-13" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td></tr>
 		<tr><th>연결</th><td><div class="inline"><input type="text" name="" value="니즈앤 (P2026-0015)" class="md" placeholder=""><a href="#" class="btn-white small" >타겟 검색</a></div><span class="help">제안관리 타겟에서 열면 자동 연결</span></td><th>담당</th><td><select name="" class="sm"><option>유양희</option><option>김기태</option></select></td></tr>
 		<tr><th>수신</th><td colspan="3"><div class="inline"><input type="text" name="" value="" class="sm" placeholder="담당자"><input type="text" name="" value="info@neezn.com" class="md" placeholder="이메일"><input type="text" name="" value="" class="sm" placeholder="휴대전화"></div></td></tr>
 		<tr><th>제목</th><td><div class="inline"><input type="text" name="" value="니즈앤 글로벌 콘텐츠 세일즈 · 굿즈 · 커머스 3종 사이트 제안" class="lg" placeholder=""><a href="#" class="btn-navy mini" ><i class="ti ti-wand"></i> AI 초안</a></div></td><th>템플릿</th><td><select name="" class="md"><option>홈페이지 제작 제안서</option><option>홈페이지 리뉴얼 제안서</option><option>쇼핑몰 구축 제안서</option><option>ERP 도입 제안서</option><option>회사소개서</option></select> <a href="#" class="btn-white small" >불러오기</a></td></tr>
-		<tr><th>버전</th><td><b>v1</b><div class="inline mt10"><input type="text" name="" value="" class="lg" placeholder="변경 사항 메모 (예: 게시판 1개 추가, 호스팅 1년 무상)"></div></td><th>유효기간</th><td><input type="date" name="" value="2027-01-12" class="sm" placeholder=""></td></tr>
+		<tr><th>버전</th><td><b>v1</b><div class="inline mt10"><input type="text" name="" value="" class="lg" placeholder="변경 사항 메모 (예: 게시판 1개 추가, 호스팅 1년 무상)"></div></td><th>유효기간</th><td><input type="text" name="" value="2027-01-12" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td></tr>
 		<tr><th>진행상태</th><td colspan="3"><div class="chk-group"><label><input type="radio" name="st" checked> 임시저장 (자유 수정)</label><label><input type="radio" name="st"> 발송대기</label><label><input type="radio" name="st"> 발송완료 (고정)</label><label><input type="radio" name="st"> 취소</label></div><span class="help">발송 후엔 내용이 잠기고, 고치려면 "수정 견적서 작성"으로 새 버전</span></td></tr>
 		<tr><th>메모</th><td colspan="3"><input type="text" name="" value="12/07 메일 회신 — 굿즈 시안 먼저 보고 싶다고 함" class="lg" placeholder=""></td></tr>
 		</tbody>
@@ -398,20 +390,20 @@ https://example-goods.kr</textarea></td></tr>
 <aside id="rpanel">
 	<div class="panel-head">개인 도구 <button type="button" data-pop="#pop-widget"><i class="ti ti-adjustments-horizontal"></i></button></div>
 	<div class="widget" data-widget="favorite">
-		<div class="widget-tit" draggable="true">즐겨찾기 <a href="#" data-pop="#pop-fav">편집</a><span class="w-move"><button type="button" data-widget-up title="위로">▲</button><button type="button" data-widget-down title="아래로">▼</button><button type="button" data-widget-swap title="반대쪽 패널로">⇄</button></span></div>
+		<div class="widget-tit">즐겨찾기 <a href="#" data-pop="#pop-fav">편집</a></div>
 		<div class="widget-con">
 			<div class="fav-list" id="fav-list"></div>
 		</div>
 	</div>
 	<div class="widget" data-widget="memo">
-		<div class="widget-tit" draggable="true">메모<span class="w-move"><button type="button" data-widget-up title="위로">▲</button><button type="button" data-widget-down title="아래로">▼</button><button type="button" data-widget-swap title="반대쪽 패널로">⇄</button></span></div>
+		<div class="widget-tit">메모</div>
 		<div class="widget-con">
 			<div class="memo-write"><input type="text" id="memo-input" placeholder="메모 입력 후 Enter"><button type="button" class="btn-navy small" data-memo-add>추가</button></div>
 			<ul class="memo-list" id="memo-list"></ul>
 		</div>
 	</div>
 	<div class="widget" data-widget="schedule">
-		<div class="widget-tit" draggable="true">오늘 일정 <a href="my_schedule.html">전체</a><span class="w-move"><button type="button" data-widget-up title="위로">▲</button><button type="button" data-widget-down title="아래로">▼</button><button type="button" data-widget-swap title="반대쪽 패널로">⇄</button></span></div>
+		<div class="widget-tit">오늘 일정</div>
 		<div class="widget-con">
 			<ul class="sch-list">
 				<li><b>10:00</b><span>한빛교육 2차 시안 미팅</span></li>
@@ -466,7 +458,6 @@ https://example-goods.kr</textarea></td></tr>
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
 	</div>
 </div>
-<footer id="footer">© (주)이지워크 · EasyWork ERP v0.1 (프론트 데모)</footer>
 <script src="../assets/js/ui.js"></script>
 </body>
 </html>

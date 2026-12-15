@@ -12,15 +12,6 @@
 .widget{border-bottom:1px solid var(--line-light);}
 .widget .widget-tit{display:flex;align-items:center;justify-content:space-between;padding:14px 20px 8px;font-size:var(--fs-md);font-weight:700;color:var(--dark);}
 .widget .widget-tit a{color:var(--gray);font-weight:400;font-size:var(--fs-sm);}
-.widget .widget-tit[draggable]{cursor:grab;user-select:none;}
-.widget .widget-tit[draggable]::before{content:'';display:inline-block;width:8px;height:12px;margin-right:6px;background:radial-gradient(circle,#b8c2cc 1.2px,transparent 1.4px) 0 0/4px 4px;vertical-align:-1px;}
-.widget .widget-tit[draggable]:active{cursor:grabbing;}
-.widget .widget-tit .w-move{display:flex;gap:2px;margin-left:auto;}
-.widget .widget-tit .w-move button{width:18px;height:18px;border:1px solid var(--line);background:#fff;color:var(--gray);font-size:9px;line-height:16px;padding:0;cursor:pointer;}
-.widget .widget-tit > a{margin-left:6px;margin-right:6px;}
-.widget.dragging{opacity:.4;}
-.widget.drop-before{border-top:3px solid var(--main);}
-.widget.drop-after{border-bottom:3px solid var(--main);}
 .widget .widget-con{padding:0 14px 14px;}
 .widget .item-list li a{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:7px 6px;font-size:var(--fs-sm);border-left:3px solid transparent;}
 .widget .item-list li.on a{background:#fff;border-left-color:var(--main);font-weight:700;color:var(--dark);}
@@ -40,7 +31,7 @@
 .widget-opt{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);}
 .widget-opt .opt-col h4{font-size:var(--fs-md);margin-bottom:8px;color:var(--gray);}
 .widget-opt label{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--line);margin-bottom:6px;font-size:var(--fs-md);cursor:pointer;}
-.widget-opt label i{color:var(--gray);margin-left:auto;cursor:grab;}
+.widget-opt label i{display:none;}
 
 /* ------------------------------------------------------------
    box : 흰 카드 (제목줄 + 내용)
@@ -200,17 +191,6 @@
 .comment-box .comment-btns button{height:37px;padding:0 15px;}
 .comment-box .comment-note{margin-top:8px;}
 
-/* ------------------------------------------------------------
-   settings : 좌측 메뉴 + 내용
-   ------------------------------------------------------------ */
-.settings{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--sp-sm);align-items:start;}
-.settings > div{min-width:0;}
-.settings-menu{background:var(--light);border:1px solid var(--line);padding:20px;}
-.settings-menu .menu-tit{display:block;height:35px;line-height:35px;padding:0 20px;margin:15px 0 10px;background:var(--navy);color:#fff;border-radius:var(--rd-xs);font-size:var(--fs-sm);}
-.settings-menu .menu-tit:first-child{margin-top:0;}
-.settings-menu li a{display:block;padding:0 20px;line-height:2;font-size:var(--fs-sm);color:var(--text);}
-.settings-menu li.on a{color:var(--black);font-weight:700;}
-
 /* 연동 카드 */
 .int-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-sm);}
 .int-card{border:1px solid var(--line);padding:15px;}
@@ -280,11 +260,6 @@
 	.pf-grid{grid-template-columns:repeat(2,1fr);}
 	.type-pick{grid-template-columns:repeat(2,1fr);}
 	.box-head,.box-body{padding-left:12px;padding-right:12px;}
-	.settings{grid-template-columns:1fr;}
-	.settings-menu{display:flex;flex-wrap:wrap;padding:0;}
-	.settings-menu .menu-tit{display:none;}
-	.settings-menu li a{padding:0 12px;line-height:36px;border-bottom:2px solid transparent;}
-	.settings-menu li.on a{border-bottom-color:var(--main);}
 	.search-bar{padding:12px;}
 	.search-bar select,.search-bar input{width:auto;flex:1;}
 	.search-bar .grow{width:100%;flex:1 1 100%;}

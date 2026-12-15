@@ -81,7 +81,14 @@ def header(active):
         lis.append('\t\t<li class="sep"></li>')
         for key, name, href in grp:
             on = ' class="on"' if key == active else ''
-            lis.append(f'\t\t<li{on}><a href="{href}">{name}</a></li>')
+            if key == 'site':
+                sub = ''.join(f'<li><a href="{h}">{n}</a></li>' for n, h in SUBTABS['site'])
+                lis.append(f'\t\t<li class="has-sub{" on" if key == active else ""}"><a href="{href}">{name}</a><ul class="nav-2depth"><li><ul>{sub}</ul></li></ul></li>')
+            elif key == 'config':
+                cols = ''.join('<li><b>' + g + '</b><ul>' + ''.join(f'<li><a href="{h}">{n}</a></li>' for n, h in items) + '</ul></li>' for g, items in CONFIG_MENU)
+                lis.append(f'\t\t<li class="has-sub wide{" on" if key == active else ""}"><a href="{href}">{name}</a><ul class="nav-2depth">{cols}</ul></li>')
+            else:
+                lis.append(f'\t\t<li{on}><a href="{href}">{name}</a></li>')
     gnb = '\n'.join(lis)
     return f'''<!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
 <header id="header">
@@ -90,7 +97,8 @@ def header(active):
 {gnb}
 	</ul>
 	<div class="gsearch">
-		<form data-demo><i class="ti ti-search"></i><input type="text" id="gsearch" placeholder="통합검색 — 업체명, 도메인, 전화번호, 프로젝트, 문서번호  ( / )" autocomplete="off"><kbd>/</kbd></form>
+		<button type="button" class="gs-btn" title="통합검색 ( / )"><i class="ti ti-search"></i></button>
+		<form data-demo><i class="ti ti-search"></i><input type="text" id="gsearch" placeholder="업체명, 도메인, 전화번호, 프로젝트, 문서번호" autocomplete="off"></form>
 		<div class="gs-result">
 			<div class="gs-head"><span>"한빛" 검색 결과 <b>9</b>건</span><span class="fc-gray">↑↓ 이동 · Enter 열기 · Esc 닫기</span></div>
 			<div class="gs-grp"><h4>프로젝트 <small>2</small></h4><ul>
@@ -115,7 +123,7 @@ def header(active):
 	</div>
 	<ul class="util">
 		<li><button type="button" data-help-toggle title="입력 도움말 보기/숨기기"><i class="ti ti-help-circle"></i></button></li>
-		<li><button type="button" data-dropdown><i class="ti ti-bell"></i><span class="badge-cnt">5</span></button>
+		<li class="hover"><button type="button" data-dropdown><i class="ti ti-bell"></i><span class="badge-cnt">5</span></button>
 			<div class="dropdown">
 				<div class="dd-tit">알림 5건</div>
 				<a href="as_view.html"><b>AS요청</b> 대한학원 게시판 첨부 오류 <small class="fc-gray">10분 전</small></a>
@@ -126,7 +134,7 @@ def header(active):
 				<a href="my_work.html">알림 전체보기</a>
 			</div>
 		</li>
-		<li><button type="button" data-dropdown><i class="ti ti-messages"></i><span>커뮤니티</span></button>
+		<li class="hover"><button type="button" data-dropdown><i class="ti ti-messages"></i><span>커뮤니티</span></button>
 			<div class="dropdown">
 				<div class="dd-tit">사내 게시판</div>
 				<a href="board_list.html">공지사항</a>
@@ -165,7 +173,7 @@ LPANEL = '''<!-- #lpanel : 개인 패널 (좌) -->
 <aside id="lpanel">
 	<div class="panel-head">나의 현황 <button type="button" data-pop="#pop-widget"><i class="ti ti-adjustments-horizontal"></i></button></div>
 	<div class="widget" data-widget="my-project">
-		<div class="widget-tit" draggable="true">나의 프로젝트 <a href="my_project.html">전체</a><span class="w-move"><button type="button" data-widget-up title="위로">▲</button><button type="button" data-widget-down title="아래로">▼</button><button type="button" data-widget-swap title="반대쪽 패널로">⇄</button></span></div>
+		<div class="widget-tit">나의 프로젝트</div>
 		<div class="widget-con">
 			<ul class="item-list">
 				<li class="on"><a href="project_view.html">한빛교육그룹 홈페이지<small>디자인</small></a></li>
@@ -177,7 +185,7 @@ LPANEL = '''<!-- #lpanel : 개인 패널 (좌) -->
 		</div>
 	</div>
 	<div class="widget" data-widget="my-maintenance">
-		<div class="widget-tit" draggable="true">나의 유지보수 <a href="as_list.html">전체</a><span class="w-move"><button type="button" data-widget-up title="위로">▲</button><button type="button" data-widget-down title="아래로">▼</button><button type="button" data-widget-swap title="반대쪽 패널로">⇄</button></span></div>
+		<div class="widget-tit">나의 유지보수</div>
 		<div class="widget-con">
 			<ul class="item-list">
 				<li><a href="as_view.html">대한학원 첨부파일 오류<span class="d-day">D-1</span></a></li>
@@ -187,7 +195,7 @@ LPANEL = '''<!-- #lpanel : 개인 패널 (좌) -->
 		</div>
 	</div>
 	<div class="widget" data-widget="my-work">
-		<div class="widget-tit" draggable="true">나의 업무 <a href="my_work.html">전체</a><span class="w-move"><button type="button" data-widget-up title="위로">▲</button><button type="button" data-widget-down title="아래로">▼</button><button type="button" data-widget-swap title="반대쪽 패널로">⇄</button></span></div>
+		<div class="widget-tit">나의 업무</div>
 		<div class="widget-con">
 			<ul class="item-list">
 				<li><a href="my_work.html">결재 대기<b class="fc-red">2</b></a></li>
@@ -203,20 +211,20 @@ RPANEL = '''<!-- #rpanel : 개인 패널 (우) -->
 <aside id="rpanel">
 	<div class="panel-head">개인 도구 <button type="button" data-pop="#pop-widget"><i class="ti ti-adjustments-horizontal"></i></button></div>
 	<div class="widget" data-widget="favorite">
-		<div class="widget-tit" draggable="true">즐겨찾기 <a href="#" data-pop="#pop-fav">편집</a><span class="w-move"><button type="button" data-widget-up title="위로">▲</button><button type="button" data-widget-down title="아래로">▼</button><button type="button" data-widget-swap title="반대쪽 패널로">⇄</button></span></div>
+		<div class="widget-tit">즐겨찾기 <a href="#" data-pop="#pop-fav">편집</a></div>
 		<div class="widget-con">
 			<div class="fav-list" id="fav-list"></div>
 		</div>
 	</div>
 	<div class="widget" data-widget="memo">
-		<div class="widget-tit" draggable="true">메모<span class="w-move"><button type="button" data-widget-up title="위로">▲</button><button type="button" data-widget-down title="아래로">▼</button><button type="button" data-widget-swap title="반대쪽 패널로">⇄</button></span></div>
+		<div class="widget-tit">메모</div>
 		<div class="widget-con">
 			<div class="memo-write"><input type="text" id="memo-input" placeholder="메모 입력 후 Enter"><button type="button" class="btn-navy small" data-memo-add>추가</button></div>
 			<ul class="memo-list" id="memo-list"></ul>
 		</div>
 	</div>
 	<div class="widget" data-widget="schedule">
-		<div class="widget-tit" draggable="true">오늘 일정 <a href="my_schedule.html">전체</a><span class="w-move"><button type="button" data-widget-up title="위로">▲</button><button type="button" data-widget-down title="아래로">▼</button><button type="button" data-widget-swap title="반대쪽 패널로">⇄</button></span></div>
+		<div class="widget-tit">오늘 일정</div>
 		<div class="widget-con">
 			<ul class="sch-list">
 				<li><b>10:00</b><span>한빛교육 2차 시안 미팅</span></li>
@@ -275,8 +283,7 @@ POP_WIDGET = '''<!-- 패널·위젯 설정 팝업 (개인별 저장) -->
 </div>
 '''
 
-FOOT = '''<footer id="footer">© (주)이지워크 · EasyWork ERP v0.1 (프론트 데모)</footer>
-<script src="../assets/js/ui.js"></script>
+FOOT = '''<script src="../assets/js/ui.js"></script>
 </body>
 </html>
 '''
@@ -290,9 +297,12 @@ def subtab(active, current_file):
     PARENT = {'as_view.html': 'as_list.html', 'as_form.html': 'as_list.html', 'estimate_form.html': 'estimate_list.html', 'billing_form.html': 'billing_list.html', 'tax_form.html': 'books_list.html', 'service_estimate_form.html': 'service_estimate_list.html', 'proposal_doc_form.html': 'proposal_doc_list.html', 'proposal_report.html': 'proposal_doc_list.html', 'proposal_form.html': 'proposal_list.html', 'site_board_form.html': 'site_board.html'}
     cur = PARENT.get(current_file, current_file)
     for name, href in tabs:
-        on = ' class="on"' if href.split('?')[0] == cur else ''
-        lis.append(f'\t\t<li{on}><a href="{href}">{name}</a></li>')
-    return '\t<ul class="sub-tab">\n' + '\n'.join(lis) + '\n\t</ul>\n'
+        f = href.split('?')[0]
+        if f.endswith('_form.html') or f.endswith('_view.html') or re.search(r'등록|상세|작성|보기', name):
+            continue
+        on = 'btn-navy small' if f == cur else 'btn-white small'
+        lis.append(f'<a href="{href}" class="{on}">{name}</a>')
+    return ' '.join(lis)
 
 
 COMMENT_BOX = """	<div class="comment-box" data-comment-box>
@@ -320,8 +330,8 @@ def page(filename, title, active, body, h2=None, h2_small='', actions='', extra_
     html = head(title) + header(active)
     html += '<div id="container">\n' + LPANEL
     html += '<!-- #content : 본문 -->\n<main id="content">\n'
-    html += f'\t<div class="page-head"><h2>{h2}<small>{h2_small}</small></h2><div class="actions">{actions}</div></div>\n'
-    html += sub
+    menu = f'<div class="page-menu">{sub}</div>' if sub else ''
+    html += f'\t<div class="page-head"><h2>{h2}<small>{h2_small}</small></h2>{menu}<div class="actions">{actions}</div></div>\n'
     html += body
     html += '</main>\n' + RPANEL + '</div>\n' + POP_WIDGET + POP_FAV + extra_pop + FOOT
     with open(os.path.join(OUT, 'admin', filename), 'w', encoding='utf-8') as f:
@@ -430,8 +440,11 @@ def btn(txt, cls='btn-white small', href='#', attrs=''):
 
 
 def inp(name='', val='', cls='', ph='', typ='text'):
+    extra = ''
+    if typ == 'date':
+        typ = 'text'; cls = (cls + ' date').strip(); ph = ph or 'YYYY-MM-DD'; extra = ' data-date autocomplete="off"'
     c = f' class="{cls}"' if cls else ''
-    return f'<input type="{typ}" name="{name}" value="{val}"{c} placeholder="{ph}">'
+    return f'<input type="{typ}" name="{name}" value="{val}"{c} placeholder="{ph}"{extra}>'
 
 
 def sel(opts, cls='sm', name=''):
