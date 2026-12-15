@@ -38,7 +38,7 @@
    ------------------------------------------------------------ */
 .box{background:#fff;border:1px solid var(--line);margin-bottom:var(--sp-sm);}
 .box-head{display:flex;align-items:center;justify-content:space-between;gap:var(--gap);padding:0 20px;min-height:50px;border-bottom:1px solid var(--line);background:var(--light);}
-.box-head h3{font-size:var(--fs-md);font-weight:700;color:var(--black);padding-left:18px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='10'><rect y='0' width='12' height='2' fill='%23262a34'/><rect y='4' width='12' height='2' fill='%23262a34'/><rect y='8' width='12' height='2' fill='%23262a34'/></svg>") no-repeat left center;}
+.box-head h3{font-size:var(--fs-md);font-weight:700;color:var(--black);padding-left:10px;border-left:3px solid var(--navy);line-height:1.2;}
 .box-head h3 small{font-size:var(--fs-sm);color:var(--gray);font-weight:400;margin-left:8px;}
 .box-body{padding:20px;}
 .box-body.nopad{padding:0;}
