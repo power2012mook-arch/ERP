@@ -360,11 +360,11 @@ def page(filename, title, active, body, h2=None, h2_small='', actions='', extra_
     def _lift(m):
         nonlocal actions
         left, right = m.group(1), m.group(2)
-        for a in re.findall(r'<a href="[^"]*" class="btn-main[^"]*"[^>]*>[^<]*(?:등록|추가|작성)[^<]*</a>', left + right):
+        for a in re.findall(r'<(?:a|button)\b[^>]*class="btn-[^"]*"[^>]*>[^<]*(?:등록|추가|작성)[^<]*</(?:a|button)>', left + right):
             left = left.replace(a, ''); right = right.replace(a, '')
-            a = re.sub(r'class="btn-main[^"]*"', 'class="btn-main"', a).replace('>+ ', '>')
-            href = re.search(r'href="([^"]*)"', a).group(1)
-            if a.split('>', 1)[1] not in actions and f'href="{href}"' not in actions: actions += a
+            a = re.sub(r'class="btn-[a-z-]*[^"]*"', 'class="btn-main"', a).replace('>+ ', '>')
+            hm = re.search(r'href="([^"]*)"', a); href = hm.group(1) if hm else ''
+            if a.split('>', 1)[1] not in actions and (href in ('', '#') or f'href="{href}"' not in actions): actions += a
         if not left.strip() and not right.strip():
             return ''
         return f'\t\t<div class="list-btn"><div class="left">{left}</div><div class="right">{right}</div></div>\n'
