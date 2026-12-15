@@ -141,8 +141,8 @@
    form : 입력 테이블 + 버튼줄 + 접힘 탭
    ------------------------------------------------------------ */
 .form-table{width:100%;table-layout:fixed;font-size:var(--fs-md);border-top:1px solid var(--line-input);}
-.form-table th{width:160px;padding:10px 15px;background:var(--light);border-bottom:1px solid var(--line);text-align:left;font-weight:400;color:var(--dark);vertical-align:middle;}
-.form-table td{padding:10px 15px;border-bottom:1px solid var(--line);vertical-align:middle;word-break:break-all;}
+.form-table th{width:160px;padding:10px;background:var(--light);border-bottom:1px solid var(--line);text-align:left;font-weight:400;color:var(--dark);vertical-align:middle;}
+.form-table td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle;word-break:break-all;}
 .form-table td input,.form-table td select,.form-table td textarea{max-width:100%;}
 .form-table td .inline{flex-wrap:wrap;}
 .form-table td p{padding-top:5px;color:var(--gray);font-size:var(--fs-sm);}
