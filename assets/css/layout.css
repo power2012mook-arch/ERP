@@ -90,6 +90,7 @@ body.pop-open{overflow:hidden;}
 #lpanel::-webkit-scrollbar,#rpanel::-webkit-scrollbar{display:none;}
 #lpanel{width:var(--lpanel-w);border-right:1px solid var(--line);background:var(--light);}
 #rpanel{width:var(--rpanel-w);border-left:1px solid var(--line);}
+body.rpanel-off #rpanel{display:none;}
 
 .panel-head{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 15px;border-bottom:1px solid var(--line-light);font-size:var(--fs-sm);color:var(--dark);font-weight:700;}
 .panel-head button{color:var(--gray);font-size:var(--fs-md);}

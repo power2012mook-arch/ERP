@@ -265,6 +265,7 @@ POP_WIDGET = '''<!-- 패널·위젯 설정 팝업 (개인별 저장) -->
 			<p class="notice-box info mb20">좌·우 패널과 위젯은 직원별로 저장됩니다. 체크하면 바로 반영됩니다. 순서·좌우 이동은 패널의 위젯 제목 옆 ▲▼⇄ 버튼 또는 드래그.</p>
 			<div class="widget-opt">
 				<div class="opt-col">
+					<h4><label><input type="checkbox" name="use_rpanel" checked> 우측 패널 사용</label></h4>
 					<h4>나의 현황</h4>
 					<label><input type="checkbox" data-widget-id="my-project" checked> 나의 프로젝트 <i class="ti ti-grip-vertical"></i></label>
 					<label><input type="checkbox" data-widget-id="my-maintenance" checked> 나의 유지보수 <i class="ti ti-grip-vertical"></i></label>

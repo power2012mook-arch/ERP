@@ -117,6 +117,7 @@
 	};
 	function applyPanels(){
 		var cfg = store.get('panel', { lpanel:true, rpanel:true, widgets:{} });
+		document.body.classList.toggle('rpanel-off', cfg.rpanel === false);
 		$$('.widget[data-widget]').forEach(function(w){
 			var id = w.getAttribute('data-widget');
 			var on = cfg.widgets[id];
@@ -143,6 +144,7 @@
 		$$('#pop-widget input[data-widget-id]').forEach(function(c){
 			cfg.widgets[c.getAttribute('data-widget-id')] = c.checked;
 		});
+		var rp = $('#pop-widget input[name=use_rpanel]'); if(rp) cfg.rpanel = rp.checked;
 		store.set('panel', cfg); applyPanels();
 	});
 	function fillWidgetPop(){
@@ -152,6 +154,7 @@
 			var on = cfg.widgets[c.getAttribute('data-widget-id')];
 			c.checked = (on !== false);
 		});
+		var rp = $('#pop-widget input[name=use_rpanel]'); if(rp) rp.checked = (cfg.rpanel !== false);
 	}
 	document.addEventListener('click', function(e){
 		if(e.target.closest('[data-pop="#pop-widget"]')) fillWidgetPop();
