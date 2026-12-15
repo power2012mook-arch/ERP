@@ -8,48 +8,47 @@
 .ti{display:inline-block;width:1em;height:1em;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto;}
 
 /* ------------------------------------------------------------
-   폼 요소
+   폼 요소 : 높이 37px(목록 안 30px) · 선 #d5d5d5 · 라운드 2px · 포커스 파랑
    ------------------------------------------------------------ */
-input[type=text],input[type=password],input[type=email],input[type=tel],input[type=number],input[type=url],input[type=date],input[type=search],select,textarea{height:37px;padding:0 10px;border:1px solid var(--line-input);border-radius:var(--rd-xs);background:#fff;font-size:var(--fs-md);color:var(--dark);width:100%;}
-select{background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%23666'/></svg>") no-repeat right 10px center;padding-right:26px;}
+input[type=text],input[type=password],input[type=email],input[type=tel],input[type=number],input[type=url],input[type=search],select,textarea{height:37px;padding:0 10px;border:1px solid var(--line-input);border-radius:var(--rd-xs);background:#fff;font-size:var(--fs-md);color:var(--dark);width:100%;}
+select{background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%236e6e6e'/></svg>") no-repeat right 10px center;padding-right:28px;cursor:pointer;}
 textarea{height:97px;padding:10px;resize:vertical;line-height:1.5;}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--main);}
-input[readonly],input:disabled{background:var(--light2);color:var(--gray);}
+input[readonly],input:disabled,select:disabled,textarea[readonly]{background:var(--light2);color:var(--gray);}
 input::placeholder,textarea::placeholder{color:var(--gray-light);}
 input.xs,select.xs{width:64px;}
 input.sm,select.sm{width:127px;}
 input.md,select.md{width:200px;}
 input.lg,select.lg{width:320px;}
-input[type=checkbox],input[type=radio]{accent-color:var(--main);}
 label{cursor:pointer;}
+
+/* 체크박스 · 라디오 : CSS 커스텀 (네이티브 input 유지) */
+input[type=checkbox],input[type=radio]{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:0;border:1px solid var(--line-input);background:#fff;vertical-align:middle;cursor:pointer;flex:0 0 auto;}
+input[type=checkbox]{border-radius:var(--rd-xs);}
+input[type=radio]{border-radius:50%;}
+input[type=checkbox]:checked,input[type=radio]:checked{border-color:var(--main);background-color:var(--main);}
+input[type=checkbox]:checked{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'><path d='M1 5l3.5 3.5L11 1.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");background-repeat:no-repeat;background-position:center;}
+input[type=radio]:checked{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8'><circle cx='4' cy='4' r='3' fill='%23fff'/></svg>");background-repeat:no-repeat;background-position:center;}
+input[type=checkbox]:focus-visible,input[type=radio]:focus-visible{outline:2px solid var(--sky);outline-offset:1px;}
+input[type=checkbox]:disabled,input[type=radio]:disabled{background-color:var(--light);border-color:var(--line);cursor:default;}
+label > input[type=checkbox],label > input[type=radio]{margin-right:5px;vertical-align:-4px;}
+
+/* 묶음 */
 .inline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
 .inline > span{color:var(--gray);font-size:var(--fs-md);}
 .middle-text{display:inline-block;width:27px;text-align:center;color:var(--gray);}
 .chk-group{display:flex;flex-wrap:wrap;gap:4px 16px;min-height:37px;align-items:center;}
 .chk-group label{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-md);}
-.filebox{display:flex;gap:6px;}
+.chk-group label > input{margin:0;vertical-align:middle;}
+
+/* 파일 첨부 : 파일명 칸 + 버튼 */
+.filebox{display:flex;gap:0;}
 .filebox input[type=file]{display:none;}
-.filebox .upload-name{flex:1;}
+.filebox .upload-name{flex:1;border-radius:var(--rd-xs) 0 0 var(--rd-xs);border-right:0;background:#fff;color:var(--dark);}
+.filebox .upload-name:placeholder-shown,.filebox .upload-name[value=""]{color:var(--gray-light);}
+.filebox [class*="btn-"]{border-radius:0 var(--rd-xs) var(--rd-xs) 0;height:37px;}
 .req{color:var(--red);margin-left:2px;}
 .readonly{color:var(--dark);}
-
-/* 자체 달력 (input[data-date]) */
-input[data-date]{background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237e7e7e' stroke-width='2'><rect x='3' y='5' width='18' height='16' rx='2'/><path d='M3 10h18M8 3v4M16 3v4'/></svg>") no-repeat right 10px center;padding-right:30px;cursor:pointer;}
-.datepick{display:none;position:absolute;z-index:var(--z-pop);width:260px;background:#fff;border:1px solid var(--line);}
-.datepick.on{display:block;}
-.datepick .dp-head{display:grid;grid-template-columns:30px 30px 1fr 30px 30px;align-items:center;height:40px;background:var(--navy);color:#fff;text-align:center;}
-.datepick .dp-head b{font-size:var(--fs-md);}
-.datepick .dp-head button{height:40px;color:#ccc;font-size:16px;border:0;}
-.datepick table{table-layout:fixed;}
-.datepick th{height:30px;font-size:var(--fs-xs);font-weight:400;color:var(--gray);border-bottom:1px solid var(--line-light);}
-.datepick td{padding:2px;text-align:center;}
-.datepick td button{width:100%;height:30px;border:0;font-size:var(--fs-sm);color:var(--dark);border-radius:var(--rd-xs);}
-.datepick .sun{color:var(--red);}
-.datepick .sat{color:var(--main);}
-.datepick td button.today{border:1px solid var(--line);}
-.datepick td button.on{background:var(--main);color:#fff;}
-.datepick .dp-foot{display:flex;justify-content:space-between;padding:6px 10px;border-top:1px solid var(--line-light);}
-.datepick .dp-foot button{font-size:var(--fs-xs);color:var(--gray);border:0;}
 
 /* 입력 도움말 (헤더 ? 버튼으로 토글) */
 .help{display:none;margin-top:5px;padding:4px 8px;font-size:var(--fs-sm);color:var(--dark);background:var(--yellow);border-left:3px solid var(--orange);}

@@ -112,6 +112,7 @@
 .list-table th.group{background:#e9edf2;}
 .list-table td .image{width:35px;height:35px;overflow:hidden;border-radius:50%;}
 .list-table td input,.list-table td select{height:30px;}
+.list-table td input[type=checkbox],.list-table td input[type=radio],.list-table th input[type=checkbox]{height:18px;width:18px;}
 .list-table td .inline{flex-wrap:nowrap;}
 .list-table td .inline input.sm{width:80px;}
 .list-table td[data-th="순서"] input,.list-table td[data-th="#"] input{width:56px;text-align:center;}

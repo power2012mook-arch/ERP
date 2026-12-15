@@ -299,12 +299,32 @@ SITE_MENU = [
 ]
 
 
+MENU_GROUPS = {
+    'project':     [('프로젝트', ['프로젝트 목록', '프로젝트 설정']), ('일정표', ['일정표'])],
+    'inquiry':     [('견적관리', ['견적문의', '견적·제안서'])],
+    'estimate':    [('제안', ['타겟 업체', '제안서', '홍보 발송']), ('자료', ['템플릿', '포트폴리오', '회사 정보']), ('통계', ['영업 통계'])],
+    'maintenance': [('유지보수', ['요청 (AS·수정)', '정액 계약', '만료 예정']), ('견적·요금', ['견적·명세서', '요금표']), ('설정', ['유지보수 설정'])],
+    'hosting':     [('서버관리', ['서버', '호스팅', '도메인', 'SSL', '앱']), ('견적·요금', ['견적·명세서', '요금표']), ('안내', ['만료 안내 발송'])],
+    'notice':      [('안내', ['안내 발송', '발송 이력']), ('설정', ['안내 템플릿', '자동 안내 규칙'])],
+    'approval':    [('결재', ['결재함']), ('설정', ['양식 관리', '결재선 관리', '결재 설정'])],
+    'member':      [('회원', ['회원(고객) 목록']), ('설정', ['회원 등급', '탈퇴·휴면'])],
+    'business':    [('지원사업', ['지원사업 목록'])],
+    'partner':     [('협력사', ['협력사 목록'])],
+    'tax':         [('장부', ['입금 장부', '청구 관리']), ('계산서·매출', ['세금계산서 이력', '매출 현황'])],
+    'board':       [('사내 게시판', ['공지사항', '업무규정', '회사자료', '일정']), ('업무 자료실', ['기획', '디자인', '퍼블리싱', '프로그램', '마케팅', '텍스트'])],
+    'my':          [('나의 업무', ['나의 업무', '나의 프로젝트', '나의 메모', '나의 일정'])],
+}
+
+
 def _menu_items(active):
     """[(그룹명 or None, [(name, href)])]"""
     if active == 'config':
         return CONFIG_MENU
     if active == 'site':
         return SITE_MENU
+    if active in MENU_GROUPS:
+        href = dict(SUBTABS.get(active, []))
+        return [(g, [(n, href[n]) for n in names if n in href]) for g, names in MENU_GROUPS[active]]
     items = [(n, h) for n, h in SUBTABS.get(active, []) if not (h.split('?')[0].endswith('_form.html') or h.split('?')[0].endswith('_view.html') or re.search(r'등록|상세|작성|보기', n))]
     return [(None, items)] if items else []
 
@@ -316,7 +336,7 @@ def subtab(active, current_file):
         return ''
     title = dict((k, n) for k, n, h in GNB + GNB2 + GNB3).get(active, {'board': '사내 게시판', 'my': '나의 업무'}.get(active, ''))
     cur = PARENT.get(current_file, current_file)
-    out = f'\t<div class="lmenu">\n\t\t<h2><i class="ti {MODULE_ICON.get(active, "ti-folder")}"></i>{title}</h2>\n'
+    out = f'\t<div class="lmenu">\n\t\t<h2><i class="ti {MODULE_ICON.get(active, "ti-folder")} bold"></i>{title}</h2>\n'
     for grp, items in groups:
         if grp:
             out += f'\t\t<b>{grp}</b>\n'

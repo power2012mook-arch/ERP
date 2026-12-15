@@ -95,9 +95,9 @@ body.pop-open{overflow:hidden;}
 .panel-head button{color:var(--gray);font-size:var(--fs-md);}
 
 /* 좌측 모듈 메뉴 (모듈 페이지에서만) : 아이콘 + 모듈명 + 하위 메뉴 */
-#lpanel .lmenu{padding:24px 16px 20px;}
-#lpanel .lmenu h2{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:17px;font-weight:700;color:var(--black);margin-bottom:18px;}
-#lpanel .lmenu h2 .ti{font-size:36px;color:var(--navy);}
+#lpanel .lmenu{padding:0 16px 20px;}
+#lpanel .lmenu h2{display:flex;align-items:center;gap:10px;min-height:70px;margin:0 -16px 16px;padding:0 20px;border-bottom:1px solid var(--line);font-size:17px;font-weight:700;color:var(--black);}
+#lpanel .lmenu h2 .ti{font-size:24px;color:var(--navy);stroke-width:2;}
 #lpanel .lmenu > b{display:block;height:35px;line-height:35px;padding:0 16px;margin-top:6px;background:var(--navy);color:#fff;border-radius:var(--rd-xs);font-size:var(--fs-sm);font-weight:400;}
 #lpanel .lmenu > b:first-of-type{margin-top:0;}
 #lpanel .lmenu > ul{padding:8px 16px 4px;}
