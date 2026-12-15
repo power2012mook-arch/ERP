@@ -108,7 +108,7 @@ body.rpanel-off #rpanel{display:none;}
 
 /* 본문 */
 #content{flex:1;min-width:0;padding:0 0 var(--sp-md);}
-.page-head{display:flex;align-items:center;justify-content:space-between;gap:var(--gap);min-height:70px;padding:20px;background:var(--light);border-bottom:1px solid var(--line);}
+.page-head{display:flex;align-items:center;justify-content:space-between;gap:var(--gap);min-height:70px;padding:0 20px;background:var(--light);border-bottom:1px solid var(--line);}
 .page-head h2{font-size:var(--fs-xl);font-weight:700;color:var(--black);}
 .page-head h2 small{font-size:var(--fs-sm);color:var(--gray);margin-left:10px;}
 .page-head .actions{display:flex;gap:5px;}
