@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """고객 마이페이지 (client/) — 웹앱형"""
-from gen_common import OUT, FA, badge, steps, os
+from gen_common import OUT, FA, VER, badge, steps, os
 
 NAV = [('home', '홈', 'index.html', 'ti-home'), ('project', '내 프로젝트', 'project_list.html', 'ti-folder-open'), ('request', '요청사항', 'request_list.html', 'ti-tools'), ('service', '서비스·만료', 'service_list.html', 'ti-server'), ('payment', '결제·계산서', 'payment_list.html', 'ti-file-invoice')]
 
