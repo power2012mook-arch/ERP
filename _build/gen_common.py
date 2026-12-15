@@ -350,6 +350,9 @@ COMMENT_BOX = """	<div class="comment-box" data-comment-box>
 def page(filename, title, active, body, h2=None, h2_small='', actions='', extra_pop='', no_subtab=False):
     h2 = h2 or title
     body = re.sub(r'<form class="comment-write" data-demo>.*?</form>', COMMENT_BOX.replace('\\', '\\\\'), body, flags=re.S)
+    # 통계 타일은 대시보드에서만
+    if active != 'dashboard':
+        body = re.sub(r'\t<div class="stat-grid[^"]*">\n.*?\t</div>\n', '', body, flags=re.S)
     # box-head : 박스가 1개뿐이고 우측 버튼이 없으면 페이지 제목과 중복 → 제거
     heads = re.findall(r'\t\t<div class="box-head">.*?</div>\n', body)
     if len(heads) == 1 and '<div class="inline"></div>' in heads[0]:
