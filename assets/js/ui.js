@@ -437,4 +437,33 @@
 		});
 		rows.forEach(function(r){ tbody.appendChild(r); });
 	});
+
+	/* ---------- 코멘트 : ⋮ 표시 옵션 / 자주 쓰는 메시지 ---------- */
+	document.addEventListener('click', function(e){
+		var t = e.target.closest('[data-opt-toggle]');
+		if(t){ e.preventDefault(); t.parentNode.classList.toggle('on'); return; }
+		if(!e.target.closest('.opt-menu')) $$('.opt-menu.on').forEach(function(m){ m.classList.remove('on'); });
+	});
+	document.addEventListener('change', function(e){
+		var f = e.target.closest('[data-cmt-filter]'); if(!f) return;
+		var kind = f.getAttribute('data-cmt-filter'), side = f.closest('.view-side') || document;
+		$$('.comment-list li', side).forEach(function(li){
+			var k = li.classList.contains('cus') ? 'cus' : li.classList.contains('private') ? 'private' : li.classList.contains('sys') ? 'sys' : 'staff';
+			if(k === kind) li.style.display = f.checked ? '' : 'none';
+		});
+	});
+	document.addEventListener('click', function(e){
+		var li = e.target.closest('#pop-cmt-tpl .tpl-list li'); 
+		if(li){
+			var ta = $('[data-comment-box] textarea'); if(ta){ ta.value = li.getAttribute('data-tpl'); ta.dispatchEvent(new Event('input', {bubbles:true})); ta.focus(); }
+			closePop($('#pop-cmt-tpl')); return;
+		}
+		if(e.target.closest('[data-tpl-save]')){
+			var ta2 = $('[data-comment-box] textarea'), txt = ta2 ? ta2.value.trim() : '';
+			if(!txt){ showToast('먼저 코멘트 내용을 입력하세요'); return; }
+			var ul = $('#pop-cmt-tpl .tpl-list'), el = document.createElement('li');
+			el.setAttribute('data-tpl', txt); el.innerHTML = '<b>' + txt.slice(0, 12) + '</b><span>' + txt + '</span><button type="button" class="btn-main small">선택</button>';
+			ul.insertBefore(el, ul.firstChild); showToast('메시지로 저장했습니다');
+		}
+	});
 })();

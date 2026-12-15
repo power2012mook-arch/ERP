@@ -179,7 +179,17 @@
 .view-layout > .view-side{border-left:1px solid var(--line);position:sticky;top:var(--header-h);max-height:calc(100vh - var(--header-h));overflow-y:auto;scrollbar-width:none;}
 .view-layout > .view-side::-webkit-scrollbar{display:none;}
 .view-layout > .view-side > .box{border:0;}
-.view-layout > .view-side .box-head .inline label{font-size:var(--fs-xs);color:var(--gray);}
+/* ⋮ 옵션 메뉴 (on/off 스위치 레이어) */
+.opt-menu{position:relative;}
+.opt-menu .opt-btn{display:flex;align-items:center;justify-content:center;width:30px;height:30px;color:var(--gray);font-size:20px;border:0;}
+.opt-menu .opt-layer{display:none;position:absolute;right:0;top:36px;z-index:50;min-width:200px;padding:5px 0;background:#fff;border:1px solid var(--line);border-radius:3px;}
+.opt-menu.on .opt-layer{display:block;}
+.opt-menu .opt-layer label{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 15px;line-height:36px;font-size:var(--fs-sm);color:var(--dark);}
+/* 자주 쓰는 메시지 목록 */
+.tpl-list li{display:grid;grid-template-columns:120px 1fr auto;gap:10px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--line-light);font-size:var(--fs-md);cursor:pointer;}
+.tpl-list li b{color:var(--dark);}
+.tpl-list li span{color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pop .pop-body.nopad{padding:0;}
 .view-side .comment-box.top{border-top:0;border-bottom:1px solid var(--line);}
 .view-side .comment-box .comment-btns button{height:30px;padding:0 10px;font-size:var(--fs-xs);}
 .view-side .comment-list li{grid-template-columns:1fr;gap:5px;padding:10px 20px;}

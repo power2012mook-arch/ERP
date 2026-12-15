@@ -356,8 +356,28 @@ def lpanel(active, current_file):
     return LPANEL.replace('<aside id="lpanel">\n', '<aside id="lpanel">\n' + menu)
 
 
+POP_CMT_TPL = """<div class="pop" id="pop-cmt-tpl">
+	<div class="pop-bg"></div>
+	<div class="pop-box">
+		<div class="pop-head"><h3>자주 쓰는 메시지</h3><button type="button" class="pop-close">&times;</button></div>
+		<div class="pop-body nopad">
+			<div class="search-bar"><select class="sm"><option>전체</option><option>프로젝트</option><option>유지보수</option><option>견적</option><option>안내</option></select><input type="text" class="grow" placeholder="메시지 검색"><button type="button" class="btn-navy">검색</button></div>
+			<ul class="tpl-list">
+				<li data-tpl="1차 시안을 업로드했습니다. 마이페이지에서 확인 후 의견 남겨주세요."><b>시안 확인 요청</b><span>1차 시안을 업로드했습니다. 마이페이지에서 확인 후 의견 남겨주세요.</span><button type="button" class="btn-main small">선택</button></li>
+				<li data-tpl="원고(회사소개·제품 사진·연혁)를 마이페이지 파일함에 올려주시면 작업을 이어가겠습니다."><b>원고 요청</b><span>원고(회사소개·제품 사진·연혁)를 마이페이지 파일함에 올려주시면 작업을 이어가겠습니다.</span><button type="button" class="btn-main small">선택</button></li>
+				<li data-tpl="개발이 완료되어 검수를 요청드립니다. 테스트 주소에서 확인 후 수정사항을 남겨주세요."><b>검수 요청</b><span>개발이 완료되어 검수를 요청드립니다. 테스트 주소에서 확인 후 수정사항을 남겨주세요.</span><button type="button" class="btn-main small">선택</button></li>
+				<li data-tpl="홈페이지가 오픈되었습니다. 관리자 계정 정보는 이메일로 발송했습니다."><b>오픈 안내</b><span>홈페이지가 오픈되었습니다. 관리자 계정 정보는 이메일로 발송했습니다.</span><button type="button" class="btn-main small">선택</button></li>
+				<li data-tpl="잔금 입금 계좌를 안내드립니다. 입금 확인 후 세금계산서를 발행해 드립니다."><b>잔금 입금 안내</b><span>잔금 입금 계좌를 안내드립니다. 입금 확인 후 세금계산서를 발행해 드립니다.</span><button type="button" class="btn-main small">선택</button></li>
+				<li data-tpl="요청하신 수정 작업이 완료되었습니다. 확인 부탁드립니다."><b>수정 완료 안내</b><span>요청하신 수정 작업이 완료되었습니다. 확인 부탁드립니다.</span><button type="button" class="btn-main small">선택</button></li>
+			</ul>
+		</div>
+		<div class="pop-foot"><button type="button" class="btn-white" data-tpl-save><i class="ti ti-device-floppy"></i> 지금 입력한 내용을 메시지로 저장</button><a href="notice_template.html" class="btn-white">메시지 관리</a><button type="button" class="btn-navy" data-pop-close>닫기</button></div>
+	</div>
+</div>
+"""
+
 COMMENT_BOX = """	<div class="comment-box" data-comment-box>
-		<div class="comment-top"><select class="md"><option>코멘트 템플릿</option><option>시안 확인 요청</option><option>원고 요청</option><option>검수 요청</option><option>오픈 안내</option><option>잔금 입금 안내</option><option>수정 완료 안내</option></select><span class="fs-xs fc-gray" data-comment-count>0 바이트 · SMS 90바이트 초과 시 LMS</span></div>
+		<div class="comment-top"><button type="button" class="btn-white small" data-pop="#pop-cmt-tpl"><i class="ti ti-message-plus"></i> 자주 쓰는 메시지</button><span class="fs-xs fc-gray" data-comment-count>0 바이트 · SMS 90바이트 초과 시 LMS</span></div>
 		<div class="comment-drop" data-comment-drop>
 			<textarea placeholder="코멘트 입력 — 이미지·파일은 여기로 드래그하거나 붙여넣기 (Ctrl+V)"></textarea>
 			<ul class="comment-files" data-comment-files></ul>
@@ -427,7 +447,7 @@ def page(filename, title, active, body, h2=None, h2_small='', actions='', extra_
                 side = cm.group(0) + side.replace(cm.group(0), '', 1)
             side = side.replace('\t<div class="comment-box"', '\t<div class="comment-box top"', 1)
             body = ('\t<div class="view-layout">\n\t<div class="view-main">\n' + body + '\t</div>\n'
-                    '\t<aside class="view-side">\n\t<div class="box"><div class="box-head"><h3>코멘트</h3><div class="inline"><label><input type="checkbox" checked> 고객</label><label><input type="checkbox" checked> 직원</label><label><input type="checkbox"> 비공개만</label></div></div><div class="box-body nopad">\n' + side + '\t</div></div>\n\t</aside>\n\t</div>\n')
+                    '\t<aside class="view-side">\n\t<div class="box"><div class="box-head"><h3>코멘트</h3><div class="opt-menu"><button type="button" class="opt-btn" data-opt-toggle title="표시 옵션"><i class="ti ti-dots-vertical"></i></button><div class="opt-layer"><label><span>고객 코멘트</span><span class="switch"><input type="checkbox" checked data-cmt-filter="cus"><i></i></span></label><label><span>직원 코멘트</span><span class="switch"><input type="checkbox" checked data-cmt-filter="staff"><i></i></span></label><label><span>비공개</span><span class="switch"><input type="checkbox" checked data-cmt-filter="private"><i></i></span></label><label><span>시스템 알림</span><span class="switch"><input type="checkbox" checked data-cmt-filter="sys"><i></i></span></label></div></div></div><div class="box-body nopad">\n' + side + '\t</div></div>\n\t</aside>\n\t</div>\n')
     # 통계 타일은 대시보드에서만
     if active != 'dashboard':
         body = re.sub(r'\t<div class="stat-grid[^"]*">\n.*?\t</div>\n', '', body, flags=re.S)
@@ -441,6 +461,7 @@ def page(filename, title, active, body, h2=None, h2_small='', actions='', extra_
     html += '<!-- #content : 본문 -->\n<main id="content">\n'
     html += f'\t<div class="page-head"><h2>{h2}<small>{h2_small}</small></h2><div class="actions">{actions}</div></div>\n'
     html += body
+    if 'data-comment-box' in body: extra_pop += POP_CMT_TPL
     html += '</main>\n' + RPANEL + '</div>\n' + POP_WIDGET + POP_FAV + extra_pop + FOOT
     html = icons(html)
     with open(os.path.join(OUT, 'admin', filename), 'w', encoding='utf-8') as f:
