@@ -11,7 +11,7 @@
    폼 요소 : 높이 37px(목록 안 30px) · 선 #d5d5d5 · 라운드 2px · 포커스 파랑
    ------------------------------------------------------------ */
 input[type=text],input[type=password],input[type=email],input[type=tel],input[type=number],input[type=url],input[type=search],select,textarea{height:37px;padding:0 10px;border:1px solid var(--line-input);border-radius:var(--rd-xs);background:#fff;font-size:var(--fs-md);color:var(--dark);width:100%;}
-select{background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%236e6e6e'/></svg>") no-repeat right 10px center;padding-right:28px;cursor:pointer;}
+select{background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%236e6e6e'/></svg>") no-repeat right 10px center;padding-right:30px;cursor:pointer;}
 textarea{height:97px;padding:10px;resize:vertical;line-height:1.5;}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--main);}
 input[readonly],input:disabled,select:disabled,textarea[readonly]{background:var(--light2);color:var(--gray);}
@@ -34,10 +34,10 @@ input[type=checkbox]:disabled,input[type=radio]:disabled{background-color:var(--
 label > input[type=checkbox],label > input[type=radio]{margin-right:5px;vertical-align:-4px;}
 
 /* 묶음 */
-.inline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.inline{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
 .inline > span{color:var(--gray);font-size:var(--fs-md);}
 .middle-text{display:inline-block;width:27px;text-align:center;color:var(--gray);}
-.chk-group{display:flex;flex-wrap:wrap;gap:4px 16px;min-height:37px;align-items:center;}
+.chk-group{display:flex;flex-wrap:wrap;gap:5px 15px;min-height:37px;align-items:center;}
 .chk-group label{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-md);}
 .chk-group label > input{margin:0;vertical-align:middle;}
 
@@ -47,22 +47,22 @@ label > input[type=checkbox],label > input[type=radio]{margin-right:5px;vertical
 .filebox .upload-name{flex:1;border-radius:var(--rd-xs) 0 0 var(--rd-xs);border-right:0;background:#fff;color:var(--dark);}
 .filebox .upload-name:placeholder-shown,.filebox .upload-name[value=""]{color:var(--gray-light);}
 .filebox [class*="btn-"]{border-radius:0 var(--rd-xs) var(--rd-xs) 0;height:37px;}
-.req{color:var(--red);margin-left:2px;}
+.req{color:var(--red);margin-left:5px;}
 .readonly{color:var(--dark);}
 
 /* 입력 도움말 (헤더 ? 버튼으로 토글) */
-.help{display:none;margin-top:5px;padding:4px 8px;font-size:var(--fs-sm);color:var(--dark);background:var(--yellow);border-left:3px solid var(--orange);}
+.help{display:none;margin-top:5px;padding:5px 10px;font-size:var(--fs-sm);color:var(--dark);background:var(--yellow);border-left:3px solid var(--orange);}
 body.help-on .help{display:block;}
 #header .util > li > button[data-help-toggle].on{color:#ffd166;}
-.help-rule{margin-top:10px;padding-left:14px;list-style:disc;line-height:1.7;}
+.help-rule{margin-top:10px;padding-left:15px;list-style:disc;line-height:1.7;}
 
 /* 인라인 메모 편집 (클릭 → 바로 입력) */
-.memo-edit{display:inline-block;min-width:60px;padding:2px 4px;border:1px dashed transparent;cursor:text;}
+.memo-edit{display:inline-block;min-width:60px;padding:5px 5px;border:1px dashed transparent;cursor:text;}
 .memo-edit:focus,.memo-edit.on{border-color:var(--main);background:#fff;outline:0;}
 
 /* 버튼형 토글 (진행단계 등) */
 .btn-toggle{display:flex;flex-wrap:wrap;gap:0;}
-.btn-toggle button{height:35px;padding:0 14px;border:1px solid var(--line);border-right:0;background:#fff;font-size:var(--fs-md);color:var(--gray);cursor:pointer;}
+.btn-toggle button{height:35px;padding:0 15px;border:1px solid var(--line);border-right:0;background:#fff;font-size:var(--fs-md);color:var(--gray);cursor:pointer;}
 .btn-toggle button:first-child{border-radius:var(--rd-xs) 0 0 var(--rd-xs);}
 .btn-toggle button:last-child{border-right:1px solid var(--line);border-radius:0 var(--rd-xs) var(--rd-xs) 0;}
 .btn-toggle button.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700;}
@@ -89,14 +89,14 @@ body.help-on .help{display:block;}
 .btn-green{background:var(--green);border-color:var(--green);color:#fff;}
 .btn-orange{background:var(--orange);border-color:var(--orange);color:#fff;}
 [class*="btn-"].mini{height:22px;padding:0 10px;font-size:var(--fs-xs);}
-[class*="btn-"].small{height:30px;padding:0 12px;font-size:var(--fs-sm);}
+[class*="btn-"].small{height:30px;padding:0 10px;font-size:var(--fs-sm);}
 [class*="btn-"].large{height:50px;padding:0 25px;font-size:var(--fs-lg);}
 [class*="btn-"].block{display:flex;width:100%;}
 
 /* ------------------------------------------------------------
    배지 (상태 라벨)
    ------------------------------------------------------------ */
-.badge{display:inline-block;width:70px;padding:0 6px;line-height:22px;font-size:var(--fs-xs);text-align:center;color:#fff;background:var(--gray);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;}
+.badge{display:inline-block;width:70px;padding:0 5px;line-height:22px;font-size:var(--fs-xs);text-align:center;color:#fff;background:var(--gray);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;}
 .badge.gray{background:var(--gray-light);}
 .badge.blue{background:var(--main);}
 .badge.green{background:var(--green);}
@@ -107,7 +107,7 @@ body.help-on .help{display:block;}
 .badge.line{background:#fff;border:1px solid var(--line);color:var(--gray);line-height:20px;}
 
 /* 프로젝트 라벨 (아이콘명·글자색·배경색·이미지) */
-.plabel{display:inline-block;vertical-align:middle;padding:1px 6px;font-size:var(--fs-xs);font-weight:700;line-height:16px;border-radius:var(--rd-xs);white-space:nowrap;}
+.plabel{display:inline-block;vertical-align:middle;padding:5px 5px;font-size:var(--fs-xs);font-weight:700;line-height:16px;border-radius:var(--rd-xs);white-space:nowrap;}
 .plabel img{height:16px;vertical-align:top;}
 
 /* ------------------------------------------------------------
@@ -117,7 +117,7 @@ body.help-on .help{display:block;}
 .tab li{flex:0 0 auto;}
 .tab li a{display:block;height:44px;padding:0 15px;line-height:44px;font-size:var(--fs-md);color:var(--black);background:var(--light);border:1px solid var(--line);border-right:0;border-bottom:0;}
 .tab li:last-child a{border-right:1px solid var(--line);}
-.tab li.on a{background:#fff;border-color:var(--gray);margin-bottom:-1px;height:45px;font-weight:700;}
+.tab li.on a{background:#fff;border-color:var(--gray);margin-bottom:-5px;height:45px;font-weight:700;}
 .tab li.on + li a{border-left:1px solid var(--gray);}
 .tab-con{display:none;}
 .tab-con.on{display:block;}
@@ -125,8 +125,8 @@ body.help-on .help{display:block;}
 /* ------------------------------------------------------------
    진행단계(스텝) · 진행률 · 타임라인
    ------------------------------------------------------------ */
-.step-flow{display:flex;align-items:center;flex-wrap:wrap;gap:4px;}
-.step-flow span{padding:0 12px;line-height:28px;font-size:var(--fs-sm);background:var(--light);border:1px solid var(--line);color:var(--gray);}
+.step-flow{display:flex;align-items:center;flex-wrap:wrap;gap:5px;}
+.step-flow span{padding:0 10px;line-height:28px;font-size:var(--fs-sm);background:var(--light);border:1px solid var(--line);color:var(--gray);}
 .step-flow span.done{background:var(--mint);border-color:var(--green);color:var(--green);}
 .step-flow span.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700;}
 .step-flow .ti{color:var(--line);font-size:var(--fs-xs);}
@@ -134,30 +134,30 @@ body.help-on .help{display:block;}
 .progress{height:6px;background:var(--line-light);min-width:80px;}
 .progress i{display:block;height:100%;background:var(--main);}
 
-.timeline li{display:grid;grid-template-columns:90px 14px 1fr;gap:10px;padding-bottom:16px;position:relative;}
+.timeline li{display:grid;grid-template-columns:90px 14px 1fr;gap:10px;padding-bottom:15px;position:relative;}
 .timeline li .date{font-size:var(--fs-sm);color:var(--gray);}
 .timeline li .dot{position:relative;}
 .timeline li .dot:before{content:"";position:absolute;left:4px;top:8px;bottom:-16px;width:1px;background:var(--line);}
 .timeline li:last-child .dot:before{display:none;}
-.timeline li .dot i{position:relative;display:block;width:9px;height:9px;background:var(--navy);border-radius:50%;margin-top:4px;}
+.timeline li .dot i{position:relative;display:block;width:9px;height:9px;background:var(--navy);border-radius:50%;margin-top:5px;}
 .timeline li .txt b{display:block;font-size:var(--fs-md);color:var(--dark);}
 .timeline li .txt small{color:var(--gray);font-size:var(--fs-sm);}
 
 /* ------------------------------------------------------------
    알림 · 토스트 · 데이터 없음
    ------------------------------------------------------------ */
-.notice-box{padding:12px 15px;border:1px solid var(--line);background:#fff;font-size:var(--fs-sm);color:var(--dark);line-height:1.6;}
+.notice-box{padding:10px 15px;border:1px solid var(--line);background:#fff;font-size:var(--fs-sm);color:var(--dark);line-height:1.6;}
 .notice-box.warn{background:var(--yellow);border-color:#f0d58c;}
 .notice-box.danger{background:var(--pink);border-color:#f3b6bd;color:var(--red);}
 .notice-box.info{background:var(--sky);border-color:#bcd0f7;}
-.saved-toast{position:fixed;right:20px;bottom:20px;z-index:200;padding:10px 16px;background:var(--navy);color:#fff;font-size:var(--fs-md);display:none;}
+.saved-toast{position:fixed;right:20px;bottom:20px;z-index:200;padding:10px 15px;background:var(--navy);color:#fff;font-size:var(--fs-md);display:none;}
 .saved-toast.on{display:block;}
-.autosave{padding:12px 16px;}
+.autosave{padding:10px 15px;}
 .autosave .ti{color:var(--green);}
 .empty{padding:50px 0;text-align:center;color:var(--gray);font-size:var(--fs-md);}
 
 /* 연동 상태 점 */
-.dot-st{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;}
+.dot-st{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:5px;}
 .dot-st.off{background:var(--gray-light);}
 .dot-st.warn{background:var(--orange);}
 
@@ -170,5 +170,5 @@ tr[data-href]{cursor:pointer;}
 
 @media (max-width:999px){
 	input.sm,select.sm,input.md,select.md,input.lg,select.lg{width:100%;}
-	.tab li a{padding:0 12px;}
+	.tab li a{padding:0 10px;}
 }
