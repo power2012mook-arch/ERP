@@ -96,7 +96,7 @@ for d in data:
     rows.append({'attrs': 'data-href="project_view.html"', 'cells': [
         badge(d[12], d[13]),
         (f'<b>{d[1]}</b><span class="sub">' + site + '</span>', 'class="l"'),
-        (f'{d[3]} ' + badge(d[4], 'navy' if d[4] == 'VIP' else ('green' if d[4] == '우수' else 'line')) + f'<span class="sub">{d[5]}' + (f' · {d[6]}' if d[6] else '') + '</span>', 'class="l"'),
+        (f'{d[3]}<span class="sub">{d[5]}' + (f' · {d[6]}' if d[6] else '') + '</span>', 'class="l"'),
         d[7], (d[8], 'class="r"'), (f'{d[9]}<span class="sub">오픈 {d[10]}</span>', 'class="l"'),
         *[('<b class="fc-main">O</b>' if k in d[11] else '<span class="fc-gray">-</span>') for k in SVC_COLS],
         cmt_ico(*d[14]),
