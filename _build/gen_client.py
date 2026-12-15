@@ -16,8 +16,8 @@ def cpage(fn, title, active, body, h2=None, small='', extra_pop=''):
 <meta name="robots" content="noindex, nofollow">
 <title>{title} - 이지워크 고객센터</title>
 {FA}
-<link rel="stylesheet" href="../assets/css/reset.css">
-<link rel="stylesheet" href="../assets/css/client.css">
+<link rel="stylesheet" href="../assets/css/reset.css?v={VER}">
+<link rel="stylesheet" href="../assets/css/client.css?v={VER}">
 </head>
 <body>
 <header id="header">
@@ -89,8 +89,8 @@ login = f'''<!DOCTYPE html>
 <meta name="robots" content="noindex, nofollow">
 <title>로그인 - 이지워크 고객센터</title>
 {FA}
-<link rel="stylesheet" href="../assets/css/reset.css">
-<link rel="stylesheet" href="../assets/css/client.css">
+<link rel="stylesheet" href="../assets/css/reset.css?v={VER}">
+<link rel="stylesheet" href="../assets/css/client.css?v={VER}">
 </head>
 <body>
 <div id="login">

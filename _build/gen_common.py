@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """공통 템플릿 헬퍼 (관리자용)"""
-import os, re
+import os, re, time
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -46,12 +46,14 @@ SUBTABS = {
 }
 
 CONFIG_MENU = [
-    ('기본', [('기본설정','config_default.html'),('사업자 관리','config_company.html'),('직원 관리','config_staff.html'),('부서·직급 관리','config_dept.html'),('권한 관리','config_auth.html')]),
+    ('기본', [('기본설정','config_default.html'),('사업자 관리','config_company.html'),('직원 관리','config_staff.html'),('부서·직급 관리','config_dept.html'),('권한 관리','config_auth.html'),('모듈 설정','config_module.html')]),
     ('업무', [('인사·연차 설정','config_personnel.html'),('업무 설정','config_work.html'),('서류 설정','config_doc.html'),('사내게시판 설정','config_board.html')]),
     ('연동', [('팝빌 (계산서·알림톡·SMS)','config_tax.html'),('메일 설정','config_sms.html'),('결제 설정','config_pay.html'),('SSL (유서트 API)','config_ssl.html'),('소셜 로그인','config_social.html'),('AI API','config_ai.html'),('공공데이터 API','config_public.html')]),
-    ('모듈', [('모듈 설정','config_module.html')]),
     ('시스템', [('보안·파일','config_security.html'),('백업','config_backup.html'),('로그','config_log.html'),('시스템 정보','config_system.html')]),
 ]
+
+
+VER = time.strftime('%Y%m%d%H%M')
 
 
 def head(title, css='admin'):
@@ -63,10 +65,10 @@ def head(title, css='admin'):
 <meta name="robots" content="noindex, nofollow">
 <title>{title} - 이지워크 ERP</title>
 {FA}
-<link rel="stylesheet" href="../assets/css/reset.css">
-<link rel="stylesheet" href="../assets/css/common.css">
-<link rel="stylesheet" href="../assets/css/layout.css">
-<link rel="stylesheet" href="../assets/css/module.css">
+<link rel="stylesheet" href="../assets/css/reset.css?v={VER}">
+<link rel="stylesheet" href="../assets/css/common.css?v={VER}">
+<link rel="stylesheet" href="../assets/css/layout.css?v={VER}">
+<link rel="stylesheet" href="../assets/css/module.css?v={VER}">
 </head>
 <body>
 '''
@@ -275,7 +277,7 @@ POP_WIDGET = '''<!-- 패널·위젯 설정 팝업 (개인별 저장) -->
 </div>
 '''
 
-FOOT = '''<script src="../assets/js/ui.js"></script>
+FOOT = f'''<script src="../assets/js/ui.js?v={VER}"></script>
 </body>
 </html>
 '''
