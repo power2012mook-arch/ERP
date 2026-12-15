@@ -190,16 +190,10 @@ cus_pop = popup('pop-cus', '고객 검색', search_bar([], '업체명, 사업자
 page('project_form.html', '프로젝트 등록', 'project', body, h2_small='P2026-0031 수정', extra_pop=cus_pop)
 
 # ---------------- 프로젝트 상세 ----------------
-summary = '''\t<div class="box">
-\t\t<div class="view-head">
-\t\t\t<div class="inline mb10">''' + badge('홈페이지', 'navy') + badge('디자인', 'blue') + '''<span class="fc-gray fs-xs">P2026-0031 · 등록 2026-11-20 · 담당 김기태</span></div>
-\t\t\t<h3>한빛교육그룹 <span class="plabel" style="color:#fff;background:#1d4ed8">중소성장서비스</span> <a href="https://hanbit.co.kr" target="_blank" class="fs-sm fc-main"><i class="ti ti-external-link"></i> hanbit.co.kr</a></h3>
-\t\t\t<div class="meta"><span><b>고객</b> 박지영 ''' + badge('VIP', 'navy') + ''' 010-1234-5678 · 02-123-4567 · pjy@hanbit.co.kr</span><span><b>계약금액</b> 9,680,000원 (VAT 포함)</span><span><b>오픈예정</b> 2027-01-15 (D-33)</span><span><b>이용</b> ''' + ''.join(badge(*SVC[s]) for s in ['web', 'host', 'domain', 'ssl', 'talk']) + '''</span></div>
-\t\t</div>
-\t\t<div class="box-body">''' + steps(['계약', '기획', '디자인', '퍼블리싱', '개발', '검수', '완료'], 2) + '''</div>
-\t</div>
-'''
+summary = ''
 info = form_table([
+    ('프로젝트명', '<b class="fs-lg">한빛교육그룹</b> <a href="https://hanbit.co.kr" target="_blank" class="fs-sm fc-main"><i class="ti ti-external-link"></i> hanbit.co.kr</a> <span class="fc-gray fs-xs ml10">P2026-0031 · 등록 2026-11-20 · 담당 김기태</span>', '기능', btn('수정', 'btn-navy small', 'project_form.html') + btn('호스팅 수정', 'btn-white small', 'hosting_list.html') + btn('목록', 'btn-white small', 'project_list.html')),
+    ('진행단계', steps(['계약', '기획', '디자인', '퍼블리싱', '개발', '검수', '완료'], 2)),
     ('고객사', '<a href="customer_view.html" class="fc-main">한빛교육그룹</a> · 한빛교육(주) 123-45-67890', '이메일', 'pjy@hanbit.co.kr (대표) · tax@hanbit.co.kr (세금계산서)'),
     ('구분', '홈페이지 · 반응형 · 회원제 · 지도 API', '견적문의', '<a href="inquiry_view.html" class="fc-main">I2026-0188</a>'),
     ('계약일', '2026-11-20', '개발 완료', '2027-01-10 · 검수 01-11~01-14 · 오픈 01-15'),

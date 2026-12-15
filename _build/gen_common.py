@@ -423,23 +423,6 @@ def page(filename, title, active, body, h2=None, h2_small='', actions='', extra_
     def _foot(m):
         return (f'\t\t<div class="list-foot"><div class="left">{m.group(1)}</div>{m.group(3)}<div class="right">{m.group(2)}</div></div>\n')
     body = re.sub(r'\t\t<div class="list-btn"><div class="left">(.*?)</div><div class="right">(.*?)</div></div>\n((?:\t\t<p class="note">.*?</p>\n)*)(\t\t<div class="list-paging">.*?</div>\n)', lambda m: _foot(type('M', (), {'group': lambda self, i: {1: m.group(1), 2: m.group(2), 3: m.group(4)}[i]})()) + m.group(3), body, flags=re.S)
-    # 상세(_view) 페이지 : 탭 → 한 화면 섹션 + 바로가기 바
-    if filename.endswith('_view.html') and 'class="form-tab"' not in body:
-        def _flat(m):
-            blk = m.group(1)
-            tabs_ = re.findall(r'<!--tab:([^:]+):([^>]*)-->\t<div class="tab-con(?: on)?" id="[^"]+">\n(.*?)\t</div>\n<!--/tab-->', blk, flags=re.S)
-            jump = '\t<ul class="jump">' + ''.join(f'<li><a href="#{tid}">{nm}</a></li>' for tid, nm, _ in tabs_ if not tid.endswith('cmt')) + '</ul>\n'
-            secs = ''
-            for tid, nm, con in tabs_:
-                if tid.endswith('cmt'):  # 코멘트는 우측 패널로 빠질 박스
-                    con = re.sub(r'<div class="search-bar"[^>]*>.*?</div>\n', '', con, count=1, flags=re.S)
-                    secs += f'\t<div class="box">\n\t\t<div class="box-head"><h3>코멘트</h3><div class="inline"></div></div>\n\t\t<div class="box-body nopad">\n{con}\t\t</div>\n\t</div>\n'
-                elif con.lstrip().startswith('<div class="box">'):
-                    secs += f'\t<div class="sec" id="{tid}">\n{con}\t</div>\n'
-                else:
-                    secs += f'\t<div class="box sec" id="{tid}">\n\t\t<div class="box-head"><h3>{nm}</h3><div class="inline"></div></div>\n\t\t<div class="box-body nopad">\n{con}\t\t</div>\n\t</div>\n'
-            return jump + secs
-        body = re.sub(r'<!--tabs-->(.*?)<!--/tabs-->', _flat, body, flags=re.S)
     body = re.sub(r'<!--/?tabs?[^>]*-->', '', body)
     # 상세·폼 페이지 : 코멘트가 있으면 좌(정보) / 우(코멘트) 2단
     if 'data-comment-box' in body:

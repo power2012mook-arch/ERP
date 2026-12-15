@@ -183,6 +183,21 @@
 .view-head + .box-body{border-top:1px solid var(--line-light);}
 .view-head .meta b{color:var(--dark);margin-right:3px;}
 
+/* 상세 본문 : 심플하게 (박스 테두리·회색 머리 없이, 라벨은 좁고 연하게) */
+.view-main > .box,.view-main .tab-con > .box{border-left:0;border-right:0;}
+.view-main .tab-con > .box{border-top:0;}
+.view-main .tab-con > .box > .box-head,.view-main .tab-con > .box-head{background:#fff;border-bottom:0;min-height:0;padding:20px 20px 10px;}
+.view-main .tab-con > .box > .box-head h3{font-size:var(--fs-md);}
+.view-main .form-table th{width:110px;padding:10px;text-align:center;font-size:var(--fs-sm);color:var(--gray);background:var(--light2);}
+.view-main .form-table.col2 th{width:110px;}
+.view-main .form-table td{padding:10px 15px;}
+.view-main .tab{border-bottom:1px solid var(--line);background:var(--light);}
+.view-main .tab li a{height:50px;line-height:50px;padding:0 25px;border:0;background:transparent;color:var(--gray);}
+.view-main .tab li.on a{height:50px;margin:0;border:0;border-bottom:2px solid var(--navy);color:var(--black);font-weight:700;background:transparent;}
+.view-main .tab li.on + li a{border-left:0;}
+.view-main .tab li:last-child a{border-right:0;}
+.view-main .tab-con > .form-table{border-top:0;}
+
 /* 상세 2단 : 좌 정보 / 우 코멘트 */
 .view-layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;align-items:start;}
 .view-layout > .view-main{min-width:0;}
