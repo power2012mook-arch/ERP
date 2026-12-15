@@ -163,14 +163,13 @@ app = multi_tbl(['#', '앱', '플랫폼', '스토어 계정', '시작일', '만�
 ], '앱 추가', '여러 개 가능 (학원 앱·강사 앱 등)')
 maint = form_table([
     ('유지보수', '<div class="inline">' + sel(['없음', '정액 베이직 (110,000/월)', '정액 스탠다드 (220,000/월)', '정액 프리미엄 (330,000/월)', '정액 엔터프라이즈 (550,000/월)', '건별'], 'md') + inp(typ='date', cls='sm') + '<span>~</span>' + inp(typ='date', cls='sm') + '</div>'),
-    ('부가 서비스', '<div class="chk-group"><label><input type="checkbox"> PG (토스)</label><label><input type="checkbox"> SMS</label><label><input type="checkbox" checked> 알림톡</label><label><input type="checkbox"> 메일호스팅</label></div><span class="help">목록 "이용서비스" 뱃지에 표시</span>'),
     ('메모', '<textarea style="height:50px"></textarea>'),
 ])
 tax = form_table([
     ('사업자', '<div class="inline">' + sel(['한빛교육(주) 123-45-67890', '+ 새 사업자'], 'md') + btn('회원관리에서 편집', 'btn-white small', 'customer_form.html') + '</div><span class="help">사업자 정보는 회원(고객)에 붙어 있고 프로젝트는 선택만 · 계산서 이메일은 위 이메일 중 "세금계산서" 구분</span>'),
 ])
 memo = form_table([('내부 메모', '<textarea></textarea><span class="help">고객에게 노출되지 않는 내부용 메모입니다.</span>'), ('첨부파일', '<div class="filebox"><input type="text" class="upload-name" readonly placeholder="계약서, 기획서 등"><label class="btn-white" for="f1">파일 선택</label><input type="file" id="f1" multiple></div>')])
-body = '<form data-demo>\n<div class="form-tab">\n' + tabs([
+FORM_SECS = [
     ('t-basic', '기본정보', basic),
     ('t-sched', '일정', sched),
     ('t-price', '계약금액', price),
@@ -178,10 +177,11 @@ body = '<form data-demo>\n<div class="form-tab">\n' + tabs([
     ('t-domain', '도메인', domain),
     ('t-ssl', 'SSL', ssl),
     ('t-app', '앱', app),
-    ('t-maint', '유지보수·부가', maint),
+    ('t-maint', '유지보수', maint),
     ('t-tax', '세금계산서', tax),
     ('t-memo', '메모·파일', memo),
-]) + '</div>\n\t<div class="form-btn">' + btn('목록', 'btn-white', 'project_list.html') + '<button type="submit" class="btn-main">저장</button></div>\n</form>\n'
+]
+body = '<form data-demo>\n' + ''.join(box(nm, con) for _, nm, con in FORM_SECS) + '\t<div class="form-btn">' + btn('목록', 'btn-white', 'project_list.html') + '<button type="submit" class="btn-main">저장</button></div>\n</form>\n'
 cus_pop = popup('pop-cus', '고객 검색', search_bar([], '업체명, 사업자번호, 담당자, 연락처') + table(['업체명', '담당자', '연락처', '프로젝트', ''], [
     ['한빛교육그룹', '박지영', '010-1234-5678', '6', btn('선택', 'btn-main mini')],
     ['ABC산업', '김민수', '010-2222-3333', '3', btn('선택', 'btn-main mini')],

@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>회원 등록 - 이지워크 ERP</title>
 
-<link rel="stylesheet" href="../assets/css/reset.css?v=202612152014">
-<link rel="stylesheet" href="../assets/css/common.css?v=202612152014">
-<link rel="stylesheet" href="../assets/css/layout.css?v=202612152014">
-<link rel="stylesheet" href="../assets/css/module.css?v=202612152014">
+<link rel="stylesheet" href="../assets/css/reset.css?v=202612152053">
+<link rel="stylesheet" href="../assets/css/common.css?v=202612152053">
+<link rel="stylesheet" href="../assets/css/layout.css?v=202612152053">
+<link rel="stylesheet" href="../assets/css/module.css?v=202612152053">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -123,13 +123,8 @@
 	<div class="page-head"><h2>회원 등록<small>한빛교육그룹 수정</small></h2><div class="actions"></div></div>
 <form data-demo>
 	<div class="box">
-	<ul class="tab">
-		<li class="on"><a href="#" data-tab="#c-acc">회원 계정</a></li>
-		<li><a href="#" data-tab="#c-biz">사업자 (2)</a></li>
-		<li><a href="#" data-tab="#c-con">담당자 (2)</a></li>
-		<li><a href="#" data-tab="#c-doc">서류함 (3)</a></li>
-	</ul>
-	<div class="tab-con on" id="c-acc">
+		<div class="box-head"><h3>회원 계정</h3><div class="inline"></div></div>
+		<div class="box-body nopad">
 	<table class="form-table col2">
 		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
 		<tbody>
@@ -142,8 +137,11 @@
 		<tr><th>메모</th><td colspan="3"><textarea style="height:70px"></textarea></td></tr>
 		</tbody>
 	</table>
+		</div>
 	</div>
-	<div class="tab-con" id="c-biz">
+	<div class="box">
+		<div class="box-head"><h3>사업자 (2)</h3><div class="inline"></div></div>
+		<div class="box-body nopad">
 	<table class="list-table">
 		<thead><tr><th>#</th><th>사업자명</th><th>사업자번호</th><th>대표자</th><th>업태 / 종목</th><th>계산서 이메일</th><th>주소</th><th>기본</th><th></th></tr></thead>
 		<tbody>
@@ -152,8 +150,11 @@
 		</tbody>
 	</table>
 	<div class="list-btn"><div class="left"><a href="#" class="btn-white small" >+ 사업자 추가</a></div><div class="right"><span class="fs-xs fc-gray">세금계산서는 사업자 단위로 발행됩니다</span></div></div>
+		</div>
 	</div>
-	<div class="tab-con" id="c-con">
+	<div class="box">
+		<div class="box-head"><h3>담당자 (2)</h3><div class="inline"></div></div>
+		<div class="box-body nopad">
 	<table class="list-table">
 		<thead><tr>
 			<th class="grow">이름</th>
@@ -183,8 +184,11 @@
 		</tbody>
 	</table>
 		<div class="list-btn"><div class="left"><a href="#" class="btn-white small" >+ 담당자 추가</a></div><div class="right"></div></div>
+		</div>
 	</div>
-	<div class="tab-con" id="c-doc">
+	<div class="box">
+		<div class="box-head"><h3>서류함 (3)</h3><div class="inline"></div></div>
+		<div class="box-body nopad">
 	<table class="list-table">
 		<thead><tr>
 			<th>사업자</th>
@@ -234,7 +238,7 @@
 		</tbody>
 	</table>
 		<div class="list-btn"><div class="left"><a href="#" class="btn-white small" >+ 서류 추가</a><div class="filebox" style="width:320px"><input type="text" class="upload-name" readonly placeholder="파일 선택 후 행이 추가됩니다"><label class="btn-navy small" for="f10">파일 선택</label><input type="file" id="f10" multiple></div></div><div class="right"><a href="#" class="btn-white small" >선택 서류 zip</a><span class="fs-xs fc-gray">고객 마이페이지에서 고객이 직접 올린 서류도 여기에 쌓입니다</span></div></div>
-	</div>
+		</div>
 	</div>
 <div class="form-btn"><a href="customer_list.html" class="btn-white" >목록</a><button type="submit" class="btn-main">저장</button></div>
 </form>
@@ -343,6 +347,6 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
 	</div>
 </div>
-<script src="../assets/js/ui.js?v=202612152014"></script>
+<script src="../assets/js/ui.js?v=202612152053"></script>
 </body>
 </html>

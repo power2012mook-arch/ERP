@@ -417,12 +417,20 @@ def page(filename, title, active, body, h2=None, h2_small='', actions='', extra_
             out = f'\t\t<div class="list-btn"><div class="left">{left}</div><div class="right">{right}</div></div>\n'
         return out + notes
     _cut = body.find('<div class="tab-con')  # 탭 안의 버튼은 제목으로 올리지 않음
+    if filename.endswith('_form.html') or filename.endswith('_view.html'): _cut = 0  # 등록·상세 페이지의 섹션 안 버튼도 그대로
     _head, _tail = (body, '') if _cut < 0 else (body[:_cut], body[_cut:])
     body = re.sub(r'[ \t]*<div class="list-btn"><div class="left">(.*?)</div><div class="right">(.*?)</div></div>\n', _lift, _head, flags=re.S) + _tail
     # 하단 버튼줄 + 페이징 → 한 줄 (.list-foot : 좌 버튼 | 가운데 페이징 | 우 버튼)
     def _foot(m):
         return (f'\t\t<div class="list-foot"><div class="left">{m.group(1)}</div>{m.group(3)}<div class="right">{m.group(2)}</div></div>\n')
     body = re.sub(r'\t\t<div class="list-btn"><div class="left">(.*?)</div><div class="right">(.*?)</div></div>\n((?:\t\t<p class="note">.*?</p>\n)*)(\t\t<div class="list-paging">.*?</div>\n)', lambda m: _foot(type('M', (), {'group': lambda self, i: {1: m.group(1), 2: m.group(2), 3: m.group(4)}[i]})()) + m.group(3), body, flags=re.S)
+    # 등록·수정(_form) 페이지 : 탭 없이 섹션 전부 펼침 (한 번에 보고 입력)
+    if filename.endswith('_form.html'):
+        def _flatform(m):
+            tabs_ = re.findall(r'<!--tab:([^:]+):([^>]*)-->\t<div class="tab-con(?: on)?" id="[^"]+">\n(.*?)\t</div>\n<!--/tab-->', m.group(1), flags=re.S)
+            return ''.join(f'\t<div class="box">\n\t\t<div class="box-head"><h3>{nm}</h3><div class="inline"></div></div>\n\t\t<div class="box-body nopad">\n{con}\t\t</div>\n\t</div>\n' for tid, nm, con in tabs_)
+        body = re.sub(r'<!--tabs-->(.*?)<!--/tabs-->', _flatform, body, flags=re.S)
+        body = body.replace('<div class="form-tab">\n', '').replace('</div>\n\t<div class="form-btn">', '\t<div class="form-btn">') if 'class="form-tab"' in body else body
     body = re.sub(r'<!--/?tabs?[^>]*-->', '', body)
     # 상세·폼 페이지 : 코멘트가 있으면 좌(정보) / 우(코멘트) 2단
     if 'data-comment-box' in body:
