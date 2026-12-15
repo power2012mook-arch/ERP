@@ -423,6 +423,24 @@ def page(filename, title, active, body, h2=None, h2_small='', actions='', extra_
     def _foot(m):
         return (f'\t\t<div class="list-foot"><div class="left">{m.group(1)}</div>{m.group(3)}<div class="right">{m.group(2)}</div></div>\n')
     body = re.sub(r'\t\t<div class="list-btn"><div class="left">(.*?)</div><div class="right">(.*?)</div></div>\n((?:\t\t<p class="note">.*?</p>\n)*)(\t\t<div class="list-paging">.*?</div>\n)', lambda m: _foot(type('M', (), {'group': lambda self, i: {1: m.group(1), 2: m.group(2), 3: m.group(4)}[i]})()) + m.group(3), body, flags=re.S)
+    # 상세(_view) 페이지 : 탭 → 한 화면 섹션 + 바로가기 바
+    if filename.endswith('_view.html') and 'class="form-tab"' not in body:
+        def _flat(m):
+            blk = m.group(1)
+            tabs_ = re.findall(r'<!--tab:([^:]+):([^>]*)-->\t<div class="tab-con(?: on)?" id="[^"]+">\n(.*?)\t</div>\n<!--/tab-->', blk, flags=re.S)
+            jump = '\t<ul class="jump">' + ''.join(f'<li><a href="#{tid}">{nm}</a></li>' for tid, nm, _ in tabs_ if not tid.endswith('cmt')) + '</ul>\n'
+            secs = ''
+            for tid, nm, con in tabs_:
+                if tid.endswith('cmt'):  # 코멘트는 우측 패널로 빠질 박스
+                    con = re.sub(r'<div class="search-bar"[^>]*>.*?</div>\n', '', con, count=1, flags=re.S)
+                    secs += f'\t<div class="box">\n\t\t<div class="box-head"><h3>코멘트</h3><div class="inline"></div></div>\n\t\t<div class="box-body nopad">\n{con}\t\t</div>\n\t</div>\n'
+                elif con.lstrip().startswith('<div class="box">'):
+                    secs += f'\t<div class="sec" id="{tid}">\n{con}\t</div>\n'
+                else:
+                    secs += f'\t<div class="box sec" id="{tid}">\n\t\t<div class="box-head"><h3>{nm}</h3><div class="inline"></div></div>\n\t\t<div class="box-body nopad">\n{con}\t\t</div>\n\t</div>\n'
+            return jump + secs
+        body = re.sub(r'<!--tabs-->(.*?)<!--/tabs-->', _flat, body, flags=re.S)
+    body = re.sub(r'<!--/?tabs?[^>]*-->', '', body)
     # 상세·폼 페이지 : 코멘트가 있으면 좌(정보) / 우(코멘트) 2단
     if 'data-comment-box' in body:
         side = ''
@@ -433,13 +451,10 @@ def page(filename, title, active, body, h2=None, h2_small='', actions='', extra_
             body = re.sub(r'\t\t<li[^>]*><a href="#" data-tab="#' + m.group(1) + r'">[^<]*</a></li>\n', '', body)
             side = re.sub(r'<div class="search-bar"[^>]*>.*?</div>\n', '', side, count=1, flags=re.S)
         else:
-            # B) 박스 하나가 통째로 코멘트
-            m = re.search(r'\t<div class="box">\n\t\t<div class="box-head"><h3>([^<]*)</h3>.*?\n\t</div>\n', body, flags=re.S)
-            boxes = re.findall(r'\t<div class="box">\n(?:(?!\t<div class="box">\n).)*?data-comment-box(?:(?!\t<div class="box">\n).)*?\n\t</div>\n', body, flags=re.S)
-            if boxes:
-                b = boxes[0]; body = body.replace(b, '', 1)
-                inner = re.search(r'<div class="box-body[^"]*">\n(.*)\n\t\t</div>\n\t</div>\n$', b, flags=re.S)
-                side = inner.group(1) if inner else b
+            # B) 박스 하나가 통째로 코멘트 (box-head + box-body 안에 data-comment-box)
+            bm = re.search(r'\t<div class="box">\n\t\t<div class="box-head">[^\n]*\n\t\t<div class="box-body[^"]*">\n((?:(?!\t<div class="box">\n).)*?data-comment-box.*?)\t\t</div>\n\t</div>\n', body, flags=re.S)
+            if bm:
+                side = bm.group(1); body = body.replace(bm.group(0), '', 1)
         if side:
             # 입력창을 위로, 목록을 아래로
             cm = re.search(r'\t<div class="comment-box" data-comment-box>.*?\n\t</div>\n', side, flags=re.S)
@@ -618,13 +633,13 @@ def steps(names, current):
 
 def tabs(items):
     """items: [(id, name, html)]"""
-    ul = '\t<div class="box">\n\t<ul class="tab">\n'
+    ul = '<!--tabs-->\t<div class="box">\n\t<ul class="tab">\n'
     con = ''
     for i, (tid, name, html) in enumerate(items):
         on = ' class="on"' if i == 0 else ''
         ul += f'\t\t<li{on}><a href="#" data-tab="#{tid}">{name}</a></li>\n'
-        con += f'\t<div class="tab-con{" on" if i == 0 else ""}" id="{tid}">\n{html}\t</div>\n'
-    return ul + '\t</ul>\n' + con + '\t</div>\n'
+        con += f'<!--tab:{tid}:{name}-->\t<div class="tab-con{" on" if i == 0 else ""}" id="{tid}">\n{html}\t</div>\n<!--/tab-->'
+    return ul + '\t</ul>\n' + con + '\t</div>\n<!--/tabs-->'
 
 
 def popup(pid, title, inner, foot='', size=''):

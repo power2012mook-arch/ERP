@@ -173,6 +173,14 @@
 .view-list th{height:34px;background:#bcbcbc;border-color:var(--gray-light);color:#fff;}
 .view-list tbody tr:nth-child(odd) td{background:#fff;}
 
+/* 상세 : 탭 대신 한 화면 섹션 + 바로가기 */
+.jump{display:flex;flex-wrap:wrap;gap:0;position:sticky;top:var(--header-h);z-index:5;background:#fff;border-bottom:1px solid var(--line);}
+.jump li a{display:block;padding:0 15px;line-height:40px;font-size:var(--fs-sm);color:var(--gray);border-right:1px solid var(--line-light);}
+.jump li a.on{color:var(--black);font-weight:700;}
+.sec{scroll-margin-top:calc(var(--header-h) + 41px);}
+.view-head + .box-body{border-top:1px solid var(--line-light);}
+.view-head .meta b{color:var(--dark);margin-right:3px;}
+
 /* 상세 2단 : 좌 정보 / 우 코멘트 */
 .view-layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;align-items:start;}
 .view-layout > .view-main{min-width:0;}
@@ -192,6 +200,10 @@
 .pop .pop-body.nopad{padding:0;}
 .view-side .comment-box.top{border-top:0;border-bottom:1px solid var(--line);}
 .view-side .comment-box .comment-btns button{height:30px;padding:0 10px;font-size:var(--fs-xs);}
+.view-side .comment-box .comment-note{display:none;}
+.view-side .comment-box .comment-drop textarea{height:90px;resize:none;}
+.view-side .comment-box .comment-top{margin-bottom:5px;}
+.view-side .comment-box .comment-top > span{display:none;}
 .view-side .comment-list li{grid-template-columns:1fr;gap:5px;padding:10px 20px;}
 .view-side .comment-list li .who{font-size:var(--fs-sm);}
 .view-side .comment-list li .who small{display:inline;margin-left:5px;}

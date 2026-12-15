@@ -466,4 +466,16 @@
 			ul.insertBefore(el, ul.firstChild); showToast('메시지로 저장했습니다');
 		}
 	});
+
+	/* ---------- 상세 바로가기(.jump) : 스크롤 위치 표시 ---------- */
+	var jump = $('.jump');
+	if(jump){
+		var secs = $$('.sec[id]');
+		var mark = function(){
+			var y = window.scrollY + 160, cur = secs[0];
+			secs.forEach(function(sc){ if(sc.offsetTop <= y) cur = sc; });
+			$$('a', jump).forEach(function(a){ a.classList.toggle('on', cur && a.getAttribute('href') === '#' + cur.id); });
+		};
+		window.addEventListener('scroll', mark); mark();
+	}
 })();
