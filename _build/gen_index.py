@@ -70,7 +70,9 @@ html += '''</ul></div>
 ├─ index.html                 이 화면 목록
 ├─ assets/
 │   ├─ css/reset.css          리셋 + :root 변수 (색·간격·글자·z-index)
-│   ├─ css/admin.css          관리자 레이아웃(#header/#container/#lpanel/#content/#rpanel) + UI
+│   ├─ css/common.css         폼요소·버튼·배지·탭 (어디서나)
+│   ├─ css/layout.css         #header / #container(#lpanel·#content·#rpanel) / #footer
+│   ├─ css/module.css         search·list·form·view·pop·widget·comment + 전용
 │   ├─ css/client.css         고객 마이페이지 레이아웃 + UI
 │   ├─ js/ui.js               탭·팝업·드롭다운·전체선택·패널 개인화·메모 (바닐라 JS)
 │   └─ img/user.svg

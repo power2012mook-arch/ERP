@@ -38,7 +38,7 @@ head_tbl = form_table([
     ('제목', inp('', '케미코무역 웹호스팅 & 도메인 연장 견적서', 'lg'), '공급일자', inp(typ='date', cls='sm', val='2026-12-26') + '<span class="fs-xs fc-gray ml10">명세서·계산서에 사용</span>'),
 ], col2=True)
 
-items = '''\t<table class="table-list">
+items = '''\t<table class="list-table">
 \t\t<thead><tr><th style="width:36px">#</th><th style="width:180px">품목 (요금표)</th><th>내용</th><th style="width:130px">기간 · 수량</th><th style="width:100px">단가</th><th style="width:100px">금액</th><th style="width:40px"></th></tr></thead>
 \t\t<tbody>
 '''
@@ -65,7 +65,7 @@ hist = table(['일시', '문서', '제목', '발송자', '채널', '열람', '�
     ['2025-12-12 14:00', badge('거래명세서', 'navy'), ('케미코무역 호스팅·도메인 거래명세서 (영수)', 'class="l"'), '김기태', '이메일', badge('열람', 'green'), badge('계산서 발행', 'green'), btn('보기', 'btn-white mini', '../proposal/estimate.html')],
 ])
 body = '<form data-demo>\n' + box('기본 정보', head_tbl) + box('견적 항목', items, '품목을 고르면 요금표 단가 자동 · 직접 입력 가능') + box('내용 · 발송', mail)
-body += '<div class="btn-group">' + btn('목록', 'btn-white', 'service_estimate_list.html') + '<button type="submit" class="btn-white">임시저장</button>' + btn('미리보기', 'btn-navy', '../proposal/estimate.html') + btn('PDF', 'btn-white') + '<button type="submit" class="btn-main">견적서 발송</button></div>\n</form>\n'
+body += '<div class="form-btn">' + btn('목록', 'btn-white', 'service_estimate_list.html') + '<button type="submit" class="btn-white">임시저장</button>' + btn('미리보기', 'btn-navy', '../proposal/estimate.html') + btn('PDF', 'btn-white') + '<button type="submit" class="btn-main">견적서 발송</button></div>\n</form>\n'
 body += box('이 프로젝트의 견적·명세서 이력', hist, '견적서 → (입금) → 거래명세서 → 세금계산서')
 page('service_estimate_form.html', '견적서 작성', 'hosting', body, h2_small='호스팅·도메인·SSL·앱·유지보수')
 print('gen_admin_8 done')

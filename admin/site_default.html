@@ -7,7 +7,9 @@
 <title>사이트 기본정보 - 이지워크 ERP</title>
 <link rel="stylesheet" href="../assets/tabler-icons/tabler-icons.min.css">
 <link rel="stylesheet" href="../assets/css/reset.css">
-<link rel="stylesheet" href="../assets/css/admin.css">
+<link rel="stylesheet" href="../assets/css/common.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/module.css">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -159,7 +161,7 @@
 		<li><a href="#" data-tab="#sd8">SEO</a></li>
 	</ul>
 	<div class="tab-con on" id="sd1">
-	<table class="table-form col2">
+	<table class="form-table col2">
 		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
 		<tbody>
 		<tr><th>사이트명</th><td><input type="text" name="" value="(주)이지워크" class="md" placeholder=""></td><th>도메인</th><td><input type="text" name="" value="https://easywork.kr" class="md" placeholder=""></td></tr>
@@ -172,7 +174,7 @@
 	</table>
 	</div>
 	<div class="tab-con" id="sd2">
-	<table class="table-list">
+	<table class="list-table">
 		<thead><tr>
 			<th>순서</th>
 			<th>지점명</th>
@@ -231,10 +233,10 @@
 		<div class="list-btn"><div class="left"><a href="#" class="btn-white small" >+ 지점 추가</a></div><div class="right"><span class="fs-xs fc-gray">오시는길·푸터·문의 폼의 지점 선택에 그대로 사용 · 지도는 네이버·카카오·구글 지도 "퍼가기(공유)" 주소나 &lt;iframe&gt; 코드를 그대로 붙여넣기 — 비우면 주소로 카카오맵 자동 표시</span></div></div>
 	</div>
 	<div class="tab-con" id="sd3">
-	<table class="table-form">
+	<table class="form-table">
 		<colgroup><col style="width:160px"><col></colgroup>
 		<tbody>
-		<tr><th>운영시간</th><td>	<table class="table-list">
+		<tr><th>운영시간</th><td>	<table class="list-table">
 		<thead><tr>
 			<th>요일</th>
 			<th>운영</th>
@@ -302,7 +304,7 @@
 	</table>
 	</div>
 	<div class="tab-con" id="sd4">
-	<table class="table-form">
+	<table class="form-table">
 		<colgroup><col style="width:160px"><col></colgroup>
 		<tbody>
 		<tr><th>버전</th><td><div class="inline"><input type="text" name="" value="v1.2" class="sm" placeholder=""><span>시행일</span><input type="date" name="" value="2026-01-01" class="sm" placeholder=""></div></td></tr>
@@ -313,7 +315,7 @@
 	</table>
 	</div>
 	<div class="tab-con" id="sd5">
-	<table class="table-form">
+	<table class="form-table">
 		<colgroup><col style="width:160px"><col></colgroup>
 		<tbody>
 		<tr><th>버전</th><td><div class="inline"><input type="text" name="" value="v1.3" class="sm" placeholder=""><span>시행일</span><input type="date" name="" value="2026-01-01" class="sm" placeholder=""></div></td></tr>
@@ -324,7 +326,7 @@
 	</table>
 	</div>
 	<div class="tab-con" id="sd6">
-	<table class="table-form">
+	<table class="form-table">
 		<colgroup><col style="width:160px"><col></colgroup>
 		<tbody>
 		<tr><th>버전</th><td><div class="inline"><input type="text" name="" value="v1.0" class="sm" placeholder=""><span>시행일</span><input type="date" name="" value="2026-01-01" class="sm" placeholder=""></div></td></tr>
@@ -335,7 +337,7 @@
 	</table>
 	</div>
 	<div class="tab-con" id="sd7">
-	<table class="table-form col2">
+	<table class="form-table col2">
 		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
 		<tbody>
 		<tr><th>사용 언어</th><td colspan="3"><div class="chk-group"><label><input type="checkbox" checked disabled> 국문 (기본)</label><label><input type="checkbox" checked> 영문</label><label><input type="checkbox"> 중문(간체)</label><label><input type="checkbox"> 일문</label></div><span class="help">홍보용 홈페이지만 다국어 · ERP 관리자는 국문 고정</span></td></tr>
@@ -346,7 +348,7 @@
 	</table>
 	</div>
 	<div class="tab-con" id="sd8">
-	<table class="table-form col2">
+	<table class="form-table col2">
 		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
 		<tbody>
 		<tr><th>타이틀 규칙</th><td><input type="text" name="" value="{페이지명} | {사이트명}" class="md" placeholder=""><span class="help">메인은 {사이트명} - {슬로건}</span></td><th>기본 설명</th><td><input type="text" name="" value="프리미엄 홈페이지, 쇼핑몰, 모바일웹, ERP를 제작하는 (주)이지워크" class="lg" placeholder=""></td></tr>
@@ -391,11 +393,11 @@
 </aside>
 </div>
 <!-- 패널·위젯 설정 팝업 (개인별 저장) -->
-<div class="popup-wrap" id="pop-widget">
-	<div class="popup-bg"></div>
-	<div class="popup-box">
+<div class="pop" id="pop-widget">
+	<div class="pop-bg"></div>
+	<div class="pop-box">
 		<div class="pop-head"><h3>패널 · 위젯 설정</h3><button type="button" class="pop-close">&times;</button></div>
-		<div class="pop-content">
+		<div class="pop-body">
 			<p class="notice-box info mb20">좌·우 패널과 위젯은 직원별로 저장됩니다. 체크하면 바로 반영됩니다. 순서·좌우 이동은 패널의 위젯 제목 옆 ▲▼⇄ 버튼 또는 드래그.</p>
 			<div class="widget-opt">
 				<div class="opt-col">
@@ -415,13 +417,13 @@
 	</div>
 </div>
 <!-- 즐겨찾기 편집 팝업 (개인별 저장) -->
-<div class="popup-wrap" id="pop-fav">
-	<div class="popup-bg"></div>
-	<div class="popup-box">
+<div class="pop" id="pop-fav">
+	<div class="pop-bg"></div>
+	<div class="pop-box">
 		<div class="pop-head"><h3>즐겨찾기 편집</h3><button type="button" class="pop-close">&times;</button></div>
-		<div class="pop-content">
+		<div class="pop-body">
 			<p class="notice-box info mb20">우측 패널 "즐겨찾기" 버튼을 직접 구성합니다. 메뉴에서 고르거나 현재 화면을 바로 추가하고, 이름을 바꾸고, 드래그로 순서를 바꿀 수 있습니다.</p>
-			<table class="table-list" id="fav-edit">
+			<table class="list-table" id="fav-edit">
 				<thead><tr><th style="width:30px"></th><th style="width:40px">아이콘</th><th style="width:160px">이름</th><th>주소</th><th style="width:60px"></th></tr></thead>
 				<tbody></tbody>
 			</table>
@@ -434,11 +436,11 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
 	</div>
 </div>
-<div class="popup-wrap" id="pop-map">
-	<div class="popup-bg"></div>
-	<div class="popup-box md">
+<div class="pop" id="pop-map">
+	<div class="pop-bg"></div>
+	<div class="pop-box md">
 		<div class="pop-head"><h3>지도 미리보기 · 본사 (서울)</h3><button type="button" class="pop-close">&times;</button></div>
-		<div class="pop-content">
+		<div class="pop-body">
 <div class="map-pv"><div class="map-dummy">iframe 미리보기 영역<br><small>https://map.naver.com/p/entry/place/00000000</small></div></div><p class="fs-xs fc-gray" style="margin-top:8px">오시는길 페이지에서 이 크기(100% × 400px)로 노출 · 모바일은 높이 260px</p>		</div>
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button></div>
 	</div>

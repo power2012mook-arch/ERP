@@ -7,7 +7,9 @@
 <title>일정표 - 이지워크 ERP</title>
 <link rel="stylesheet" href="../assets/tabler-icons/tabler-icons.min.css">
 <link rel="stylesheet" href="../assets/css/reset.css">
-<link rel="stylesheet" href="../assets/css/admin.css">
+<link rel="stylesheet" href="../assets/css/common.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/module.css">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -149,7 +151,7 @@
 	<div class="box">
 		<div class="box-head"><h3>2026년 12월<small>프로젝트 일정 · 만료일 · 회사 일정 통합</small></h3><div class="inline"><a href="#" class="btn-white small" >‹ 11월</a><a href="#" class="btn-navy small" >오늘</a><a href="#" class="btn-white small" >1월 ›</a><select name="" class="sm"><option>전체</option><option>프로젝트만</option><option>만료일만</option><option>회사 일정만</option></select></div></div>
 		<div class="box-body nopad">
-	<table class="table-list" style="table-layout:fixed">
+	<table class="list-table" style="table-layout:fixed">
 		<thead><tr><th>일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr></thead>
 		<tbody>
 		<tr><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs"></b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">1</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">2</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">3</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">4</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">5</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">6</b></td></tr>
@@ -191,11 +193,11 @@
 </aside>
 </div>
 <!-- 패널·위젯 설정 팝업 (개인별 저장) -->
-<div class="popup-wrap" id="pop-widget">
-	<div class="popup-bg"></div>
-	<div class="popup-box">
+<div class="pop" id="pop-widget">
+	<div class="pop-bg"></div>
+	<div class="pop-box">
 		<div class="pop-head"><h3>패널 · 위젯 설정</h3><button type="button" class="pop-close">&times;</button></div>
-		<div class="pop-content">
+		<div class="pop-body">
 			<p class="notice-box info mb20">좌·우 패널과 위젯은 직원별로 저장됩니다. 체크하면 바로 반영됩니다. 순서·좌우 이동은 패널의 위젯 제목 옆 ▲▼⇄ 버튼 또는 드래그.</p>
 			<div class="widget-opt">
 				<div class="opt-col">
@@ -215,13 +217,13 @@
 	</div>
 </div>
 <!-- 즐겨찾기 편집 팝업 (개인별 저장) -->
-<div class="popup-wrap" id="pop-fav">
-	<div class="popup-bg"></div>
-	<div class="popup-box">
+<div class="pop" id="pop-fav">
+	<div class="pop-bg"></div>
+	<div class="pop-box">
 		<div class="pop-head"><h3>즐겨찾기 편집</h3><button type="button" class="pop-close">&times;</button></div>
-		<div class="pop-content">
+		<div class="pop-body">
 			<p class="notice-box info mb20">우측 패널 "즐겨찾기" 버튼을 직접 구성합니다. 메뉴에서 고르거나 현재 화면을 바로 추가하고, 이름을 바꾸고, 드래그로 순서를 바꿀 수 있습니다.</p>
-			<table class="table-list" id="fav-edit">
+			<table class="list-table" id="fav-edit">
 				<thead><tr><th style="width:30px"></th><th style="width:40px">아이콘</th><th style="width:160px">이름</th><th>주소</th><th style="width:60px"></th></tr></thead>
 				<tbody></tbody>
 			</table>

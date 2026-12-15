@@ -64,7 +64,9 @@ def head(title, css='admin'):
 <title>{title} - 이지워크 ERP</title>
 {FA}
 <link rel="stylesheet" href="../assets/css/reset.css">
-<link rel="stylesheet" href="../assets/css/{css}.css">
+<link rel="stylesheet" href="../assets/css/common.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/module.css">
 </head>
 <body>
 '''
@@ -227,13 +229,13 @@ RPANEL = '''<!-- #rpanel : 개인 패널 (우) -->
 '''
 
 POP_FAV = '''<!-- 즐겨찾기 편집 팝업 (개인별 저장) -->
-<div class="popup-wrap" id="pop-fav">
-	<div class="popup-bg"></div>
-	<div class="popup-box">
+<div class="pop" id="pop-fav">
+	<div class="pop-bg"></div>
+	<div class="pop-box">
 		<div class="pop-head"><h3>즐겨찾기 편집</h3><button type="button" class="pop-close">&times;</button></div>
-		<div class="pop-content">
+		<div class="pop-body">
 			<p class="notice-box info mb20">우측 패널 "즐겨찾기" 버튼을 직접 구성합니다. 메뉴에서 고르거나 현재 화면을 바로 추가하고, 이름을 바꾸고, 드래그로 순서를 바꿀 수 있습니다.</p>
-			<table class="table-list" id="fav-edit">
+			<table class="list-table" id="fav-edit">
 				<thead><tr><th style="width:30px"></th><th style="width:40px">아이콘</th><th style="width:160px">이름</th><th>주소</th><th style="width:60px"></th></tr></thead>
 				<tbody></tbody>
 			</table>
@@ -248,11 +250,11 @@ POP_FAV = '''<!-- 즐겨찾기 편집 팝업 (개인별 저장) -->
 </div>
 '''
 POP_WIDGET = '''<!-- 패널·위젯 설정 팝업 (개인별 저장) -->
-<div class="popup-wrap" id="pop-widget">
-	<div class="popup-bg"></div>
-	<div class="popup-box">
+<div class="pop" id="pop-widget">
+	<div class="pop-bg"></div>
+	<div class="pop-box">
 		<div class="pop-head"><h3>패널 · 위젯 설정</h3><button type="button" class="pop-close">&times;</button></div>
-		<div class="pop-content">
+		<div class="pop-body">
 			<p class="notice-box info mb20">좌·우 패널과 위젯은 직원별로 저장됩니다. 체크하면 바로 반영됩니다. 순서·좌우 이동은 패널의 위젯 제목 옆 ▲▼⇄ 버튼 또는 드래그.</p>
 			<div class="widget-opt">
 				<div class="opt-col">
@@ -293,21 +295,21 @@ def subtab(active, current_file):
     return '\t<ul class="sub-tab">\n' + '\n'.join(lis) + '\n\t</ul>\n'
 
 
-COMMENT_BOX = """	<div class="cmt-box" data-cmt-box>
-		<div class="cmt-top"><select class="md"><option>코멘트 템플릿</option><option>시안 확인 요청</option><option>원고 요청</option><option>검수 요청</option><option>오픈 안내</option><option>잔금 입금 안내</option><option>수정 완료 안내</option></select><span class="fs-xs fc-gray" data-cmt-count>0 바이트 · SMS 90바이트 초과 시 LMS</span></div>
-		<div class="cmt-drop" data-cmt-drop>
+COMMENT_BOX = """	<div class="comment-box" data-comment-box>
+		<div class="comment-top"><select class="md"><option>코멘트 템플릿</option><option>시안 확인 요청</option><option>원고 요청</option><option>검수 요청</option><option>오픈 안내</option><option>잔금 입금 안내</option><option>수정 완료 안내</option></select><span class="fs-xs fc-gray" data-comment-count>0 바이트 · SMS 90바이트 초과 시 LMS</span></div>
+		<div class="comment-drop" data-comment-drop>
 			<textarea placeholder="코멘트 입력 — 이미지·파일은 여기로 드래그하거나 붙여넣기 (Ctrl+V)"></textarea>
-			<ul class="cmt-files" data-cmt-files></ul>
-			<label class="cmt-attach"><i class="ti ti-paperclip"></i> 파일 선택<input type="file" multiple hidden data-cmt-input></label>
+			<ul class="comment-files" data-comment-files></ul>
+			<label class="comment-attach"><i class="ti ti-paperclip"></i> 파일 선택<input type="file" multiple hidden data-comment-input></label>
 		</div>
-		<div class="cmt-btns">
-			<button type="button" class="btn-navy" data-cmt-send="mail"><i class="ti ti-mail"></i> 코멘트 + 이메일</button>
-			<button type="button" class="btn-navy" data-cmt-send="talk"><i class="ti ti-message-circle"></i> 코멘트 + 알림톡</button>
-			<button type="button" class="btn-navy" data-cmt-send="sms"><i class="ti ti-device-mobile-message"></i> 코멘트 + SMS</button>
-			<button type="button" class="btn-main" data-cmt-send="open"><i class="ti ti-send"></i> 코멘트</button>
-			<button type="button" class="btn-white" data-cmt-send="private"><i class="ti ti-lock"></i> 비공개 (직원만)</button>
+		<div class="comment-btns">
+			<button type="button" class="btn-navy" data-comment-send="mail"><i class="ti ti-mail"></i> 코멘트 + 이메일</button>
+			<button type="button" class="btn-navy" data-comment-send="talk"><i class="ti ti-message-circle"></i> 코멘트 + 알림톡</button>
+			<button type="button" class="btn-navy" data-comment-send="sms"><i class="ti ti-device-mobile-message"></i> 코멘트 + SMS</button>
+			<button type="button" class="btn-main" data-comment-send="open"><i class="ti ti-send"></i> 코멘트</button>
+			<button type="button" class="btn-white" data-comment-send="private"><i class="ti ti-lock"></i> 비공개 (직원만)</button>
 		</div>
-		<p class="cmt-note fs-xs fc-gray">코멘트 = 고객 마이페이지 공개 · "+ 이메일/알림톡/SMS"는 같은 내용을 그 채널로도 발송 · 비공개는 직원만 봄 · 수신자는 이 건의 고객 담당자</p>
+		<p class="comment-note fs-xs fc-gray">코멘트 = 고객 마이페이지 공개 · "+ 이메일/알림톡/SMS"는 같은 내용을 그 채널로도 발송 · 비공개는 직원만 봄 · 수신자는 이 건의 고객 담당자</p>
 	</div>
 """
 
@@ -329,7 +331,7 @@ def page(filename, title, active, body, h2=None, h2_small='', actions='', extra_
 
 # ---------------- 조각 생성 헬퍼 ----------------
 
-def table(headers, rows, check=False, cls='table-list'):
+def table(headers, rows, check=False, cls='list-table'):
     """headers: [str|(str,attrs)] rows: [[cell|(cell,attrs)]] - td에 data-th 자동"""
     th = ''
     names = []
@@ -360,7 +362,7 @@ def table(headers, rows, check=False, cls='table-list'):
 
 def form_table(rows, col2=False):
     """rows: [(label, html)] or [(l1,h1,l2,h2)] for col2"""
-    cls = 'table-form col2' if col2 else 'table-form'
+    cls = 'form-table col2' if col2 else 'form-table'
     out = f'\t<table class="{cls}">\n\t\t<colgroup>'
     out += '<col style="width:140px"><col><col style="width:140px"><col>' if col2 else '<col style="width:160px"><col>'
     out += '</colgroup>\n\t\t<tbody>\n'
@@ -412,7 +414,7 @@ def list_info(total, extra=''):
 
 
 def paging():
-    return '\t\t<div class="pg-wrap"><a href="#">&laquo;</a><strong>1</strong><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#">5</a><a href="#">&raquo;</a></div>\n'
+    return '\t\t<div class="list-paging"><a href="#">&laquo;</a><strong>1</strong><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#">5</a><a href="#">&raquo;</a></div>\n'
 
 
 def list_btn(left='', right=''):
@@ -460,11 +462,11 @@ def tabs(items):
 def popup(pid, title, inner, foot='', size=''):
     s = f' {size}' if size else ''
     f = foot or '<button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main">저장</button>'
-    return f'''<div class="popup-wrap" id="{pid}">
-	<div class="popup-bg"></div>
-	<div class="popup-box{s}">
+    return f'''<div class="pop" id="{pid}">
+	<div class="pop-bg"></div>
+	<div class="pop-box{s}">
 		<div class="pop-head"><h3>{title}</h3><button type="button" class="pop-close">&times;</button></div>
-		<div class="pop-content">
+		<div class="pop-body">
 {inner}		</div>
 		<div class="pop-foot">{f}</div>
 	</div>

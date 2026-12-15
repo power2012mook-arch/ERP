@@ -7,7 +7,9 @@
 <title>안내 발송 - 이지워크 ERP</title>
 <link rel="stylesheet" href="../assets/tabler-icons/tabler-icons.min.css">
 <link rel="stylesheet" href="../assets/css/reset.css">
-<link rel="stylesheet" href="../assets/css/admin.css">
+<link rel="stylesheet" href="../assets/css/common.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/module.css">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -149,7 +151,7 @@
 <div class="grid-side"><div>	<div class="box">
 		<div class="box-head"><h3>1. 템플릿</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
-	<table class="table-form">
+	<table class="form-table">
 		<colgroup><col style="width:160px"><col></colgroup>
 		<tbody>
 		<tr><th>템플릿</th><td><select name="" class="lg"><option>호스팅·도메인 만료 안내</option><option>세금계산서 발행 안내</option><option>입금 확인 안내</option><option>시안 확인 요청</option><option>AS 처리 완료 안내</option><option>잔금 입금 요청</option><option>서버 점검 안내</option><option>연말 휴무 안내</option><option>직접 작성</option></select></td></tr>
@@ -163,7 +165,7 @@
 		<div class="box-head"><h3>2. 대상</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
 	<ul class="tab"><li class="on"><a href="#" data-tab="#tg-cond">조건으로 선택</a></li><li><a href="#" data-tab="#tg-pick">직접 선택</a></li><li><a href="#" data-tab="#tg-staff">직원</a></li></ul>
-<div class="tab-con on" id="tg-cond">	<table class="table-form">
+<div class="tab-con on" id="tg-cond">	<table class="form-table">
 		<colgroup><col style="width:160px"><col></colgroup>
 		<tbody>
 		<tr><th>조건</th><td><div class="chk-group" style="flex-direction:column;align-items:flex-start"><label><input type="checkbox" checked> 호스팅·도메인·SSL 만료 <select name="" class="sm"><option>30일 이내</option><option>15일 이내</option><option>7일 이내</option><option>이미 만료</option></select></label><label><input type="checkbox"> 유지보수 계약 고객</label><label><input type="checkbox"> 미수금 고객</label><label><input type="checkbox"> 진행중 프로젝트 고객</label><label><input type="checkbox"> 회원 등급 <select name="" class="sm"><option>전체</option><option>정회원</option><option>VIP</option></select></label></div></td></tr>
@@ -171,14 +173,14 @@
 		<tr><th>결과</th><td><b class="fc-main">17명</b> · 알림톡 17 · 메일 12 · 푸시 15 <a href="#" class="btn-white small" data-pop="#pop-target">대상 보기</a></td></tr>
 		</tbody>
 	</table>
-</div><div class="tab-con" id="tg-pick">	<table class="table-form">
+</div><div class="tab-con" id="tg-pick">	<table class="form-table">
 		<colgroup><col style="width:160px"><col></colgroup>
 		<tbody>
 		<tr><th>회원 검색</th><td><div class="inline"><input type="text" name="" value="" class="md" placeholder="업체명, 담당자, 연락처"><a href="#" class="btn-navy small" >검색</a></div></td></tr>
 		<tr><th>선택됨</th><td><div class="chk-group"><span class="badge line">한빛교육그룹 · 박지영</span><span class="badge line">케미코무역 · 한OO</span></div></td></tr>
 		</tbody>
 	</table>
-</div><div class="tab-con" id="tg-staff">	<table class="table-form">
+</div><div class="tab-con" id="tg-staff">	<table class="form-table">
 		<colgroup><col style="width:160px"><col></colgroup>
 		<tbody>
 		<tr><th>직원</th><td><div class="chk-group"><label><input type="checkbox"> 전체 직원</label><label><input type="checkbox"> 개발팀</label><label><input type="checkbox"> 대표</label></div><span class="help">사내 공지·결재 알림은 자동이고, 여기선 수동 공지용</span></td></tr>
@@ -199,7 +201,7 @@
 	<div class="box">
 		<div class="box-head"><h3>4. 발송</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
-	<table class="table-form">
+	<table class="form-table">
 		<colgroup><col style="width:160px"><col></colgroup>
 		<tbody>
 		<tr><th>시점</th><td><div class="chk-group"><label><input type="radio" name="when" checked> 즉시</label><label><input type="radio" name="when"> 예약 <input type="date" name="" value="" class="sm" placeholder=""> <input type="text" name="" value="09:00" class="sm" placeholder=""></label></div></td></tr>
@@ -212,7 +214,7 @@
 </div><div>	<div class="box">
 		<div class="box-head"><h3>최근 발송</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
-	<table class="table-list">
+	<table class="list-table">
 		<thead><tr>
 			<th>일시</th>
 			<th>템플릿</th>
@@ -265,7 +267,7 @@
 	</div>
 <div style="padding:0 16px 16px" class="fs-xs fc-gray">팝빌 잔여 42,000P ≈ 알림톡 5,250건 · <a href="config_tax.html" class="fc-main">충전</a></div>		</div>
 	</div>
-</div></div><div class="btn-group"><a href="notice_template.html" class="btn-white" >템플릿 관리</a><button type="submit" class="btn-white">테스트 발송 (나에게)</button><button type="submit" class="btn-main">17명에게 발송</button></div>
+</div></div><div class="form-btn"><a href="notice_template.html" class="btn-white" >템플릿 관리</a><button type="submit" class="btn-white">테스트 발송 (나에게)</button><button type="submit" class="btn-main">17명에게 발송</button></div>
 </form>
 </main>
 <!-- #rpanel : 개인 패널 (우) -->
@@ -297,11 +299,11 @@
 </aside>
 </div>
 <!-- 패널·위젯 설정 팝업 (개인별 저장) -->
-<div class="popup-wrap" id="pop-widget">
-	<div class="popup-bg"></div>
-	<div class="popup-box">
+<div class="pop" id="pop-widget">
+	<div class="pop-bg"></div>
+	<div class="pop-box">
 		<div class="pop-head"><h3>패널 · 위젯 설정</h3><button type="button" class="pop-close">&times;</button></div>
-		<div class="pop-content">
+		<div class="pop-body">
 			<p class="notice-box info mb20">좌·우 패널과 위젯은 직원별로 저장됩니다. 체크하면 바로 반영됩니다. 순서·좌우 이동은 패널의 위젯 제목 옆 ▲▼⇄ 버튼 또는 드래그.</p>
 			<div class="widget-opt">
 				<div class="opt-col">
@@ -321,13 +323,13 @@
 	</div>
 </div>
 <!-- 즐겨찾기 편집 팝업 (개인별 저장) -->
-<div class="popup-wrap" id="pop-fav">
-	<div class="popup-bg"></div>
-	<div class="popup-box">
+<div class="pop" id="pop-fav">
+	<div class="pop-bg"></div>
+	<div class="pop-box">
 		<div class="pop-head"><h3>즐겨찾기 편집</h3><button type="button" class="pop-close">&times;</button></div>
-		<div class="pop-content">
+		<div class="pop-body">
 			<p class="notice-box info mb20">우측 패널 "즐겨찾기" 버튼을 직접 구성합니다. 메뉴에서 고르거나 현재 화면을 바로 추가하고, 이름을 바꾸고, 드래그로 순서를 바꿀 수 있습니다.</p>
-			<table class="table-list" id="fav-edit">
+			<table class="list-table" id="fav-edit">
 				<thead><tr><th style="width:30px"></th><th style="width:40px">아이콘</th><th style="width:160px">이름</th><th>주소</th><th style="width:60px"></th></tr></thead>
 				<tbody></tbody>
 			</table>
@@ -340,12 +342,12 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
 	</div>
 </div>
-<div class="popup-wrap" id="pop-target">
-	<div class="popup-bg"></div>
-	<div class="popup-box lg">
+<div class="pop" id="pop-target">
+	<div class="pop-bg"></div>
+	<div class="pop-box lg">
 		<div class="pop-head"><h3>발송 대상 17명</h3><button type="button" class="pop-close">&times;</button></div>
-		<div class="pop-content">
-	<table class="table-list">
+		<div class="pop-body">
+	<table class="list-table">
 		<thead><tr>
 			<th>회원</th>
 			<th>담당자</th>

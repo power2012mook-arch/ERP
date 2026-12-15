@@ -7,7 +7,9 @@
 <title>기본설정 - 이지워크 ERP</title>
 <link rel="stylesheet" href="../assets/tabler-icons/tabler-icons.min.css">
 <link rel="stylesheet" href="../assets/css/reset.css">
-<link rel="stylesheet" href="../assets/css/admin.css">
+<link rel="stylesheet" href="../assets/css/common.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/module.css">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -173,7 +175,7 @@
 	<div class="box">
 		<div class="box-head"><h3>사이트 기본정보</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
-	<table class="table-form">
+	<table class="form-table">
 		<colgroup><col style="width:160px"><col></colgroup>
 		<tbody>
 		<tr><th>회사명</th><td><input type="text" name="" value="(주)이지워크" class="md" placeholder=""></td></tr>
@@ -192,7 +194,7 @@
 	<div class="box">
 		<div class="box-head"><h3>계약·라이선스</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
-	<table class="table-form">
+	<table class="form-table">
 		<colgroup><col style="width:160px"><col></colgroup>
 		<tbody>
 		<tr><th>라이선스 키</th><td><span class="readonly">EW-2026-XXXX-XXXX</span> <span class="badge green">정상</span></td></tr>
@@ -206,7 +208,7 @@
 	<div class="box">
 		<div class="box-head"><h3>에디터</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
-	<table class="table-form">
+	<table class="form-table">
 		<colgroup><col style="width:160px"><col></colgroup>
 		<tbody>
 		<tr><th>기본 에디터</th><td><div class="chk-group"><label><input type="radio" name="ed" checked> TinyMCE 6 (MIT · 자체 호스팅)</label><label><input type="radio" name="ed"> Quill 2 (가벼움 · 표 없음)</label><label><input type="radio" name="ed"> Toast UI (마크다운)</label><label><input type="radio" name="ed"> 텍스트만</label></div><span class="help">assets/editor/ 에 포함된 것만 · 게시판·페이지별로 게시판 설정에서 덮어쓰기 가능 · 버전 6.8.x 고정(7부터 GPL)</span></td></tr>
@@ -253,11 +255,11 @@
 </aside>
 </div>
 <!-- 패널·위젯 설정 팝업 (개인별 저장) -->
-<div class="popup-wrap" id="pop-widget">
-	<div class="popup-bg"></div>
-	<div class="popup-box">
+<div class="pop" id="pop-widget">
+	<div class="pop-bg"></div>
+	<div class="pop-box">
 		<div class="pop-head"><h3>패널 · 위젯 설정</h3><button type="button" class="pop-close">&times;</button></div>
-		<div class="pop-content">
+		<div class="pop-body">
 			<p class="notice-box info mb20">좌·우 패널과 위젯은 직원별로 저장됩니다. 체크하면 바로 반영됩니다. 순서·좌우 이동은 패널의 위젯 제목 옆 ▲▼⇄ 버튼 또는 드래그.</p>
 			<div class="widget-opt">
 				<div class="opt-col">
@@ -277,13 +279,13 @@
 	</div>
 </div>
 <!-- 즐겨찾기 편집 팝업 (개인별 저장) -->
-<div class="popup-wrap" id="pop-fav">
-	<div class="popup-bg"></div>
-	<div class="popup-box">
+<div class="pop" id="pop-fav">
+	<div class="pop-bg"></div>
+	<div class="pop-box">
 		<div class="pop-head"><h3>즐겨찾기 편집</h3><button type="button" class="pop-close">&times;</button></div>
-		<div class="pop-content">
+		<div class="pop-body">
 			<p class="notice-box info mb20">우측 패널 "즐겨찾기" 버튼을 직접 구성합니다. 메뉴에서 고르거나 현재 화면을 바로 추가하고, 이름을 바꾸고, 드래그로 순서를 바꿀 수 있습니다.</p>
-			<table class="table-list" id="fav-edit">
+			<table class="list-table" id="fav-edit">
 				<thead><tr><th style="width:30px"></th><th style="width:40px">아이콘</th><th style="width:160px">이름</th><th>주소</th><th style="width:60px"></th></tr></thead>
 				<tbody></tbody>
 			</table>

@@ -7,7 +7,9 @@
 <title>SSL (유서트 API) - 이지워크 ERP</title>
 <link rel="stylesheet" href="../assets/tabler-icons/tabler-icons.min.css">
 <link rel="stylesheet" href="../assets/css/reset.css">
-<link rel="stylesheet" href="../assets/css/admin.css">
+<link rel="stylesheet" href="../assets/css/common.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/module.css">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -173,7 +175,7 @@
 	<div class="box">
 		<div class="box-head"><h3>유서트 파트너 API</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
-	<table class="table-form col2">
+	<table class="form-table col2">
 		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
 		<tbody>
 		<tr><th>사용</th><td><div class="chk-group"><label><input type="checkbox" checked> 사용</label></div></td><th>상태</th><td><span class="dot-st"></span>정상 · 마지막 호출 12-13 14:10</td></tr>
@@ -181,7 +183,7 @@
 		<tr><th>기본 상품</th><td><select name="" class="sm"><option>DV 1년</option><option>DV 2년</option><option>OV 1년</option><option>와일드카드</option></select></td><th>기본 검증</th><td><select name="" class="md"><option>HTTP 파일 (FTP 자동)</option><option>DNS TXT</option><option>이메일</option></select></td></tr>
 		<tr><th>CSR</th><td colspan="3"><div class="inline"><select name="" class="sm"><option>RSA 2048</option><option>RSA 4096</option><option>ECDSA P-256</option></select><input type="text" name="" value="KR / Seoul / Geumcheon-gu" class="md" placeholder=""><input type="text" name="" value="(주)이지워크" class="sm" placeholder="조직"></div><span class="help">개인키는 AES 암호화 저장 · 열람 로그</span></td></tr>
 		<tr><th>자동 갱신</th><td colspan="3"><div class="inline"><span>만료</span><input type="text" name="" value="30" class="xs" placeholder=""><span>일 전 자동 재발급 ·</span><select name="" class="md"><option>청구 입금 확인 후</option><option>즉시 (후청구)</option></select></div></td></tr>
-		<tr><th>설치 방식 (서버별)</th><td colspan="3">	<table class="table-list">
+		<tr><th>설치 방식 (서버별)</th><td colspan="3">	<table class="list-table">
 		<thead><tr>
 			<th>서버</th>
 			<th>설치</th>
@@ -220,7 +222,7 @@
 	<div class="box">
 		<div class="box-head"><h3>발급 이력</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
-	<table class="table-list">
+	<table class="list-table">
 		<thead><tr>
 			<th>일시</th>
 			<th>도메인</th>
@@ -292,11 +294,11 @@
 </aside>
 </div>
 <!-- 패널·위젯 설정 팝업 (개인별 저장) -->
-<div class="popup-wrap" id="pop-widget">
-	<div class="popup-bg"></div>
-	<div class="popup-box">
+<div class="pop" id="pop-widget">
+	<div class="pop-bg"></div>
+	<div class="pop-box">
 		<div class="pop-head"><h3>패널 · 위젯 설정</h3><button type="button" class="pop-close">&times;</button></div>
-		<div class="pop-content">
+		<div class="pop-body">
 			<p class="notice-box info mb20">좌·우 패널과 위젯은 직원별로 저장됩니다. 체크하면 바로 반영됩니다. 순서·좌우 이동은 패널의 위젯 제목 옆 ▲▼⇄ 버튼 또는 드래그.</p>
 			<div class="widget-opt">
 				<div class="opt-col">
@@ -316,13 +318,13 @@
 	</div>
 </div>
 <!-- 즐겨찾기 편집 팝업 (개인별 저장) -->
-<div class="popup-wrap" id="pop-fav">
-	<div class="popup-bg"></div>
-	<div class="popup-box">
+<div class="pop" id="pop-fav">
+	<div class="pop-bg"></div>
+	<div class="pop-box">
 		<div class="pop-head"><h3>즐겨찾기 편집</h3><button type="button" class="pop-close">&times;</button></div>
-		<div class="pop-content">
+		<div class="pop-body">
 			<p class="notice-box info mb20">우측 패널 "즐겨찾기" 버튼을 직접 구성합니다. 메뉴에서 고르거나 현재 화면을 바로 추가하고, 이름을 바꾸고, 드래그로 순서를 바꿀 수 있습니다.</p>
-			<table class="table-list" id="fav-edit">
+			<table class="list-table" id="fav-edit">
 				<thead><tr><th style="width:30px"></th><th style="width:40px">아이콘</th><th style="width:160px">이름</th><th>주소</th><th style="width:60px"></th></tr></thead>
 				<tbody></tbody>
 			</table>

@@ -76,9 +76,9 @@ page('index.html', '대시보드', 'dashboard', body, h2_small='2026-12-13 (일)
 LABELS = {'P2026-0031': plabel('중소성장서비스', '#fff', '#1d4ed8'), 'P2026-0029': plabel('바우처', '#fff', '#15803d'), 'P2026-0027': plabel('정부지원', '#1e2d3b', '#fde68a'), 'P2026-0030': plabel('긴급', '#fff', '#dc2626')}
 SVC = {'web': ('홈페이지', 'navy'), 'maint': ('유지보수', 'blue'), 'host': ('호스팅', 'line'), 'ssl': ('SSL', 'line'), 'app': ('앱', 'line'), 'pg': ('PG', 'line'), 'sms': ('SMS', 'line'), 'talk': ('알림톡', 'line')}
 def cmt_ico(kind, days=None):
-    if kind == 'cus': return '<span class="cmt-ico new" title="고객 코멘트 (미확인)"><i class="ti ti-message-circle-2"></i></span>'
-    if kind == 'staff': return f'<span class="cmt-ico" title="담당자 코멘트"><i class="ti ti-message-circle"></i><small>{days}일전</small></span>'
-    return '<span class="cmt-ico" style="opacity:.3"><i class="ti ti-message-circle"></i></span>'
+    if kind == 'cus': return '<span class="comment-ico new" title="고객 코멘트 (미확인)"><i class="ti ti-message-circle-2"></i></span>'
+    if kind == 'staff': return f'<span class="comment-ico" title="담당자 코멘트"><i class="ti ti-message-circle"></i><small>{days}일전</small></span>'
+    return '<span class="comment-ico" style="opacity:.3"><i class="ti ti-message-circle"></i></span>'
 rows = []
 data = [
     ('P2026-0031', '한빛교육그룹', 'hanbit.co.kr', '박지영', 'VIP', '010-1234-5678', '02-123-4567', '김기태', '8,800,000', '2026-11-20', '2027-01-15', ['web', 'host', 'ssl', 'talk'], '디자인', 'blue', ('cus',), '2차 시안 확인중'),
@@ -169,7 +169,7 @@ tax = form_table([
     ('사업자', '<div class="inline">' + sel(['한빛교육(주) 123-45-67890', '+ 새 사업자'], 'md') + btn('회원관리에서 편집', 'btn-white small', 'customer_form.html') + '</div><span class="help">사업자 정보는 회원(고객)에 붙어 있고 프로젝트는 선택만 · 계산서 이메일은 위 이메일 중 "세금계산서" 구분</span>'),
 ])
 memo = form_table([('내부 메모', '<textarea></textarea><span class="help">고객에게 노출되지 않는 내부용 메모입니다.</span>'), ('첨부파일', '<div class="filebox"><input type="text" class="upload-name" readonly placeholder="계약서, 기획서 등"><label class="btn-white" for="f1">파일 선택</label><input type="file" id="f1" multiple></div>')])
-body = '<form data-demo>\n<div class="tabs-more">\n' + tabs([
+body = '<form data-demo>\n<div class="form-tab">\n' + tabs([
     ('t-basic', '기본정보', basic),
     ('t-sched', '일정', sched),
     ('t-price', '계약금액', price),
@@ -180,7 +180,7 @@ body = '<form data-demo>\n<div class="tabs-more">\n' + tabs([
     ('t-maint', '유지보수·부가', maint),
     ('t-tax', '세금계산서', tax),
     ('t-memo', '메모·파일', memo),
-]) + '</div>\n\t<div class="btn-group">' + btn('목록', 'btn-white', 'project_list.html') + '<button type="submit" class="btn-main">저장</button></div>\n</form>\n'
+]) + '</div>\n\t<div class="form-btn">' + btn('목록', 'btn-white', 'project_list.html') + '<button type="submit" class="btn-main">저장</button></div>\n</form>\n'
 cus_pop = popup('pop-cus', '고객 검색', search_bar([], '업체명, 사업자번호, 담당자, 연락처') + table(['업체명', '담당자', '연락처', '프로젝트', ''], [
     ['한빛교육그룹', '박지영', '010-1234-5678', '6', btn('선택', 'btn-main mini')],
     ['ABC산업', '김민수', '010-2222-3333', '3', btn('선택', 'btn-main mini')],
@@ -298,7 +298,7 @@ page('project_view.html', '프로젝트 상세', 'project', body, actions=btn('�
      ]), foot='<button type="button" class="btn-white" data-pop-close>취소</button><button type="button" class="btn-main">발송</button>'))
 
 # ---------------- 일정표 ----------------
-cal = '\t<table class="table-list" style="table-layout:fixed">\n\t\t<thead><tr>' + ''.join(f'<th>{d}</th>' for d in ['일', '월', '화', '수', '목', '금', '토']) + '</tr></thead>\n\t\t<tbody>\n'
+cal = '\t<table class="list-table" style="table-layout:fixed">\n\t\t<thead><tr>' + ''.join(f'<th>{d}</th>' for d in ['일', '월', '화', '수', '목', '금', '토']) + '</tr></thead>\n\t\t<tbody>\n'
 weeks = [
     ['', '1', '2', '3', '4', '5', '6'],
     ['7', '8', '9', '10', '11', '12', '13'],

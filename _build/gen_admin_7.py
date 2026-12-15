@@ -50,7 +50,7 @@ sec_prop = ''
 for k, v in [('기획', '현 사이트는 영문 미지원·모바일 깨짐 상태입니다. 바이어가 가장 먼저 찾는 "작품 라인업 → 판권 문의" 동선을 1뎁스로 올리고, 굿즈는 카탈로그와 자사몰을 분리해 B2B·B2C를 나눕니다.'), ('디자인', '콘텐츠 IP가 주인공이 되도록 흰 배경 + 키비주얼 중심. 굿즈 카탈로그는 썸네일 그리드, 커머스는 상품 중심 레이아웃.'), ('프로그램', '이지워크 CMS 기반 3개 사이트 통합 관리자 · 굿즈 PDF 자동 생성 · 자사몰 PG(토스) · 영문 자동 전환')]:
     sec_prop += f'\t<tr><th>{k} 제안내용</th><td><div class="inline mb10">{ai_btn("AI로 " + k + " 제안 작성")}<span class="fs-xs fc-gray">타겟 업체 정보 + 회사정보 + 선택한 레퍼런스를 바탕으로 초안 생성</span></div><textarea style="height:90px">{v}</textarea></td></tr>\n'
     sec_prop += f'\t<tr><th>{k} 제안이미지</th><td><div class="inline"><div class="filebox"><input type="text" class="upload-name" readonly><label class="btn-white" for="f-{k}">파일 선택</label><input type="file" id="f-{k}" multiple></div>{btn("포트폴리오에서 선택", "btn-white small")}</div></td></tr>\n'
-sec_prop = '\t<table class="table-form">\n' + sec_prop + '\t</table>\n'
+sec_prop = '\t<table class="form-table">\n' + sec_prop + '\t</table>\n'
 
 menu_txt = '''대메뉴1 | 1,000,000 | 디자인 | http://naver.com | 메인 컨설팅, 프로젝트 관리
 대메뉴2 | 1,000,000 | 프로그램 | http://naver.com | 검색+리스트
@@ -148,7 +148,7 @@ def build_doc_form(mode):
     b += box('최종 금액', price)
     b += box('레퍼런스 (포트폴리오)', ref, '보유 포트폴리오에서 이 업체에 맞는 것만 골라 넣기')
     b += box('발송', send)
-    b += '<div class="btn-group">' + btn('목록', 'btn-white', 'estimate_list.html' if inbound else 'proposal_doc_list.html') + '<button type="submit" class="btn-white">임시저장</button>' + btn('미리보기 (HTML)', 'btn-navy', '../proposal/index.html') + btn('PDF', 'btn-white') + '<button type="submit" class="btn-main">발송하기</button></div>\n</form>\n'
+    b += '<div class="form-btn">' + btn('목록', 'btn-white', 'estimate_list.html' if inbound else 'proposal_doc_list.html') + '<button type="submit" class="btn-white">임시저장</button>' + btn('미리보기 (HTML)', 'btn-navy', '../proposal/index.html') + btn('PDF', 'btn-white') + '<button type="submit" class="btn-main">발송하기</button></div>\n</form>\n'
     return b
 page('proposal_doc_form.html', '제안서 작성', 'estimate', build_doc_form('proposal'))
 page('estimate_form.html', '견적·제안서 작성', 'inquiry', build_doc_form('estimate'), h2_small='문의에 연결 · 간단 견적서 ↔ 상세 제안서 같은 문서')
@@ -254,7 +254,7 @@ t2 = table(['연도', '월', '내용', '노출', ''], [[inp('', y, 'sm'), inp(''
 t3 = form_table([('조직', '<textarea style="height:80px">대표 1 · 기획/디자인 1 · 개발 1 (협력 개발사 2)</textarea>'), ('담당 업무', '<textarea style="height:60px">기획·디자인·퍼블리싱·프로그램·호스팅 운영·유지보수</textarea>'), ('조직도 이미지', '<div class="filebox"><input type="text" class="upload-name" readonly><label class="btn-white" for="c-org">파일 선택</label><input type="file" id="c-org"></div>')])
 t4 = table(['연도', '고객사', '내용', '업종', '노출', ''], [[inp('', y, 'sm'), inp('', c, 'md'), inp('', d, 'lg'), sel(['병원', '교육', '제조', '엔터·콘텐츠', '공공·협회'], 'sm'), '<input type="checkbox" checked>', btn('삭제', 'btn-red-line mini')] for y, c, d in [('2026', '국립예술단체연합회', '홈페이지 + 공연일정 시스템 · 연간 유지보수'), ('2026', '한국드라마제작사협회', '협회 홈페이지 · 회원사 관리'), ('2025', '새하늘병원', '병원 홈페이지 · 진료예약'), ('2025', '상록호텔조리직업전문학교', '학교 홈페이지 · 입학상담')]]) + list_btn(btn('+ 납품사례 추가', 'btn-white small') + btn('프로젝트에서 가져오기', 'btn-white small', 'project_list.html'), '')
 t5 = table(['구분', '명칭', '발급기관', '일자', '파일', '노출', ''], [[sel(['인증', '수상', '특허', '등록'], 'sm'), inp('', n, 'md'), inp('', o, 'md'), inp(typ='date', cls='sm', val=d), btn('첨부', 'btn-white mini'), '<input type="checkbox" checked>', btn('삭제', 'btn-red-line mini')] for n, o, d in [('제안관리 시스템 특허', '특허청', '2023-01-01'), ('소프트웨어사업자 신고', '한국소프트웨어산업협회', '2015-03-01'), ('벤처기업 확인', '벤처기업협회', '2022-06-01')]]) + list_btn(btn('+ 추가', 'btn-white small'), '')
-body = '<form data-demo>\n' + tabs([('ci1', '기업정보', t1), ('ci2', '연혁', t2), ('ci3', '조직현황', t3), ('ci4', '납품사례', t4), ('ci5', '인증·특허', t5)]) + '<div class="btn-group">' + btn('제안서에서 보기', 'btn-white', '../proposal/index.html') + '<button type="submit" class="btn-main">저장</button></div>\n</form>\n'
+body = '<form data-demo>\n' + tabs([('ci1', '기업정보', t1), ('ci2', '연혁', t2), ('ci3', '조직현황', t3), ('ci4', '납품사례', t4), ('ci5', '인증·특허', t5)]) + '<div class="form-btn">' + btn('제안서에서 보기', 'btn-white', '../proposal/index.html') + '<button type="submit" class="btn-main">저장</button></div>\n</form>\n'
 page('company_profile.html', '회사 정보', 'estimate', body, h2_small='제안서·회사소개서 머리에 자동으로 들어가는 우리 회사 정보')
 
 # ---------------- 영업 통계 ----------------

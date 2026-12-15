@@ -36,7 +36,7 @@ def board_form(filename, title, act, internal=False, wrap=None):
     ], col2=True)
     fields = table(['순서', '필드 코드', '필드명', '타입', '필수', '목록 표시', '검색', ''], [[inp('', str(i), 'xs'), inp('', c, 'sm'), inp('', n, 'sm'), sel([t, '텍스트', '숫자', '날짜', '선택', '체크', '파일', '이미지', '영상 URL', '에디터'], 'sm'), '<input type="checkbox"' + (' checked' if r else '') + '>', '<input type="checkbox"' + (' checked' if l else '') + '>', '<input type="checkbox"' + (' checked' if s else '') + '>', btn('삭제', 'btn-red-line mini')] for i, (c, n, t, r, l, s) in enumerate([('subject', '제목', '텍스트', True, True, True), ('content', '내용', '에디터', True, False, True), ('image', '대표 이미지', '이미지', False, True, False), ('video_url', '영상 URL', '영상 URL', False, False, False), ('summary', '요약', '텍스트', False, True, False)], 1)]) + list_btn(btn('+ 필드 추가', 'btn-white small'), '<span class="fs-xs fc-gray">기본 필드(제목·내용·작성자·날짜)는 고정 · 추가 필드 코드가 컬럼명이자 스킨 변수명 — 갤러리는 image, 영상은 video_url, 웹진은 image+summary가 자동 추가</span>')
     body = '<form data-demo>\n' + box('타입', types, '타입이 기본 스킨과 필드를 정합니다') + box('기본 정보', basic) + box('스킨 · 목록', skin_tbl) + box('권한', perm) + box('기능', func) + box('추가 필드', fields)
-    body += '<div class="btn-group">' + btn('목록', 'btn-white', 'config_board.html' if internal else 'site_board.html') + btn('미리보기', 'btn-navy') + '<button type="submit" class="btn-main">저장</button>' + btn('삭제', 'btn-red-line') + '</div>\n</form>\n'
+    body += '<div class="form-btn">' + btn('목록', 'btn-white', 'config_board.html' if internal else 'site_board.html') + btn('미리보기', 'btn-navy') + '<button type="submit" class="btn-main">저장</button>' + btn('삭제', 'btn-red-line') + '</div>\n</form>\n'
     if wrap:
         wrap(filename, title, body)
     else:

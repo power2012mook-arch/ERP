@@ -15,7 +15,7 @@ inner += list_info(188, '미입금 <b class="fc-red">4,840,000</b> · 기한 경
 inner += table(['상태', '청구번호', '고객 / 청구 항목', '청구액', '청구일', '기한', '등록', '입금 기록 (금액 · 일시 · 입금자)', '발송', '계산서', '관리'], brow, check=True)
 inner += list_btn(btn('선택 독촉 안내', 'btn-red-line small') + btn('엑셀', 'btn-white small'), btn('청구 등록', 'btn-main small', 'billing_form.html'))
 inner += paging()
-ITEM_TBL = '<table class="table-list"><thead><tr><th style="width:30px"></th><th>구분</th><th>내용</th><th style="width:100px">청구액</th><th style="width:100px">배분</th></tr></thead><tbody>{rows}</tbody></table><div class="est-total"><span>입금 <b>{a}</b></span><span>배분 <b>{b}</b></span><span class="final">잔액 <b>{c}</b></span></div>'
+ITEM_TBL = '<table class="list-table"><thead><tr><th style="width:30px"></th><th>구분</th><th>내용</th><th style="width:100px">청구액</th><th style="width:100px">배분</th></tr></thead><tbody>{rows}</tbody></table><div class="est-total"><span>입금 <b>{a}</b></span><span>배분 <b>{b}</b></span><span class="final">잔액 <b>{c}</b></span></div>'
 def item_row(chk, kind, kc, desc, amt, alloc):
     return '<tr><td><input type="checkbox"' + (' checked' if chk else '') + '></td><td data-th="구분">' + badge(kind, kc) + '</td><td data-th="내용" class="l">' + desc + '</td><td data-th="청구액" class="r">' + amt + '</td><td data-th="배분">' + inp('', alloc, 'xs') + '</td></tr>'
 deposit = popup('pop-deposit', '입금 등록 · B2026-0188 네패스이엔씨 (청구 1,430,000)', '<form data-demo>' + form_table([
@@ -35,7 +35,7 @@ bhead = form_table([
     ('청구일', inp(typ='date', cls='sm', val='2026-12-13'), '입금 기한', inp(typ='date', cls='sm', val='2026-12-20')),
     ('결제 수단', '<div class="chk-group"><label><input type="checkbox" checked> 무통장 (국민은행 (주)이지워크)</label><label><input type="checkbox" checked> 카드 (토스)</label></div>', '세금계산서', '<div class="chk-group"><label><input type="radio" name="tx" checked> 청구 시 발행 (청구)</label><label><input type="radio" name="tx"> 입금 시 발행 (영수)</label><label><input type="radio" name="tx"> 발행 안 함</label></div>'),
 ], col2=True)
-bitems = '\t<table class="table-list">\n\t\t<thead><tr><th style="width:36px">#</th><th style="width:130px">구분</th><th>연결 건</th><th>내용</th><th style="width:110px">금액</th><th style="width:40px"></th></tr></thead>\n\t\t<tbody>\n'
+bitems = '\t<table class="list-table">\n\t\t<thead><tr><th style="width:36px">#</th><th style="width:130px">구분</th><th>연결 건</th><th>내용</th><th style="width:110px">금액</th><th style="width:40px"></th></tr></thead>\n\t\t<tbody>\n'
 for i, (k, r, c, a) in enumerate([('유지보수', 'M2026-0021 정액 스탠다드', '12월분', '1,320,000'), ('SSL', 'nepesenc.co.kr', '1년 갱신 2026-12-20 ~ 2027-12-19', '110,000')], 1):
     bitems += f'\t\t<tr><td data-th="#">{i}</td><td data-th="구분">{sel([k, "프로젝트 계약금", "프로젝트 중도금", "프로젝트 잔금", "유지보수", "호스팅", "도메인", "SSL", "앱", "건별 AS", "기타"], "full")}</td><td data-th="연결 건"><div class="inline">{inp("", r, "full")}{btn("검색", "btn-white mini")}</div></td><td data-th="내용">{inp("", c, "full")}</td><td data-th="금액">{inp("", a, "xs")}</td><td>{btn("×", "btn-red-line mini")}</td></tr>\n'
 bitems += '\t\t</tbody>\n\t</table>\n\t<div class="list-btn"><div class="left">' + btn('+ 항목 추가', 'btn-white small') + btn('미청구 건 불러오기', 'btn-white small') + '</div><div class="right fs-xs fc-gray">"미청구 건" = 이 고객의 만료 예정·완료된 요청·잔금 중 아직 청구 안 된 것</div></div>\n\t<div class="est-total"><span>공급가 <b>1,300,000</b></span><span>부가세 <b>130,000</b></span><span class="final">청구액 <b>1,430,000원</b></span></div>\n'
@@ -46,7 +46,7 @@ bsend = form_table([
     ('메모', inp('', '', 'lg')),
 ])
 bdep = table(['입금일시', '출처', '입금자명', '입금액', '배분', '계좌', ''], [['-', '-', '-', ('0', 'class="r"'), '-', '-', btn('입금 등록', 'btn-navy mini', attrs='data-pop="#pop-deposit"')]]) + list_btn('', '<span class="fs-xs fc-gray">입금이 들어오면 팝빌 계좌 수집에서 자동 매칭 제안 · 카드는 PG 승인 즉시 기록</span>')
-body = '<form data-demo>\n' + box('청구 정보', bhead) + box('청구 항목', bitems, '한 청구에 여러 항목 — 입금 시 항목별로 체크') + box('청구서 · 발송', bsend) + '<div class="btn-group">' + btn('목록', 'btn-white', 'billing_list.html') + '<button type="submit" class="btn-white">임시저장</button>' + btn('미리보기', 'btn-navy', '../proposal/estimate.html') + '<button type="submit" class="btn-main">청구 등록 · 발송</button></div>\n</form>\n' + box('입금 기록', bdep)
+body = '<form data-demo>\n' + box('청구 정보', bhead) + box('청구 항목', bitems, '한 청구에 여러 항목 — 입금 시 항목별로 체크') + box('청구서 · 발송', bsend) + '<div class="form-btn">' + btn('목록', 'btn-white', 'billing_list.html') + '<button type="submit" class="btn-white">임시저장</button>' + btn('미리보기', 'btn-navy', '../proposal/estimate.html') + '<button type="submit" class="btn-main">청구 등록 · 발송</button></div>\n</form>\n' + box('입금 기록', bdep)
 page('billing_form.html', '청구 등록', 'tax', body, extra_pop=deposit)
 
 # ---------------- 입금 장부 (매출 원장 : 계좌·카드·직접입력 전부) ----------------

@@ -7,7 +7,9 @@
 <title>프로젝트 상세 - 이지워크 ERP</title>
 <link rel="stylesheet" href="../assets/tabler-icons/tabler-icons.min.css">
 <link rel="stylesheet" href="../assets/css/reset.css">
-<link rel="stylesheet" href="../assets/css/admin.css">
+<link rel="stylesheet" href="../assets/css/common.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/module.css">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -167,7 +169,7 @@
 		<li><a href="#" data-tab="#v-hist">이력</a></li>
 	</ul>
 	<div class="tab-con on" id="v-info">
-	<table class="table-form col2">
+	<table class="form-table col2">
 		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
 		<tbody>
 		<tr><th>고객사</th><td><a href="customer_view.html" class="fc-main">한빛교육그룹</a> · 한빛교육(주) 123-45-67890</td><th>이메일</th><td>pjy@hanbit.co.kr (대표) · tax@hanbit.co.kr (세금계산서)</td></tr>
@@ -179,7 +181,7 @@
 	</table>
 	</div>
 	<div class="tab-con" id="v-jobs">
-	<table class="table-list">
+	<table class="list-table">
 		<thead><tr>
 			<th>건</th>
 			<th>구분</th>
@@ -216,7 +218,7 @@
 		<div class="list-btn"><div class="left"><a href="#" class="btn-main small" >+ 건 추가 (리뉴얼·추가 개발·이전)</a></div><div class="right"><span class="fs-xs fc-gray">프로젝트 = 홈페이지 1개 · 제작·리뉴얼·이전은 "건"으로 쌓임</span></div></div>
 	</div>
 	<div class="tab-con" id="v-sb">
-	<table class="table-list">
+	<table class="list-table">
 		<thead><tr>
 			<th>페이지</th>
 			<th>종류</th>
@@ -340,7 +342,7 @@
 		<div class="list-btn"><div class="left"><a href="#" class="btn-main small" data-pop="#pop-sb">+ 페이지 추가</a><a href="#" class="btn-white small" data-pop="#pop-sb">+ 하위 추가</a><a href="#" class="btn-white small" >견적서 메뉴에서 가져오기</a><a href="#" class="btn-white small" >사이트설정 메뉴로 내보내기</a></div><div class="right"><span class="fs-xs fc-gray">스토리보드 = 사이트맵 + 페이지별 기획 · 확정되면 사이트설정 메뉴 트리로 그대로 생성 · 고객 마이페이지에서 열람·의견</span></div></div>
 	</div>
 	<div class="tab-con" id="v-svc">
-	<table class="table-list">
+	<table class="list-table">
 		<thead><tr>
 			<th>서비스</th>
 			<th>내용</th>
@@ -418,7 +420,7 @@
 	</table>
 	</div>
 	<div class="tab-con" id="v-sch">
-	<table class="table-list">
+	<table class="list-table">
 		<thead><tr>
 			<th>단계</th>
 			<th>예정</th>
@@ -480,26 +482,26 @@
 		<li class="private"><span class="who">유양희<small>기획 · 비공개</small></span><span>고객 요청 : 서브페이지 인사말에 대표 사진 추가. 사진 파일 받으면 전달하겠습니다.</span><span class="date">12-11 10:05</span></li>
 		<li class="sys"><span class="who">시스템<small>안내</small></span><span>중도금 입금 확인 알림톡 발송 (010-1234-5678)</span><span class="date">12-05 14:31</span></li>
 	</ul>
-		<div class="cmt-box" data-cmt-box>
-		<div class="cmt-top"><select class="md"><option>코멘트 템플릿</option><option>시안 확인 요청</option><option>원고 요청</option><option>검수 요청</option><option>오픈 안내</option><option>잔금 입금 안내</option><option>수정 완료 안내</option></select><span class="fs-xs fc-gray" data-cmt-count>0 바이트 · SMS 90바이트 초과 시 LMS</span></div>
-		<div class="cmt-drop" data-cmt-drop>
+		<div class="comment-box" data-comment-box>
+		<div class="comment-top"><select class="md"><option>코멘트 템플릿</option><option>시안 확인 요청</option><option>원고 요청</option><option>검수 요청</option><option>오픈 안내</option><option>잔금 입금 안내</option><option>수정 완료 안내</option></select><span class="fs-xs fc-gray" data-comment-count>0 바이트 · SMS 90바이트 초과 시 LMS</span></div>
+		<div class="comment-drop" data-comment-drop>
 			<textarea placeholder="코멘트 입력 — 이미지·파일은 여기로 드래그하거나 붙여넣기 (Ctrl+V)"></textarea>
-			<ul class="cmt-files" data-cmt-files></ul>
-			<label class="cmt-attach"><i class="ti ti-paperclip"></i> 파일 선택<input type="file" multiple hidden data-cmt-input></label>
+			<ul class="comment-files" data-comment-files></ul>
+			<label class="comment-attach"><i class="ti ti-paperclip"></i> 파일 선택<input type="file" multiple hidden data-comment-input></label>
 		</div>
-		<div class="cmt-btns">
-			<button type="button" class="btn-navy" data-cmt-send="mail"><i class="ti ti-mail"></i> 코멘트 + 이메일</button>
-			<button type="button" class="btn-navy" data-cmt-send="talk"><i class="ti ti-message-circle"></i> 코멘트 + 알림톡</button>
-			<button type="button" class="btn-navy" data-cmt-send="sms"><i class="ti ti-device-mobile-message"></i> 코멘트 + SMS</button>
-			<button type="button" class="btn-main" data-cmt-send="open"><i class="ti ti-send"></i> 코멘트</button>
-			<button type="button" class="btn-white" data-cmt-send="private"><i class="ti ti-lock"></i> 비공개 (직원만)</button>
+		<div class="comment-btns">
+			<button type="button" class="btn-navy" data-comment-send="mail"><i class="ti ti-mail"></i> 코멘트 + 이메일</button>
+			<button type="button" class="btn-navy" data-comment-send="talk"><i class="ti ti-message-circle"></i> 코멘트 + 알림톡</button>
+			<button type="button" class="btn-navy" data-comment-send="sms"><i class="ti ti-device-mobile-message"></i> 코멘트 + SMS</button>
+			<button type="button" class="btn-main" data-comment-send="open"><i class="ti ti-send"></i> 코멘트</button>
+			<button type="button" class="btn-white" data-comment-send="private"><i class="ti ti-lock"></i> 비공개 (직원만)</button>
 		</div>
-		<p class="cmt-note fs-xs fc-gray">코멘트 = 고객 마이페이지 공개 · "+ 이메일/알림톡/SMS"는 같은 내용을 그 채널로도 발송 · 비공개는 직원만 봄 · 수신자는 이 건의 고객 담당자</p>
+		<p class="comment-note fs-xs fc-gray">코멘트 = 고객 마이페이지 공개 · "+ 이메일/알림톡/SMS"는 같은 내용을 그 채널로도 발송 · 비공개는 직원만 봄 · 수신자는 이 건의 고객 담당자</p>
 	</div>
 
 	</div>
 	<div class="tab-con" id="v-file">
-	<table class="table-list">
+	<table class="list-table">
 		<thead><tr>
 			<th>파일명</th>
 			<th>구분</th>
@@ -546,7 +548,7 @@
 	<div class="box">
 		<div class="box-head"><h3>프로젝트</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
-	<table class="table-list">
+	<table class="list-table">
 		<thead><tr>
 			<th>번호</th>
 			<th>프로젝트</th>
@@ -587,7 +589,7 @@
 	<div class="box">
 		<div class="box-head"><h3>입금 내역</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
-	<table class="table-list">
+	<table class="list-table">
 		<thead><tr>
 			<th>일자</th>
 			<th>내용</th>
@@ -632,7 +634,7 @@
 	<div class="box">
 		<div class="box-head"><h3>요청 · 코멘트</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
-	<table class="table-list">
+	<table class="list-table">
 		<thead><tr>
 			<th>일자</th>
 			<th>구분</th>
@@ -664,7 +666,7 @@
 	</div>
 	</div>
 	<div class="tab-con" id="v-hist">
-	<table class="table-list">
+	<table class="list-table">
 		<thead><tr>
 			<th>일시</th>
 			<th>구분</th>
@@ -736,11 +738,11 @@
 </aside>
 </div>
 <!-- 패널·위젯 설정 팝업 (개인별 저장) -->
-<div class="popup-wrap" id="pop-widget">
-	<div class="popup-bg"></div>
-	<div class="popup-box">
+<div class="pop" id="pop-widget">
+	<div class="pop-bg"></div>
+	<div class="pop-box">
 		<div class="pop-head"><h3>패널 · 위젯 설정</h3><button type="button" class="pop-close">&times;</button></div>
-		<div class="pop-content">
+		<div class="pop-body">
 			<p class="notice-box info mb20">좌·우 패널과 위젯은 직원별로 저장됩니다. 체크하면 바로 반영됩니다. 순서·좌우 이동은 패널의 위젯 제목 옆 ▲▼⇄ 버튼 또는 드래그.</p>
 			<div class="widget-opt">
 				<div class="opt-col">
@@ -760,13 +762,13 @@
 	</div>
 </div>
 <!-- 즐겨찾기 편집 팝업 (개인별 저장) -->
-<div class="popup-wrap" id="pop-fav">
-	<div class="popup-bg"></div>
-	<div class="popup-box">
+<div class="pop" id="pop-fav">
+	<div class="pop-bg"></div>
+	<div class="pop-box">
 		<div class="pop-head"><h3>즐겨찾기 편집</h3><button type="button" class="pop-close">&times;</button></div>
-		<div class="pop-content">
+		<div class="pop-body">
 			<p class="notice-box info mb20">우측 패널 "즐겨찾기" 버튼을 직접 구성합니다. 메뉴에서 고르거나 현재 화면을 바로 추가하고, 이름을 바꾸고, 드래그로 순서를 바꿀 수 있습니다.</p>
-			<table class="table-list" id="fav-edit">
+			<table class="list-table" id="fav-edit">
 				<thead><tr><th style="width:30px"></th><th style="width:40px">아이콘</th><th style="width:160px">이름</th><th>주소</th><th style="width:60px"></th></tr></thead>
 				<tbody></tbody>
 			</table>
@@ -779,12 +781,12 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
 	</div>
 </div>
-<div class="popup-wrap" id="pop-sb">
-	<div class="popup-bg"></div>
-	<div class="popup-box md">
+<div class="pop" id="pop-sb">
+	<div class="pop-bg"></div>
+	<div class="pop-box md">
 		<div class="pop-head"><h3>스토리보드 · 페이지 편집</h3><button type="button" class="pop-close">&times;</button></div>
-		<div class="pop-content">
-<form data-demo>	<table class="table-form col2">
+		<div class="pop-body">
+<form data-demo>	<table class="form-table col2">
 		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
 		<tbody>
 		<tr><th>페이지명</th><td><input type="text" name="" value="인사말" class="md" placeholder=""></td><th>상위</th><td><select name="" class="sm"><option>학원소개</option><option>(최상위)</option><option>교육과정</option><option>커뮤니티</option></select></td></tr>
@@ -799,12 +801,12 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main">저장</button></div>
 	</div>
 </div>
-<div class="popup-wrap" id="pop-send">
-	<div class="popup-bg"></div>
-	<div class="popup-box">
+<div class="pop" id="pop-send">
+	<div class="pop-bg"></div>
+	<div class="pop-box">
 		<div class="pop-head"><h3>고객 안내 발송</h3><button type="button" class="pop-close">&times;</button></div>
-		<div class="pop-content">
-	<table class="table-form">
+		<div class="pop-body">
+	<table class="form-table">
 		<colgroup><col style="width:160px"><col></colgroup>
 		<tbody>
 		<tr><th>템플릿</th><td><select name="" class="md"><option>프로젝트 이용방법 안내</option><option>FTP 정보 안내</option><option>호스팅 이용안내</option><option>시안 확인 요청</option><option>잔금 입금 안내</option></select></td></tr>

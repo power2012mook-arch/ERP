@@ -77,7 +77,7 @@ def sel(opts):
 
 def popup(pid, title, inner, foot=''):
     f = foot or '<button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main">확인</button>'
-    return f'<div class="popup-wrap" id="{pid}"><div class="popup-bg"></div><div class="popup-box"><div class="pop-head"><h3>{title}</h3><button type="button" class="pop-close">&times;</button></div><div class="pop-content">\n{inner}</div><div class="pop-foot">{f}</div></div></div>\n'
+    return f'<div class="pop" id="{pid}"><div class="pop-bg"></div><div class="pop-box"><div class="pop-head"><h3>{title}</h3><button type="button" class="pop-close">&times;</button></div><div class="pop-body">\n{inner}</div><div class="pop-foot">{f}</div></div></div>\n'
 
 
 # 로그인
@@ -164,7 +164,7 @@ body += '<div class="tab-con" id="pv-2">' + cards([
     card('#', badge('시안', 'blue') + ' ' + badge('확인 요청', 'red'), '2차 시안 — 메인 비주얼 A/B안', ['12-12', 'main_v2.jpg · 2.1MB'], '', ''),
     card('#', badge('시안', 'blue'), '1차 시안', ['12-05', 'main_v1.jpg'], '', '확인 완료'),
     card('#', badge('문서', 'gray'), '기획안 v3 (사이트맵)', ['11-28', 'hwp · 3.4MB'], '', ''),
-]) + '<div class="btn-group col2" style="padding:12px 16px"><button type="button" class="btn-main" data-pop="#pop-confirm">2차 시안 승인</button><a href="request_form.html" class="btn-white">수정 의견 보내기</a></div></div>\n'
+]) + '<div class="form-btn col2" style="padding:12px 16px"><button type="button" class="btn-main" data-pop="#pop-confirm">2차 시안 승인</button><a href="request_form.html" class="btn-white">수정 의견 보내기</a></div></div>\n'
 body += '<div class="tab-con" id="pv-3">' + info([('계약금액', '8,800,000원 (VAT 별도)'), ('계약금', '2,640,000 ' + badge('입금 완료', 'green')), ('중도금', '2,640,000 ' + badge('입금 완료', 'green')), ('잔금', '3,520,000 ' + badge('오픈 시', 'gray')), ('세금계산서', '2건 발행 · <a href="payment_list.html" class="fc-main">보기</a>'), ('입금 계좌', '국민은행 000-000-000000 (주)이지워크')]) + '</div>\n'
 body += '<div class="tab-con" id="pv-4"><ul class="comment-list"><li><div class="who"><b>김기태 (이지워크)</b>12-12 17:20</div>2차 시안 업로드했습니다. 메인 비주얼 2안 중 선택 부탁드립니다.</li><li class="me"><div class="who"><b>박지영 (나)</b>12-08 15:40</div>1차 시안 확인했습니다. 색상은 조금 더 진하게 가주세요.</li></ul><form class="comment-write" data-demo><textarea placeholder="메시지"></textarea><button type="submit" class="btn-navy">전송</button></form></div>\n'
 body += '</div>\n'
@@ -178,7 +178,7 @@ body += '<div class="tab-con" id="r-done">' + cards([
     card('request_view.html', badge('완료', 'green') + ' ' + badge('이미지', 'line'), '메인 팝업 교체', ['12-02', '무상'], '', ''),
     card('request_view.html', badge('완료', 'green') + ' ' + badge('기능', 'line'), '수강 신청 폼 항목 추가', ['11-15', '유료 110,000'], '', ''),
 ]) + '</div></div>\n'
-body += '<div class="btn-group"><a href="request_form.html" class="btn-main large block">수정·AS 요청하기</a></div>\n'
+body += '<div class="form-btn"><a href="request_form.html" class="btn-main large block">수정·AS 요청하기</a></div>\n'
 cpage('request_list.html', '요청사항', 'request', body, small='이메일 대신 여기서 요청하면 처리 현황이 기록됩니다')
 
 body = '<form data-demo>\n' + '<div class="box">' + form([
@@ -189,13 +189,13 @@ body = '<form data-demo>\n' + '<div class="box">' + form([
     ('첨부파일', '<div class="filebox"><input type="text" class="upload-name" readonly placeholder="이미지, 원고 파일"><label class="btn-white" for="cf1">선택</label><input type="file" id="cf1" multiple></div>'),
     ('희망 처리일', inp(typ='date')),
     ('알림 받기', '<div class="chk-group"><label><input type="checkbox" checked> 알림톡</label><label><input type="checkbox" checked> 이메일</label></div>'),
-]) + '</div>\n<p class="notice-box info">유지보수 계약 고객은 텍스트·이미지 수정이 월 5건까지 무상입니다. 기능 추가는 견적 후 진행됩니다. (잔여 포인트 120P)</p>\n<div class="btn-group col2"><a href="request_list.html" class="btn-white">취소</a><button type="submit" class="btn-main">요청 등록</button></div>\n</form>\n'
+]) + '</div>\n<p class="notice-box info">유지보수 계약 고객은 텍스트·이미지 수정이 월 5건까지 무상입니다. 기능 추가는 견적 후 진행됩니다. (잔여 포인트 120P)</p>\n<div class="form-btn col2"><a href="request_list.html" class="btn-white">취소</a><button type="submit" class="btn-main">요청 등록</button></div>\n</form>\n'
 cpage('request_form.html', '수정·AS 요청', 'request', body)
 
 body = '<div class="box"><div class="box-body"><div class="card-top"><div>' + badge('고객 확인', 'orange') + badge('텍스트', 'line') + '</div><small class="fc-gray fs-xs">R2026-0405</small></div><div class="card-tit" style="font-size:17px;margin-bottom:10px">푸터 사업자 정보 변경</div>' + steps(['접수', '담당 배정', '작업중', '고객 확인', '완료'], 3) + '</div>'
 body += info([('대상', '한빛교육그룹 홈페이지'), ('접수', '2026-12-11 10:20'), ('담당', '김기태'), ('처리 구분', '무상 (유지보수)')]) + '<div class="view-content">푸터의 사업자번호가 구 번호로 되어 있습니다. 123-45-67890으로 변경 부탁드립니다. 대표자명도 "박대표"로 수정해 주세요.</div><div class="view-file"><b>첨부</b> <a href="#">사업자등록증.pdf</a></div></div>\n'
 body += '<div class="box"><div class="box-head"><h3>처리 내용</h3></div><ul class="comment-list"><li><div class="who"><b>김기태 (이지워크)</b>12-11 14:05</div>푸터 사업자번호·대표자명 변경 완료했습니다. 확인 후 완료 처리 부탁드립니다. (캐시 때문에 새로고침이 필요할 수 있습니다)</li><li class="me"><div class="who"><b>박지영 (나)</b>12-11 10:20</div>요청 등록</li></ul><form class="comment-write" data-demo><textarea placeholder="추가 의견"></textarea><button type="submit" class="btn-navy">전송</button></form></div>\n'
-body += '<div class="btn-group col2"><button type="button" class="btn-white">추가 수정 요청</button><button type="button" class="btn-green">확인 · 완료 처리</button></div>\n'
+body += '<div class="form-btn col2"><button type="button" class="btn-white">추가 수정 요청</button><button type="button" class="btn-green">확인 · 완료 처리</button></div>\n'
 cpage('request_view.html', '요청 상세', 'request', body)
 
 # 서비스·만료
@@ -207,7 +207,7 @@ body = '<div class="box"><div class="box-head"><h3>이용 중인 서비스</h3><
     card('#', badge('호스팅', 'navy') + ' ' + badge('만료', 'red'), '웹호스팅 1G (한빛어학원 홈페이지)', ['2025-09-01 ~ 2026-08-31', '165,000원/년'], '<span class="d-day">만료</span>', ''),
 ]) + '</div>\n'
 body += '<div class="box"><div class="box-head"><h3>유지보수</h3></div>' + info([('계약', badge('미계약', 'gray')), ('안내', '월 정액 100,000원 — 텍스트·이미지 수정 월 5건 무상, 장애 우선 처리')]) + '<div style="padding:0 16px 16px"><button type="button" class="btn-navy block" data-pop="#pop-maint">유지보수 계약 문의</button></div></div>\n'
-body += '<div class="btn-group col2"><button type="button" class="btn-main" data-pop="#pop-extend">기간 연장 신청</button><a href="payment_list.html" class="btn-white">결제 내역</a></div>\n'
+body += '<div class="form-btn col2"><button type="button" class="btn-main" data-pop="#pop-extend">기간 연장 신청</button><a href="payment_list.html" class="btn-white">결제 내역</a></div>\n'
 pops = popup('pop-extend', '기간 연장 신청', '<ul class="form-list"><li><label class="tit">연장 대상</label><div class="chk-group" style="flex-direction:column;align-items:flex-start"><label><input type="checkbox" checked> 웹호스팅 1G · 165,000원</label><label><input type="checkbox" checked> hanbit.co.kr · 22,000원</label><label><input type="checkbox"> hanbit.com · 16,500원</label></div></li><li><label class="tit">연장 기간</label>' + sel(['1년', '2년', '3년']) + '</li><li><label class="tit">결제 방법</label>' + sel(['계좌이체 (세금계산서 발행)', '카드 결제']) + '</li><li><label class="tit">합계</label><b class="fc-main" style="font-size:18px">205,700원</b> <small class="fc-gray">(VAT 포함)</small></li></ul>', '<button type="button" class="btn-white" data-pop-close>취소</button><button type="button" class="btn-main">신청</button>')
 pops += popup('pop-maint', '유지보수 계약 문의', '<ul class="form-list"><li><label class="tit">대상 사이트</label>' + sel(['한빛교육그룹 홈페이지']) + '</li><li><label class="tit">희망 구분</label>' + sel(['월 정액', '연 정액', '건별']) + '</li><li><label class="tit">문의 내용</label><textarea style="height:90px"></textarea></li></ul>', '<button type="button" class="btn-white" data-pop-close>취소</button><button type="button" class="btn-main">문의</button>')
 cpage('service_list.html', '서비스·만료', 'service', body, extra_pop=pops)
@@ -245,13 +245,13 @@ body += '<div class="tab-con" id="n-2">' + cards([
     card('notice_view.html', badge('안내', 'gray'), '고객센터(마이페이지) 오픈 안내', ['이지워크', '11-25']),
 ]) + '</div></div>\n'
 cpage('notice_list.html', '알림·공지', 'home', body)
-cpage('notice_view.html', '공지', 'home', '<div class="box"><div class="box-body"><div class="card-top"><div>' + badge('공지', 'red') + '</div><small class="fc-gray fs-xs">2026-12-10</small></div><div class="card-tit" style="font-size:17px">연말 휴무 안내 (12/25, 1/1)</div></div><div class="view-content">12월 25일(목)과 1월 1일(목)은 휴무입니다.<br>휴무일 장애 신고는 마이페이지 요청사항에 등록해 주시면 다음 영업일에 우선 처리됩니다.<br><br>감사합니다.<br>(주)이지워크</div></div><div class="btn-group"><a href="notice_list.html" class="btn-white">목록</a></div>')
+cpage('notice_view.html', '공지', 'home', '<div class="box"><div class="box-body"><div class="card-top"><div>' + badge('공지', 'red') + '</div><small class="fc-gray fs-xs">2026-12-10</small></div><div class="card-tit" style="font-size:17px">연말 휴무 안내 (12/25, 1/1)</div></div><div class="view-content">12월 25일(목)과 1월 1일(목)은 휴무입니다.<br>휴무일 장애 신고는 마이페이지 요청사항에 등록해 주시면 다음 영업일에 우선 처리됩니다.<br><br>감사합니다.<br>(주)이지워크</div></div><div class="form-btn"><a href="notice_list.html" class="btn-white">목록</a></div>')
 
 # 내 정보
 body = '<form data-demo>\n<div class="box"><div class="box-head"><h3>고객 계정</h3></div>' + form([('아이디', inp('hanbit01', ro=True)), ('고객명', inp('한빛교육그룹', ro=True)), ('비밀번호 변경', inp('', '새 비밀번호', 'password')), ('비밀번호 확인', inp('', '', 'password'))]) + '</div>\n'
 body += '<div class="box"><div class="box-head"><h3>담당자</h3></div>' + form([('이름', inp('박지영')), ('휴대전화', inp('010-1234-5678', typ='tel')), ('이메일', inp('pjy@hanbit.co.kr', typ='email')), ('알림 수신', '<div class="chk-group"><label><input type="checkbox" checked> 알림톡</label><label><input type="checkbox" checked> 이메일</label><label><input type="checkbox"> 마케팅 정보</label></div>')]) + '</div>\n'
 body += '<div class="box"><div class="box-head"><h3>사업자 · 세금계산서</h3><a href="#" data-pop="#pop-biz">사업자 추가</a></div>' + info([('기본 사업자', '한빛교육(주) · 123-45-67890'), ('대표자', '박대표'), ('계산서 이메일', inp('tax@hanbit.co.kr', typ='email')), ('추가 사업자', '한빛어학원 · 234-56-78901')]) + '</div>\n'
-body += '<div class="btn-group col2"><a href="login.html" class="btn-white">로그아웃</a><button type="submit" class="btn-main">저장</button></div>\n</form>\n'
+body += '<div class="form-btn col2"><a href="login.html" class="btn-white">로그아웃</a><button type="submit" class="btn-main">저장</button></div>\n</form>\n'
 cpage('profile.html', '내 정보', 'home', body, extra_pop=popup('pop-biz', '사업자 추가', '<ul class="form-list"><li><label class="tit">사업자명</label>' + inp() + '</li><li><label class="tit">사업자번호</label>' + inp('', '000-00-00000') + '</li><li><label class="tit">대표자</label>' + inp() + '</li><li><label class="tit">업태 / 종목</label>' + inp() + '</li><li><label class="tit">사업자등록증</label><div class="filebox"><input type="text" class="upload-name" readonly><label class="btn-white" for="cf2">선택</label><input type="file" id="cf2"></div></li></ul>', '<button type="button" class="btn-white" data-pop-close>취소</button><button type="button" class="btn-main">등록</button>'))
 
 # 이용안내

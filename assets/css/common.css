@@ -1,0 +1,154 @@
+@charset "utf-8";
+/* ============================================================
+   common.css — 어디서나 쓰는 작은 부품
+   폼 요소 / 버튼 / 배지 / 탭 / 스위치 / 스텝 / 알림 / 유틸
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   폼 요소
+   ------------------------------------------------------------ */
+input[type=text],input[type=password],input[type=email],input[type=tel],input[type=number],input[type=url],input[type=date],input[type=search],select,textarea{height:37px;padding:0 10px;border:1px solid var(--line-input);border-radius:var(--rd-xs);background:#fff;font-size:var(--fs-md);color:var(--dark);width:100%;}
+select{background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%23666'/></svg>") no-repeat right 10px center;padding-right:26px;}
+textarea{height:97px;padding:10px;resize:vertical;line-height:1.5;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--main);}
+input[readonly],input:disabled{background:var(--light2);color:var(--gray);}
+input::placeholder,textarea::placeholder{color:var(--gray-light);}
+input.xs,select.xs{width:64px;}
+input.sm,select.sm{width:127px;}
+input.md,select.md{width:200px;}
+input.lg,select.lg{width:320px;}
+input[type=checkbox],input[type=radio]{accent-color:var(--main);}
+label{cursor:pointer;}
+.inline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.inline > span{color:var(--gray);font-size:var(--fs-md);}
+.middle-text{display:inline-block;width:27px;text-align:center;color:var(--gray);}
+.chk-group{display:flex;flex-wrap:wrap;gap:4px 16px;min-height:37px;align-items:center;}
+.chk-group label{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-md);}
+.filebox{display:flex;gap:6px;}
+.filebox input[type=file]{display:none;}
+.filebox .upload-name{flex:1;}
+.req{color:var(--red);margin-left:2px;}
+.readonly{color:var(--dark);}
+
+/* 입력 도움말 (헤더 ? 버튼으로 토글) */
+.help{display:none;margin-top:5px;padding:4px 8px;font-size:var(--fs-sm);color:var(--dark);background:var(--yellow);border-left:3px solid var(--orange);}
+body.help-on .help{display:block;}
+#header .util > li > button[data-help-toggle].on{color:#ffd166;}
+.help-rule{margin-top:10px;padding-left:14px;list-style:disc;line-height:1.7;}
+
+/* 인라인 메모 편집 (클릭 → 바로 입력) */
+.memo-edit{display:inline-block;min-width:60px;padding:2px 4px;border:1px dashed transparent;cursor:text;}
+.memo-edit:focus,.memo-edit.on{border-color:var(--main);background:#fff;outline:0;}
+
+/* 버튼형 토글 (진행단계 등) */
+.btn-toggle{display:flex;flex-wrap:wrap;gap:0;}
+.btn-toggle button{height:35px;padding:0 14px;border:1px solid var(--line);border-right:0;background:#fff;font-size:var(--fs-md);color:var(--gray);cursor:pointer;}
+.btn-toggle button:first-child{border-radius:var(--rd-xs) 0 0 var(--rd-xs);}
+.btn-toggle button:last-child{border-right:1px solid var(--line);border-radius:0 var(--rd-xs) var(--rd-xs) 0;}
+.btn-toggle button.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700;}
+
+/* on/off 스위치 */
+.switch{position:relative;display:inline-block;width:40px;height:22px;vertical-align:middle;}
+.switch input{position:absolute;opacity:0;width:0;height:0;}
+.switch i{position:absolute;inset:0;background:#c3ccd5;border-radius:11px;}
+.switch i:before{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%;}
+.switch input:checked + i{background:var(--main);}
+.switch input:checked + i:before{left:20px;}
+.switch input:disabled + i{opacity:.5;}
+
+/* ------------------------------------------------------------
+   버튼 : .btn-색 + 크기(mini 22 / small 30 / 기본 37 / large 50)
+   ------------------------------------------------------------ */
+[class*="btn-"]{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:37px;padding:0 15px;font-size:var(--fs-md);border:1px solid transparent;border-radius:var(--rd-xs);white-space:nowrap;vertical-align:middle;cursor:pointer;}
+.btn-main,.btn-blue{background:var(--main);border-color:var(--main);color:#fff;}
+.btn-navy,.btn-black{background:var(--navy);border-color:var(--navy);color:#fff;}
+.btn-white{background:#fff;border-color:var(--line);color:var(--gray);}
+.btn-gray{background:var(--light);border-color:var(--line);color:var(--gray);}
+.btn-red{background:var(--red);border-color:var(--red);color:#fff;}
+.btn-red-line{background:#fff;border-color:var(--red);color:var(--red);}
+.btn-green{background:var(--green);border-color:var(--green);color:#fff;}
+.btn-orange{background:var(--orange);border-color:var(--orange);color:#fff;}
+[class*="btn-"].mini{height:22px;padding:0 10px;font-size:var(--fs-xs);}
+[class*="btn-"].small{height:30px;padding:0 12px;font-size:var(--fs-sm);}
+[class*="btn-"].large{height:50px;padding:0 25px;font-size:var(--fs-lg);}
+[class*="btn-"].block{display:flex;width:100%;}
+
+/* ------------------------------------------------------------
+   배지 (상태 라벨)
+   ------------------------------------------------------------ */
+.badge{display:inline-block;min-width:44px;padding:0 8px;line-height:22px;font-size:var(--fs-xs);text-align:center;color:#fff;background:var(--gray);white-space:nowrap;}
+.badge.gray{background:var(--gray-light);}
+.badge.blue{background:var(--main);}
+.badge.green{background:var(--green);}
+.badge.orange{background:var(--orange);}
+.badge.red{background:var(--red);}
+.badge.navy{background:var(--navy);}
+.badge.violet{background:var(--violet);}
+.badge.line{background:#fff;border:1px solid var(--line);color:var(--gray);line-height:20px;}
+
+/* 프로젝트 라벨 (아이콘명·글자색·배경색·이미지) */
+.plabel{display:inline-block;vertical-align:middle;padding:1px 6px;font-size:var(--fs-xs);font-weight:700;line-height:16px;border-radius:var(--rd-xs);white-space:nowrap;}
+.plabel img{height:16px;vertical-align:top;}
+
+/* ------------------------------------------------------------
+   탭 (상세·폼 공용)
+   ------------------------------------------------------------ */
+.tab{display:flex;border-bottom:1px solid var(--gray);background:#fff;overflow-x:auto;}
+.tab li{flex:0 0 auto;}
+.tab li a{display:block;height:44px;padding:0 15px;line-height:44px;font-size:var(--fs-md);color:var(--black);background:var(--light);border:1px solid var(--line);border-right:0;border-bottom:0;}
+.tab li:last-child a{border-right:1px solid var(--line);}
+.tab li.on a{background:#fff;border-color:var(--gray);margin-bottom:-1px;height:45px;font-weight:700;}
+.tab li.on + li a{border-left:1px solid var(--gray);}
+.tab-con{display:none;}
+.tab-con.on{display:block;}
+
+/* ------------------------------------------------------------
+   진행단계(스텝) · 진행률 · 타임라인
+   ------------------------------------------------------------ */
+.step-flow{display:flex;align-items:center;flex-wrap:wrap;gap:4px;}
+.step-flow span{padding:0 12px;line-height:28px;font-size:var(--fs-sm);background:var(--light);border:1px solid var(--line);color:var(--gray);}
+.step-flow span.done{background:var(--mint);border-color:var(--green);color:var(--green);}
+.step-flow span.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700;}
+.step-flow i{color:var(--line);font-size:var(--fs-xs);}
+
+.progress{height:6px;background:var(--line-light);min-width:80px;}
+.progress i{display:block;height:100%;background:var(--main);}
+
+.timeline li{display:grid;grid-template-columns:90px 14px 1fr;gap:10px;padding-bottom:16px;position:relative;}
+.timeline li .date{font-size:var(--fs-sm);color:var(--gray);}
+.timeline li .dot{position:relative;}
+.timeline li .dot:before{content:"";position:absolute;left:4px;top:8px;bottom:-16px;width:1px;background:var(--line);}
+.timeline li:last-child .dot:before{display:none;}
+.timeline li .dot i{position:relative;display:block;width:9px;height:9px;background:var(--navy);border-radius:50%;margin-top:4px;}
+.timeline li .txt b{display:block;font-size:var(--fs-md);color:var(--dark);}
+.timeline li .txt small{color:var(--gray);font-size:var(--fs-sm);}
+
+/* ------------------------------------------------------------
+   알림 · 토스트 · 데이터 없음
+   ------------------------------------------------------------ */
+.notice-box{padding:12px 15px;border:1px solid var(--line);background:#fff;font-size:var(--fs-sm);color:var(--dark);line-height:1.6;}
+.notice-box.warn{background:var(--yellow);border-color:#f0d58c;}
+.notice-box.danger{background:var(--pink);border-color:#f3b6bd;color:var(--red);}
+.notice-box.info{background:var(--sky);border-color:#bcd0f7;}
+.saved-toast{position:fixed;right:20px;bottom:20px;z-index:200;padding:10px 16px;background:var(--navy);color:#fff;font-size:var(--fs-md);display:none;}
+.saved-toast.on{display:block;}
+.autosave{padding:12px 16px;}
+.autosave i{color:var(--green);}
+.empty{padding:50px 0;text-align:center;color:var(--gray);font-size:var(--fs-md);}
+
+/* 연동 상태 점 */
+.dot-st{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;}
+.dot-st.off{background:var(--gray-light);}
+.dot-st.warn{background:var(--orange);}
+
+/* 썸네일 */
+.thumb{display:block;width:80px;height:54px;background:var(--light);border:1px solid var(--line);}
+
+/* 유틸 */
+.ml10{margin-left:10px;}
+tr[data-href]{cursor:pointer;}
+
+@media (max-width:999px){
+	input.sm,select.sm,input.md,select.md,input.lg,select.lg{width:100%;}
+	.tab li a{padding:0 12px;}
+}

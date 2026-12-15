@@ -7,7 +7,9 @@
 <title>입금 장부 - 이지워크 ERP</title>
 <link rel="stylesheet" href="../assets/tabler-icons/tabler-icons.min.css">
 <link rel="stylesheet" href="../assets/css/reset.css">
-<link rel="stylesheet" href="../assets/css/admin.css">
+<link rel="stylesheet" href="../assets/css/common.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/module.css">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -167,7 +169,7 @@
 			<button type="submit" class="btn-navy small"><i class="ti ti-search"></i> 검색</button>
 		</form>
 		<div class="list-info"><span>총 <b>1842</b>건</span><span>이달 입금 <b>18,420,000</b> · 미분류 <b class="fc-red">7</b>건 · 마지막 계좌 수집 12-13 14:05</span></div>
-	<table class="table-list">
+	<table class="list-table">
 		<thead><tr>
 			<th style="width:36px"><input type="checkbox" data-chk-all="chk"></th>
 			<th>입금일시</th>
@@ -268,7 +270,7 @@
 		</tbody>
 	</table>
 		<div class="list-btn"><div class="left"><a href="#" class="btn-navy small" >팝빌 계좌 수집</a><a href="#" class="btn-white small" data-pop="#pop-match">직접 입력</a><a href="tax_form.html" class="btn-white small" >선택 계산서 일괄 발행</a><a href="#" class="btn-white small" >엑셀</a></div><div class="right"><span class="fs-xs fc-gray">계좌는 팝빌 계좌조회 API로 10분마다 자동 수집 · 카드는 PG 승인 콜백으로 즉시 등록</span></div></div>
-		<div class="pg-wrap"><a href="#">&laquo;</a><strong>1</strong><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#">5</a><a href="#">&raquo;</a></div>
+		<div class="list-paging"><a href="#">&laquo;</a><strong>1</strong><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#">5</a><a href="#">&raquo;</a></div>
 		</div>
 	</div>
 </main>
@@ -301,11 +303,11 @@
 </aside>
 </div>
 <!-- 패널·위젯 설정 팝업 (개인별 저장) -->
-<div class="popup-wrap" id="pop-widget">
-	<div class="popup-bg"></div>
-	<div class="popup-box">
+<div class="pop" id="pop-widget">
+	<div class="pop-bg"></div>
+	<div class="pop-box">
 		<div class="pop-head"><h3>패널 · 위젯 설정</h3><button type="button" class="pop-close">&times;</button></div>
-		<div class="pop-content">
+		<div class="pop-body">
 			<p class="notice-box info mb20">좌·우 패널과 위젯은 직원별로 저장됩니다. 체크하면 바로 반영됩니다. 순서·좌우 이동은 패널의 위젯 제목 옆 ▲▼⇄ 버튼 또는 드래그.</p>
 			<div class="widget-opt">
 				<div class="opt-col">
@@ -325,13 +327,13 @@
 	</div>
 </div>
 <!-- 즐겨찾기 편집 팝업 (개인별 저장) -->
-<div class="popup-wrap" id="pop-fav">
-	<div class="popup-bg"></div>
-	<div class="popup-box">
+<div class="pop" id="pop-fav">
+	<div class="pop-bg"></div>
+	<div class="pop-box">
 		<div class="pop-head"><h3>즐겨찾기 편집</h3><button type="button" class="pop-close">&times;</button></div>
-		<div class="pop-content">
+		<div class="pop-body">
 			<p class="notice-box info mb20">우측 패널 "즐겨찾기" 버튼을 직접 구성합니다. 메뉴에서 고르거나 현재 화면을 바로 추가하고, 이름을 바꾸고, 드래그로 순서를 바꿀 수 있습니다.</p>
-			<table class="table-list" id="fav-edit">
+			<table class="list-table" id="fav-edit">
 				<thead><tr><th style="width:30px"></th><th style="width:40px">아이콘</th><th style="width:160px">이름</th><th>주소</th><th style="width:60px"></th></tr></thead>
 				<tbody></tbody>
 			</table>
@@ -344,17 +346,17 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
 	</div>
 </div>
-<div class="popup-wrap" id="pop-match">
-	<div class="popup-bg"></div>
-	<div class="popup-box lg">
+<div class="pop" id="pop-match">
+	<div class="pop-bg"></div>
+	<div class="pop-box lg">
 		<div class="pop-head"><h3>입금 분류 · 홍길동 132,000원 (국민 · 12-13 09:12)</h3><button type="button" class="pop-close">&times;</button></div>
-		<div class="pop-content">
-<form data-demo>	<table class="table-form col2">
+		<div class="pop-body">
+<form data-demo>	<table class="form-table col2">
 		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
 		<tbody>
 		<tr><th>자동 제안</th><td colspan="3"><div class="notice-box info">B2026-0186 대한학원 호스팅 1G 132,000 과 금액 일치 (청구 미입금 154,000 중)</div></td></tr>
 		<tr><th>고객</th><td><div class="inline"><input type="text" name="" value="대한학원" class="md" placeholder=""><a href="#" class="btn-white small" >검색</a></div></td><th>청구</th><td><select name="" class="lg"><option>B2026-0186 호스팅+도메인 154,000 (미입금)</option><option>청구 없이 직접 항목 지정</option></select></td></tr>
-		<tr><th>입금 항목 <small class="fc-gray">동시 체크</small></th><td colspan="3"><table class="table-list"><thead><tr><th style="width:30px"></th><th>구분</th><th>내용</th><th style="width:100px">청구액</th><th style="width:100px">배분</th></tr></thead><tbody><tr><td><input type="checkbox" checked></td><td data-th="구분"><span class="badge line">호스팅</span></td><td data-th="내용" class="l">이지워크 호스팅 1G · abc-academy.co.kr</td><td data-th="청구액" class="r">132,000</td><td data-th="배분"><input type="text" name="" value="132,000" class="xs" placeholder=""></td></tr><tr><td><input type="checkbox"></td><td data-th="구분"><span class="badge line">도메인</span></td><td data-th="내용" class="l">abc-academy.co.kr 1년</td><td data-th="청구액" class="r">22,000</td><td data-th="배분"><input type="text" name="" value="0" class="xs" placeholder=""></td></tr></tbody></table><div class="est-total"><span>입금 <b>132,000</b></span><span>배분 <b>132,000</b></span><span class="final">잔액 <b>0</b></span></div><span class="help">도메인 22,000은 미입금으로 남아 청구가 "부분 입금" 상태가 됩니다</span></td></tr>
+		<tr><th>입금 항목 <small class="fc-gray">동시 체크</small></th><td colspan="3"><table class="list-table"><thead><tr><th style="width:30px"></th><th>구분</th><th>내용</th><th style="width:100px">청구액</th><th style="width:100px">배분</th></tr></thead><tbody><tr><td><input type="checkbox" checked></td><td data-th="구분"><span class="badge line">호스팅</span></td><td data-th="내용" class="l">이지워크 호스팅 1G · abc-academy.co.kr</td><td data-th="청구액" class="r">132,000</td><td data-th="배분"><input type="text" name="" value="132,000" class="xs" placeholder=""></td></tr><tr><td><input type="checkbox"></td><td data-th="구분"><span class="badge line">도메인</span></td><td data-th="내용" class="l">abc-academy.co.kr 1년</td><td data-th="청구액" class="r">22,000</td><td data-th="배분"><input type="text" name="" value="0" class="xs" placeholder=""></td></tr></tbody></table><div class="est-total"><span>입금 <b>132,000</b></span><span>배분 <b>132,000</b></span><span class="final">잔액 <b>0</b></span></div><span class="help">도메인 22,000은 미입금으로 남아 청구가 "부분 입금" 상태가 됩니다</span></td></tr>
 		<tr><th>입금자명 기록</th><td colspan="3"><div class="chk-group"><label><input type="checkbox" checked> "홍길동" 을 대한학원 입금자명으로 기억 (다음부터 자동매칭)</label></div></td></tr>
 		<tr><th>처리</th><td colspan="3"><div class="chk-group"><label><input type="checkbox" checked> 호스팅 기간 1년 연장</label><label><input type="checkbox" checked> 계산서 발행 (입금분 132,000)</label><label><input type="checkbox" checked> 고객 입금 확인 알림톡</label></div></td></tr>
 		</tbody>

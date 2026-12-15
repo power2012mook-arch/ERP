@@ -7,7 +7,9 @@
 <title>제안서 작성 - 이지워크 ERP</title>
 <link rel="stylesheet" href="../assets/tabler-icons/tabler-icons.min.css">
 <link rel="stylesheet" href="../assets/css/reset.css">
-<link rel="stylesheet" href="../assets/css/admin.css">
+<link rel="stylesheet" href="../assets/css/common.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/module.css">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -152,7 +154,7 @@
 	<div class="box">
 		<div class="box-head"><h3>기본 정보</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
-	<table class="table-form col2">
+	<table class="form-table col2">
 		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
 		<tbody>
 		<tr><th>문서번호</th><td><span class="readonly">PR2026-0031 (자동)</span></td><th>작성일</th><td><input type="date" name="" value="2026-12-13" class="sm" placeholder=""></td></tr>
@@ -169,7 +171,7 @@
 	<div class="box">
 		<div class="box-head"><h3>문서 구성<small>견적서와 제안서는 같은 문서 — 섹션 구성만 다름</small></h3><div class="inline"></div></div>
 		<div class="box-body nopad">
-	<table class="table-form">
+	<table class="form-table">
 		<colgroup><col style="width:160px"><col></colgroup>
 		<tbody>
 		<tr><th>구성</th><td><div class="btn-toggle"><button type="button">간단 견적서 (메뉴·금액만)</button><button type="button" class=on>상세 제안서 (전체)</button><button type="button">회사소개서</button></div><div class="chk-group mt10"><label><input type="checkbox" checked> 회사소개</label><label><input type="checkbox" checked> 현 사이트 진단</label><label><input type="checkbox" checked> 기획·디자인·프로그램 제안</label><label><input type="checkbox" checked> 메뉴 구성·금액</label><label><input type="checkbox" checked> 서버·부가</label><label><input type="checkbox" checked> 최종 금액</label><label><input type="checkbox" checked> 레퍼런스(포트폴리오)</label><label><input type="checkbox" checked> 연혁·납품사례</label><label><input type="checkbox" checked> 문의 폼</label></div><span class="help">체크한 섹션만 HTML·PDF에 나갑니다 · 아래 입력 박스도 체크에 맞춰 열립니다</span></td></tr>
@@ -180,7 +182,7 @@
 	<div class="box">
 		<div class="box-head"><h3>개발 정보</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
-	<table class="table-form col2">
+	<table class="form-table col2">
 		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
 		<tbody>
 		<tr><th>개발기간</th><td><div class="chk-group"><label><input type="radio" name="pd" checked> 1~2개월</label><label><input type="radio" name="pd"> 2~3개월</label><label><input type="radio" name="pd"> 3~6개월</label><label><input type="radio" name="pd"> 협의</label></div></td><th>하자보수</th><td><div class="chk-group"><label><input type="radio" name="wr" checked> 1년</label><label><input type="radio" name="wr"> 2년</label><label><input type="radio" name="wr"> 3년</label><label><input type="radio" name="wr"> 협의</label></div></td></tr>
@@ -196,7 +198,7 @@ https://example-goods.kr</textarea></td></tr>
 	<div class="box">
 		<div class="box-head"><h3>제안 내용 (기획 · 디자인 · 프로그램)<small>AI 초안 → 직원이 다듬어서 확정 · 간단 견적이면 건너뜀</small></h3><div class="inline"></div></div>
 		<div class="box-body nopad">
-	<table class="table-form">
+	<table class="form-table">
 	<tr><th>기획 제안내용</th><td><div class="inline mb10"><a href="#" class="btn-navy mini" ><i class="ti ti-wand"></i> AI로 기획 제안 작성</a><span class="fs-xs fc-gray">타겟 업체 정보 + 회사정보 + 선택한 레퍼런스를 바탕으로 초안 생성</span></div><textarea style="height:90px">현 사이트는 영문 미지원·모바일 깨짐 상태입니다. 바이어가 가장 먼저 찾는 "작품 라인업 → 판권 문의" 동선을 1뎁스로 올리고, 굿즈는 카탈로그와 자사몰을 분리해 B2B·B2C를 나눕니다.</textarea></td></tr>
 	<tr><th>기획 제안이미지</th><td><div class="inline"><div class="filebox"><input type="text" class="upload-name" readonly><label class="btn-white" for="f-기획">파일 선택</label><input type="file" id="f-기획" multiple></div><a href="#" class="btn-white small" >포트폴리오에서 선택</a></div></td></tr>
 	<tr><th>디자인 제안내용</th><td><div class="inline mb10"><a href="#" class="btn-navy mini" ><i class="ti ti-wand"></i> AI로 디자인 제안 작성</a><span class="fs-xs fc-gray">타겟 업체 정보 + 회사정보 + 선택한 레퍼런스를 바탕으로 초안 생성</span></div><textarea style="height:90px">콘텐츠 IP가 주인공이 되도록 흰 배경 + 키비주얼 중심. 굿즈 카탈로그는 썸네일 그리드, 커머스는 상품 중심 레이아웃.</textarea></td></tr>
@@ -229,7 +231,7 @@ https://example-goods.kr</textarea></td></tr>
 		</div>
 		<div>
 			<p class="fs-xs fc-gray mb10">적용 결과 (제안서에 이 표로 노출)</p>
-	<table class="table-list">
+	<table class="list-table">
 		<thead><tr>
 			<th>1Depth</th>
 			<th>2Depth</th>
@@ -321,7 +323,7 @@ https://example-goods.kr</textarea></td></tr>
 	<div class="box">
 		<div class="box-head"><h3>서버 상세</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
-	<table class="table-form col2">
+	<table class="form-table col2">
 		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
 		<tbody>
 		<tr><th>웹호스팅</th><td><div class="chk-group"><label><input type="radio" name="hs" checked> 2G</label><label><input type="radio" name="hs"> 3G</label><label><input type="radio" name="hs"> 5G</label><label><input type="radio" name="hs"> 10G</label><label class="ml10"><input type="checkbox" checked> 1년 무료지원</label></div></td><th>도메인</th><td><div class="chk-group"><label><input type="radio" name="dm" checked> 1개</label><label><input type="radio" name="dm"> 2개</label><label><input type="radio" name="dm"> 3개</label><label class="ml10"><input type="checkbox" checked> 1년 무료지원</label></div></td></tr>
@@ -333,7 +335,7 @@ https://example-goods.kr</textarea></td></tr>
 	<div class="box">
 		<div class="box-head"><h3>최종 금액</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
-	<table class="table-form col2">
+	<table class="form-table col2">
 		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
 		<tbody>
 		<tr><th>총금액</th><td><div class="inline"><input type="text" name="" value="17,000,000" class="sm" placeholder=""><span>원 (메뉴 합계 7,000,000 + 개발·디자인 10,000,000)</span></div></td><th>부가세</th><td><div class="inline"><input type="text" name="" value="1,700,000" class="sm" placeholder=""><span>원 (10% 자동)</span></div></td></tr>
@@ -359,7 +361,7 @@ https://example-goods.kr</textarea></td></tr>
 		<li><a href="#"><span class="thumb"></span><b>넥스필 유럽</b><small>영문 사이트</small></a></li>
 		<li><a href="#"><span class="thumb"></span><b>더랩샵</b><small>쇼핑몰</small></a></li>
 	</ul>
-		<div class="pg-wrap"><a href="#">&laquo;</a><strong>1</strong><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#">5</a><a href="#">&raquo;</a></div>
+		<div class="list-paging"><a href="#">&laquo;</a><strong>1</strong><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#">5</a><a href="#">&raquo;</a></div>
 		</div>
 		<div>
 			<p class="fs-xs fc-gray mb10">선택된 레퍼런스 <b>3</b>건 — 제안서 "포트폴리오" 섹션에 노출 · 클릭하면 제외</p>
@@ -375,7 +377,7 @@ https://example-goods.kr</textarea></td></tr>
 	<div class="box">
 		<div class="box-head"><h3>발송</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
-	<table class="table-form">
+	<table class="form-table">
 		<colgroup><col style="width:160px"><col></colgroup>
 		<tbody>
 		<tr><th>알림 방법</th><td><div class="chk-group"><label><input type="checkbox" checked> 이메일</label><label><input type="checkbox" checked> 알림톡</label><label><input type="checkbox"> 문자</label></div></td></tr>
@@ -389,7 +391,7 @@ https://example-goods.kr</textarea></td></tr>
 	</table>
 		</div>
 	</div>
-<div class="btn-group"><a href="proposal_doc_list.html" class="btn-white" >목록</a><button type="submit" class="btn-white">임시저장</button><a href="../proposal/index.html" class="btn-navy" >미리보기 (HTML)</a><a href="#" class="btn-white" >PDF</a><button type="submit" class="btn-main">발송하기</button></div>
+<div class="form-btn"><a href="proposal_doc_list.html" class="btn-white" >목록</a><button type="submit" class="btn-white">임시저장</button><a href="../proposal/index.html" class="btn-navy" >미리보기 (HTML)</a><a href="#" class="btn-white" >PDF</a><button type="submit" class="btn-main">발송하기</button></div>
 </form>
 </main>
 <!-- #rpanel : 개인 패널 (우) -->
@@ -421,11 +423,11 @@ https://example-goods.kr</textarea></td></tr>
 </aside>
 </div>
 <!-- 패널·위젯 설정 팝업 (개인별 저장) -->
-<div class="popup-wrap" id="pop-widget">
-	<div class="popup-bg"></div>
-	<div class="popup-box">
+<div class="pop" id="pop-widget">
+	<div class="pop-bg"></div>
+	<div class="pop-box">
 		<div class="pop-head"><h3>패널 · 위젯 설정</h3><button type="button" class="pop-close">&times;</button></div>
-		<div class="pop-content">
+		<div class="pop-body">
 			<p class="notice-box info mb20">좌·우 패널과 위젯은 직원별로 저장됩니다. 체크하면 바로 반영됩니다. 순서·좌우 이동은 패널의 위젯 제목 옆 ▲▼⇄ 버튼 또는 드래그.</p>
 			<div class="widget-opt">
 				<div class="opt-col">
@@ -445,13 +447,13 @@ https://example-goods.kr</textarea></td></tr>
 	</div>
 </div>
 <!-- 즐겨찾기 편집 팝업 (개인별 저장) -->
-<div class="popup-wrap" id="pop-fav">
-	<div class="popup-bg"></div>
-	<div class="popup-box">
+<div class="pop" id="pop-fav">
+	<div class="pop-bg"></div>
+	<div class="pop-box">
 		<div class="pop-head"><h3>즐겨찾기 편집</h3><button type="button" class="pop-close">&times;</button></div>
-		<div class="pop-content">
+		<div class="pop-body">
 			<p class="notice-box info mb20">우측 패널 "즐겨찾기" 버튼을 직접 구성합니다. 메뉴에서 고르거나 현재 화면을 바로 추가하고, 이름을 바꾸고, 드래그로 순서를 바꿀 수 있습니다.</p>
-			<table class="table-list" id="fav-edit">
+			<table class="list-table" id="fav-edit">
 				<thead><tr><th style="width:30px"></th><th style="width:40px">아이콘</th><th style="width:160px">이름</th><th>주소</th><th style="width:60px"></th></tr></thead>
 				<tbody></tbody>
 			</table>
