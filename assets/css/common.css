@@ -4,6 +4,9 @@
    폼 요소 / 버튼 / 배지 / 탭 / 스위치 / 스텝 / 알림 / 유틸
    ============================================================ */
 
+/* 아이콘 : 얇은 선 SVG 스프라이트 (assets/icons/sprite.svg) */
+.ti{display:inline-block;width:1em;height:1em;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto;}
+
 /* ------------------------------------------------------------
    폼 요소
    ------------------------------------------------------------ */
@@ -127,7 +130,7 @@ body.help-on .help{display:block;}
 .step-flow span{padding:0 12px;line-height:28px;font-size:var(--fs-sm);background:var(--light);border:1px solid var(--line);color:var(--gray);}
 .step-flow span.done{background:var(--mint);border-color:var(--green);color:var(--green);}
 .step-flow span.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700;}
-.step-flow i{color:var(--line);font-size:var(--fs-xs);}
+.step-flow .ti{color:var(--line);font-size:var(--fs-xs);}
 
 .progress{height:6px;background:var(--line-light);min-width:80px;}
 .progress i{display:block;height:100%;background:var(--main);}
@@ -151,7 +154,7 @@ body.help-on .help{display:block;}
 .saved-toast{position:fixed;right:20px;bottom:20px;z-index:200;padding:10px 16px;background:var(--navy);color:#fff;font-size:var(--fs-md);display:none;}
 .saved-toast.on{display:block;}
 .autosave{padding:12px 16px;}
-.autosave i{color:var(--green);}
+.autosave .ti{color:var(--green);}
 .empty{padding:50px 0;text-align:center;color:var(--gray);font-size:var(--fs-md);}
 
 /* 연동 상태 점 */

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """고객 마이페이지 (client/) — 웹앱형"""
-from gen_common import OUT, FA, VER, badge, steps, os
+from gen_common import OUT, FA, VER, badge, steps, os, icons
 
 NAV = [('home', '홈', 'index.html', 'ti-home'), ('project', '내 프로젝트', 'project_list.html', 'ti-folder-open'), ('request', '요청사항', 'request_list.html', 'ti-tools'), ('service', '서비스·만료', 'service_list.html', 'ti-server'), ('payment', '결제·계산서', 'payment_list.html', 'ti-file-invoice')]
 
@@ -40,7 +40,7 @@ def cpage(fn, title, active, body, h2=None, small='', extra_pop=''):
 </html>
 '''
     with open(os.path.join(OUT, 'client', fn), 'w', encoding='utf-8') as f:
-        f.write(html)
+        f.write(icons(html))
     print('  client/' + fn)
 
 
@@ -109,7 +109,7 @@ login = f'''<!DOCTYPE html>
 </body>
 </html>
 '''
-open(os.path.join(OUT, 'client', 'login.html'), 'w', encoding='utf-8').write(login)
+open(os.path.join(OUT, 'client', 'login.html'), 'w', encoding='utf-8').write(icons(login))
 print('  client/login.html')
 
 # 홈

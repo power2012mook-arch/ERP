@@ -4,7 +4,13 @@ import os, re, time
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-FA = '<link rel="stylesheet" href="../assets/tabler-icons/tabler-icons.min.css">'
+FA = ''
+ICON_RE = r'<i class="ti ti-([a-z0-9-]+)((?: [a-z0-9-]+)*)"([^>]*)></i>'
+
+
+def icons(html):
+    """<i class="ti ti-x"> → 얇은 선 SVG 스프라이트"""
+    return re.sub(ICON_RE, lambda m: f'<svg class="ti ti-{m.group(1)}{m.group(2)}"{m.group(3)}><use href="../assets/icons/sprite.svg#{m.group(1)}"/></svg>', html)
 
 GNB = [
     ('project',     '프로젝트',     'project_list.html'),
@@ -129,7 +135,7 @@ def header(active):
 				<a href="my_work.html">알림 전체보기</a>
 			</div>
 		</li>
-		<li class="hover"><button type="button" data-dropdown><i class="ti ti-messages"></i><span>커뮤니티</span></button>
+		<li class="hover"><button type="button" data-dropdown><i class="ti ti-messages"></i><span>게시판</span></button>
 			<div class="dropdown">
 				<div class="dd-tit">사내 게시판</div>
 				<a href="board_list.html">공지사항</a>
@@ -364,6 +370,7 @@ def page(filename, title, active, body, h2=None, h2_small='', actions='', extra_
     html += f'\t<div class="page-head"><h2>{h2}<small>{h2_small}</small></h2><div class="actions">{actions}</div></div>\n'
     html += body
     html += '</main>\n' + RPANEL + '</div>\n' + POP_WIDGET + POP_FAV + extra_pop + FOOT
+    html = icons(html)
     with open(os.path.join(OUT, 'admin', filename), 'w', encoding='utf-8') as f:
         f.write(html)
     print('  admin/' + filename)

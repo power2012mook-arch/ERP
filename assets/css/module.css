@@ -23,7 +23,7 @@
 .widget .memo-write input{height:30px;}
 .widget .fav-list{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 6px;}
 .widget .fav-list a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border:1px solid var(--line);border-radius:var(--rd-xs);font-size:var(--fs-sm);background:#fff;}
-.widget .fav-list a i{font-size:20px;color:var(--main);}
+.widget .fav-list a .ti{font-size:22px;color:var(--main);}
 .widget .sch-list li{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:6px;font-size:var(--fs-sm);}
 .widget .sch-list li b{color:var(--main);font-size:var(--fs-sm);}
 
@@ -31,7 +31,7 @@
 .widget-opt{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);}
 .widget-opt .opt-col h4{font-size:var(--fs-md);margin-bottom:8px;color:var(--gray);}
 .widget-opt label{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--line);margin-bottom:6px;font-size:var(--fs-md);cursor:pointer;}
-.widget-opt label i{display:none;}
+.widget-opt label .ti{display:none;}
 
 /* ------------------------------------------------------------
    box : 흰 카드 (제목줄 + 내용)

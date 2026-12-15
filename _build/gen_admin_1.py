@@ -22,7 +22,7 @@ login = head('로그인') + '''<div id="login">
 </body>
 </html>
 '''
-open(os.path.join(OUT, 'admin', 'login.html'), 'w', encoding='utf-8').write(login)
+open(os.path.join(OUT, 'admin', 'login.html'), 'w', encoding='utf-8').write(icons(login))
 print('  admin/login.html')
 
 # ---------------- 대시보드 ----------------

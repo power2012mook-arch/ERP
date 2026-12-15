@@ -177,11 +177,11 @@
 	function renderFav(){
 		var box = $('#fav-list'); if(!box) return;
 		box.innerHTML = getFav().map(function(f){
-			return '<a href="' + f.u + '"><i class="ti ' + (f.i || 'ti-star') + '"></i>' + f.n + '</a>';
+			var ic = (f.i || 'ti-star'); return '<a href="' + f.u + '"><svg class="ti ' + ic + '"><use href="../assets/icons/sprite.svg#' + ic.replace(/^ti-/, '') + '"/></svg>' + f.n + '</a>';
 		}).join('') || '<span class="fs-xs fc-gray" style="grid-column:span 2;padding:6px">편집에서 추가하세요</span>';
 	}
 	function favRow(f){
-		return '<tr draggable="true"><td class="drag"><i class="ti ti-grip-vertical fc-gray"></i></td>' +
+		return '<tr draggable="true"><td class="drag"><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg></td>' +
 			'<td><input type="text" value="' + (f.i || 'ti-star') + '" class="fav-i" style="width:100%"></td>' +
 			'<td><input type="text" value="' + f.n + '" class="fav-n" style="width:100%"></td>' +
 			'<td><input type="text" value="' + f.u + '" class="fav-u" style="width:100%"></td>' +
