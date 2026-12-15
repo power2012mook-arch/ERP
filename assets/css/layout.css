@@ -44,7 +44,7 @@ body.pop-open{overflow:hidden;}
 
 /* 유틸 : 도움말 · 알림 · 커뮤니티 · 프로필 */
 #header .util{flex:0 0 auto;display:flex;align-items:center;gap:2px;padding:0 14px;background:var(--navy-dark);border-left:1px solid var(--navy-line);}
-#header .util > li{position:relative;}
+#header .util > li{position:relative;display:flex;align-items:center;height:var(--header-h);}
 #header .util > li > a,#header .util > li > button{display:flex;align-items:center;gap:6px;height:40px;padding:0 10px;color:#ccc;font-size:var(--fs-sm);border:0;}
 #header .util > li > a i,#header .util > li > button i{font-size:18px;}
 #header .util .badge-cnt{position:absolute;top:4px;right:4px;min-width:14px;height:14px;padding:0 3px;background:var(--accent);color:#fff;font-size:9px;line-height:14px;text-align:center;border-radius:7px;border:1px solid var(--navy-dark);}
@@ -52,7 +52,7 @@ body.pop-open{overflow:hidden;}
 #header .util .profile img{width:40px;height:40px;border-radius:50%;background:#fff;}
 #header .util .profile span{color:#fff;}
 #header .util > li.hover:hover .dropdown{display:block;}
-#header .util .dropdown{display:none;position:absolute;right:0;top:50px;min-width:200px;background:#fff;border-radius:3px;color:var(--text);padding:8px 0;}
+#header .util .dropdown{display:none;position:absolute;right:0;top:calc(100% - 10px);min-width:200px;background:#fff;border-radius:3px;color:var(--text);padding:8px 0;}
 #header .util > li.open .dropdown{display:block;}
 #header .util .dropdown a{display:block;padding:0 20px;line-height:30px;font-size:var(--fs-sm);}
 #header .util .dropdown .divider{height:1px;background:var(--line);margin:8px 0;}
