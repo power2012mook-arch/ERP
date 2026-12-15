@@ -104,7 +104,7 @@ for d in data:
 inner = search_bar([['진행단계 전체', '계약', '기획', '디자인', '퍼블리싱', '개발', '검수', '완료', '보류'], ['담당자 전체', '김기태', '묵', '유양희'], ['구분 전체', '홈페이지', '쇼핑몰', 'ERP·솔루션', '앱', '이전·호스팅만'], ['이용서비스', '유지보수 정액', '호스팅', 'SSL', '앱', 'PG', 'SMS', '알림톡'], ['코멘트', '고객 코멘트 미확인', '7일 이상 코멘트 없음'], '|', inp(typ='date', cls='sm'), '<span>~</span>', inp(typ='date', cls='sm')], '업체명, 도메인, 고객명, 연락처')
 inner += list_info(286, '<span class="fs-xs fc-gray">제목 클릭 → 정렬 · 행 클릭 → 상세</span>')
 inner += table(['단계', '업체명 / 사이트', '고객명 / 연락처', '담당', '계약금액', '계약일 / 오픈일', '이용서비스', '코멘트', ''], rows, check=True)
-inner += list_btn('<div class="inline">' + btn('선택삭제', 'btn-red-line small') + '' + sel(['일괄변경', '계약', '기획', '디자인', '퍼블리싱', '개발', '검수', '완료', '보류'], 'md') + btn('적용', 'btn-white small') + btn('선택코멘트', 'btn-navy small', attrs='data-pop="#pop-bulk-cmt"') + btn('엑셀', 'btn-white small') + '</div>', btn('신규 프로젝트', 'btn-main small', 'project_form.html'))
+inner += list_btn('<div class="inline">' + btn('선택삭제', 'btn-red-line small') + '' + sel(['일괄변경', '계약', '기획', '디자인', '퍼블리싱', '개발', '검수', '완료', '보류'], 'md') + btn('적용', 'btn-white small') + btn('선택코멘트', 'btn-navy small', attrs='data-pop="#pop-bulk-cmt"') + '</div>', btn('신규 프로젝트', 'btn-main small', 'project_form.html'))
 inner += paging()
 bulk_cmt = popup('pop-bulk-cmt', '선택코멘트 · 프로젝트 3건', '<form data-demo>' + form_table([
     ('대상', '<span class="readonly">한빛교육그룹 · ABC산업 · 새하늘병원</span>'),

@@ -11,7 +11,7 @@ rows = [
     [(f'<a href="customer_view.html" class="tit">XYZ병원</a><span class="sub">ID xyz</span>', 'class="l"'), ('의료법인 XYZ', 'class="l"'), '정OO', '010-8080-8181', '2', '호스팅', ('3,300,000', 'class="r fc-red"'), '2026-11-02', badge('거래중', 'green'), btn('상세', 'btn-white mini', 'customer_view.html')],
     [(f'<a href="customer_view.html" class="tit">엠지코리아</a><span class="sub">ID mgkorea</span>', 'class="l"'), ('(주)엠지코리아', 'class="l"'), '문OO', '010-7171-7272', '1', '-', ('0', 'class="r"'), '2025-06-10', badge('휴면', 'gray'), btn('상세', 'btn-white mini', 'customer_view.html')],
 ]
-inner = search_bar([['유형 전체', '기업', '기관·협회', '병원', '학원', '개인'], ['상태 전체', '거래중', '휴면', '해지'], ['이용서비스', '호스팅', '도메인', '유지보수', 'SSL', '앱']], '업체명, 사업자명, 사업자번호, 담당자, 연락처') + list_info(703, '거래중 <b>512</b> · 휴면 <b>191</b>') + table(['회원 / 로그인ID', '사업자', '담당자', '휴대전화', '프로젝트', '이용서비스', '미수금', '코멘트', '최근 접속', '상태', '관리'], [r[:7] + [c] + r[7:] for r, c in zip(rows, ['<b class="fc-red">!</b> 4', '2', '1', '<b class="fc-red">!</b> 3', '0'])], check=True) + list_btn(btn('선택 안내 발송', 'btn-white small') + btn('엑셀', 'btn-white small'), btn('고객 등록', 'btn-main small', 'customer_form.html')) + paging()
+inner = search_bar([['유형 전체', '기업', '기관·협회', '병원', '학원', '개인'], ['상태 전체', '거래중', '휴면', '해지'], ['이용서비스', '호스팅', '도메인', '유지보수', 'SSL', '앱']], '업체명, 사업자명, 사업자번호, 담당자, 연락처') + list_info(703, '거래중 <b>512</b> · 휴면 <b>191</b>') + table(['회원 / 로그인ID', '사업자', '담당자', '휴대전화', '프로젝트', '이용서비스', '미수금', '코멘트', '최근 접속', '상태', '관리'], [r[:7] + [c] + r[7:] for r, c in zip(rows, ['<b class="fc-red">!</b> 4', '2', '1', '<b class="fc-red">!</b> 3', '0'])], check=True) + list_btn(btn('선택 안내 발송', 'btn-white small'), btn('고객 등록', 'btn-main small', 'customer_form.html')) + paging()
 body = stats([('전체 고객', '703', '개사', True), ('거래중', '512', '개사'), ('마이페이지 가입', '465', '개사'), ('미수금 고객', '8', '개사')]) + '<p class="notice-box info mb10">이지워크에서 <b>회원 = 고객</b>입니다. 회원 계정 1개(마이페이지 로그인) → 사업자 N개(계산서 단위) → 프로젝트 N개. 직원은 설정 > 직원 관리로 분리.</p>\n' + box('회원(고객) 목록', inner)
 page('customer_list.html', '회원관리', 'member', body, actions=btn('회원 등록', 'btn-main', 'customer_form.html'))
 
@@ -88,7 +88,7 @@ rows = [
     ['T2026-0409', '2026-12-08', (f'<a href="tax_form.html" class="tit">새하늘병원</a><span class="sub">567-89-01234</span>', 'class="l"'), ('유지보수 (12월)', 'class="l"'), '유지보수', ('1,500,000', 'class="r"'), ('150,000', 'class="r"'), ('1,650,000', 'class="r fw-b"'), badge('발행', 'green'), badge('입금', 'green'), '유양희', btn('보기', 'btn-white mini', 'tax_form.html')],
     ['T2026-0408', '2026-12-05', (f'<a href="tax_form.html" class="tit">케미코무역</a><span class="sub">678-90-12345</span>', 'class="l"'), ('홈페이지 제작 잔금', 'class="l"'), '프로젝트', ('1,320,000', 'class="r"'), ('132,000', 'class="r"'), ('1,452,000', 'class="r fw-b"'), badge('발행', 'green'), badge('입금', 'green'), '유양희', btn('보기', 'btn-white mini', 'tax_form.html')],
 ]
-inner = search_bar([['상태 전체', '대기', '발행', '전송완료', '취소'], ['입금 전체', '입금', '미입금'], ['구분 전체', '프로젝트', '호스팅', '도메인', '유지보수', 'SSL', '기타'], '|', inp(typ='date', cls='sm', val='2026-12-01'), '<span>~</span>', inp(typ='date', cls='sm', val='2026-12-31')], '사업자명, 사업자번호, 품목') + list_info(412, '이달 발행 <b>18</b>건 · 공급가 <b>31,250,000</b> · 미입금 <b class="fc-red">3,432,000</b>') + table(['번호', '작성일', '사업자', '품목', '구분', '공급가', '세액', '합계', '발행', '입금', '담당', '관리'], rows, check=True) + list_btn(btn('선택 발행 (팝빌)', 'btn-navy small') + btn('선택 입금 처리', 'btn-white small') + btn('엑셀', 'btn-white small'), btn('계산서 작성', 'btn-main small', 'tax_form.html')) + paging()
+inner = search_bar([['상태 전체', '대기', '발행', '전송완료', '취소'], ['입금 전체', '입금', '미입금'], ['구분 전체', '프로젝트', '호스팅', '도메인', '유지보수', 'SSL', '기타'], '|', inp(typ='date', cls='sm', val='2026-12-01'), '<span>~</span>', inp(typ='date', cls='sm', val='2026-12-31')], '사업자명, 사업자번호, 품목') + list_info(412, '이달 발행 <b>18</b>건 · 공급가 <b>31,250,000</b> · 미입금 <b class="fc-red">3,432,000</b>') + table(['번호', '작성일', '사업자', '품목', '구분', '공급가', '세액', '합계', '발행', '입금', '담당', '관리'], rows, check=True) + list_btn(btn('선택 발행 (팝빌)', 'btn-navy small') + btn('선택 입금 처리', 'btn-white small'), btn('계산서 작성', 'btn-main small', 'tax_form.html')) + paging()
 page('tax_list.html', '세금계산서', 'tax', stats([('이달 발행', '18', '건', True), ('이달 공급가', '31,250,000', '원'), ('미입금', '3,432,000', '원'), ('발행 대기', '4', '건')]) + box('세금계산서 목록', inner, '팝빌 연동 · 국세청 전송'), actions=btn('계산서 작성', 'btn-main', 'tax_form.html'))
 
 body = '<form data-demo>\n' + box('공급받는자', form_table([
@@ -117,7 +117,7 @@ for m, a, b, c, d, e in [('2026-12', '12,600,000', '2,145,000', '1,980,000', '4,
     tot = sum(int(x.replace(',', '')) for x in [a, b, c, d, e])
     rows.append([f'<b>{m}</b>', (a, 'class="r"'), (b, 'class="r"'), (c, 'class="r"'), (d, 'class="r"'), (e, 'class="r"'), (f'<b>{tot:,}</b>', 'class="r"'), btn('상세', 'btn-white mini')])
 body = stats([('2026년 누적 매출', '186,450,000', '원', True), ('제작', '128,300,000', '원'), ('호스팅·도메인', '22,150,000', '원'), ('유지보수', '35,200,000', '원')])
-body += box('월별 매출 현황', table(['월', '제작(프로젝트)', '호스팅·도메인', 'SSL·앱', '유지보수', 'AS(유료)', '합계', ''], rows), '입금 장부 기준 (계좌·카드·직접입력 합산) · 청구 항목 구분으로 집계', sel(['2026년', '2025년', '2024년'], 'sm') + btn('엑셀', 'btn-white small'))
+body += box('월별 매출 현황', table(['월', '제작(프로젝트)', '호스팅·도메인', 'SSL·앱', '유지보수', 'AS(유료)', '합계', ''], rows), '입금 장부 기준 (계좌·카드·직접입력 합산) · 청구 항목 구분으로 집계', sel(['2026년', '2025년', '2024년'], 'sm'))
 body += box('미수금 현황 <small>청구 관리와 동일</small>', table(['사업자', '내용', '청구일', '경과', '금액', '안내', ''], [[('의료법인 XYZ', 'class="l"'), ('홈페이지 잔금', 'class="l"'), '2026-11-27', ('16일', 'class="fc-red fw-b"'), ('3,300,000', 'class="r"'), '2회', btn('독촉 안내', 'btn-red-line mini')], [('대한학원', 'class="l"'), ('호스팅·도메인', 'class="l"'), '2026-12-10', '3일', ('132,000', 'class="r"'), '1회', btn('안내', 'btn-white mini')]]))
 page('sales_list.html', '매출 현황', 'tax', body)
 
@@ -373,7 +373,6 @@ sec_code = form_table([
 ])
 sec_priv = form_table([
     ('개인정보 열람 로그', '<div class="chk-group"><label><input type="checkbox" checked disabled> 고객·회원 상세 열람</label><label><input type="checkbox" checked disabled> 엑셀 다운로드 (어떤 조건으로 몇 건)</label><label><input type="checkbox" checked disabled> FTP·계정·급여 열람</label><label><input type="checkbox" checked> 검색 조건</label></div><span class="help">개인정보보호법 — 접근기록 1년 이상 보관, 월 1회 점검. 회색은 해제 불가</span>'),
-    ('엑셀 다운로드', '<div class="chk-group"><label><input type="radio" name="xl" checked> 권한 있는 직원만 + 사유 입력</label><label><input type="radio" name="xl"> 관리자만</label></div><div class="inline mt10"><span>1회 최대</span>' + inp('', '1,000', 'sm') + '<span>건 · 파일 비밀번호 자동 설정</span></div>'),
     ('퇴사 처리', '<div class="chk-group"><label><input type="checkbox" checked> 퇴사일 당일 계정 자동 정지</label><label><input type="checkbox" checked> 등록 기기·세션 전부 만료</label><label><input type="checkbox" checked> 담당 프로젝트·요청 재배정 알림</label></div>'),
     ('보관 기간', '<div class="inline"><span>탈퇴 고객</span>' + inp('', '1', 'sm') + '<span>년 · 종료 문의</span>' + inp('', '3', 'sm') + '<span>년 · 로그</span>' + inp('', '2', 'sm') + '<span>년 후 자동 삭제(법정 보관 항목 제외)</span></div>'),
     ('월간 점검', '<div class="chk-group"><label><input type="checkbox" checked> 매월 1일 관리자에게 접근기록 요약 메일 (열람 많은 직원·시간 외 접속·엑셀 다운로드)</label></div>'),
@@ -388,14 +387,13 @@ sec_body = '<form data-demo>\n' + tabs([('sc1', '로그인·접근', sec_login),
 config_page('config_security.html', '보안·파일', stats([('보안 점검 (12-13 03:00)', '양호', '', True), ('2단계 인증 미등록 직원', '2', '명'), ('24시간 로그인 실패 IP 차단', '0', '건'), ('이달 개인정보 열람 로그', '14', '건')]) + sec_body)
 config_page('config_backup.html', '백업', box('백업', form_table([('자동 백업', '<div class="chk-group"><label><input type="checkbox" checked> 매일 03:00 DB</label><label><input type="checkbox" checked> 매주 일 03:30 data 폴더</label></div>'), ('보관', '<div class="inline">' + inp('', '30', 'sm') + '<span>일</span></div>'), ('외부 저장', sel(['없음', 'FTP', 'S3 호환'], 'sm')), ('즉시 백업', btn('DB 백업', 'btn-navy small') + ' ' + btn('DB + 파일 백업', 'btn-white small'))])) + box('백업 이력', table(['일시', '구분', '용량', '결과', ''], [['2026-12-13 03:00', 'DB', '48MB', badge('성공', 'green'), btn('다운', 'btn-white mini')], ['2026-12-12 03:00', 'DB', '48MB', badge('성공', 'green'), btn('다운', 'btn-white mini')], ['2026-12-07 03:30', 'DB+파일', '2.1GB', badge('성공', 'green'), btn('다운', 'btn-white mini')]])))
 log_work = search_bar([['구분 전체', '로그인', '등록', '수정', '삭제', '발송', '설정'], ['직원 전체', '유양희', '김기태', '묵']], '내용, IP') + table(['일시', '직원', '구분', '내용', 'IP'], [['12-13 11:02', '김기태', badge('수정', 'blue'), ('프로젝트 P2026-0031 디자인 단계 변경', 'class="l"'), '121.x.x.x'], ['12-13 10:40', '유양희', badge('발송', 'navy'), ('만료 안내 알림톡 4건', 'class="l"'), '121.x.x.x'], ['12-13 09:01', '김기태', badge('로그인', 'gray'), ('관리자 로그인', 'class="l"'), '121.x.x.x'], ['12-12 18:20', '묵', badge('삭제', 'red'), ('AS R2026-0399 삭제', 'class="l"'), '121.x.x.x']]) + paging()
-log_priv = search_bar([['종류 전체', '고객 상세', '엑셀 다운로드', 'FTP·계정 열람', '급여 열람', '협력사 계정'], ['직원 전체', '유양희', '김기태', '묵'], '<div class="inline">' + inp(typ='date', cls='sm') + '<span>~</span>' + inp(typ='date', cls='sm') + '</div>'], '대상, 사유') + list_info(14, '이달 · 법정 보관 1년 · 삭제 불가') + table(['일시', '직원', '종류', '대상', '건수', '사유', 'IP', '기기'], [
+log_priv = search_bar([['종류 전체', '고객 상세', 'FTP·계정 열람', '급여 열람', '협력사 계정'], ['직원 전체', '유양희', '김기태', '묵'], '<div class="inline">' + inp(typ='date', cls='sm') + '<span>~</span>' + inp(typ='date', cls='sm') + '</div>'], '대상, 사유') + list_info(14, '이달 · 법정 보관 1년 · 삭제 불가') + table(['일시', '직원', '종류', '대상', '건수', '사유', 'IP', '기기'], [
     ['12-13 10:12', '김기태', badge('FTP·계정 열람', 'red'), ('한빛교육그룹 · FTP 비밀번호 보기', 'class="l"'), '1', '서브페이지 업로드', '121.x.x.x', 'PC · Chrome'],
-    ['12-13 09:30', '유양희', badge('엑셀 다운로드', 'orange'), ('회원 목록 (유지보수 계약중)', 'class="l"'), '86', '만료 안내 대상 확인', '121.x.x.x', 'PC · Chrome'],
     ['12-12 17:45', '유양희', badge('급여 열람', 'red'), ('직원 김기태 · 계약·급여 탭', 'class="l"'), '1', '-', '175.x.x.x', 'PC · Safari'],
     ['12-12 14:20', '묵', badge('고객 상세', 'line'), ('대한학원 · 회원 상세', 'class="l"'), '1', '-', '121.x.x.x', 'PC · Chrome'],
     ['12-11 23:10', '김기태', badge('고객 상세', 'line'), ('케미코무역 · 회원 상세', 'class="l"'), '1', '-', ('210.x.x.x <b class="fc-red">(허용 외 IP)</b>', 'class="l"'), '모바일 · Safari'],
     ['12-11 09:05', '유양희', badge('협력사 계정', 'red'), ('디딤365 관리콘솔 · 비밀번호 보기', 'class="l"'), '1', '서버 결제', '121.x.x.x', 'PC · Chrome'],
-]) + list_btn(btn('월간 점검 보고서', 'btn-white small') + btn('엑셀 (관리자)', 'btn-white small'), '') + paging()
+]) + list_btn(btn('월간 점검 보고서', 'btn-white small'), '') + paging()
 log_auth = search_bar([['결과 전체', '성공', '실패', '잠금', 'OTP 실패', '차단 IP'], ['직원 전체', '유양희', '김기태', '묵']], '아이디, IP') + table(['일시', '아이디', '결과', 'IP', '기기', '비고'], [
     ['12-13 09:01', 'kim', badge('성공', 'green'), '121.x.x.x', 'PC · Chrome', '등록 기기'],
     ['12-13 02:14', 'admin', badge('실패', 'red'), ('45.x.x.x <b class="fc-red">(해외)</b>', 'class="l"'), '-', '5회 → 10분 잠금'],
@@ -454,7 +452,7 @@ prow = [
 inner = search_bar([['구분 전체', '개발', '디자인', '영상·촬영', '호스팅', '도메인', 'API', '법무·세무', '기타'], ['상태 전체', '사용', '중지']], '회사명, 담당자, 연락처, 협력내용')
 inner += list_info(14)
 inner += table(['상태', '회사명', '구분', '담당자', '연락처', '이메일', '협력내용', '외주 건', '최근 거래', '관리'], prow, check=True)
-inner += list_btn(btn('선택삭제', 'btn-red-line small') + btn('엑셀', 'btn-white small'), btn('협력사 등록', 'btn-main small', 'partner_form.html'))
+inner += list_btn(btn('선택삭제', 'btn-red-line small'), btn('협력사 등록', 'btn-main small', 'partner_form.html'))
 inner += paging()
 page('partner_list.html', '협력사', 'partner', stats([('협력사', '14', '곳', True), ('외주 진행중', '3', '건'), ('이달 외주비', '2,400,000', '원'), ('계정 보관', '9', '건')]) + box('협력사 목록', inner, '외주·호스팅·도메인·API·법무 등 거래처 — 거래처 사이트 로그인 계정은 권한 있는 직원만 열람'), actions=btn('협력사 등록', 'btn-main', 'partner_form.html'))
 

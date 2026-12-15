@@ -26,7 +26,7 @@ hdr = ['진행단계', '구분', '유형', '접수일', '업체명 / 이메일',
 inner = search_bar([INQ_KIND, '|', ['진행단계 전체', '접수', '상담중', '견적발송', '협의', '계약', '프로젝트 전환', '종료'], ['유형 전체', '신규', '리뉴얼', '유지보수', '기타'], ['유입 전체', '홈페이지 폼', '전화', '소개', '네이버', '정부지원'], ['담당 전체', '유양희', '김기태', '묵']], '업체명, 고객명, 이메일, 연락처')
 inner += list_info(188, '이달 접수 <b>9</b>건 · 전환율 <b>33%</b>')
 inner += table(hdr, inquiry_rows(), check=True)
-inner += list_btn(btn('선택삭제', 'btn-red-line small') + btn('엑셀', 'btn-white small'), btn('문의 직접 등록', 'btn-main small', 'inquiry_view.html'))
+inner += list_btn(btn('선택삭제', 'btn-red-line small'), btn('문의 직접 등록', 'btn-main small', 'inquiry_view.html'))
 inner += paging()
 page('inquiry_list.html', '견적문의', 'inquiry', stats([('이달 접수', '9', '건'), ('상담중', '4', '건'), ('견적 발송', '3', '건'), ('계약 전환', '3', '건', True)]) + box('견적문의 목록', inner, '홈페이지 문의폼·전화로 들어온 인바운드 문의 — 구분(홈페이지·쇼핑몰·ERP·앱)은 체크로 필터'), actions=btn('문의 등록', 'btn-main', 'inquiry_view.html'))
 
@@ -104,7 +104,7 @@ rows = [[badge(r[6], pst[r[6]]), r[0], (f'<a href="proposal_form.html" class="ti
 inner = search_bar([['상태 전체'] + list(pst), ['채널 전체', '메일', '전화', '방문', '소개'], ['업종 전체', '제조', '병원', '물류', '교육', '콘텐츠 유통'], ['담당 전체', '유양희', '김기태']], '업체명, 사이트, 메모')
 inner += list_info(42, '이달 발송 <b>11</b>건 · 회신 <b>3</b>건 · 견적 전환 <b>1</b>건')
 inner += table(['상태', '번호', '업체명 / 사이트', '업종', '채널', '최근 접촉', '최근 메모', '다음 액션', '담당', '관리'], rows, check=True)
-inner += list_btn(btn('선택삭제', 'btn-red-line small') + btn('엑셀 업로드(업체 일괄)', 'btn-white small') + btn('선택 → 타겟 그룹 저장', 'btn-white small') + btn('엑셀', 'btn-white small'), btn('타겟 업체 등록', 'btn-main small', 'proposal_form.html'))
+inner += list_btn(btn('선택삭제', 'btn-red-line small') + btn('선택 → 타겟 그룹 저장', 'btn-white small'), btn('타겟 업체 등록', 'btn-main small', 'proposal_form.html'))
 inner += paging()
 page('proposal_list.html', '타겟 업체', 'estimate', stats([('발굴 업체', '42', '곳'), ('이달 제안 발송', '11', '건'), ('회신', '3', '건'), ('견적 전환', '1', '건', True)]) + box('타겟 업체 목록', inner, '접점 없는 업체를 발굴해 등록 → 업체에 맞춘 제안서(HTML) 발송 → 회신 오면 「견적관리로」 전환 · 타겟 그룹으로 묶으면 홍보 일괄 발송'), actions=btn('제안 업체 등록', 'btn-main', 'proposal_form.html'))
 
@@ -202,7 +202,7 @@ rows = [
     [(f'<a href="project_view.html" class="tit">넥스필</a><span class="sub">nexfil.co.kr</span>', 'class="l"'), '송OO', '010-8888-9999', badge('건별', 'gray'), '-', '-', ('건별', 'class="r"'), '2건', badge('건별', 'gray'), btn('견적', 'btn-navy mini', 'service_estimate_form.html')],
     [(f'<a href="project_view.html" class="tit">케미코무역</a><span class="sub">chemiko.co.kr</span>', 'class="l"'), '한OO', '010-1111-2222', badge('연 정액', 'navy'), '2025-12-01 ~ 2026-11-30', ('만료', 'class="fc-red fw-b"'), ('900,000', 'class="r"'), '15건', badge('만료', 'red'), btn('견적', 'btn-navy mini', 'service_estimate_form.html') + ' ' + btn('갱신', 'btn-navy mini')],
 ]
-inner = search_bar([['구분 전체', '월 정액', '연 정액', '건별', '없음'], ['상태 전체', '이용중', '만료 임박(30일)', '만료', '계약진행'], ['담당 전체', '김기태', '묵']], '업체명, 도메인, 담당자') + list_info(86, '만료 임박 <b class="fc-red">4</b> · 만료 <b>2</b>') + table(['업체 / 사이트', '고객명', '휴대전화', '구분', '기간', '잔여', '금액', '요청 건수', '상태', '관리'], rows, check=True) + list_btn(btn('선택 만료 안내 발송', 'btn-white small') + btn('엑셀', 'btn-white small'), '') + paging()
+inner = search_bar([['구분 전체', '월 정액', '연 정액', '건별', '없음'], ['상태 전체', '이용중', '만료 임박(30일)', '만료', '계약진행'], ['담당 전체', '김기태', '묵']], '업체명, 도메인, 담당자') + list_info(86, '만료 임박 <b class="fc-red">4</b> · 만료 <b>2</b>') + table(['업체 / 사이트', '고객명', '휴대전화', '구분', '기간', '잔여', '금액', '요청 건수', '상태', '관리'], rows, check=True) + list_btn(btn('선택 만료 안내 발송', 'btn-white small'), '') + paging()
 body = stats([('유지보수 계약', '86', '건', True), ('월 정액', '31', '건'), ('연 정액', '42', '건'), ('만료 임박 30일', '4', '건')]) + box('정액 계약 목록', inner, '월·연 정액 계약 — 등록은 프로젝트 > 유지보수 탭 · 건별 요청은 옆 탭')
 page('maintenance_list.html', '정액 유지보수 계약', 'maintenance', body)
 page('maintenance_expire.html', '만료 예정', 'maintenance', box('만료 예정 (60일)', table(['업체 / 사이트', '구분', '만료일', '잔여', '금액', '안내 발송', '상태', ''], [
@@ -225,7 +225,7 @@ for d in [
     rem = f'<b class="fc-red">D-{d[7]}</b>' if 0 < d[7] <= 30 else (f'D-{d[7]}' if d[7] else '-')
     cost = {'1G': '60,000', '500M': '40,000', '3G': '120,000', '비즈니스': '99,000', '프리미엄': '198,000'}.get(d[5], '-')
     rows.append([(f'<a href="project_view.html" class="tit">{d[0]}</a>', 'class="l"'), (f'<a href="#" class="fc-main">{d[1]}</a>', 'class="l"'), d[2], d[3], d[4], d[5], d[6], rem, (d[8], 'class="r"'), (cost, 'class="r fc-gray"'), badge(d[10], d[9]), btn('견적', 'btn-navy mini', 'service_estimate_form.html') + ' ' + btn('FTP', 'btn-white mini', attrs='data-pop="#pop-ftp"')])
-inner = search_bar([['서버 전체', '디딤 1번', '디딤 2번', '카페24', '고객 자체'], ['상태 전체', '이용중', '만료임박(30일)', '만료', '해지'], ['용량 전체', '500M', '1G', '3G', '5G 이상']], '업체명, 도메인, 고객명') + list_info(312, '만료 임박 <b class="fc-red">11</b> · 이달 갱신 매출 <b>2,145,000</b>') + table(['업체명', '웹사이트', '고객명', '휴대전화', '서버', '용량', '기간', '잔여', '판매가(원/년)', '원가', '상태', '관리'], rows, check=True) + list_btn(btn('선택 만료 안내 발송', 'btn-navy small', 'hosting_notice.html') + btn('선택 기간 연장', 'btn-white small', attrs='data-pop="#pop-extend"') + btn('엑셀', 'btn-white small'), '') + paging()
+inner = search_bar([['서버 전체', '디딤 1번', '디딤 2번', '카페24', '고객 자체'], ['상태 전체', '이용중', '만료임박(30일)', '만료', '해지'], ['용량 전체', '500M', '1G', '3G', '5G 이상']], '업체명, 도메인, 고객명') + list_info(312, '만료 임박 <b class="fc-red">11</b> · 이달 갱신 매출 <b>2,145,000</b>') + table(['업체명', '웹사이트', '고객명', '휴대전화', '서버', '용량', '기간', '잔여', '판매가(원/년)', '원가', '상태', '관리'], rows, check=True) + list_btn(btn('선택 만료 안내 발송', 'btn-navy small', 'hosting_notice.html') + btn('선택 기간 연장', 'btn-white small', attrs='data-pop="#pop-extend"'), '') + paging()
 ftp = popup('pop-ftp', '접속 정보 · 한빛교육그룹 (hanbit.co.kr)', '<form data-demo>' + form_table([
     ('서버', sel(['디딤 2번', '디딤 1번', '카페24', '고객 자체'], 'sm') + inp('', '/home/hanbit/public_html', 'md', '경로')),
     ('FTP', '<div class="inline">' + inp('', 'ftp.hanbit.co.kr', 'md') + inp('', '21', 'sm', '포트') + inp('', 'hanbit', 'sm', '아이디') + inp('', '••••••••', 'sm', '비밀번호') + btn('복사', 'btn-white mini') + '</div>'),
@@ -253,7 +253,7 @@ site_rows = [
     [('smstud.com', 'class="l"'), ('소망스터드용접', 'class="l"'), 'smstud', '/home/smstud', '8.1', '그누보드5', '500M', '2027-10-29', badge('이용중', 'green'), btn('FTP', 'btn-white mini', attrs='data-pop="#pop-ftp"')],
     [('saehaneul.kr', 'class="l"'), ('새하늘병원', 'class="l"'), 'saehaneul', '/home/saehaneul', '7.4', '그누보드5', '3G', '2027-01-09', badge('만료임박', 'orange'), btn('FTP', 'btn-white mini', attrs='data-pop="#pop-ftp"')],
 ]
-sites = search_bar([['디딤 2번', '디딤 1번', '카페24', '고객 자체'], ['PHP 전체', '7.4', '8.1', '8.3'], ['솔루션 전체', '그누보드5', '영카트5', '이지워크', '기타']], '도메인, 업체명, 계정') + list_info(198) + table(['도메인', '업체명', '계정', '경로', 'PHP', '솔루션', '용량', '만료', '상태', '접속'], site_rows, check=True) + list_btn(btn('선택 서버 이전 기록', 'btn-white small') + btn('엑셀', 'btn-white small'), '') + paging()
+sites = search_bar([['디딤 2번', '디딤 1번', '카페24', '고객 자체'], ['PHP 전체', '7.4', '8.1', '8.3'], ['솔루션 전체', '그누보드5', '영카트5', '이지워크', '기타']], '도메인, 업체명, 계정') + list_info(198) + table(['도메인', '업체명', '계정', '경로', 'PHP', '솔루션', '용량', '만료', '상태', '접속'], site_rows, check=True) + list_btn(btn('선택 서버 이전 기록', 'btn-white small'), '') + paging()
 spop = popup('pop-server', '서버 등록·접속 정보', '<form data-demo>' + form_table([
     ('서버명', inp('', '디딤 2번', 'md'), '코드', inp('', 'didim2', 'sm')),
     ('종류', sel(['웹호스팅(공용)', '계정형', '가상서버', '외부']), '제공사', inp('', '디딤365', 'sm')),
@@ -278,7 +278,7 @@ for d in [
     rem = f'<b class="fc-red">D-{d[4]}</b>' if 0 < d[4] <= 30 else (f'D-{d[4]}' if d[4] else '-')
     own = badge('고객 명의', 'line') if d[2] == '고객 자체' or d[0] in ('teumtada.com',) else badge('이지워크 대행', 'navy')
     rows.append([(f'<a href="#" class="fc-main tit">{d[0]}</a>', 'class="l"'), (f'<a href="project_view.html">{d[1]}</a>', 'class="l"'), d[2], own, d[3], rem, (d[5], 'class="r"'), badge(d[7], d[6]), btn('whois', 'btn-white mini') + ' ' + btn('견적', 'btn-navy mini', 'service_estimate_form.html')])
-inner = search_bar([['기관 전체', '가비아', '후이즈', '카페24', '고객 자체'], ['명의 전체', '이지워크 대행', '고객 명의'], ['상태 전체', '이용중', '만료임박', '만료', '자체관리'], ['확장자 전체', '.co.kr', '.kr', '.com', '.net', '.org']], '도메인, 업체명') + list_info(421, '만료 임박 <b class="fc-red">6</b>') + table(['도메인', '업체명', '등록기관', '명의', '기간', '잔여', '판매가(원/년)', '상태', '관리'], rows, check=True) + list_btn(btn('선택 만료 안내 발송', 'btn-navy small', 'hosting_notice.html') + btn('whois 일괄 조회', 'btn-white small') + btn('엑셀', 'btn-white small'), '') + paging()
+inner = search_bar([['기관 전체', '가비아', '후이즈', '카페24', '고객 자체'], ['명의 전체', '이지워크 대행', '고객 명의'], ['상태 전체', '이용중', '만료임박', '만료', '자체관리'], ['확장자 전체', '.co.kr', '.kr', '.com', '.net', '.org']], '도메인, 업체명') + list_info(421, '만료 임박 <b class="fc-red">6</b>') + table(['도메인', '업체명', '등록기관', '명의', '기간', '잔여', '판매가(원/년)', '상태', '관리'], rows, check=True) + list_btn(btn('선택 만료 안내 발송', 'btn-navy small', 'hosting_notice.html') + btn('whois 일괄 조회', 'btn-white small'), '') + paging()
 page('domain_list.html', '도메인', 'hosting', stats([('관리 도메인', '421', '개', True), ('가비아', '280', ''), ('후이즈', '72', ''), ('만료 임박 30일', '6', '건')]) + box('도메인 목록', inner, '이지워크 대행 = 우리가 갱신·과금 / 고객 명의 = 만료 안내만 (whois로 만료일 자동 검증)'))
 
 body = box('만료 안내 발송', form_table([
