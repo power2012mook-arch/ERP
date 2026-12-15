@@ -38,7 +38,7 @@ SUBTABS = {
     'business':    [('지원사업 목록','business_list.html'),('지원사업 등록','business_form.html')],
     'partner':     [('협력사 목록','partner_list.html'),('협력사 등록','partner_form.html')],
     'tax':         [('입금 장부','books_list.html'),('청구 관리','billing_list.html'),('세금계산서 이력','tax_list.html'),('매출 현황','sales_list.html')],
-    'site':        [('기본정보','site_default.html'),('디자인 관리','site_design.html'),('메뉴·콘텐츠','site_menu.html'),('게시판 목록','site_board.html'),('스팸·차단','site_spam.html')],
+    'site':        [('기본정보','site_default.html'),('스팸·차단','site_spam.html'),('로고','site_design.html'),('배너','site_design.html?tab=banner'),('팝업','site_design.html?tab=popup'),('메뉴·콘텐츠','site_menu.html'),('게시판 목록','site_board.html')],
     'config':      [],
     'board':       [('공지사항','board_list.html'),('업무규정','board_list.html?ca=rule'),('기획','board_list.html?ca=plan'),('디자인','board_list.html?ca=design'),('퍼블리싱','board_list.html?ca=publishing'),('프로그램','board_list.html?ca=program'),('마케팅','board_list.html?ca=marketing'),('텍스트','board_list.html?ca=text'),('회사자료','board_list.html?ca=company'),('일정','board_list.html?ca=schedule')],
     'my':          [('나의 업무','my_work.html'),('나의 프로젝트','my_project.html'),('나의 메모','my_memo.html'),('나의 일정','my_schedule.html')],
@@ -171,7 +171,6 @@ LPANEL = '''<!-- #lpanel : 모듈 메뉴 (모듈 페이지에서만) -->
 
 RPANEL = '''<!-- #rpanel : 개인 패널 (우) -->
 <aside id="rpanel">
-	<div class="panel-head">나의 현황 · 도구 <button type="button" data-pop="#pop-widget"><i class="ti ti-adjustments-horizontal"></i></button></div>
 	<div class="widget" data-widget="my-project">
 		<div class="widget-tit">나의 프로젝트</div>
 		<div class="widget-con">
@@ -287,10 +286,19 @@ MODULE_ICON = {'project':'ti-folder','inquiry':'ti-mail','estimate':'ti-send','m
 PARENT = {'as_view.html': 'as_list.html', 'as_form.html': 'as_list.html', 'estimate_form.html': 'estimate_list.html', 'billing_form.html': 'billing_list.html', 'tax_form.html': 'books_list.html', 'service_estimate_form.html': 'service_estimate_list.html', 'proposal_doc_form.html': 'proposal_doc_list.html', 'proposal_report.html': 'proposal_doc_list.html', 'proposal_form.html': 'proposal_list.html', 'site_board_form.html': 'site_board.html', 'project_form.html': 'project_list.html', 'project_view.html': 'project_list.html', 'inquiry_view.html': 'inquiry_list.html', 'customer_form.html': 'customer_list.html', 'customer_view.html': 'customer_list.html', 'business_form.html': 'business_list.html', 'partner_form.html': 'partner_list.html', 'approval_form.html': 'approval_list.html', 'approval_view.html': 'approval_list.html', 'config_company_form.html': 'config_company.html', 'config_board_form.html': 'config_board.html'}
 
 
+SITE_MENU = [
+    ('기본정보', [('기본정보','site_default.html'),('스팸·차단','site_spam.html')]),
+    ('디자인관리', [('로고','site_design.html'),('배너','site_design.html?tab=banner'),('팝업','site_design.html?tab=popup')]),
+    ('메뉴·콘텐츠', [('메뉴·콘텐츠','site_menu.html'),('게시판 목록','site_board.html')]),
+]
+
+
 def _menu_items(active):
     """[(그룹명 or None, [(name, href)])]"""
     if active == 'config':
         return CONFIG_MENU
+    if active == 'site':
+        return SITE_MENU
     items = [(n, h) for n, h in SUBTABS.get(active, []) if not (h.split('?')[0].endswith('_form.html') or h.split('?')[0].endswith('_view.html') or re.search(r'등록|상세|작성|보기', n))]
     return [(None, items)] if items else []
 
@@ -308,7 +316,7 @@ def subtab(active, current_file):
             out += f'\t\t<b>{grp}</b>\n'
         out += '\t\t<ul>\n'
         for name, href in items:
-            on = ' class="on"' if href.split('?')[0] == cur else ''
+            on = ' class="on"' if href == cur else ''
             out += f'\t\t\t<li{on}><a href="{href}">{name}</a></li>\n'
         out += '\t\t</ul>\n'
     return out + '\t</div>\n'
@@ -416,7 +424,7 @@ def stats(items, col5=False):
 
 def box(title, inner, small='', right='', nopad=True):
     pad = ' nopad' if nopad else ''
-    sm = f'<small>{small}</small>' if small else ''
+    sm = ''
     return f'\t<div class="box">\n\t\t<div class="box-head"><h3>{title}{sm}</h3><div class="inline">{right}</div></div>\n\t\t<div class="box-body{pad}">\n{inner}\t\t</div>\n\t</div>\n'
 
 

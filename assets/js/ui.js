@@ -410,4 +410,28 @@
 		});
 		document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
 	})();
+
+	/* ---------- 목록 정렬 : th 클릭 → 오름차순 ↔ 내림차순 (클라이언트 정렬) ---------- */
+	$$('.list-table thead th').forEach(function(th){
+		if(th.querySelector('input') || !th.textContent.trim()) return;
+		th.setAttribute('data-sort', '');
+	});
+	document.addEventListener('click', function(e){
+		var th = e.target.closest('.list-table thead th[data-sort]'); if(!th) return;
+		var table = th.closest('table'), tbody = table.querySelector('tbody'); if(!tbody) return;
+		var idx = Array.prototype.indexOf.call(th.parentNode.children, th);
+		var dir = th.classList.contains('asc') ? 'desc' : 'asc';
+		$$('thead th', table).forEach(function(x){ x.classList.remove('asc', 'desc'); });
+		th.classList.add(dir);
+		var num = function(t){ var n = t.replace(/[^\d.-]/g, ''); return n !== '' && !isNaN(n) && /^[\s\d,.\-원건개%:]*$/.test(t) ? parseFloat(n) : null; };
+		var rows = $$('tr', tbody).filter(function(r){ return !r.classList.contains('empty'); });
+		rows.sort(function(a, b){
+			var ta = (a.children[idx] || {}).textContent || '', tb = (b.children[idx] || {}).textContent || '';
+			ta = ta.trim(); tb = tb.trim();
+			var na = num(ta), nb = num(tb), c;
+			if(na !== null && nb !== null) c = na - nb; else c = ta.localeCompare(tb, 'ko');
+			return dir === 'asc' ? c : -c;
+		});
+		rows.forEach(function(r){ tbody.appendChild(r); });
+	});
 })();

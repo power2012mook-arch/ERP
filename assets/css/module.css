@@ -79,11 +79,15 @@
 /* ------------------------------------------------------------
    list : 목록 테이블 + 건수 + 하단 버튼 + 페이징
    ------------------------------------------------------------ */
-.list-info{display:flex;align-items:center;justify-content:space-between;gap:var(--gap);padding:12px 30px;font-size:var(--fs-md);color:var(--gray);}
+.list-info{display:flex;align-items:center;justify-content:space-between;gap:var(--gap);padding:12px 30px;background:var(--light);border-bottom:1px solid var(--line);font-size:var(--fs-md);color:var(--gray);}
 .list-info b{color:var(--dark);}
 .list-table{width:100%;font-size:var(--fs-md);border-top:1px solid var(--line);}
 .list-table th{height:50px;padding:0 8px;background:linear-gradient(180deg,#f9f9f9 0,#f1f1f1 100%);border-bottom:1px solid var(--line);border-right:1px solid var(--line);font-size:var(--fs-sm);color:var(--dark);font-weight:400;text-align:center;white-space:nowrap;}
 .list-table th:last-child{border-right:0;}
+.list-table th[data-sort]{cursor:pointer;}
+.list-table th[data-sort]:after{content:"";display:inline-block;width:0;height:0;margin-left:5px;vertical-align:middle;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #c5c5c5;}
+.list-table th.asc:after{border-top:0;border-bottom:5px solid var(--dark);}
+.list-table th.desc:after{border-top-color:var(--dark);}
 .list-table td{height:48px;padding:8px;border-bottom:1px solid var(--line-light);border-right:1px solid var(--line-light);text-align:center;vertical-align:middle;white-space:nowrap;word-break:break-all;}
 .list-table td:last-child{border-right:0;}
 .list-table tbody tr:nth-child(odd) td{background:var(--light2);}

@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>게시판 관리 - 이지워크 ERP</title>
 <link rel="stylesheet" href="../assets/tabler-icons/tabler-icons.min.css">
-<link rel="stylesheet" href="../assets/css/reset.css?v=202612151754">
-<link rel="stylesheet" href="../assets/css/common.css?v=202612151754">
-<link rel="stylesheet" href="../assets/css/layout.css?v=202612151754">
-<link rel="stylesheet" href="../assets/css/module.css?v=202612151754">
+<link rel="stylesheet" href="../assets/css/reset.css?v=202612151803">
+<link rel="stylesheet" href="../assets/css/common.css?v=202612151803">
+<link rel="stylesheet" href="../assets/css/layout.css?v=202612151803">
+<link rel="stylesheet" href="../assets/css/module.css?v=202612151803">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -107,12 +107,21 @@
 <aside id="lpanel">
 	<div class="lmenu">
 		<h2><i class="ti ti-world"></i>사이트설정</h2>
+		<b>기본정보</b>
 		<ul>
 			<li><a href="site_default.html">기본정보</a></li>
-			<li><a href="site_design.html">디자인 관리</a></li>
+			<li><a href="site_spam.html">스팸·차단</a></li>
+		</ul>
+		<b>디자인관리</b>
+		<ul>
+			<li><a href="site_design.html">로고</a></li>
+			<li><a href="site_design.html?tab=banner">배너</a></li>
+			<li><a href="site_design.html?tab=popup">팝업</a></li>
+		</ul>
+		<b>메뉴·콘텐츠</b>
+		<ul>
 			<li><a href="site_menu.html">메뉴·콘텐츠</a></li>
 			<li class="on"><a href="site_board.html">게시판 목록</a></li>
-			<li><a href="site_spam.html">스팸·차단</a></li>
 		</ul>
 	</div>
 </aside>
@@ -120,7 +129,7 @@
 <main id="content">
 	<div class="page-head"><h2>게시판 관리<small></small></h2><div class="actions"></div></div>
 	<div class="box">
-		<div class="box-head"><h3>게시판<small>종류 = 필드 정의 묶음</small></h3><div class="inline"></div></div>
+		<div class="box-head"><h3>게시판</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
 	<table class="list-table">
 		<thead><tr>
@@ -259,7 +268,6 @@
 </main>
 <!-- #rpanel : 개인 패널 (우) -->
 <aside id="rpanel">
-	<div class="panel-head">나의 현황 · 도구 <button type="button" data-pop="#pop-widget"><i class="ti ti-adjustments-horizontal"></i></button></div>
 	<div class="widget" data-widget="my-project">
 		<div class="widget-tit">나의 프로젝트</div>
 		<div class="widget-con">
@@ -361,6 +369,6 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
 	</div>
 </div>
-<script src="../assets/js/ui.js?v=202612151754"></script>
+<script src="../assets/js/ui.js?v=202612151803"></script>
 </body>
 </html>
