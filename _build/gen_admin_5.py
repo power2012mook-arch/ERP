@@ -18,12 +18,18 @@ t_basic = form_table([
     ('대표자', inp('', '유양희', 'sm'), '사업자번호', '<span class="readonly">123-45-67890 (사업자 관리에서)</span>'),
     ('통신판매업', inp('', '제2020-서울금천-0000호', 'md'), '개인정보책임자', '<div class="inline">' + inp('', '김기태', 'sm') + inp('', 'privacy@easywork.kr', 'md') + '</div>'),
     ('푸터 문구', '<textarea style="height:60px">Copyright © EasyWork Co., Ltd. All rights reserved.</textarea>'),
-    ('본사 주소', '<span class="readonly">지점·연락처 탭에서 "본사"로 지정된 곳이 기본 노출</span>'),
+    ('본사 주소', '<span class="readonly">지점·연락처에서 "본사"로 지정된 곳이 기본 노출</span>'),
 ], col2=True)
-t_branch = table(['순서', '지점명', '주소', '전화', '팩스', '이메일', '홈페이지', '지도 iframe 주소', '본사', '노출', ''], [
-    [inp('', str(i), 'xs'), inp('', n, 'sm'), '<div class="inline">' + inp('', ad, 'lg') + btn('검색', 'btn-white mini') + '</div>', inp('', t, 'sm'), inp('', f, 'sm'), inp('', e, 'md'), inp('', h, 'md'), '<div class="inline">' + inp('', m, 'md', 'https://map.naver.com/... 또는 <iframe> 코드') + btn('미리보기', 'btn-white mini', attrs='data-pop="#pop-map"') + '</div>', '<input type="radio" name="hq"' + (' checked' if i == 1 else '') + '>', '<input type="checkbox" checked>', btn('삭제', 'btn-red-line mini')]
-    for i, (n, ad, t, f, e, h, m) in enumerate([('본사 (서울)', '서울시 금천구 가산디지털1로 168 우림라이온스밸리 A-1311', '1544-6826', '02-6941-3990', 'help@easywork.kr', 'https://easywork.kr', 'https://map.naver.com/p/entry/place/00000000'), ('서울공장', '서울시 OO구 OO로 00', '02-000-0000', '', 'factory@easywork.kr', '', ''), ('청주공장', '충북 청주시 OO구 OO로 00', '043-000-0000', '', '', '', '')], 1)
-]) + list_btn(btn('+ 지점 추가', 'btn-white small'), '<span class="fs-xs fc-gray">오시는길·푸터·문의 폼의 지점 선택에 그대로 사용 · 지도는 네이버·카카오·구글 지도 "퍼가기(공유)" 주소나 &lt;iframe&gt; 코드를 그대로 붙여넣기 — 비우면 주소로 카카오맵 자동 표시</span>')
+BRANCHES = [('본사 (서울)', '서울시 금천구 가산디지털1로 168 우림라이온스밸리 A-1311', '1544-6826', '02-6941-3990', 'help@easywork.kr', 'https://easywork.kr', 'https://map.naver.com/p/entry/place/00000000'), ('서울공장', '서울시 OO구 OO로 00', '02-000-0000', '', 'factory@easywork.kr', '', ''), ('청주공장', '충북 청주시 OO구 OO로 00', '043-000-0000', '', '', '', '')]
+t_branch = ''
+for i, (n, ad, t, f, e, h, m) in enumerate(BRANCHES, 1):
+    t_branch += box(f'지점 {i}', form_table([
+        ('지점명', inp('', n, 'md'), '순서 · 본사', '<div class="inline">' + inp('', str(i), 'xs') + '<label><input type="radio" name="hq"' + (' checked' if i == 1 else '') + '> 본사(기본 노출)</label><label><input type="checkbox" checked> 노출</label></div>'),
+        ('주소', '<div class="inline">' + inp('', ad, 'lg') + btn('검색', 'btn-white small') + '</div>', '전화 · 팩스', '<div class="inline">' + inp('', t, 'sm') + inp('', f, 'sm', '팩스') + '</div>'),
+        ('이메일', inp('', e, 'md'), '홈페이지', inp('', h, 'md')),
+        ('지도 iframe 주소', '<div class="inline">' + inp('', m, 'lg', 'https://map.naver.com/... 또는 <iframe> 코드') + btn('미리보기', 'btn-white small', attrs='data-pop="#pop-map"') + '</div>'),
+    ], col2=True), right=btn('삭제', 'btn-red-line mini'))
+t_branch += list_btn(btn('+ 지점 추가', 'btn-white small'), '<span class="fs-xs fc-gray">오시는길·푸터·문의 폼의 지점 선택에 그대로 사용 · 지도는 네이버·카카오·구글 지도 "퍼가기(공유)" 주소나 &lt;iframe&gt; 코드를 그대로 붙여넣기 — 비우면 주소로 카카오맵 자동 표시</span>')
 t_hours = form_table([
     ('운영시간', table(['요일', '운영', '시작', '종료', '점심'], [[d, '<input type="checkbox"' + (' checked' if d in '월화수목금' else '') + '>', inp('', '09:00', 'xs'), inp('', '18:00', 'xs'), inp('', '12:00~13:00', 'sm')] for d in '월화수목금토일'])),
     ('휴무일', '<div class="chk-group"><label><input type="checkbox" checked> 토</label><label><input type="checkbox" checked> 일</label><label><input type="checkbox" checked> 법정 공휴일 (공공데이터 API 자동)</label></div>' + inp('', '2026-12-31 연말휴무, 2027-05-29 창립기념일', 'lg', '추가 휴무 — 날짜 메모, 쉼표 구분')),
@@ -49,7 +55,7 @@ t_seo = form_table([
 SITE_PAGES = [('site_default.html', '기본정보', t_basic), ('site_branch.html', '지점·연락처', t_branch), ('site_hours.html', '운영시간·휴무일', t_hours), ('site_terms.html', '이용약관', legal('이용약관', 'v1.2', '제1조 (목적) 이 약관은 …')), ('site_privacy.html', '개인정보처리방침', legal('개인정보처리방침', 'v1.3', '(주)이지워크는 개인정보보호법에 따라 …')), ('site_email.html', '이메일수집거부', legal('이메일무단수집거부', 'v1.0', '본 웹사이트에 게시된 이메일 주소가 전자우편 수집 프로그램이나 그 밖의 기술적 장치를 이용하여 무단으로 수집되는 것을 거부하며 …')), ('site_lang.html', '다국어', t_lang), ('site_seo.html', 'SEO', t_seo)]
 map_pop = popup('pop-map', '지도 미리보기 · 본사 (서울)', '<div class="map-pv"><div class="map-dummy">iframe 미리보기 영역<br><small>https://map.naver.com/p/entry/place/00000000</small></div></div><p class="fs-xs fc-gray" style="margin-top:8px">오시는길 페이지에서 이 크기(100% × 400px)로 노출 · 모바일은 높이 260px</p>', foot='<button type="button" class="btn-white" data-pop-close>닫기</button>', size='md')
 for fn, nm, con in SITE_PAGES:
-    body = '<form data-demo data-autosave>\n' + box(nm, con, nopad=False) + '</form>\n'
+    body = '<form data-demo data-autosave>\n' + (con if fn == 'site_branch.html' else box(nm, con)) + '</form>\n'
     page(fn, nm, 'site', body, h2_small='사이트설정', extra_pop=map_pop if fn == 'site_branch.html' else '')
 
 
@@ -93,15 +99,15 @@ for depth, name, en, slug, typ, target, use in [
     (0, '고객센터', 'Support', 'support', '폴더', '-', True), (1, '공지사항', 'Notice', 'notice', '게시판', 'notice · basic · 관리자 쓰기', True), (1, 'FAQ', 'FAQ', 'faq', '게시판', 'faq · custom-faq', True), (1, '견적문의', 'Contact', 'contact', '문의', '견적문의 폼 → ERP 견적관리', True), (1, '원격지원', 'Remote', 'remote', '프로그램', 'skin/program/remote/', False),
 ]:
     ind = '&nbsp;&nbsp;&nbsp;&nbsp;└ ' if depth else '<i class="ti ti-grip-vertical fc-gray"></i> '
-    menu_rows.append([(f'{ind}<b>{name}</b><span class="sub">{en}</span>', 'class="l"'), f'/{slug}', badge(typ, TC[typ]), (target, 'class="l fs-xs"'), '<input type="checkbox"' + (' checked' if use else '') + '>', '<div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> M</label></div>', btn('편집', 'btn-white mini', attrs='data-pop="#pop-menu"') + (' ' + btn('내용', 'btn-navy mini', attrs='data-pop="#pop-menu"') if typ in ('디자인', '게시판', '문의') else '')])
-body = box('메뉴 트리 <small>' + sel(['국문', '영문'], 'xs') + '</small>', table(['메뉴명 / 영문', '슬러그 (URL)', '종류', '내용 · 대상', '사용', '노출', ''], menu_rows) + list_btn(btn('+ 대메뉴 추가', 'btn-main small', attrs='data-pop="#pop-menu"') + btn('+ 하위 추가', 'btn-white small', attrs='data-pop="#pop-menu"') + btn('순서 저장', 'btn-white small'), '<span class="fs-xs fc-gray">드래그로 순서·깊이(3뎁스) · 메뉴를 만들면 종류별로 게시판·HTML 파일·폼이 같이 생성됩니다</span>'), '메뉴·게시판·페이지를 한 트리에서 — 메뉴를 추가하며 종류를 고르면 그 자리에서 게시판 설정·HTML·링크·폼까지 입력')
+    menu_rows.append([(f'{ind}<b>{name}</b><span class="sub">{en}</span>', 'class="l"'), f'/{slug}', badge(typ, TC[typ]), (target, 'class="l fs-xs"'), '<input type="checkbox"' + (' checked' if use else '') + '>', btn('편집', 'btn-white mini', attrs='data-pop="#pop-menu"') + (' ' + btn('내용', 'btn-navy mini', attrs='data-pop="#pop-menu"') if typ in ('디자인', '게시판', '문의') else '')])
+body = box('메뉴 트리 <small>' + sel(['국문', '영문'], 'xs') + '</small>', table(['메뉴명 / 영문', '슬러그 (URL)', '종류', '내용 · 대상', '사용', ''], menu_rows) + list_btn(btn('+ 대메뉴 추가', 'btn-main small', attrs='data-pop="#pop-menu"') + btn('+ 하위 추가', 'btn-white small', attrs='data-pop="#pop-menu"') + btn('순서 저장', 'btn-white small'), '<span class="fs-xs fc-gray">드래그로 순서·깊이(3뎁스) · 메뉴를 만들면 종류별로 게시판·HTML 파일·폼이 같이 생성됩니다</span>'), '메뉴·게시판·페이지를 한 트리에서 — 메뉴를 추가하며 종류를 고르면 그 자리에서 게시판 설정·HTML·링크·폼까지 입력')
 body += box('메뉴 종류', '<ul class="desc-list" style="padding:12px 16px;font-size:13px;line-height:1.9"><li><b>디자인</b> — HTML 코드·이미지 파일 직접 입력 (인사말·회사소개 같은 정적 페이지). skin/page/슬러그/ 에 파일 생성</li><li><b>링크</b> — 주소 + 본창/새창</li><li><b>게시판</b> — 타입(게시판·갤러리·영상·웹진·커스텀)·스킨·권한을 메뉴 안에서 바로 설정. 같은 게시판을 다른 메뉴에 걸 수도 있음</li><li><b>프로그램</b> — 개발자가 만든 커스텀 프로그램 폴더(skin/program/슬러그/) 연결</li><li><b>문의</b> — 문의 폼 종류 선택 (견적문의·상담·채용…) → 접수는 ERP 견적관리로</li><li><b>모듈</b> — ERP 데이터 출력 (포트폴리오·연혁·요금표·공지)</li><li><b>폴더</b> — 하위만 있는 대메뉴</li></ul>', nopad=True)
 
 m_basic = form_table([
     ('메뉴명', '<div class="inline">' + inp('', '인사말', 'md') + inp('', 'Greeting', 'md', '영문 (다국어 사용 시)') + '</div>'),
     ('슬러그', '<div class="inline"><span class="fc-gray">/company/</span>' + inp('', 'greeting', 'sm') + '</div><span class="help">영문 소문자·숫자·하이픈 · URL이 됨 · 등록 후 변경 시 리다이렉트 자동</span>', '상위 메뉴', sel(['회사소개', '(최상위)', '서비스', '고객센터'], 'md')),
     ('종류', '<div class="chk-group"><label><input type="radio" name="mt" checked> 디자인</label><label><input type="radio" name="mt"> 링크</label><label><input type="radio" name="mt"> 게시판</label><label><input type="radio" name="mt"> 프로그램</label><label><input type="radio" name="mt"> 문의</label><label><input type="radio" name="mt"> 모듈</label><label><input type="radio" name="mt"> 폴더</label></div><span class="help">종류에 따라 아래 "내용" 탭이 바뀝니다</span>'),
-    ('노출', '<div class="chk-group"><label><input type="checkbox" checked> 사용</label><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> 모바일</label><label><input type="checkbox"> 로그인 회원만</label><label><input type="checkbox"> 메뉴에서 숨김 (URL 직접 접근만)</label></div>'),
+    ('노출', '<div class="chk-group"><label><input type="checkbox" checked> 사용</label><label><input type="checkbox"> 로그인 회원만</label><label><input type="checkbox"> 메뉴에서 숨김 (URL 직접 접근만)</label></div>'),
     ('서브비주얼', '<div class="filebox"><input type="text" class="upload-name" readonly placeholder="비우면 상위 메뉴 것"><label class="btn-white" for="sm1">파일</label><input type="file" id="sm1"></div>'),
 ], col2=True)
 m_design = form_table([
