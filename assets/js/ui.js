@@ -117,8 +117,6 @@
 	};
 	function applyPanels(){
 		var cfg = store.get('panel', { lpanel:true, rpanel:true, widgets:{} });
-		document.body.classList.toggle('lpanel-off', !cfg.lpanel);
-		document.body.classList.toggle('rpanel-off', !cfg.rpanel);
 		$$('.widget[data-widget]').forEach(function(w){
 			var id = w.getAttribute('data-widget');
 			var on = cfg.widgets[id];
@@ -145,8 +143,6 @@
 		$$('#pop-widget input[data-widget-id]').forEach(function(c){
 			cfg.widgets[c.getAttribute('data-widget-id')] = c.checked;
 		});
-		cfg.lpanel = $('#pop-widget input[name=use_lpanel]').checked;
-		cfg.rpanel = $('#pop-widget input[name=use_rpanel]').checked;
 		store.set('panel', cfg); applyPanels();
 	});
 	function fillWidgetPop(){
@@ -156,34 +152,12 @@
 			var on = cfg.widgets[c.getAttribute('data-widget-id')];
 			c.checked = (on !== false);
 		});
-		var l = $('#pop-widget input[name=use_lpanel]'), r = $('#pop-widget input[name=use_rpanel]');
-		if(l) l.checked = !!cfg.lpanel; if(r) r.checked = !!cfg.rpanel;
 	}
 	document.addEventListener('click', function(e){
 		if(e.target.closest('[data-pop="#pop-widget"]')) fillWidgetPop();
 	});
 
-	/* ---------- 위젯 드래그 : 좌·우 패널 간 이동 + 순서 (cfg.layout) ---------- */
-	function applyLayout(){
-		var cfg = store.get('panel', { lpanel:true, rpanel:true, widgets:{} });
-		if(!cfg.layout) return;
-		['lpanel','rpanel'].forEach(function(pid){
-			var panel = document.getElementById(pid); if(!panel) return;
-			(cfg.layout[pid] || []).forEach(function(id){
-				var w = document.querySelector('.widget[data-widget="' + id + '"]');
-				if(w) panel.appendChild(w);
-			});
-		});
-	}
-	function saveLayout(){
-		var cfg = store.get('panel', { lpanel:true, rpanel:true, widgets:{} });
-		cfg.layout = {};
-		['lpanel','rpanel'].forEach(function(pid){
-			cfg.layout[pid] = $$('#' + pid + ' .widget[data-widget]').map(function(w){ return w.getAttribute('data-widget'); });
-		});
-		store.set('panel', cfg);
-	}
-	applyLayout();
+
 
 	/* ---------- 즐겨찾기 위젯 + 편집 팝업 (데모 : localStorage) ---------- */
 	var FAV_DEFAULT = [

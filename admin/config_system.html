@@ -103,8 +103,8 @@
 	<button type="button" class="m-toggle"><i></i></button>
 </header>
 <div id="container">
-<!-- #lpanel : 개인 패널 (좌) -->
-<aside id="lpanel" class="has-menu">
+<!-- #lpanel : 모듈 메뉴 (모듈 페이지에서만) -->
+<aside id="lpanel">
 	<div class="lmenu">
 		<h2><i class="ti ti-settings"></i>시스템설정</h2>
 		<b>기본</b>
@@ -144,7 +144,30 @@
 			<li class="on"><a href="config_system.html">시스템 정보</a></li>
 		</ul>
 	</div>
-	<div class="panel-head">나의 현황 <button type="button" data-pop="#pop-widget"><i class="ti ti-adjustments-horizontal"></i></button></div>
+</aside>
+<!-- #content : 본문 -->
+<main id="content">
+	<div class="page-head"><h2>시스템 정보<small></small></h2><div class="actions"></div></div>
+	<div class="box">
+		<div class="box-head"><h3>시스템</h3><div class="inline"></div></div>
+		<div class="box-body nopad">
+	<table class="form-table">
+		<colgroup><col style="width:160px"><col></colgroup>
+		<tbody>
+		<tr><th>버전</th><td>EasyWork 0.1.0 · 최신 0.1.0 <span class="badge green">최신</span></td></tr>
+		<tr><th>PHP</th><td>8.2.14 · pdo_mysql, gd, zip, curl, mbstring <span class="badge green">정상</span></td></tr>
+		<tr><th>DB</th><td>MariaDB 10.11 · 68 테이블 · 412MB</td></tr>
+		<tr><th>디스크</th><td>data 2.1GB / 여유 48GB</td></tr>
+		<tr><th>크론</th><td>마지막 실행 2026-12-13 06:00 (SEO 점검, 만료 알림, 계좌 수집)</td></tr>
+		<tr><th>data 실행 차단</th><td><span class="badge green">확인됨</span></td></tr>
+		</tbody>
+	</table>
+		</div>
+	</div>
+</main>
+<!-- #rpanel : 개인 패널 (우) -->
+<aside id="rpanel">
+	<div class="panel-head">나의 현황 · 도구 <button type="button" data-pop="#pop-widget"><i class="ti ti-adjustments-horizontal"></i></button></div>
 	<div class="widget" data-widget="my-project">
 		<div class="widget-tit">나의 프로젝트</div>
 		<div class="widget-con">
@@ -177,30 +200,6 @@
 			</ul>
 		</div>
 	</div>
-</aside>
-<!-- #content : 본문 -->
-<main id="content">
-	<div class="page-head"><h2>시스템 정보<small></small></h2><div class="actions"></div></div>
-	<div class="box">
-		<div class="box-head"><h3>시스템</h3><div class="inline"></div></div>
-		<div class="box-body nopad">
-	<table class="form-table">
-		<colgroup><col style="width:160px"><col></colgroup>
-		<tbody>
-		<tr><th>버전</th><td>EasyWork 0.1.0 · 최신 0.1.0 <span class="badge green">최신</span></td></tr>
-		<tr><th>PHP</th><td>8.2.14 · pdo_mysql, gd, zip, curl, mbstring <span class="badge green">정상</span></td></tr>
-		<tr><th>DB</th><td>MariaDB 10.11 · 68 테이블 · 412MB</td></tr>
-		<tr><th>디스크</th><td>data 2.1GB / 여유 48GB</td></tr>
-		<tr><th>크론</th><td>마지막 실행 2026-12-13 06:00 (SEO 점검, 만료 알림, 계좌 수집)</td></tr>
-		<tr><th>data 실행 차단</th><td><span class="badge green">확인됨</span></td></tr>
-		</tbody>
-	</table>
-		</div>
-	</div>
-</main>
-<!-- #rpanel : 개인 패널 (우) -->
-<aside id="rpanel">
-	<div class="panel-head">개인 도구 <button type="button" data-pop="#pop-widget"><i class="ti ti-adjustments-horizontal"></i></button></div>
 	<div class="widget" data-widget="favorite">
 		<div class="widget-tit">즐겨찾기 <a href="#" data-pop="#pop-fav">편집</a></div>
 		<div class="widget-con">
@@ -235,13 +234,13 @@
 			<p class="notice-box info mb20">좌·우 패널과 위젯은 직원별로 저장됩니다. 체크하면 바로 반영됩니다. 순서·좌우 이동은 패널의 위젯 제목 옆 ▲▼⇄ 버튼 또는 드래그.</p>
 			<div class="widget-opt">
 				<div class="opt-col">
-					<h4><label><input type="checkbox" name="use_lpanel" checked> 좌측 패널 사용</label></h4>
+					<h4>나의 현황</h4>
 					<label><input type="checkbox" data-widget-id="my-project" checked> 나의 프로젝트 <i class="ti ti-grip-vertical"></i></label>
 					<label><input type="checkbox" data-widget-id="my-maintenance" checked> 나의 유지보수 <i class="ti ti-grip-vertical"></i></label>
 					<label><input type="checkbox" data-widget-id="my-work" checked> 나의 업무 <i class="ti ti-grip-vertical"></i></label>
 				</div>
 				<div class="opt-col">
-					<h4><label><input type="checkbox" name="use_rpanel" checked> 우측 패널 사용</label></h4>
+					<h4>개인 도구</h4>
 					<label><input type="checkbox" data-widget-id="favorite" checked> 즐겨찾기 <i class="ti ti-grip-vertical"></i></label>
 					<label><input type="checkbox" data-widget-id="memo" checked> 메모 <i class="ti ti-grip-vertical"></i></label>
 					<label><input type="checkbox" data-widget-id="schedule" checked> 일정 <i class="ti ti-grip-vertical"></i></label>

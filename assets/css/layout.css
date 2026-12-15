@@ -87,15 +87,14 @@ body.pop-open{overflow:hidden;}
 #container{display:flex;align-items:flex-start;padding-top:var(--header-h);min-height:100vh;}
 
 #lpanel,#rpanel{position:sticky;top:var(--header-h);height:calc(100vh - var(--header-h));overflow-y:auto;flex:0 0 auto;background:var(--light2);}
-#lpanel{width:var(--lpanel-w);border-right:1px solid var(--line);}
+#lpanel{width:var(--lpanel-w);border-right:1px solid var(--line);background:var(--light);}
 #rpanel{width:var(--rpanel-w);border-left:1px solid var(--line);}
-body.lpanel-off #lpanel,body.rpanel-off #rpanel{display:none;}
 
 .panel-head{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 16px;border-bottom:1px solid var(--line-light);font-size:var(--fs-sm);color:var(--dark);font-weight:700;}
 .panel-head button{color:var(--gray);font-size:var(--fs-md);}
 
 /* 좌측 모듈 메뉴 (모듈 페이지에서만) : 아이콘 + 모듈명 + 하위 메뉴 */
-#lpanel .lmenu{padding:24px 16px 20px;border-bottom:1px solid var(--line);background:var(--light);}
+#lpanel .lmenu{padding:24px 16px 20px;}
 #lpanel .lmenu h2{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:17px;font-weight:700;color:var(--black);margin-bottom:18px;}
 #lpanel .lmenu h2 i{font-size:34px;color:var(--navy);}
 #lpanel .lmenu > b{display:block;height:35px;line-height:35px;padding:0 16px;margin-top:12px;background:var(--navy);color:#fff;border-radius:var(--rd-xs);font-size:var(--fs-sm);font-weight:400;}
@@ -103,7 +102,6 @@ body.lpanel-off #lpanel,body.rpanel-off #rpanel{display:none;}
 #lpanel .lmenu > ul{padding:8px 16px 4px;}
 #lpanel .lmenu > ul li a{display:block;line-height:2.1;font-size:var(--fs-sm);color:var(--text);}
 #lpanel .lmenu > ul li.on a{color:var(--black);font-weight:700;}
-#lpanel.has-menu .panel-head{border-top:0;}
 
 /* 본문 */
 #content{flex:1;min-width:0;padding:0 0 var(--sp-md);}

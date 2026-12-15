@@ -103,8 +103,8 @@
 	<button type="button" class="m-toggle"><i></i></button>
 </header>
 <div id="container">
-<!-- #lpanel : 개인 패널 (좌) -->
-<aside id="lpanel" class="has-menu">
+<!-- #lpanel : 모듈 메뉴 (모듈 페이지에서만) -->
+<aside id="lpanel">
 	<div class="lmenu">
 		<h2><i class="ti ti-folder"></i>프로젝트</h2>
 		<ul>
@@ -113,7 +113,29 @@
 			<li><a href="project_config.html">프로젝트 설정</a></li>
 		</ul>
 	</div>
-	<div class="panel-head">나의 현황 <button type="button" data-pop="#pop-widget"><i class="ti ti-adjustments-horizontal"></i></button></div>
+</aside>
+<!-- #content : 본문 -->
+<main id="content">
+	<div class="page-head"><h2>일정표<small></small></h2><div class="actions"></div></div>
+	<div class="box">
+		<div class="box-head"><h3>2026년 12월<small>프로젝트 일정 · 만료일 · 회사 일정 통합</small></h3><div class="inline"><a href="#" class="btn-white small" >‹ 11월</a><a href="#" class="btn-navy small" >오늘</a><a href="#" class="btn-white small" >1월 ›</a><select name="" class="sm"><option>전체</option><option>프로젝트만</option><option>만료일만</option><option>회사 일정만</option></select></div></div>
+		<div class="box-body nopad">
+	<table class="list-table" style="table-layout:fixed">
+		<thead><tr><th>일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr></thead>
+		<tbody>
+		<tr><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs"></b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">1</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">2</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">3</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">4</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">5</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">6</b></td></tr>
+		<tr><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">7</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">8</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">9</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">10</b><span class="badge blue" style="display:block;margin-top:3px;text-align:left">한빛 디자인 시작</span></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">11</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">12</b><span class="badge gray" style="display:block;margin-top:3px;text-align:left">케미코 완료</span></td><td class="l" style="height:90px;vertical-align:top;padding:6px" style="background:#fffbea"><b class="fs-xs">13</b></td></tr>
+		<tr><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">14</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">15</b><span class="badge navy" style="display:block;margin-top:3px;text-align:left">한빛 2차 시안 승인</span></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">16</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">17</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">18</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">19</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">20</b><span class="badge green" style="display:block;margin-top:3px;text-align:left">국립예술 검수</span><span class="badge red" style="display:block;margin-top:3px;text-align:left">대한학원 도메인 만료</span></td></tr>
+		<tr><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">21</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">22</b><span class="badge navy" style="display:block;margin-top:3px;text-align:left">넥스필 개발 완료</span></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">23</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">24</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">25</b><span class="badge orange" style="display:block;margin-top:3px;text-align:left">케미코 호스팅 만료</span></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">26</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">27</b></td></tr>
+		<tr><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">28</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">29</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">30</b><span class="badge navy" style="display:block;margin-top:3px;text-align:left">ABC산업 오픈</span></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">31</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs"></b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs"></b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs"></b></td></tr>
+		</tbody>
+	</table>
+		</div>
+	</div>
+</main>
+<!-- #rpanel : 개인 패널 (우) -->
+<aside id="rpanel">
+	<div class="panel-head">나의 현황 · 도구 <button type="button" data-pop="#pop-widget"><i class="ti ti-adjustments-horizontal"></i></button></div>
 	<div class="widget" data-widget="my-project">
 		<div class="widget-tit">나의 프로젝트</div>
 		<div class="widget-con">
@@ -146,29 +168,6 @@
 			</ul>
 		</div>
 	</div>
-</aside>
-<!-- #content : 본문 -->
-<main id="content">
-	<div class="page-head"><h2>일정표<small></small></h2><div class="actions"></div></div>
-	<div class="box">
-		<div class="box-head"><h3>2026년 12월<small>프로젝트 일정 · 만료일 · 회사 일정 통합</small></h3><div class="inline"><a href="#" class="btn-white small" >‹ 11월</a><a href="#" class="btn-navy small" >오늘</a><a href="#" class="btn-white small" >1월 ›</a><select name="" class="sm"><option>전체</option><option>프로젝트만</option><option>만료일만</option><option>회사 일정만</option></select></div></div>
-		<div class="box-body nopad">
-	<table class="list-table" style="table-layout:fixed">
-		<thead><tr><th>일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr></thead>
-		<tbody>
-		<tr><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs"></b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">1</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">2</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">3</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">4</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">5</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">6</b></td></tr>
-		<tr><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">7</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">8</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">9</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">10</b><span class="badge blue" style="display:block;margin-top:3px;text-align:left">한빛 디자인 시작</span></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">11</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">12</b><span class="badge gray" style="display:block;margin-top:3px;text-align:left">케미코 완료</span></td><td class="l" style="height:90px;vertical-align:top;padding:6px" style="background:#fffbea"><b class="fs-xs">13</b></td></tr>
-		<tr><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">14</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">15</b><span class="badge navy" style="display:block;margin-top:3px;text-align:left">한빛 2차 시안 승인</span></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">16</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">17</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">18</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">19</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">20</b><span class="badge green" style="display:block;margin-top:3px;text-align:left">국립예술 검수</span><span class="badge red" style="display:block;margin-top:3px;text-align:left">대한학원 도메인 만료</span></td></tr>
-		<tr><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">21</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">22</b><span class="badge navy" style="display:block;margin-top:3px;text-align:left">넥스필 개발 완료</span></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">23</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">24</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">25</b><span class="badge orange" style="display:block;margin-top:3px;text-align:left">케미코 호스팅 만료</span></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">26</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">27</b></td></tr>
-		<tr><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">28</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">29</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">30</b><span class="badge navy" style="display:block;margin-top:3px;text-align:left">ABC산업 오픈</span></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs">31</b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs"></b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs"></b></td><td class="l" style="height:90px;vertical-align:top;padding:6px"><b class="fs-xs"></b></td></tr>
-		</tbody>
-	</table>
-		</div>
-	</div>
-</main>
-<!-- #rpanel : 개인 패널 (우) -->
-<aside id="rpanel">
-	<div class="panel-head">개인 도구 <button type="button" data-pop="#pop-widget"><i class="ti ti-adjustments-horizontal"></i></button></div>
 	<div class="widget" data-widget="favorite">
 		<div class="widget-tit">즐겨찾기 <a href="#" data-pop="#pop-fav">편집</a></div>
 		<div class="widget-con">
@@ -203,13 +202,13 @@
 			<p class="notice-box info mb20">좌·우 패널과 위젯은 직원별로 저장됩니다. 체크하면 바로 반영됩니다. 순서·좌우 이동은 패널의 위젯 제목 옆 ▲▼⇄ 버튼 또는 드래그.</p>
 			<div class="widget-opt">
 				<div class="opt-col">
-					<h4><label><input type="checkbox" name="use_lpanel" checked> 좌측 패널 사용</label></h4>
+					<h4>나의 현황</h4>
 					<label><input type="checkbox" data-widget-id="my-project" checked> 나의 프로젝트 <i class="ti ti-grip-vertical"></i></label>
 					<label><input type="checkbox" data-widget-id="my-maintenance" checked> 나의 유지보수 <i class="ti ti-grip-vertical"></i></label>
 					<label><input type="checkbox" data-widget-id="my-work" checked> 나의 업무 <i class="ti ti-grip-vertical"></i></label>
 				</div>
 				<div class="opt-col">
-					<h4><label><input type="checkbox" name="use_rpanel" checked> 우측 패널 사용</label></h4>
+					<h4>개인 도구</h4>
 					<label><input type="checkbox" data-widget-id="favorite" checked> 즐겨찾기 <i class="ti ti-grip-vertical"></i></label>
 					<label><input type="checkbox" data-widget-id="memo" checked> 메모 <i class="ti ti-grip-vertical"></i></label>
 					<label><input type="checkbox" data-widget-id="schedule" checked> 일정 <i class="ti ti-grip-vertical"></i></label>

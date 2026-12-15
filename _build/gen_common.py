@@ -162,9 +162,14 @@ def header(active):
 '''
 
 
-LPANEL = '''<!-- #lpanel : 개인 패널 (좌) -->
+LPANEL = '''<!-- #lpanel : 모듈 메뉴 (모듈 페이지에서만) -->
 <aside id="lpanel">
-	<div class="panel-head">나의 현황 <button type="button" data-pop="#pop-widget"><i class="ti ti-adjustments-horizontal"></i></button></div>
+</aside>
+'''
+
+RPANEL = '''<!-- #rpanel : 개인 패널 (우) -->
+<aside id="rpanel">
+	<div class="panel-head">나의 현황 · 도구 <button type="button" data-pop="#pop-widget"><i class="ti ti-adjustments-horizontal"></i></button></div>
 	<div class="widget" data-widget="my-project">
 		<div class="widget-tit">나의 프로젝트</div>
 		<div class="widget-con">
@@ -197,12 +202,6 @@ LPANEL = '''<!-- #lpanel : 개인 패널 (좌) -->
 			</ul>
 		</div>
 	</div>
-</aside>
-'''
-
-RPANEL = '''<!-- #rpanel : 개인 패널 (우) -->
-<aside id="rpanel">
-	<div class="panel-head">개인 도구 <button type="button" data-pop="#pop-widget"><i class="ti ti-adjustments-horizontal"></i></button></div>
 	<div class="widget" data-widget="favorite">
 		<div class="widget-tit">즐겨찾기 <a href="#" data-pop="#pop-fav">편집</a></div>
 		<div class="widget-con">
@@ -259,13 +258,13 @@ POP_WIDGET = '''<!-- 패널·위젯 설정 팝업 (개인별 저장) -->
 			<p class="notice-box info mb20">좌·우 패널과 위젯은 직원별로 저장됩니다. 체크하면 바로 반영됩니다. 순서·좌우 이동은 패널의 위젯 제목 옆 ▲▼⇄ 버튼 또는 드래그.</p>
 			<div class="widget-opt">
 				<div class="opt-col">
-					<h4><label><input type="checkbox" name="use_lpanel" checked> 좌측 패널 사용</label></h4>
+					<h4>나의 현황</h4>
 					<label><input type="checkbox" data-widget-id="my-project" checked> 나의 프로젝트 <i class="ti ti-grip-vertical"></i></label>
 					<label><input type="checkbox" data-widget-id="my-maintenance" checked> 나의 유지보수 <i class="ti ti-grip-vertical"></i></label>
 					<label><input type="checkbox" data-widget-id="my-work" checked> 나의 업무 <i class="ti ti-grip-vertical"></i></label>
 				</div>
 				<div class="opt-col">
-					<h4><label><input type="checkbox" name="use_rpanel" checked> 우측 패널 사용</label></h4>
+					<h4>개인 도구</h4>
 					<label><input type="checkbox" data-widget-id="favorite" checked> 즐겨찾기 <i class="ti ti-grip-vertical"></i></label>
 					<label><input type="checkbox" data-widget-id="memo" checked> 메모 <i class="ti ti-grip-vertical"></i></label>
 					<label><input type="checkbox" data-widget-id="schedule" checked> 일정 <i class="ti ti-grip-vertical"></i></label>
@@ -316,8 +315,8 @@ def subtab(active, current_file):
 def lpanel(active, current_file):
     menu = subtab(active, current_file)
     if not menu:
-        return LPANEL
-    return LPANEL.replace('<aside id="lpanel">\n', '<aside id="lpanel" class="has-menu">\n' + menu)
+        return ''
+    return LPANEL.replace('<aside id="lpanel">\n', '<aside id="lpanel">\n' + menu)
 
 
 COMMENT_BOX = """	<div class="comment-box" data-comment-box>

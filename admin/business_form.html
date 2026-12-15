@@ -103,15 +103,43 @@
 	<button type="button" class="m-toggle"><i></i></button>
 </header>
 <div id="container">
-<!-- #lpanel : 개인 패널 (좌) -->
-<aside id="lpanel" class="has-menu">
+<!-- #lpanel : 모듈 메뉴 (모듈 페이지에서만) -->
+<aside id="lpanel">
 	<div class="lmenu">
 		<h2><i class="ti ti-building-bank"></i>지원사업</h2>
 		<ul>
 			<li class="on"><a href="business_list.html">지원사업 목록</a></li>
 		</ul>
 	</div>
-	<div class="panel-head">나의 현황 <button type="button" data-pop="#pop-widget"><i class="ti ti-adjustments-horizontal"></i></button></div>
+</aside>
+<!-- #content : 본문 -->
+<main id="content">
+	<div class="page-head"><h2>지원사업 등록<small></small></h2><div class="actions"></div></div>
+<form data-demo>
+	<div class="box">
+		<div class="box-head"><h3>지원사업</h3><div class="inline"></div></div>
+		<div class="box-body nopad">
+	<table class="form-table col2">
+		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
+		<tbody>
+		<tr><th>사업명<span class="req">*</span></th><td colspan="3"><input type="text" name="" value="2027 AI 바우처 지원사업 (공급기업)" class="lg" placeholder=""></td></tr>
+		<tr><th>기관</th><td><input type="text" name="" value="NIPA 정보통신산업진흥원" class="md" placeholder=""></td><th>분류</th><td><select name="" class="sm"><option>바우처</option><option>제작지원</option><option>R&D</option><option>고용</option></select></td></tr>
+		<tr><th>접수기간</th><td><div class="inline"><input type="text" name="" value="2026-12-01" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"><span>~</span><input type="text" name="" value="2026-12-20" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></div></td><th>진행단계</th><td><select name="" class="sm"><option>준비</option><option>진행중</option><option>제출</option><option>선정</option><option>탈락</option><option>종료</option></select></td></tr>
+		<tr><th>지원금액</th><td><input type="text" name="" value="최대 2억" class="md" placeholder=""></td><th>담당자</th><td><select name="" class="sm"><option>유양희</option><option>김기태</option></select></td></tr>
+		<tr><th>공고 URL</th><td colspan="3"><input type="text" name="" value="https://www.nipa.kr/..." class="lg" placeholder=""></td></tr>
+		<tr><th>내용</th><td colspan="3"><textarea>공급기업 등록 요건: 3년 이상 SW 개발 실적, 이지워크 ERP 솔루션 등록 필요.</textarea></td></tr>
+		<tr><th>첨부</th><td colspan="3"><div class="filebox"><input type="text" class="upload-name" readonly><label class="btn-white" for="f3">파일 선택</label><input type="file" id="f3" multiple></div></td></tr>
+		<tr><th>연결 고객</th><td colspan="3"><div class="inline"><input type="text" name="" value="" class="md" placeholder="고객 검색 (수요기업)"><a href="#" class="btn-white small" >검색</a></div></td></tr>
+		</tbody>
+	</table>
+		</div>
+	</div>
+<div class="form-btn"><a href="business_list.html" class="btn-white" >목록</a><button type="submit" class="btn-main">저장</button></div>
+</form>
+</main>
+<!-- #rpanel : 개인 패널 (우) -->
+<aside id="rpanel">
+	<div class="panel-head">나의 현황 · 도구 <button type="button" data-pop="#pop-widget"><i class="ti ti-adjustments-horizontal"></i></button></div>
 	<div class="widget" data-widget="my-project">
 		<div class="widget-tit">나의 프로젝트</div>
 		<div class="widget-con">
@@ -144,35 +172,6 @@
 			</ul>
 		</div>
 	</div>
-</aside>
-<!-- #content : 본문 -->
-<main id="content">
-	<div class="page-head"><h2>지원사업 등록<small></small></h2><div class="actions"></div></div>
-<form data-demo>
-	<div class="box">
-		<div class="box-head"><h3>지원사업</h3><div class="inline"></div></div>
-		<div class="box-body nopad">
-	<table class="form-table col2">
-		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
-		<tbody>
-		<tr><th>사업명<span class="req">*</span></th><td colspan="3"><input type="text" name="" value="2027 AI 바우처 지원사업 (공급기업)" class="lg" placeholder=""></td></tr>
-		<tr><th>기관</th><td><input type="text" name="" value="NIPA 정보통신산업진흥원" class="md" placeholder=""></td><th>분류</th><td><select name="" class="sm"><option>바우처</option><option>제작지원</option><option>R&D</option><option>고용</option></select></td></tr>
-		<tr><th>접수기간</th><td><div class="inline"><input type="text" name="" value="2026-12-01" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"><span>~</span><input type="text" name="" value="2026-12-20" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></div></td><th>진행단계</th><td><select name="" class="sm"><option>준비</option><option>진행중</option><option>제출</option><option>선정</option><option>탈락</option><option>종료</option></select></td></tr>
-		<tr><th>지원금액</th><td><input type="text" name="" value="최대 2억" class="md" placeholder=""></td><th>담당자</th><td><select name="" class="sm"><option>유양희</option><option>김기태</option></select></td></tr>
-		<tr><th>공고 URL</th><td colspan="3"><input type="text" name="" value="https://www.nipa.kr/..." class="lg" placeholder=""></td></tr>
-		<tr><th>내용</th><td colspan="3"><textarea>공급기업 등록 요건: 3년 이상 SW 개발 실적, 이지워크 ERP 솔루션 등록 필요.</textarea></td></tr>
-		<tr><th>첨부</th><td colspan="3"><div class="filebox"><input type="text" class="upload-name" readonly><label class="btn-white" for="f3">파일 선택</label><input type="file" id="f3" multiple></div></td></tr>
-		<tr><th>연결 고객</th><td colspan="3"><div class="inline"><input type="text" name="" value="" class="md" placeholder="고객 검색 (수요기업)"><a href="#" class="btn-white small" >검색</a></div></td></tr>
-		</tbody>
-	</table>
-		</div>
-	</div>
-<div class="form-btn"><a href="business_list.html" class="btn-white" >목록</a><button type="submit" class="btn-main">저장</button></div>
-</form>
-</main>
-<!-- #rpanel : 개인 패널 (우) -->
-<aside id="rpanel">
-	<div class="panel-head">개인 도구 <button type="button" data-pop="#pop-widget"><i class="ti ti-adjustments-horizontal"></i></button></div>
 	<div class="widget" data-widget="favorite">
 		<div class="widget-tit">즐겨찾기 <a href="#" data-pop="#pop-fav">편집</a></div>
 		<div class="widget-con">
@@ -207,13 +206,13 @@
 			<p class="notice-box info mb20">좌·우 패널과 위젯은 직원별로 저장됩니다. 체크하면 바로 반영됩니다. 순서·좌우 이동은 패널의 위젯 제목 옆 ▲▼⇄ 버튼 또는 드래그.</p>
 			<div class="widget-opt">
 				<div class="opt-col">
-					<h4><label><input type="checkbox" name="use_lpanel" checked> 좌측 패널 사용</label></h4>
+					<h4>나의 현황</h4>
 					<label><input type="checkbox" data-widget-id="my-project" checked> 나의 프로젝트 <i class="ti ti-grip-vertical"></i></label>
 					<label><input type="checkbox" data-widget-id="my-maintenance" checked> 나의 유지보수 <i class="ti ti-grip-vertical"></i></label>
 					<label><input type="checkbox" data-widget-id="my-work" checked> 나의 업무 <i class="ti ti-grip-vertical"></i></label>
 				</div>
 				<div class="opt-col">
-					<h4><label><input type="checkbox" name="use_rpanel" checked> 우측 패널 사용</label></h4>
+					<h4>개인 도구</h4>
 					<label><input type="checkbox" data-widget-id="favorite" checked> 즐겨찾기 <i class="ti ti-grip-vertical"></i></label>
 					<label><input type="checkbox" data-widget-id="memo" checked> 메모 <i class="ti ti-grip-vertical"></i></label>
 					<label><input type="checkbox" data-widget-id="schedule" checked> 일정 <i class="ti ti-grip-vertical"></i></label>
