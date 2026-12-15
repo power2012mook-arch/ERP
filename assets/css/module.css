@@ -133,6 +133,8 @@
 .list-foot .left,.list-foot .right{display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-width:0;}
 .list-foot .right{justify-content:flex-end;}
 .list-foot .list-paging{padding:0;}
+.list-foot [class*="btn-"],.list-btn [class*="btn-"],.list-foot select,.list-btn select,.list-foot input[type=text],.list-btn input[type=text]{height:37px;padding:0 15px;font-size:var(--fs-md);}
+.list-foot select,.list-btn select{padding-right:28px;}
 .list-foot + .note{border-top:1px solid var(--line-light);}
 .list-paging a,.list-paging strong{display:inline-flex;align-items:center;justify-content:center;width:35px;height:37px;border:1px solid var(--line-light);background:var(--light2);font-size:var(--fs-sm);color:var(--gray);}
 .list-paging strong{background:#fff;border-color:var(--main);color:var(--main);font-weight:700;}
