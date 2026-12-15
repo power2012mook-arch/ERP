@@ -52,7 +52,7 @@ SUBTABS = {
 }
 
 CONFIG_MENU = [
-    ('기본', [('기본설정','config_default.html'),('사업자 관리','config_company.html'),('직원 관리','config_staff.html'),('부서·직급 관리','config_dept.html'),('권한 관리','config_auth.html'),('모듈 설정','config_module.html')]),
+    ('기본', [('기본설정','config_default.html'),('사업자 관리','config_company.html'),('직원 관리','config_staff.html'),('부서 관리','config_dept.html'),('직급 관리','config_rank.html'),('권한 관리','config_auth.html'),('모듈 설정','config_module.html')]),
     ('업무', [('인사·연차 설정','config_personnel.html'),('업무 설정','config_work.html'),('서류 설정','config_doc.html'),('사내게시판 설정','config_board.html')]),
     ('연동', [('팝빌 (계산서·알림톡·SMS)','config_tax.html'),('메일 설정','config_sms.html'),('결제 설정','config_pay.html'),('SSL (유서트 API)','config_ssl.html'),('소셜 로그인','config_social.html'),('AI API','config_ai.html'),('공공데이터 API','config_public.html')]),
     ('시스템', [('보안·파일','config_security.html'),('백업','config_backup.html'),('로그','config_log.html'),('시스템 정보','config_system.html')]),
@@ -356,6 +356,19 @@ COMMENT_BOX = """	<div class="comment-box" data-comment-box>
 def page(filename, title, active, body, h2=None, h2_small='', actions='', extra_pop='', no_subtab=False):
     h2 = h2 or title
     body = re.sub(r'<form class="comment-write" data-demo>.*?</form>', COMMENT_BOX.replace('\\', '\\\\'), body, flags=re.S)
+    # 목록 하단의 등록·추가 버튼(btn-main) → 제목 우측으로 이동
+    def _lift(m):
+        nonlocal actions
+        left, right = m.group(1), m.group(2)
+        for a in re.findall(r'<a href="[^"]*" class="btn-main[^"]*"[^>]*>[^<]*(?:등록|추가|작성)[^<]*</a>', left + right):
+            left = left.replace(a, ''); right = right.replace(a, '')
+            a = re.sub(r'class="btn-main[^"]*"', 'class="btn-main"', a).replace('>+ ', '>')
+            href = re.search(r'href="([^"]*)"', a).group(1)
+            if a.split('>', 1)[1] not in actions and f'href="{href}"' not in actions: actions += a
+        if not left.strip() and not right.strip():
+            return ''
+        return f'\t\t<div class="list-btn"><div class="left">{left}</div><div class="right">{right}</div></div>\n'
+    body = re.sub(r'[ \t]*<div class="list-btn"><div class="left">(.*?)</div><div class="right">(.*?)</div></div>\n', _lift, body, flags=re.S)
     # 통계 타일은 대시보드에서만
     if active != 'dashboard':
         body = re.sub(r'\t<div class="stat-grid[^"]*">\n.*?\t</div>\n', '', body, flags=re.S)

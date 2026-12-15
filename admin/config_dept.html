@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>부서·직급 관리 - 이지워크 ERP</title>
+<title>부서 관리 - 이지워크 ERP</title>
 
-<link rel="stylesheet" href="../assets/css/reset.css?v=202612151840">
-<link rel="stylesheet" href="../assets/css/common.css?v=202612151840">
-<link rel="stylesheet" href="../assets/css/layout.css?v=202612151840">
-<link rel="stylesheet" href="../assets/css/module.css?v=202612151840">
+<link rel="stylesheet" href="../assets/css/reset.css?v=202612151844">
+<link rel="stylesheet" href="../assets/css/common.css?v=202612151844">
+<link rel="stylesheet" href="../assets/css/layout.css?v=202612151844">
+<link rel="stylesheet" href="../assets/css/module.css?v=202612151844">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -112,7 +112,8 @@
 			<li><a href="config_default.html">기본설정</a></li>
 			<li><a href="config_company.html">사업자 관리</a></li>
 			<li><a href="config_staff.html">직원 관리</a></li>
-			<li class="on"><a href="config_dept.html">부서·직급 관리</a></li>
+			<li class="on"><a href="config_dept.html">부서 관리</a></li>
+			<li><a href="config_rank.html">직급 관리</a></li>
 			<li><a href="config_auth.html">권한 관리</a></li>
 			<li><a href="config_module.html">모듈 설정</a></li>
 		</ul>
@@ -144,10 +145,9 @@
 </aside>
 <!-- #content : 본문 -->
 <main id="content">
-	<div class="page-head"><h2>부서·직급 관리<small></small></h2><div class="actions"></div></div>
+	<div class="page-head"><h2>부서 관리<small></small></h2><div class="actions"></div></div>
 <form data-demo data-autosave>
 	<div class="box">
-		<div class="box-head"><h3>부서</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
 	<table class="list-table">
 		<thead><tr>
@@ -204,138 +204,6 @@
 		</tbody>
 	</table>
 		<div class="list-btn"><div class="left"><a href="#" class="btn-white small" >+ 부서 추가</a></div><div class="right"><span class="fs-xs fc-gray">상위 부서를 두면 조직도·결재선에서 계층으로 표시 · 사업자별로 부서가 다를 수 있음</span></div></div>
-		</div>
-	</div>
-	<div class="box">
-		<div class="box-head"><h3>직급</h3><div class="inline"></div></div>
-		<div class="box-body nopad">
-	<table class="list-table">
-		<thead><tr>
-			<th>순서</th>
-			<th>코드</th>
-			<th>직급명</th>
-			<th>직원 수</th>
-			<th>사용</th>
-			<th data-nosort>비고</th>
-		</tr></thead>
-		<tbody>
-		<tr>
-			<td data-th="순서"><div class="inline"><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><input type="text" name="" value="1" class="sm" placeholder=""></div></td>
-			<td data-th="코드"><input type="text" name="" value="ceo" class="sm" placeholder=""></td>
-			<td data-th="직급명"><input type="text" name="" value="대표이사" class="md" placeholder=""></td>
-			<td data-th="직원 수">1</td>
-			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
-		</tr>
-		<tr>
-			<td data-th="순서"><div class="inline"><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><input type="text" name="" value="2" class="sm" placeholder=""></div></td>
-			<td data-th="코드"><input type="text" name="" value="director" class="sm" placeholder=""></td>
-			<td data-th="직급명"><input type="text" name="" value="이사" class="md" placeholder=""></td>
-			<td data-th="직원 수">0</td>
-			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
-		</tr>
-		<tr>
-			<td data-th="순서"><div class="inline"><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><input type="text" name="" value="3" class="sm" placeholder=""></div></td>
-			<td data-th="코드"><input type="text" name="" value="chief" class="sm" placeholder=""></td>
-			<td data-th="직급명"><input type="text" name="" value="수석" class="md" placeholder=""></td>
-			<td data-th="직원 수">1</td>
-			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
-		</tr>
-		<tr>
-			<td data-th="순서"><div class="inline"><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><input type="text" name="" value="4" class="sm" placeholder=""></div></td>
-			<td data-th="코드"><input type="text" name="" value="gm" class="sm" placeholder=""></td>
-			<td data-th="직급명"><input type="text" name="" value="부장" class="md" placeholder=""></td>
-			<td data-th="직원 수">0</td>
-			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
-		</tr>
-		<tr>
-			<td data-th="순서"><div class="inline"><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><input type="text" name="" value="5" class="sm" placeholder=""></div></td>
-			<td data-th="코드"><input type="text" name="" value="dgm" class="sm" placeholder=""></td>
-			<td data-th="직급명"><input type="text" name="" value="차장" class="md" placeholder=""></td>
-			<td data-th="직원 수">0</td>
-			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
-		</tr>
-		<tr>
-			<td data-th="순서"><div class="inline"><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><input type="text" name="" value="6" class="sm" placeholder=""></div></td>
-			<td data-th="코드"><input type="text" name="" value="mgr" class="sm" placeholder=""></td>
-			<td data-th="직급명"><input type="text" name="" value="과장" class="md" placeholder=""></td>
-			<td data-th="직원 수">1</td>
-			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
-		</tr>
-		<tr>
-			<td data-th="순서"><div class="inline"><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><input type="text" name="" value="7" class="sm" placeholder=""></div></td>
-			<td data-th="코드"><input type="text" name="" value="asst" class="sm" placeholder=""></td>
-			<td data-th="직급명"><input type="text" name="" value="대리" class="md" placeholder=""></td>
-			<td data-th="직원 수">0</td>
-			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
-		</tr>
-		<tr>
-			<td data-th="순서"><div class="inline"><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><input type="text" name="" value="8" class="sm" placeholder=""></div></td>
-			<td data-th="코드"><input type="text" name="" value="staff" class="sm" placeholder=""></td>
-			<td data-th="직급명"><input type="text" name="" value="사원" class="md" placeholder=""></td>
-			<td data-th="직원 수">0</td>
-			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
-		</tr>
-		</tbody>
-	</table>
-		<div class="list-btn"><div class="left"><a href="#" class="btn-white small" >+ 직급 추가</a></div><div class="right"><span class="fs-xs fc-gray">순서가 곧 서열 · 결재선 자동 구성 시 참고 · 직책(팀장 등)은 직원 등록에서 따로 입력</span></div></div>
-		</div>
-	</div>
-	<div class="box">
-		<div class="box-head"><h3>직책</h3><div class="inline"></div></div>
-		<div class="box-body nopad">
-	<table class="list-table">
-		<thead><tr>
-			<th>순서</th>
-			<th>코드</th>
-			<th>직책명</th>
-			<th>직원 수</th>
-			<th>사용</th>
-			<th data-nosort>비고</th>
-		</tr></thead>
-		<tbody>
-		<tr>
-			<td data-th="순서"><div class="inline"><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><input type="text" name="" value="1" class="sm" placeholder=""></div></td>
-			<td data-th="코드"><input type="text" name="" value="none" class="sm" placeholder=""></td>
-			<td data-th="직책명"><input type="text" name="" value="없음" class="md" placeholder=""></td>
-			<td data-th="직원 수">1</td>
-			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
-		</tr>
-		<tr>
-			<td data-th="순서"><div class="inline"><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><input type="text" name="" value="2" class="sm" placeholder=""></div></td>
-			<td data-th="코드"><input type="text" name="" value="team_lead" class="sm" placeholder=""></td>
-			<td data-th="직책명"><input type="text" name="" value="팀장" class="md" placeholder=""></td>
-			<td data-th="직원 수">2</td>
-			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
-		</tr>
-		<tr>
-			<td data-th="순서"><div class="inline"><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><input type="text" name="" value="3" class="sm" placeholder=""></div></td>
-			<td data-th="코드"><input type="text" name="" value="head" class="sm" placeholder=""></td>
-			<td data-th="직책명"><input type="text" name="" value="실장" class="md" placeholder=""></td>
-			<td data-th="직원 수">0</td>
-			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
-		</tr>
-		<tr>
-			<td data-th="순서"><div class="inline"><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><input type="text" name="" value="4" class="sm" placeholder=""></div></td>
-			<td data-th="코드"><input type="text" name="" value="div_head" class="sm" placeholder=""></td>
-			<td data-th="직책명"><input type="text" name="" value="본부장" class="md" placeholder=""></td>
-			<td data-th="직원 수">0</td>
-			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
-		</tr>
-		</tbody>
-	</table>
-		<div class="list-btn"><div class="left"><a href="#" class="btn-white small" >+ 직책 추가</a></div><div class="right"><span class="fs-xs fc-gray">직급은 서열(급여·호칭), 직책은 역할(팀장·실장) — 결재선은 직책 우선</span></div></div>
 		</div>
 	</div>
 
@@ -444,6 +312,6 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
 	</div>
 </div>
-<script src="../assets/js/ui.js?v=202612151840"></script>
+<script src="../assets/js/ui.js?v=202612151844"></script>
 </body>
 </html>
