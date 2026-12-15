@@ -36,10 +36,9 @@
 /* ------------------------------------------------------------
    box : 흰 카드 (제목줄 + 내용)
    ------------------------------------------------------------ */
-.box{background:#fff;border:1px solid var(--line);margin-bottom:0;}
+.box{background:#fff;border:1px solid var(--line);border-bottom:0;margin-bottom:0;}
 .box + .box,form > .box + .box{border-top:0;}
 .box-head + .box-body > .form-table,.box-head + .box-body > .list-table,.box-head + .box-body > form > .form-table,.box-head + .box-body > form > .list-table{border-top:0;}
-.box-body > .form-table tr:last-child > th,.box-body > .form-table tr:last-child > td,.box-body > .list-table tbody tr:last-child > td,.box-body > form > .list-table tbody tr:last-child > td{border-bottom:0;}
 .box-head{display:flex;align-items:center;justify-content:space-between;gap:var(--gap);padding:0 20px;min-height:50px;border-bottom:1px solid var(--line);background:var(--light);}
 .box-head h3{font-size:var(--fs-md);font-weight:700;color:var(--black);padding-left:10px;border-left:3px solid var(--navy);line-height:1.2;}
 .box-head h3 small{font-size:var(--fs-sm);color:var(--gray);font-weight:400;margin-left:8px;}
@@ -108,7 +107,7 @@
 .list-table td input.full,.list-table td select.full{width:100%;min-width:120px;}
 .list-table td .svc{display:flex;flex-wrap:wrap;gap:2px;width:150px;}
 .list-table td .svc .badge{min-width:0;font-size:10px;padding:0 4px;line-height:16px;}
-.list-btn{display:flex;align-items:center;justify-content:space-between;gap:var(--gap);padding:20px 30px;border-top:1px solid var(--line-light);}
+.list-btn{display:flex;align-items:center;justify-content:space-between;gap:var(--gap);padding:20px 30px;}
 .list-btn .left,.list-btn .right{display:flex;gap:6px;align-items:center;}
 .list-paging{display:flex;justify-content:center;gap:5px;padding:10px 0 30px;}
 .list-paging a,.list-paging strong{display:inline-flex;align-items:center;justify-content:center;width:35px;height:37px;border:1px solid var(--line-light);background:var(--light2);font-size:var(--fs-sm);color:var(--gray);}
