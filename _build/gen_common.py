@@ -380,7 +380,7 @@ def page(filename, title, active, body, h2=None, h2_small='', actions='', extra_
     def _lift(m):
         nonlocal actions
         left, right = m.group(1), m.group(2)
-        for a in re.findall(r'<(?:a|button)\b[^>]*class="btn-[^"]*"[^>]*>[^<]*(?:등록|추가|작성)[^<]*</(?:a|button)>', left + right):
+        for a in re.findall(r'<(?:a|button)\b[^>]*class="btn-[^"]*"[^>]*>[^<]*(?:등록|추가|작성|신규)[^<]*</(?:a|button)>', left + right):
             left = left.replace(a, ''); right = right.replace(a, '')
             a = re.sub(r'class="btn-[a-z-]*[^"]*"', 'class="btn-main"', a).replace('>+ ', '>')
             hm = re.search(r'href="([^"]*)"', a); href = hm.group(1) if hm else ''
@@ -389,12 +389,17 @@ def page(filename, title, active, body, h2=None, h2_small='', actions='', extra_
         notes = ''
         for sp in re.findall(r'<span class="fs-xs fc-gray[^"]*">.*?</span>', left + right, flags=re.S):
             left = left.replace(sp, ''); right = right.replace(sp, '')
-            notes += '\t\t<p class="note">' + re.sub(r'^<span[^>]*>|</span>$', '', sp).strip() + '</p>\n'
+            txt = re.sub(r'^<span[^>]*>|</span>$', '', sp).strip()
+            if re.sub(r'[\s|·\-]', '', txt): notes += '\t\t<p class="note">' + txt + '</p>\n'
         out = ''
         if left.strip() or right.strip():
             out = f'\t\t<div class="list-btn"><div class="left">{left}</div><div class="right">{right}</div></div>\n'
         return out + notes
     body = re.sub(r'[ \t]*<div class="list-btn"><div class="left">(.*?)</div><div class="right">(.*?)</div></div>\n', _lift, body, flags=re.S)
+    # 하단 버튼줄 + 페이징 → 한 줄 (.list-foot : 좌 버튼 | 가운데 페이징 | 우 버튼)
+    def _foot(m):
+        return (f'\t\t<div class="list-foot"><div class="left">{m.group(1)}</div>{m.group(3)}<div class="right">{m.group(2)}</div></div>\n')
+    body = re.sub(r'\t\t<div class="list-btn"><div class="left">(.*?)</div><div class="right">(.*?)</div></div>\n((?:\t\t<p class="note">.*?</p>\n)*)(\t\t<div class="list-paging">.*?</div>\n)', lambda m: _foot(type('M', (), {'group': lambda self, i: {1: m.group(1), 2: m.group(2), 3: m.group(4)}[i]})()) + m.group(3), body, flags=re.S)
     # 통계 타일은 대시보드에서만
     if active != 'dashboard':
         body = re.sub(r'\t<div class="stat-grid[^"]*">\n.*?\t</div>\n', '', body, flags=re.S)

@@ -128,6 +128,11 @@
 .list-table + .note,.list-btn + .note{border-top:1px solid var(--line-light);}
 .note + .note{padding-top:0;border-top:0;}
 .list-paging{display:flex;justify-content:center;gap:5px;padding:10px 0 30px;}
+.list-foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--gap);padding:20px 30px;border-top:1px solid var(--line-light);}
+.list-foot .left,.list-foot .right{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0;}
+.list-foot .right{justify-content:flex-end;}
+.list-foot .list-paging{padding:0;}
+.list-foot + .note{border-top:1px solid var(--line-light);}
 .list-paging a,.list-paging strong{display:inline-flex;align-items:center;justify-content:center;width:35px;height:37px;border:1px solid var(--line-light);background:var(--light2);font-size:var(--fs-sm);color:var(--gray);}
 .list-paging strong{background:#fff;border-color:var(--main);color:var(--main);font-weight:700;}
 .list-btn + .list-paging{padding-top:0;}
