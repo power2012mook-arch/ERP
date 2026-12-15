@@ -10,9 +10,9 @@
    widget : 좌·우 패널 위젯
    ------------------------------------------------------------ */
 .widget{border-bottom:1px solid var(--line-light);}
-.widget .widget-tit{display:flex;align-items:center;justify-content:space-between;padding:14px 20px 8px;font-size:var(--fs-md);font-weight:700;color:var(--dark);}
+.widget .widget-tit{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px;font-size:var(--fs-md);font-weight:700;color:var(--dark);}
 .widget .widget-tit a{color:var(--gray);font-weight:400;font-size:var(--fs-sm);}
-.widget .widget-con{padding:0 14px 14px;}
+.widget .widget-con{padding:0 10px 14px;}
 .widget .item-list li a{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:7px 6px;font-size:var(--fs-sm);border-left:3px solid transparent;}
 .widget .item-list li.on a{background:#fff;border-left-color:var(--main);font-weight:700;color:var(--dark);}
 .widget .item-list li a small{color:var(--gray);font-size:var(--fs-xs);}

@@ -81,14 +81,7 @@ def header(active):
         lis.append('\t\t<li class="sep"></li>')
         for key, name, href in grp:
             on = ' class="on"' if key == active else ''
-            if key == 'site':
-                sub = ''.join(f'<li><a href="{h}">{n}</a></li>' for n, h in SUBTABS['site'])
-                lis.append(f'\t\t<li class="has-sub{" on" if key == active else ""}"><a href="{href}">{name}</a><ul class="nav-2depth"><li><ul>{sub}</ul></li></ul></li>')
-            elif key == 'config':
-                cols = ''.join('<li><b>' + g + '</b><ul>' + ''.join(f'<li><a href="{h}">{n}</a></li>' for n, h in items) + '</ul></li>' for g, items in CONFIG_MENU)
-                lis.append(f'\t\t<li class="has-sub wide{" on" if key == active else ""}"><a href="{href}">{name}</a><ul class="nav-2depth">{cols}</ul></li>')
-            else:
-                lis.append(f'\t\t<li{on}><a href="{href}">{name}</a></li>')
+            lis.append(f'\t\t<li{on}><a href="{href}">{name}</a></li>')
     gnb = '\n'.join(lis)
     return f'''<!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
 <header id="header">
@@ -289,20 +282,42 @@ FOOT = '''<script src="../assets/js/ui.js"></script>
 '''
 
 
+MODULE_ICON = {'project':'ti-folder','inquiry':'ti-mail','estimate':'ti-send','maintenance':'ti-tool','hosting':'ti-server','member':'ti-users','notice':'ti-bell','approval':'ti-rubber-stamp','business':'ti-building-bank','partner':'ti-affiliate','tax':'ti-wallet','site':'ti-world','config':'ti-settings','board':'ti-clipboard-text','my':'ti-user'}
+PARENT = {'as_view.html': 'as_list.html', 'as_form.html': 'as_list.html', 'estimate_form.html': 'estimate_list.html', 'billing_form.html': 'billing_list.html', 'tax_form.html': 'books_list.html', 'service_estimate_form.html': 'service_estimate_list.html', 'proposal_doc_form.html': 'proposal_doc_list.html', 'proposal_report.html': 'proposal_doc_list.html', 'proposal_form.html': 'proposal_list.html', 'site_board_form.html': 'site_board.html', 'project_form.html': 'project_list.html', 'project_view.html': 'project_list.html', 'inquiry_view.html': 'inquiry_list.html', 'customer_form.html': 'customer_list.html', 'customer_view.html': 'customer_list.html', 'business_form.html': 'business_list.html', 'partner_form.html': 'partner_list.html', 'approval_form.html': 'approval_list.html', 'approval_view.html': 'approval_list.html', 'config_company_form.html': 'config_company.html', 'config_board_form.html': 'config_board.html'}
+
+
+def _menu_items(active):
+    """[(그룹명 or None, [(name, href)])]"""
+    if active == 'config':
+        return CONFIG_MENU
+    items = [(n, h) for n, h in SUBTABS.get(active, []) if not (h.split('?')[0].endswith('_form.html') or h.split('?')[0].endswith('_view.html') or re.search(r'등록|상세|작성|보기', n))]
+    return [(None, items)] if items else []
+
+
 def subtab(active, current_file):
-    tabs = SUBTABS.get(active, [])
-    if not tabs:
+    """모듈 하위 메뉴 → 좌측 패널 .lmenu"""
+    groups = _menu_items(active)
+    if not groups:
         return ''
-    lis = []
-    PARENT = {'as_view.html': 'as_list.html', 'as_form.html': 'as_list.html', 'estimate_form.html': 'estimate_list.html', 'billing_form.html': 'billing_list.html', 'tax_form.html': 'books_list.html', 'service_estimate_form.html': 'service_estimate_list.html', 'proposal_doc_form.html': 'proposal_doc_list.html', 'proposal_report.html': 'proposal_doc_list.html', 'proposal_form.html': 'proposal_list.html', 'site_board_form.html': 'site_board.html'}
+    title = dict((k, n) for k, n, h in GNB + GNB2 + GNB3).get(active, {'board': '사내 게시판', 'my': '나의 업무'}.get(active, ''))
     cur = PARENT.get(current_file, current_file)
-    for name, href in tabs:
-        f = href.split('?')[0]
-        if f.endswith('_form.html') or f.endswith('_view.html') or re.search(r'등록|상세|작성|보기', name):
-            continue
-        on = 'btn-navy small' if f == cur else 'btn-white small'
-        lis.append(f'<a href="{href}" class="{on}">{name}</a>')
-    return ' '.join(lis)
+    out = f'\t<div class="lmenu">\n\t\t<h2><i class="ti {MODULE_ICON.get(active, "ti-folder")}"></i>{title}</h2>\n'
+    for grp, items in groups:
+        if grp:
+            out += f'\t\t<b>{grp}</b>\n'
+        out += '\t\t<ul>\n'
+        for name, href in items:
+            on = ' class="on"' if href.split('?')[0] == cur else ''
+            out += f'\t\t\t<li{on}><a href="{href}">{name}</a></li>\n'
+        out += '\t\t</ul>\n'
+    return out + '\t</div>\n'
+
+
+def lpanel(active, current_file):
+    menu = subtab(active, current_file)
+    if not menu:
+        return LPANEL
+    return LPANEL.replace('<aside id="lpanel">\n', '<aside id="lpanel" class="has-menu">\n' + menu)
 
 
 COMMENT_BOX = """	<div class="comment-box" data-comment-box>
@@ -328,10 +343,9 @@ def page(filename, title, active, body, h2=None, h2_small='', actions='', extra_
     body = re.sub(r'<form class="comment-write" data-demo>.*?</form>', COMMENT_BOX.replace('\\', '\\\\'), body, flags=re.S)
     sub = '' if no_subtab else subtab(active, filename)
     html = head(title) + header(active)
-    html += '<div id="container">\n' + LPANEL
+    html += '<div id="container">\n' + lpanel(active, filename)
     html += '<!-- #content : 본문 -->\n<main id="content">\n'
-    menu = f'<div class="page-menu">{sub}</div>' if sub else ''
-    html += f'\t<div class="page-head"><h2>{h2}<small>{h2_small}</small></h2>{menu}<div class="actions">{actions}</div></div>\n'
+    html += f'\t<div class="page-head"><h2>{h2}<small>{h2_small}</small></h2><div class="actions">{actions}</div></div>\n'
     html += body
     html += '</main>\n' + RPANEL + '</div>\n' + POP_WIDGET + POP_FAV + extra_pop + FOOT
     with open(os.path.join(OUT, 'admin', filename), 'w', encoding='utf-8') as f:

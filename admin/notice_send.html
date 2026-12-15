@@ -29,8 +29,8 @@
 		<li><a href="business_list.html">지원사업</a></li>
 		<li><a href="partner_list.html">협력사</a></li>
 		<li><a href="books_list.html">장부</a></li>
-		<li class="has-sub"><a href="site_default.html">사이트설정</a><ul class="nav-2depth"><li><ul><li><a href="site_default.html">기본정보</a></li><li><a href="site_design.html">디자인 관리</a></li><li><a href="site_menu.html">메뉴·콘텐츠</a></li><li><a href="site_board.html">게시판 목록</a></li><li><a href="site_spam.html">스팸·차단</a></li></ul></li></ul></li>
-		<li class="has-sub wide"><a href="config_default.html">시스템설정</a><ul class="nav-2depth"><li><b>기본</b><ul><li><a href="config_default.html">기본설정</a></li><li><a href="config_company.html">사업자 관리</a></li><li><a href="config_staff.html">직원 관리</a></li><li><a href="config_dept.html">부서·직급 관리</a></li><li><a href="config_auth.html">권한 관리</a></li></ul></li><li><b>업무</b><ul><li><a href="config_personnel.html">인사·연차 설정</a></li><li><a href="config_work.html">업무 설정</a></li><li><a href="config_doc.html">서류 설정</a></li><li><a href="config_board.html">사내게시판 설정</a></li></ul></li><li><b>연동</b><ul><li><a href="config_tax.html">팝빌 (계산서·알림톡·SMS)</a></li><li><a href="config_sms.html">메일 설정</a></li><li><a href="config_pay.html">결제 설정</a></li><li><a href="config_ssl.html">SSL (유서트 API)</a></li><li><a href="config_social.html">소셜 로그인</a></li><li><a href="config_ai.html">AI API</a></li><li><a href="config_public.html">공공데이터 API</a></li></ul></li><li><b>모듈</b><ul><li><a href="config_module.html">모듈 설정</a></li></ul></li><li><b>시스템</b><ul><li><a href="config_security.html">보안·파일</a></li><li><a href="config_backup.html">백업</a></li><li><a href="config_log.html">로그</a></li><li><a href="config_system.html">시스템 정보</a></li></ul></li></ul></li>
+		<li><a href="site_default.html">사이트설정</a></li>
+		<li><a href="config_default.html">시스템설정</a></li>
 	</ul>
 	<div class="gsearch">
 		<button type="button" class="gs-btn" title="통합검색 ( / )"><i class="ti ti-search"></i></button>
@@ -104,7 +104,16 @@
 </header>
 <div id="container">
 <!-- #lpanel : 개인 패널 (좌) -->
-<aside id="lpanel">
+<aside id="lpanel" class="has-menu">
+	<div class="lmenu">
+		<h2><i class="ti ti-bell"></i>안내</h2>
+		<ul>
+			<li class="on"><a href="notice_send.html">안내 발송</a></li>
+			<li><a href="notice_template.html">안내 템플릿</a></li>
+			<li><a href="notice_auto.html">자동 안내 규칙</a></li>
+			<li><a href="notice_log.html">발송 이력</a></li>
+		</ul>
+	</div>
 	<div class="panel-head">나의 현황 <button type="button" data-pop="#pop-widget"><i class="ti ti-adjustments-horizontal"></i></button></div>
 	<div class="widget" data-widget="my-project">
 		<div class="widget-tit">나의 프로젝트</div>
@@ -141,7 +150,7 @@
 </aside>
 <!-- #content : 본문 -->
 <main id="content">
-	<div class="page-head"><h2>안내 발송<small></small></h2><div class="page-menu"><a href="notice_send.html" class="btn-navy small">안내 발송</a> <a href="notice_template.html" class="btn-white small">안내 템플릿</a> <a href="notice_auto.html" class="btn-white small">자동 안내 규칙</a> <a href="notice_log.html" class="btn-white small">발송 이력</a></div><div class="actions"></div></div>
+	<div class="page-head"><h2>안내 발송<small></small></h2><div class="actions"></div></div>
 <form data-demo>
 <div class="grid-side"><div>	<div class="box">
 		<div class="box-head"><h3>1. 템플릿</h3><div class="inline"></div></div>

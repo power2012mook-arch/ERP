@@ -44,8 +44,8 @@
 
 	/* 레이아웃 */
 	--header-h:80px;
-	--lpanel-w:260px;
-	--rpanel-w:280px;
+	--lpanel-w:200px;
+	--rpanel-w:240px;
 
 	/* z-index */
 	--z-header:100; --z-panel:90; --z-dim:900; --z-pop:1000;
