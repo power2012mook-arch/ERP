@@ -74,36 +74,37 @@ page('index.html', '대시보드', 'dashboard', body, h2_small='2026-12-13 (일)
 
 # ---------------- 프로젝트 목록 (행 클릭 → 상세) ----------------
 LABELS = {'P2026-0031': plabel('중소성장서비스', '#fff', '#1d4ed8'), 'P2026-0029': plabel('바우처', '#fff', '#15803d'), 'P2026-0027': plabel('정부지원', '#1e2d3b', '#fde68a'), 'P2026-0030': plabel('긴급', '#fff', '#dc2626')}
-SVC = {'web': ('홈페이지', 'navy'), 'maint': ('유지보수', 'blue'), 'host': ('호스팅', 'line'), 'ssl': ('SSL', 'line'), 'app': ('앱', 'line'), 'pg': ('PG', 'line'), 'sms': ('SMS', 'line'), 'talk': ('알림톡', 'line')}
+SVC_COLS = ['host', 'domain', 'ssl', 'app', 'maint', 'pg', 'sms', 'talk']
+SVC = {'web': ('홈페이지', 'navy'), 'domain': ('도메인', 'line'), 'maint': ('유지보수', 'blue'), 'host': ('호스팅', 'line'), 'ssl': ('SSL', 'line'), 'app': ('앱', 'line'), 'pg': ('PG', 'line'), 'sms': ('SMS', 'line'), 'talk': ('알림톡', 'line')}
 def cmt_ico(kind, days=None):
     if kind == 'cus': return '<span class="comment-ico new" title="고객 코멘트 (미확인)"><i class="ti ti-message-circle-2"></i></span>'
     if kind == 'staff': return f'<span class="comment-ico" title="담당자 코멘트"><i class="ti ti-message-circle"></i><small>{days}일전</small></span>'
     return '<span class="comment-ico" style="opacity:.3"><i class="ti ti-message-circle"></i></span>'
 rows = []
 data = [
-    ('P2026-0031', '한빛교육그룹', 'hanbit.co.kr', '박지영', 'VIP', '010-1234-5678', '02-123-4567', '김기태', '8,800,000', '2026-11-20', '2027-01-15', ['web', 'host', 'ssl', 'talk'], '디자인', 'blue', ('cus',), '2차 시안 확인중'),
+    ('P2026-0031', '한빛교육그룹', 'hanbit.co.kr', '박지영', 'VIP', '010-1234-5678', '02-123-4567', '김기태', '8,800,000', '2026-11-20', '2027-01-15', ['web', 'host', 'domain', 'ssl', 'talk'], '디자인', 'blue', ('cus',), '2차 시안 확인중'),
     ('P2026-0030', 'ABC산업', 'abc-ind.co.kr', '김민수', '일반', '010-2222-3333', '', '묵', '6,600,000', '2026-11-05', '2026-12-30', ['web', 'host', 'maint', 'pg'], '개발', 'navy', ('staff', 3), ''),
-    ('P2026-0029', '새하늘병원', 'saehaneul.kr', '이OO', '우수', '010-3333-4444', '02-555-1111', '김기태', '5,500,000', '2026-11-01', '2027-01-08', ['web', 'host', 'ssl', 'maint'], '퍼블리싱', 'orange', ('staff', 12), '의료광고 심의 대기'),
+    ('P2026-0029', '새하늘병원', 'saehaneul.kr', '이OO', '우수', '010-3333-4444', '02-555-1111', '김기태', '5,500,000', '2026-11-01', '2027-01-08', ['web', 'host', 'domain', 'ssl', 'maint'], '퍼블리싱', 'orange', ('staff', 12), '의료광고 심의 대기'),
     ('P2026-0028', '호랑이굴 엔터테인먼트', '', '정OO', '일반', '010-5555-6666', '', '유양희', '4,400,000', '2026-12-01', '2027-02-01', ['web'], '기획', 'gray', ('none',), ''),
     ('P2026-0027', '국립예술단체연합회', 'nafa.or.kr', '최OO', 'VIP', '010-7777-8888', '02-777-0000', '묵', '2,200,000', '2026-10-10', '2026-12-20', ['web', 'host', 'maint', 'sms'], '검수', 'green', ('cus',), ''),
-    ('P2026-0026', '케미코무역', 'chemiko.co.kr', '한OO', '일반', '010-1111-2222', '02-555-1234', '김기태', '3,300,000', '2026-09-01', '2026-11-28', ['web', 'host', 'ssl'], '완료', 'green', ('staff', 55), ''),
-    ('P2026-0025', '넥스필', 'nexfileu.com', '송OO', '우수', '010-9999-0000', '', '묵', '7,700,000', '2026-10-15', '2026-12-22', ['web', 'host', 'app', 'maint'], '개발', 'navy', ('staff', 1), '영문 원고 대기'),
-    ('P2026-0024', '소망스터드용접', 'smstud.com', '강OO', '일반', '010-1212-3434', '', '김기태', '2,750,000', '2026-08-20', '2026-10-30', ['web', 'host', 'ssl'], '완료', 'green', ('none',), ''),
+    ('P2026-0026', '케미코무역', 'chemiko.co.kr', '한OO', '일반', '010-1111-2222', '02-555-1234', '김기태', '3,300,000', '2026-09-01', '2026-11-28', ['web', 'host', 'domain', 'ssl'], '완료', 'green', ('staff', 55), ''),
+    ('P2026-0025', '넥스필', 'nexfileu.com', '송OO', '우수', '010-9999-0000', '', '묵', '7,700,000', '2026-10-15', '2026-12-22', ['web', 'host', 'domain', 'app', 'maint'], '개발', 'navy', ('staff', 1), '영문 원고 대기'),
+    ('P2026-0024', '소망스터드용접', 'smstud.com', '강OO', '일반', '010-1212-3434', '', '김기태', '2,750,000', '2026-08-20', '2026-10-30', ['web', 'host', 'domain', 'ssl'], '완료', 'green', ('none',), ''),
 ]
 for d in data:
     site = f'<a href="https://{d[2]}" target="_blank" class="fc-main fs-xs">{d[2]}</a>' if d[2] else '<span class="fc-gray fs-xs">사이트 미정</span>'
     rows.append({'attrs': 'data-href="project_view.html"', 'cells': [
         badge(d[12], d[13]),
-        (f'<b>{d[1]}</b>' + LABELS.get(d[0], '') + '<span class="sub">' + site + '</span>', 'class="l"'),
+        (f'<b>{d[1]}</b><span class="sub">' + site + '</span>', 'class="l"'),
         (f'{d[3]} ' + badge(d[4], 'navy' if d[4] == 'VIP' else ('green' if d[4] == '우수' else 'line')) + f'<span class="sub">{d[5]}' + (f' · {d[6]}' if d[6] else '') + '</span>', 'class="l"'),
         d[7], (d[8], 'class="r"'), (f'{d[9]}<span class="sub">오픈 {d[10]}</span>', 'class="l"'),
-        ('<span class="svc">' + ''.join(badge(*SVC[s]) for s in d[11]) + '</span>', 'class="l"'),
+        *[('<b class="fc-main">O</b>' if k in d[11] else '<span class="fc-gray">-</span>') for k in SVC_COLS],
         cmt_ico(*d[14]),
         btn('수정', 'btn-white mini', 'project_form.html'),
     ]})
 inner = search_bar([['진행단계 전체', '계약', '기획', '디자인', '퍼블리싱', '개발', '검수', '완료', '보류'], ['담당자 전체', '김기태', '묵', '유양희'], ['구분 전체', '홈페이지', '쇼핑몰', 'ERP·솔루션', '앱', '이전·호스팅만'], ['이용서비스', '유지보수 정액', '호스팅', 'SSL', '앱', 'PG', 'SMS', '알림톡'], ['코멘트', '고객 코멘트 미확인', '7일 이상 코멘트 없음'], '|', inp(typ='date', cls='sm'), '<span>~</span>', inp(typ='date', cls='sm')], '업체명, 도메인, 고객명, 연락처')
 inner += list_info(286, '<span class="fs-xs fc-gray">제목 클릭 → 정렬 · 행 클릭 → 상세</span>')
-inner += table(['단계', '업체명 / 사이트', '고객명 / 연락처', '담당', '계약금액', '계약일 / 오픈일', '이용서비스', '코멘트', ''], rows, check=True)
+inner += table(['단계', '업체명 / 사이트', '고객명 / 연락처', '담당', '계약금액', '계약일 / 오픈일'] + [(n, 'class="oc" data-nosort') for n in ['호스팅', '도메인', 'SSL', '앱', '유지보수', 'PG', 'SMS', '알림톡']] + ['코멘트', ''], rows, check=True)
 inner += list_btn('<div class="inline">' + btn('선택삭제', 'btn-red-line small') + '' + sel(['일괄변경', '계약', '기획', '디자인', '퍼블리싱', '개발', '검수', '완료', '보류'], 'md') + btn('적용', 'btn-white small') + btn('선택코멘트', 'btn-navy small', attrs='data-pop="#pop-bulk-cmt"') + '</div>', btn('신규 프로젝트', 'btn-main small', 'project_form.html'))
 inner += paging()
 bulk_cmt = popup('pop-bulk-cmt', '선택코멘트 · 프로젝트 3건', '<form data-demo>' + form_table([
@@ -193,7 +194,7 @@ summary = '''\t<div class="box">
 \t\t<div class="view-head">
 \t\t\t<div class="inline mb10">''' + badge('홈페이지', 'navy') + badge('디자인', 'blue') + '''<span class="fc-gray fs-xs">P2026-0031 · 등록 2026-11-20 · 담당 김기태</span></div>
 \t\t\t<h3>한빛교육그룹 <span class="plabel" style="color:#fff;background:#1d4ed8">중소성장서비스</span> <a href="https://hanbit.co.kr" target="_blank" class="fs-sm fc-main"><i class="ti ti-external-link"></i> hanbit.co.kr</a></h3>
-\t\t\t<div class="meta"><span><b>고객</b> 박지영 ''' + badge('VIP', 'navy') + ''' 010-1234-5678 · 02-123-4567 · pjy@hanbit.co.kr</span><span><b>계약금액</b> 9,680,000원 (VAT 포함)</span><span><b>오픈예정</b> 2027-01-15 (D-33)</span><span><b>이용</b> ''' + ''.join(badge(*SVC[s]) for s in ['web', 'host', 'ssl', 'talk']) + '''</span></div>
+\t\t\t<div class="meta"><span><b>고객</b> 박지영 ''' + badge('VIP', 'navy') + ''' 010-1234-5678 · 02-123-4567 · pjy@hanbit.co.kr</span><span><b>계약금액</b> 9,680,000원 (VAT 포함)</span><span><b>오픈예정</b> 2027-01-15 (D-33)</span><span><b>이용</b> ''' + ''.join(badge(*SVC[s]) for s in ['web', 'host', 'domain', 'ssl', 'talk']) + '''</span></div>
 \t\t</div>
 \t\t<div class="box-body">''' + steps(['계약', '기획', '디자인', '퍼블리싱', '개발', '검수', '완료'], 2) + '''</div>
 \t</div>

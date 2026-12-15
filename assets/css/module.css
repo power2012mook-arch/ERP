@@ -92,6 +92,8 @@
 .list-table th{width:1%;}
 .list-table th.grow{width:auto;}
 .list-table th.fit{width:auto;white-space:nowrap;}
+.list-table th.oc{padding:0 5px;font-size:var(--fs-xs);}
+.list-table th.oc + th.oc{border-left:0;}
 .list-table th.fit ~ td,.list-table td.l:not(:first-of-type){white-space:nowrap;}
 .list-table th[data-sort]{cursor:pointer;}
 .list-table th[data-sort]:after{content:"";display:inline-block;width:0;height:0;margin-left:5px;vertical-align:middle;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #c5c5c5;}

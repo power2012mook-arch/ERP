@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>프로젝트 - 이지워크 ERP</title>
 
-<link rel="stylesheet" href="../assets/css/reset.css?v=202612151959">
-<link rel="stylesheet" href="../assets/css/common.css?v=202612151959">
-<link rel="stylesheet" href="../assets/css/layout.css?v=202612151959">
-<link rel="stylesheet" href="../assets/css/module.css?v=202612151959">
+<link rel="stylesheet" href="../assets/css/reset.css?v=202612152007">
+<link rel="stylesheet" href="../assets/css/common.css?v=202612152007">
+<link rel="stylesheet" href="../assets/css/layout.css?v=202612152007">
+<link rel="stylesheet" href="../assets/css/module.css?v=202612152007">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -146,7 +146,14 @@
 			<th>담당</th>
 			<th>계약금액</th>
 			<th class="fit">계약일 / 오픈일</th>
-			<th class="fit">이용서비스</th>
+			<th class="oc" data-nosort>호스팅</th>
+			<th class="oc" data-nosort>도메인</th>
+			<th class="oc" data-nosort>SSL</th>
+			<th class="oc" data-nosort>앱</th>
+			<th class="oc" data-nosort>유지보수</th>
+			<th class="oc" data-nosort>PG</th>
+			<th class="oc" data-nosort>SMS</th>
+			<th class="oc" data-nosort>알림톡</th>
 			<th>코멘트</th>
 			<th data-nosort>비고</th>
 		</tr></thead>
@@ -154,36 +161,57 @@
 		<tr data-href="project_view.html">
 			<td class="chk-cell"><input type="checkbox" name="chk"></td>
 			<td data-th="단계"><span class="badge blue">디자인</span></td>
-			<td data-th="업체명 / 사이트" class="l"><b>한빛교육그룹</b> <span class="plabel" style="color:#fff;background:#1d4ed8">중소성장서비스</span><span class="sub"><a href="https://hanbit.co.kr" target="_blank" class="fc-main fs-xs">hanbit.co.kr</a></span></td>
+			<td data-th="업체명 / 사이트" class="l"><b>한빛교육그룹</b><span class="sub"><a href="https://hanbit.co.kr" target="_blank" class="fc-main fs-xs">hanbit.co.kr</a></span></td>
 			<td data-th="고객명 / 연락처" class="l">박지영 <span class="badge navy">VIP</span><span class="sub">010-1234-5678 · 02-123-4567</span></td>
 			<td data-th="담당">김기태</td>
 			<td data-th="계약금액" class="r">8,800,000</td>
 			<td data-th="계약일 / 오픈일" class="l">2026-11-20<span class="sub">오픈 2027-01-15</span></td>
-			<td data-th="이용서비스" class="l"><span class="svc"><span class="badge navy">홈페이지</span><span class="badge line">호스팅</span><span class="badge line">SSL</span><span class="badge line">알림톡</span></span></td>
+			<td data-th="호스팅"><b class="fc-main">O</b></td>
+			<td data-th="도메인"><b class="fc-main">O</b></td>
+			<td data-th="SSL"><b class="fc-main">O</b></td>
+			<td data-th="앱"><span class="fc-gray">-</span></td>
+			<td data-th="유지보수"><span class="fc-gray">-</span></td>
+			<td data-th="PG"><span class="fc-gray">-</span></td>
+			<td data-th="SMS"><span class="fc-gray">-</span></td>
+			<td data-th="알림톡"><b class="fc-main">O</b></td>
 			<td data-th="코멘트"><span class="comment-ico new" title="고객 코멘트 (미확인)"><svg class="ti ti-message-circle-2"><use href="../assets/icons/sprite.svg#message-circle-2"/></svg></span></td>
 			<td data-th="비고"><a href="project_form.html" class="btn-white mini" >수정</a></td>
 		</tr>
 		<tr data-href="project_view.html">
 			<td class="chk-cell"><input type="checkbox" name="chk"></td>
 			<td data-th="단계"><span class="badge navy">개발</span></td>
-			<td data-th="업체명 / 사이트" class="l"><b>ABC산업</b> <span class="plabel" style="color:#fff;background:#dc2626">긴급</span><span class="sub"><a href="https://abc-ind.co.kr" target="_blank" class="fc-main fs-xs">abc-ind.co.kr</a></span></td>
+			<td data-th="업체명 / 사이트" class="l"><b>ABC산업</b><span class="sub"><a href="https://abc-ind.co.kr" target="_blank" class="fc-main fs-xs">abc-ind.co.kr</a></span></td>
 			<td data-th="고객명 / 연락처" class="l">김민수 <span class="badge line">일반</span><span class="sub">010-2222-3333</span></td>
 			<td data-th="담당">묵</td>
 			<td data-th="계약금액" class="r">6,600,000</td>
 			<td data-th="계약일 / 오픈일" class="l">2026-11-05<span class="sub">오픈 2026-12-30</span></td>
-			<td data-th="이용서비스" class="l"><span class="svc"><span class="badge navy">홈페이지</span><span class="badge line">호스팅</span><span class="badge blue">유지보수</span><span class="badge line">PG</span></span></td>
+			<td data-th="호스팅"><b class="fc-main">O</b></td>
+			<td data-th="도메인"><span class="fc-gray">-</span></td>
+			<td data-th="SSL"><span class="fc-gray">-</span></td>
+			<td data-th="앱"><span class="fc-gray">-</span></td>
+			<td data-th="유지보수"><b class="fc-main">O</b></td>
+			<td data-th="PG"><b class="fc-main">O</b></td>
+			<td data-th="SMS"><span class="fc-gray">-</span></td>
+			<td data-th="알림톡"><span class="fc-gray">-</span></td>
 			<td data-th="코멘트"><span class="comment-ico" title="담당자 코멘트"><svg class="ti ti-message-circle"><use href="../assets/icons/sprite.svg#message-circle"/></svg><small>3일전</small></span></td>
 			<td data-th="비고"><a href="project_form.html" class="btn-white mini" >수정</a></td>
 		</tr>
 		<tr data-href="project_view.html">
 			<td class="chk-cell"><input type="checkbox" name="chk"></td>
 			<td data-th="단계"><span class="badge orange">퍼블리싱</span></td>
-			<td data-th="업체명 / 사이트" class="l"><b>새하늘병원</b> <span class="plabel" style="color:#fff;background:#15803d">바우처</span><span class="sub"><a href="https://saehaneul.kr" target="_blank" class="fc-main fs-xs">saehaneul.kr</a></span></td>
+			<td data-th="업체명 / 사이트" class="l"><b>새하늘병원</b><span class="sub"><a href="https://saehaneul.kr" target="_blank" class="fc-main fs-xs">saehaneul.kr</a></span></td>
 			<td data-th="고객명 / 연락처" class="l">이OO <span class="badge green">우수</span><span class="sub">010-3333-4444 · 02-555-1111</span></td>
 			<td data-th="담당">김기태</td>
 			<td data-th="계약금액" class="r">5,500,000</td>
 			<td data-th="계약일 / 오픈일" class="l">2026-11-01<span class="sub">오픈 2027-01-08</span></td>
-			<td data-th="이용서비스" class="l"><span class="svc"><span class="badge navy">홈페이지</span><span class="badge line">호스팅</span><span class="badge line">SSL</span><span class="badge blue">유지보수</span></span></td>
+			<td data-th="호스팅"><b class="fc-main">O</b></td>
+			<td data-th="도메인"><b class="fc-main">O</b></td>
+			<td data-th="SSL"><b class="fc-main">O</b></td>
+			<td data-th="앱"><span class="fc-gray">-</span></td>
+			<td data-th="유지보수"><b class="fc-main">O</b></td>
+			<td data-th="PG"><span class="fc-gray">-</span></td>
+			<td data-th="SMS"><span class="fc-gray">-</span></td>
+			<td data-th="알림톡"><span class="fc-gray">-</span></td>
 			<td data-th="코멘트"><span class="comment-ico" title="담당자 코멘트"><svg class="ti ti-message-circle"><use href="../assets/icons/sprite.svg#message-circle"/></svg><small>12일전</small></span></td>
 			<td data-th="비고"><a href="project_form.html" class="btn-white mini" >수정</a></td>
 		</tr>
@@ -195,19 +223,33 @@
 			<td data-th="담당">유양희</td>
 			<td data-th="계약금액" class="r">4,400,000</td>
 			<td data-th="계약일 / 오픈일" class="l">2026-12-01<span class="sub">오픈 2027-02-01</span></td>
-			<td data-th="이용서비스" class="l"><span class="svc"><span class="badge navy">홈페이지</span></span></td>
+			<td data-th="호스팅"><span class="fc-gray">-</span></td>
+			<td data-th="도메인"><span class="fc-gray">-</span></td>
+			<td data-th="SSL"><span class="fc-gray">-</span></td>
+			<td data-th="앱"><span class="fc-gray">-</span></td>
+			<td data-th="유지보수"><span class="fc-gray">-</span></td>
+			<td data-th="PG"><span class="fc-gray">-</span></td>
+			<td data-th="SMS"><span class="fc-gray">-</span></td>
+			<td data-th="알림톡"><span class="fc-gray">-</span></td>
 			<td data-th="코멘트"><span class="comment-ico" style="opacity:.3"><svg class="ti ti-message-circle"><use href="../assets/icons/sprite.svg#message-circle"/></svg></span></td>
 			<td data-th="비고"><a href="project_form.html" class="btn-white mini" >수정</a></td>
 		</tr>
 		<tr data-href="project_view.html">
 			<td class="chk-cell"><input type="checkbox" name="chk"></td>
 			<td data-th="단계"><span class="badge green">검수</span></td>
-			<td data-th="업체명 / 사이트" class="l"><b>국립예술단체연합회</b> <span class="plabel" style="color:#1e2d3b;background:#fde68a">정부지원</span><span class="sub"><a href="https://nafa.or.kr" target="_blank" class="fc-main fs-xs">nafa.or.kr</a></span></td>
+			<td data-th="업체명 / 사이트" class="l"><b>국립예술단체연합회</b><span class="sub"><a href="https://nafa.or.kr" target="_blank" class="fc-main fs-xs">nafa.or.kr</a></span></td>
 			<td data-th="고객명 / 연락처" class="l">최OO <span class="badge navy">VIP</span><span class="sub">010-7777-8888 · 02-777-0000</span></td>
 			<td data-th="담당">묵</td>
 			<td data-th="계약금액" class="r">2,200,000</td>
 			<td data-th="계약일 / 오픈일" class="l">2026-10-10<span class="sub">오픈 2026-12-20</span></td>
-			<td data-th="이용서비스" class="l"><span class="svc"><span class="badge navy">홈페이지</span><span class="badge line">호스팅</span><span class="badge blue">유지보수</span><span class="badge line">SMS</span></span></td>
+			<td data-th="호스팅"><b class="fc-main">O</b></td>
+			<td data-th="도메인"><span class="fc-gray">-</span></td>
+			<td data-th="SSL"><span class="fc-gray">-</span></td>
+			<td data-th="앱"><span class="fc-gray">-</span></td>
+			<td data-th="유지보수"><b class="fc-main">O</b></td>
+			<td data-th="PG"><span class="fc-gray">-</span></td>
+			<td data-th="SMS"><b class="fc-main">O</b></td>
+			<td data-th="알림톡"><span class="fc-gray">-</span></td>
 			<td data-th="코멘트"><span class="comment-ico new" title="고객 코멘트 (미확인)"><svg class="ti ti-message-circle-2"><use href="../assets/icons/sprite.svg#message-circle-2"/></svg></span></td>
 			<td data-th="비고"><a href="project_form.html" class="btn-white mini" >수정</a></td>
 		</tr>
@@ -219,7 +261,14 @@
 			<td data-th="담당">김기태</td>
 			<td data-th="계약금액" class="r">3,300,000</td>
 			<td data-th="계약일 / 오픈일" class="l">2026-09-01<span class="sub">오픈 2026-11-28</span></td>
-			<td data-th="이용서비스" class="l"><span class="svc"><span class="badge navy">홈페이지</span><span class="badge line">호스팅</span><span class="badge line">SSL</span></span></td>
+			<td data-th="호스팅"><b class="fc-main">O</b></td>
+			<td data-th="도메인"><b class="fc-main">O</b></td>
+			<td data-th="SSL"><b class="fc-main">O</b></td>
+			<td data-th="앱"><span class="fc-gray">-</span></td>
+			<td data-th="유지보수"><span class="fc-gray">-</span></td>
+			<td data-th="PG"><span class="fc-gray">-</span></td>
+			<td data-th="SMS"><span class="fc-gray">-</span></td>
+			<td data-th="알림톡"><span class="fc-gray">-</span></td>
 			<td data-th="코멘트"><span class="comment-ico" title="담당자 코멘트"><svg class="ti ti-message-circle"><use href="../assets/icons/sprite.svg#message-circle"/></svg><small>55일전</small></span></td>
 			<td data-th="비고"><a href="project_form.html" class="btn-white mini" >수정</a></td>
 		</tr>
@@ -231,7 +280,14 @@
 			<td data-th="담당">묵</td>
 			<td data-th="계약금액" class="r">7,700,000</td>
 			<td data-th="계약일 / 오픈일" class="l">2026-10-15<span class="sub">오픈 2026-12-22</span></td>
-			<td data-th="이용서비스" class="l"><span class="svc"><span class="badge navy">홈페이지</span><span class="badge line">호스팅</span><span class="badge line">앱</span><span class="badge blue">유지보수</span></span></td>
+			<td data-th="호스팅"><b class="fc-main">O</b></td>
+			<td data-th="도메인"><b class="fc-main">O</b></td>
+			<td data-th="SSL"><span class="fc-gray">-</span></td>
+			<td data-th="앱"><b class="fc-main">O</b></td>
+			<td data-th="유지보수"><b class="fc-main">O</b></td>
+			<td data-th="PG"><span class="fc-gray">-</span></td>
+			<td data-th="SMS"><span class="fc-gray">-</span></td>
+			<td data-th="알림톡"><span class="fc-gray">-</span></td>
 			<td data-th="코멘트"><span class="comment-ico" title="담당자 코멘트"><svg class="ti ti-message-circle"><use href="../assets/icons/sprite.svg#message-circle"/></svg><small>1일전</small></span></td>
 			<td data-th="비고"><a href="project_form.html" class="btn-white mini" >수정</a></td>
 		</tr>
@@ -243,7 +299,14 @@
 			<td data-th="담당">김기태</td>
 			<td data-th="계약금액" class="r">2,750,000</td>
 			<td data-th="계약일 / 오픈일" class="l">2026-08-20<span class="sub">오픈 2026-10-30</span></td>
-			<td data-th="이용서비스" class="l"><span class="svc"><span class="badge navy">홈페이지</span><span class="badge line">호스팅</span><span class="badge line">SSL</span></span></td>
+			<td data-th="호스팅"><b class="fc-main">O</b></td>
+			<td data-th="도메인"><b class="fc-main">O</b></td>
+			<td data-th="SSL"><b class="fc-main">O</b></td>
+			<td data-th="앱"><span class="fc-gray">-</span></td>
+			<td data-th="유지보수"><span class="fc-gray">-</span></td>
+			<td data-th="PG"><span class="fc-gray">-</span></td>
+			<td data-th="SMS"><span class="fc-gray">-</span></td>
+			<td data-th="알림톡"><span class="fc-gray">-</span></td>
 			<td data-th="코멘트"><span class="comment-ico" style="opacity:.3"><svg class="ti ti-message-circle"><use href="../assets/icons/sprite.svg#message-circle"/></svg></span></td>
 			<td data-th="비고"><a href="project_form.html" class="btn-white mini" >수정</a></td>
 		</tr>
@@ -376,6 +439,6 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main">등록 · 발송</button></div>
 	</div>
 </div>
-<script src="../assets/js/ui.js?v=202612151959"></script>
+<script src="../assets/js/ui.js?v=202612152007"></script>
 </body>
 </html>
