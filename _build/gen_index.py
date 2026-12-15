@@ -7,7 +7,7 @@ groups = [
     ('공통', [('로그인', 'login.html'), ('대시보드', 'index.html')]),
 ]
 for key, name, href in GNB_ALL:
-    groups.append((name, SUBTABS[key]))
+    groups.append((name, [i for g, items in SITE_MENU for i in items] if key == 'site' else SUBTABS[key]))
 groups.append(('사내 게시판', [('게시판 목록', 'board_list.html'), ('게시글 보기', 'board_view.html'), ('글쓰기', 'board_form.html')]))
 groups.append(('나의 업무 (개인)', SUBTABS['my'] + [('내 정보', 'my_info.html'), ('출퇴근·연차', 'my_commute.html')]))
 for grp, items in CONFIG_MENU:

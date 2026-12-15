@@ -38,7 +38,7 @@ SUBTABS = {
     'business':    [('지원사업 목록','business_list.html'),('지원사업 등록','business_form.html')],
     'partner':     [('협력사 목록','partner_list.html'),('협력사 등록','partner_form.html')],
     'tax':         [('입금 장부','books_list.html'),('청구 관리','billing_list.html'),('세금계산서 이력','tax_list.html'),('매출 현황','sales_list.html')],
-    'site':        [('기본정보','site_default.html'),('스팸·차단','site_spam.html'),('로고','site_design.html'),('배너','site_design.html?tab=banner'),('팝업','site_design.html?tab=popup'),('메뉴·콘텐츠','site_menu.html'),('게시판 목록','site_board.html')],
+    'site':        [('기본정보','site_default.html'),('메뉴·콘텐츠','site_menu.html'),('게시판 목록','site_board.html')],
     'config':      [],
     'board':       [('공지사항','board_list.html'),('업무규정','board_list.html?ca=rule'),('기획','board_list.html?ca=plan'),('디자인','board_list.html?ca=design'),('퍼블리싱','board_list.html?ca=publishing'),('프로그램','board_list.html?ca=program'),('마케팅','board_list.html?ca=marketing'),('텍스트','board_list.html?ca=text'),('회사자료','board_list.html?ca=company'),('일정','board_list.html?ca=schedule')],
     'my':          [('나의 업무','my_work.html'),('나의 프로젝트','my_project.html'),('나의 메모','my_memo.html'),('나의 일정','my_schedule.html')],
@@ -287,8 +287,8 @@ PARENT = {'as_view.html': 'as_list.html', 'as_form.html': 'as_list.html', 'estim
 
 
 SITE_MENU = [
-    ('기본정보', [('기본정보','site_default.html'),('스팸·차단','site_spam.html')]),
-    ('디자인관리', [('로고','site_design.html'),('배너','site_design.html?tab=banner'),('팝업','site_design.html?tab=popup')]),
+    ('기본정보', [('기본정보','site_default.html'),('지점·연락처','site_branch.html'),('운영시간·휴무일','site_hours.html'),('이용약관','site_terms.html'),('개인정보처리방침','site_privacy.html'),('이메일수집거부','site_email.html'),('다국어','site_lang.html'),('SEO','site_seo.html'),('스팸·차단','site_spam.html')]),
+    ('디자인관리', [('로고·파비콘','site_logo.html'),('배너','site_banner.html'),('팝업','site_popup.html')]),
     ('메뉴·콘텐츠', [('메뉴·콘텐츠','site_menu.html'),('게시판 목록','site_board.html')]),
 ]
 
