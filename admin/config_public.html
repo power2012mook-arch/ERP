@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>공공데이터 API - 이지워크 ERP</title>
 <link rel="stylesheet" href="../assets/tabler-icons/tabler-icons.min.css">
-<link rel="stylesheet" href="../assets/css/reset.css?v=202612151825">
-<link rel="stylesheet" href="../assets/css/common.css?v=202612151825">
-<link rel="stylesheet" href="../assets/css/layout.css?v=202612151825">
-<link rel="stylesheet" href="../assets/css/module.css?v=202612151825">
+<link rel="stylesheet" href="../assets/css/reset.css?v=202612151837">
+<link rel="stylesheet" href="../assets/css/common.css?v=202612151837">
+<link rel="stylesheet" href="../assets/css/layout.css?v=202612151837">
+<link rel="stylesheet" href="../assets/css/module.css?v=202612151837">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -163,12 +163,12 @@
 		<div class="box-body nopad">
 	<table class="list-table">
 		<thead><tr>
-			<th>서비스</th>
-			<th>용도</th>
+			<th class="grow">서비스</th>
+			<th class="fit">용도</th>
 			<th>활용신청</th>
 			<th>사용</th>
 			<th>주기</th>
-			<th></th>
+			<th data-nosort>비고</th>
 		</tr></thead>
 		<tbody>
 		<tr>
@@ -177,7 +177,7 @@
 			<td data-th="활용신청"><span class="badge green">승인</span></td>
 			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th="주기">호출 시</td>
-			<td data-th=""><a href="#" class="btn-white mini" >테스트</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >테스트</a></td>
 		</tr>
 		<tr>
 			<td data-th="서비스" class="l">공휴일 정보 (특일정보)</td>
@@ -185,7 +185,7 @@
 			<td data-th="활용신청"><span class="badge green">승인</span></td>
 			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th="주기">연 1회 (12월)</td>
-			<td data-th=""><a href="#" class="btn-white mini" >지금 수집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >지금 수집</a></td>
 		</tr>
 		<tr>
 			<td data-th="서비스" class="l">도로명주소 검색 (행안부)</td>
@@ -193,7 +193,7 @@
 			<td data-th="활용신청"><span class="badge green">승인</span></td>
 			<td data-th="사용"><input type="checkbox"></td>
 			<td data-th="주기">호출 시</td>
-			<td data-th=""><a href="#" class="btn-white mini" >테스트</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >테스트</a></td>
 		</tr>
 		<tr>
 			<td data-th="서비스" class="l">기업마당 지원사업 공고</td>
@@ -201,7 +201,7 @@
 			<td data-th="활용신청"><span class="badge gray">미신청</span></td>
 			<td data-th="사용"><input type="checkbox"></td>
 			<td data-th="주기">매일 07:00</td>
-			<td data-th=""></td>
+			<td data-th="비고"></td>
 		</tr>
 		<tr>
 			<td data-th="서비스" class="l">나라장터 입찰공고</td>
@@ -209,7 +209,7 @@
 			<td data-th="활용신청"><span class="badge gray">미신청</span></td>
 			<td data-th="사용"><input type="checkbox"></td>
 			<td data-th="주기">매일 07:00</td>
-			<td data-th=""></td>
+			<td data-th="비고"></td>
 		</tr>
 		</tbody>
 	</table>
@@ -334,6 +334,6 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
 	</div>
 </div>
-<script src="../assets/js/ui.js?v=202612151825"></script>
+<script src="../assets/js/ui.js?v=202612151837"></script>
 </body>
 </html>

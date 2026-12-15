@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>자동 안내 규칙 - 이지워크 ERP</title>
 <link rel="stylesheet" href="../assets/tabler-icons/tabler-icons.min.css">
-<link rel="stylesheet" href="../assets/css/reset.css?v=202612151825">
-<link rel="stylesheet" href="../assets/css/common.css?v=202612151825">
-<link rel="stylesheet" href="../assets/css/layout.css?v=202612151825">
-<link rel="stylesheet" href="../assets/css/module.css?v=202612151825">
+<link rel="stylesheet" href="../assets/css/reset.css?v=202612151837">
+<link rel="stylesheet" href="../assets/css/common.css?v=202612151837">
+<link rel="stylesheet" href="../assets/css/layout.css?v=202612151837">
+<link rel="stylesheet" href="../assets/css/module.css?v=202612151837">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -124,14 +124,14 @@
 		<div class="box-body nopad">
 	<table class="list-table">
 		<thead><tr>
-			<th>이벤트</th>
+			<th class="grow">이벤트</th>
 			<th>모듈</th>
 			<th>시점</th>
 			<th>템플릿</th>
 			<th>채널</th>
 			<th>실행</th>
 			<th>사용</th>
-			<th></th>
+			<th data-nosort>비고</th>
 		</tr></thead>
 		<tbody>
 		<tr>
@@ -142,7 +142,7 @@
 			<td data-th="채널"><span class="badge navy">알림톡</span> <span class="badge navy">SMS</span> <span class="badge navy">메일</span> <span class="badge navy">푸시</span> </td>
 			<td data-th="실행">매일 09:00</td>
 			<td data-th="사용"><span class="badge green">사용</span></td>
-			<td data-th=""><a href="#" class="btn-white mini" >편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >편집</a></td>
 		</tr>
 		<tr>
 			<td data-th="이벤트" class="l">유지보수 계약 만료</td>
@@ -152,7 +152,7 @@
 			<td data-th="채널"><span class="badge navy">알림톡</span> <span class="badge gray">SMS</span> <span class="badge navy">메일</span> <span class="badge gray">푸시</span> </td>
 			<td data-th="실행">매일 09:00</td>
 			<td data-th="사용"><span class="badge green">사용</span></td>
-			<td data-th=""><a href="#" class="btn-white mini" >편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >편집</a></td>
 		</tr>
 		<tr>
 			<td data-th="이벤트" class="l">세금계산서 발행</td>
@@ -162,7 +162,7 @@
 			<td data-th="채널"><span class="badge navy">알림톡</span> <span class="badge navy">SMS</span> <span class="badge navy">메일</span> <span class="badge gray">푸시</span> </td>
 			<td data-th="실행">즉시</td>
 			<td data-th="사용"><span class="badge green">사용</span></td>
-			<td data-th=""><a href="#" class="btn-white mini" >편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >편집</a></td>
 		</tr>
 		<tr>
 			<td data-th="이벤트" class="l">입금 확인</td>
@@ -172,7 +172,7 @@
 			<td data-th="채널"><span class="badge navy">알림톡</span> <span class="badge gray">SMS</span> <span class="badge navy">메일</span> <span class="badge navy">푸시</span> </td>
 			<td data-th="실행">즉시</td>
 			<td data-th="사용"><span class="badge green">사용</span></td>
-			<td data-th=""><a href="#" class="btn-white mini" >편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >편집</a></td>
 		</tr>
 		<tr>
 			<td data-th="이벤트" class="l">미수금 독촉</td>
@@ -182,7 +182,7 @@
 			<td data-th="채널"><span class="badge navy">알림톡</span> <span class="badge navy">SMS</span> <span class="badge navy">메일</span> <span class="badge gray">푸시</span> </td>
 			<td data-th="실행">매일 10:00</td>
 			<td data-th="사용"><span class="badge green">사용</span></td>
-			<td data-th=""><a href="#" class="btn-white mini" >편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >편집</a></td>
 		</tr>
 		<tr>
 			<td data-th="이벤트" class="l">AS 접수·배정·완료</td>
@@ -192,7 +192,7 @@
 			<td data-th="채널"><span class="badge navy">알림톡</span> <span class="badge gray">SMS</span> <span class="badge gray">메일</span> <span class="badge navy">푸시</span> </td>
 			<td data-th="실행">즉시</td>
 			<td data-th="사용"><span class="badge green">사용</span></td>
-			<td data-th=""><a href="#" class="btn-white mini" >편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >편집</a></td>
 		</tr>
 		<tr>
 			<td data-th="이벤트" class="l">견적문의 접수</td>
@@ -202,7 +202,7 @@
 			<td data-th="채널"><span class="badge navy">알림톡</span> <span class="badge navy">SMS</span> <span class="badge navy">메일</span> <span class="badge gray">푸시</span> </td>
 			<td data-th="실행">즉시</td>
 			<td data-th="사용"><span class="badge green">사용</span></td>
-			<td data-th=""><a href="#" class="btn-white mini" >편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >편집</a></td>
 		</tr>
 		<tr>
 			<td data-th="이벤트" class="l">계약서 서명 요청·완료</td>
@@ -212,7 +212,7 @@
 			<td data-th="채널"><span class="badge navy">알림톡</span> <span class="badge navy">SMS</span> <span class="badge navy">메일</span> <span class="badge gray">푸시</span> </td>
 			<td data-th="실행">즉시</td>
 			<td data-th="사용"><span class="badge green">사용</span></td>
-			<td data-th=""><a href="#" class="btn-white mini" >편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >편집</a></td>
 		</tr>
 		<tr>
 			<td data-th="이벤트" class="l">결재 요청·결과</td>
@@ -222,7 +222,7 @@
 			<td data-th="채널"><span class="badge navy">알림톡</span> <span class="badge gray">SMS</span> <span class="badge gray">메일</span> <span class="badge navy">푸시</span> </td>
 			<td data-th="실행">즉시</td>
 			<td data-th="사용"><span class="badge green">사용</span></td>
-			<td data-th=""><a href="#" class="btn-white mini" >편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >편집</a></td>
 		</tr>
 		</tbody>
 	</table>
@@ -349,6 +349,6 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
 	</div>
 </div>
-<script src="../assets/js/ui.js?v=202612151825"></script>
+<script src="../assets/js/ui.js?v=202612151837"></script>
 </body>
 </html>

@@ -90,6 +90,8 @@
 .list-table th:last-child{border-right:0;}
 .list-table th{width:1%;}
 .list-table th.grow{width:auto;}
+.list-table th.fit{width:auto;white-space:nowrap;}
+.list-table th.fit ~ td,.list-table td.l:not(:first-of-type){white-space:nowrap;}
 .list-table th[data-sort]{cursor:pointer;}
 .list-table th[data-sort]:after{content:"";display:inline-block;width:0;height:0;margin-left:5px;vertical-align:middle;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #c5c5c5;}
 .list-table th.asc:after{border-top:0;border-bottom:5px solid var(--dark);}

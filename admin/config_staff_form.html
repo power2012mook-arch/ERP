@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>직원 등록 - 이지워크 ERP</title>
 <link rel="stylesheet" href="../assets/tabler-icons/tabler-icons.min.css">
-<link rel="stylesheet" href="../assets/css/reset.css?v=202612151825">
-<link rel="stylesheet" href="../assets/css/common.css?v=202612151825">
-<link rel="stylesheet" href="../assets/css/layout.css?v=202612151825">
-<link rel="stylesheet" href="../assets/css/module.css?v=202612151825">
+<link rel="stylesheet" href="../assets/css/reset.css?v=202612151837">
+<link rel="stylesheet" href="../assets/css/common.css?v=202612151837">
+<link rel="stylesheet" href="../assets/css/layout.css?v=202612151837">
+<link rel="stylesheet" href="../assets/css/module.css?v=202612151837">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -190,7 +190,7 @@
 		<tr><th>역할</th><td><div class="inline"><select name="" class="sm"><option>관리자</option><option>최고관리자</option><option>직원</option><option>외주</option></select><span>역할을 고르면 아래 모듈 권한이 기본값으로 채워집니다 (설정 > 권한 관리)</span></div></td></tr>
 		<tr><th>모듈 권한</th><td>	<table class="list-table">
 		<thead><tr>
-			<th>모듈</th>
+			<th class="grow">모듈</th>
 			<th>권한</th>
 			<th>비고</th>
 		</tr></thead>
@@ -259,7 +259,7 @@
 			<th>학교명</th>
 			<th>전공</th>
 			<th>증명서</th>
-			<th></th>
+			<th data-nosort>비고</th>
 		</tr></thead>
 		<tbody>
 		<tr>
@@ -268,7 +268,7 @@
 			<td data-th="학교명"><input type="text" name="" value="OO대학교" class="md" placeholder=""></td>
 			<td data-th="전공"><input type="text" name="" value="컴퓨터공학" class="sm" placeholder=""></td>
 			<td data-th="증명서"><a href="#" class="fc-main">졸업증명서.pdf</a></td>
-			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		</tbody>
 	</table>
@@ -280,7 +280,7 @@
 			<th>회사명</th>
 			<th>부서·업무</th>
 			<th>증명서</th>
-			<th></th>
+			<th data-nosort>비고</th>
 		</tr></thead>
 		<tbody>
 		<tr>
@@ -289,7 +289,7 @@
 			<td data-th="회사명"><input type="text" name="" value="OO에이전시" class="md" placeholder=""></td>
 			<td data-th="부서·업무"><input type="text" name="" value="디자인팀 · 웹디자인" class="md" placeholder=""></td>
 			<td data-th="증명서"><a href="#" class="fc-main">경력증명서.pdf</a></td>
-			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		</tbody>
 	</table>
@@ -301,7 +301,7 @@
 			<th>발행처</th>
 			<th>만료일</th>
 			<th>증명서</th>
-			<th></th>
+			<th data-nosort>비고</th>
 		</tr></thead>
 		<tbody>
 		<tr>
@@ -310,7 +310,7 @@
 			<td data-th="발행처"><input type="text" name="" value="한국산업인력공단" class="md" placeholder=""></td>
 			<td data-th="만료일"><input type="text" name="" value="" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
 			<td data-th="증명서"><a href="#" class="fc-main">자격증.jpg</a></td>
-			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		</tbody>
 	</table>
@@ -322,7 +322,7 @@
 			<th>명칭</th>
 			<th>기관</th>
 			<th>증명서</th>
-			<th></th>
+			<th data-nosort>비고</th>
 		</tr></thead>
 		<tbody>
 		<tr>
@@ -331,7 +331,7 @@
 			<td data-th="명칭"><input type="text" name="" value="PHP 8 보안 코딩" class="md" placeholder=""></td>
 			<td data-th="기관"><input type="text" name="" value="OO교육원" class="md" placeholder=""></td>
 			<td data-th="증명서"><a href="#" class="fc-main">수료증.pdf</a></td>
-			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		</tbody>
 	</table>
@@ -347,8 +347,8 @@
 			<th>계약서</th>
 			<th>서명 상태</th>
 			<th>서명일시</th>
-			<th>메모</th>
-			<th></th>
+			<th class="grow">메모</th>
+			<th data-nosort>비고</th>
 		</tr></thead>
 		<tbody>
 		<tr>
@@ -360,7 +360,7 @@
 			<td data-th="서명 상태"><span class="badge orange">서명 대기</span><span class="sub">알림톡 발송 12-12 · 열람 12-12 09:40</span></td>
 			<td data-th="서명일시">-</td>
 			<td data-th="메모" class="l">연봉 조정</td>
-			<td data-th=""><a href="#" class="btn-white mini" >재발송</a> <a href="#" class="btn-red-line mini" >취소</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >재발송</a> <a href="#" class="btn-red-line mini" >취소</a></td>
 		</tr>
 		<tr>
 			<td data-th="계약기간">2025-03-01 ~ 2026-02-28</td>
@@ -371,7 +371,7 @@
 			<td data-th="서명 상태"><span class="badge green">서명 완료</span><span class="sub">해시 a3f9…c21e</span></td>
 			<td data-th="서명일시">2025-02-26 14:02<span class="sub">IP 121.x.x.x</span></td>
 			<td data-th="메모" class="l"></td>
-			<td data-th=""><a href="#" class="btn-white mini" >PDF</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >PDF</a></td>
 		</tr>
 		<tr>
 			<td data-th="계약기간">2023-03-02 ~ 2025-02-28</td>
@@ -382,7 +382,7 @@
 			<td data-th="서명 상태"><span class="badge gray">종이 계약</span><span class="sub">스캔본 업로드</span></td>
 			<td data-th="서명일시">2023-03-02</td>
 			<td data-th="메모" class="l">입사</td>
-			<td data-th=""><a href="#" class="btn-white mini" >PDF</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >PDF</a></td>
 		</tr>
 		</tbody>
 	</table>
@@ -475,7 +475,7 @@
 			<th>발급일</th>
 			<th>유효기간</th>
 			<th>상태</th>
-			<th></th>
+			<th data-nosort>비고</th>
 		</tr></thead>
 		<tbody>
 		<tr>
@@ -485,7 +485,7 @@
 			<td data-th="발급일"><input type="text" name="" value="2023-02-15" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
 			<td data-th="유효기간"><input type="text" name="" value="" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
 			<td data-th="상태"><span class="badge green">유효</span></td>
-			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		<tr>
 			<td data-th="종류"><select name="" class="md"><option>보안서약서</option><option>이력서</option><option>자기소개서</option><option>경력기술서</option><option>학력증명서</option><option>경력증명서</option><option>자격증 사본</option><option>근로계약서</option><option>주민등록등본</option><option>통장사본</option><option>사직서</option><option>직접 입력</option></select></td>
@@ -494,7 +494,7 @@
 			<td data-th="발급일"><input type="text" name="" value="2023-03-02" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
 			<td data-th="유효기간"><input type="text" name="" value="" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
 			<td data-th="상태"><span class="badge green">유효</span></td>
-			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		<tr>
 			<td data-th="종류"><select name="" class="md"><option>주민등록등본</option><option>이력서</option><option>자기소개서</option><option>경력기술서</option><option>학력증명서</option><option>경력증명서</option><option>자격증 사본</option><option>근로계약서</option><option>통장사본</option><option>보안서약서</option><option>사직서</option><option>직접 입력</option></select></td>
@@ -503,7 +503,7 @@
 			<td data-th="발급일"><input type="text" name="" value="2023-03-01" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
 			<td data-th="유효기간"><input type="text" name="" value="2023-06-01" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
 			<td data-th="상태"><span class="badge red">만료</span></td>
-			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		</tbody>
 	</table>
@@ -637,6 +637,6 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
 	</div>
 </div>
-<script src="../assets/js/ui.js?v=202612151825"></script>
+<script src="../assets/js/ui.js?v=202612151837"></script>
 </body>
 </html>

@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>결재선 관리 - 이지워크 ERP</title>
 <link rel="stylesheet" href="../assets/tabler-icons/tabler-icons.min.css">
-<link rel="stylesheet" href="../assets/css/reset.css?v=202612151825">
-<link rel="stylesheet" href="../assets/css/common.css?v=202612151825">
-<link rel="stylesheet" href="../assets/css/layout.css?v=202612151825">
-<link rel="stylesheet" href="../assets/css/module.css?v=202612151825">
+<link rel="stylesheet" href="../assets/css/reset.css?v=202612151837">
+<link rel="stylesheet" href="../assets/css/common.css?v=202612151837">
+<link rel="stylesheet" href="../assets/css/layout.css?v=202612151837">
+<link rel="stylesheet" href="../assets/css/module.css?v=202612151837">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -123,12 +123,12 @@
 		<div class="box-body nopad">
 	<table class="list-table">
 		<thead><tr>
-			<th>이름</th>
+			<th class="grow">이름</th>
 			<th>적용 양식</th>
 			<th>적용 부서</th>
 			<th>결재 순서</th>
 			<th>사용</th>
-			<th></th>
+			<th data-nosort>비고</th>
 		</tr></thead>
 		<tbody>
 		<tr>
@@ -137,7 +137,7 @@
 			<td data-th="적용 부서">전체</td>
 			<td data-th="결재 순서"><div class="step-flow"><span class="done">기안자<small style="display:block;font-size:10px;font-weight:400"></small></span><i class="ti ti-chevron-right"></i><span class="done">소속 팀장<small style="display:block;font-size:10px;font-weight:400">검토</small></span><i class="ti ti-chevron-right"></i><span class="done">대표<small style="display:block;font-size:10px;font-weight:400">승인</small></span></div></td>
 			<td data-th="사용"><span class="badge green">사용</span></td>
-			<td data-th=""><a href="#" class="btn-white mini" >편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >편집</a></td>
 		</tr>
 		<tr>
 			<td data-th="이름" class="l">대표 직결</td>
@@ -145,7 +145,7 @@
 			<td data-th="적용 부서">전체</td>
 			<td data-th="결재 순서"><div class="step-flow"><span class="done">기안자<small style="display:block;font-size:10px;font-weight:400"></small></span><i class="ti ti-chevron-right"></i><span class="done">대표<small style="display:block;font-size:10px;font-weight:400">승인</small></span></div></td>
 			<td data-th="사용"><span class="badge green">사용</span></td>
-			<td data-th=""><a href="#" class="btn-white mini" >편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >편집</a></td>
 		</tr>
 		<tr>
 			<td data-th="이름" class="l">개발팀 합의</td>
@@ -153,7 +153,7 @@
 			<td data-th="적용 부서">개발팀</td>
 			<td data-th="결재 순서"><div class="step-flow"><span class="done">기안자<small style="display:block;font-size:10px;font-weight:400"></small></span><i class="ti ti-chevron-right"></i><span class="done">묵 + 김기태<small style="display:block;font-size:10px;font-weight:400">합의</small></span><i class="ti ti-chevron-right"></i><span class="done">대표<small style="display:block;font-size:10px;font-weight:400">승인</small></span></div></td>
 			<td data-th="사용"><span class="badge green">사용</span></td>
-			<td data-th=""><a href="#" class="btn-white mini" >편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >편집</a></td>
 		</tr>
 		</tbody>
 	</table>
@@ -165,12 +165,12 @@
 		<div class="box-body nopad">
 	<table class="list-table">
 		<thead><tr>
-			<th>결재자</th>
+			<th class="grow">결재자</th>
 			<th>대결자</th>
 			<th>기간</th>
-			<th>사유</th>
+			<th class="fit">사유</th>
 			<th>상태</th>
-			<th></th>
+			<th data-nosort>비고</th>
 		</tr></thead>
 		<tbody>
 		<tr>
@@ -179,7 +179,7 @@
 			<td data-th="기간">2026-12-24 ~ 2026-12-26</td>
 			<td data-th="사유" class="l">휴가</td>
 			<td data-th="상태"><span class="badge gray">예정</span></td>
-			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		</tbody>
 	</table>
@@ -191,23 +191,23 @@
 		<div class="box-body nopad">
 	<table class="list-table">
 		<thead><tr>
-			<th>직원</th>
+			<th class="grow">직원</th>
 			<th>저장한 결재선</th>
 			<th>마지막 사용</th>
-			<th></th>
+			<th data-nosort>비고</th>
 		</tr></thead>
 		<tbody>
 		<tr>
 			<td data-th="직원" class="l">김기태</td>
 			<td data-th="저장한 결재선">지출: 묵 → 유양희</td>
 			<td data-th="마지막 사용">12-11</td>
-			<td data-th=""><a href="#" class="btn-white mini" >보기</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >보기</a></td>
 		</tr>
 		<tr>
 			<td data-th="직원" class="l">묵</td>
 			<td data-th="저장한 결재선">구매: 김기태(합의) → 유양희</td>
 			<td data-th="마지막 사용">12-11</td>
-			<td data-th=""><a href="#" class="btn-white mini" >보기</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >보기</a></td>
 		</tr>
 		</tbody>
 	</table>
@@ -317,6 +317,6 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
 	</div>
 </div>
-<script src="../assets/js/ui.js?v=202612151825"></script>
+<script src="../assets/js/ui.js?v=202612151837"></script>
 </body>
 </html>

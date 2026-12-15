@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>AI API - 이지워크 ERP</title>
 <link rel="stylesheet" href="../assets/tabler-icons/tabler-icons.min.css">
-<link rel="stylesheet" href="../assets/css/reset.css?v=202612151825">
-<link rel="stylesheet" href="../assets/css/common.css?v=202612151825">
-<link rel="stylesheet" href="../assets/css/layout.css?v=202612151825">
-<link rel="stylesheet" href="../assets/css/module.css?v=202612151825">
+<link rel="stylesheet" href="../assets/css/reset.css?v=202612151837">
+<link rel="stylesheet" href="../assets/css/common.css?v=202612151837">
+<link rel="stylesheet" href="../assets/css/layout.css?v=202612151837">
+<link rel="stylesheet" href="../assets/css/module.css?v=202612151837">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -152,14 +152,14 @@
 	<table class="list-table">
 		<thead><tr>
 			<th>코드</th>
-			<th>제공사</th>
+			<th class="grow">제공사</th>
 			<th>모델</th>
 			<th>API Key</th>
-			<th>주 용도</th>
+			<th class="fit">주 용도</th>
 			<th>이달 사용액</th>
 			<th>상태</th>
 			<th>사용</th>
-			<th></th>
+			<th data-nosort>비고</th>
 		</tr></thead>
 		<tbody>
 		<tr>
@@ -171,7 +171,7 @@
 			<td data-th="이달 사용액" class="r">12,400원</td>
 			<td data-th="상태"><span class="dot-st"></span>정상</td>
 			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th=""><a href="#" class="btn-white mini" >테스트</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >테스트</a></td>
 		</tr>
 		<tr>
 			<td data-th="코드"><input type="text" name="" value="claude" class="sm" placeholder=""></td>
@@ -182,7 +182,7 @@
 			<td data-th="이달 사용액" class="r">8,200원</td>
 			<td data-th="상태"><span class="dot-st"></span>정상</td>
 			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th=""><a href="#" class="btn-white mini" >테스트</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >테스트</a></td>
 		</tr>
 		<tr>
 			<td data-th="코드"><input type="text" name="" value="gemini" class="sm" placeholder=""></td>
@@ -193,7 +193,7 @@
 			<td data-th="이달 사용액" class="r">-</td>
 			<td data-th="상태"><span class="dot-st off"></span>미설정</td>
 			<td data-th="사용"><input type="checkbox"></td>
-			<td data-th=""><a href="#" class="btn-white mini" >테스트</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >테스트</a></td>
 		</tr>
 		<tr>
 			<td data-th="코드"><input type="text" name="" value="deepseek" class="sm" placeholder=""></td>
@@ -204,7 +204,7 @@
 			<td data-th="이달 사용액" class="r">-</td>
 			<td data-th="상태"><span class="dot-st off"></span>미설정</td>
 			<td data-th="사용"><input type="checkbox"></td>
-			<td data-th=""><a href="#" class="btn-white mini" >테스트</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >테스트</a></td>
 		</tr>
 		<tr>
 			<td data-th="코드"><input type="text" name="" value="qwen" class="sm" placeholder=""></td>
@@ -215,7 +215,7 @@
 			<td data-th="이달 사용액" class="r">-</td>
 			<td data-th="상태"><span class="dot-st off"></span>미설정</td>
 			<td data-th="사용"><input type="checkbox"></td>
-			<td data-th=""><a href="#" class="btn-white mini" >테스트</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >테스트</a></td>
 		</tr>
 		</tbody>
 	</table>
@@ -346,6 +346,6 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
 	</div>
 </div>
-<script src="../assets/js/ui.js?v=202612151825"></script>
+<script src="../assets/js/ui.js?v=202612151837"></script>
 </body>
 </html>

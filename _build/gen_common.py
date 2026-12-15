@@ -377,11 +377,24 @@ def table(headers, rows, check=False, cls='list-table'):
     names = []
     if check:
         th += '\t\t\t<th style="width:36px"><input type="checkbox" data-chk-all="chk"></th>\n'
-    for h in headers:
-        if isinstance(h, tuple):
-            th += f'\t\t\t<th {h[1]}>{h[0]}</th>\n'; names.append(h[0])
-        else:
-            th += f'\t\t\t<th>{h}</th>\n'; names.append(h)
+    # 주요 제목 열(첫 행에서 class="l" 인 첫 번째 칸) → th.grow (가변), 나머지는 내용 폭 고정
+    grow = -1; lcols = set()
+    for r in rows:
+        cells = r['cells'] if isinstance(r, dict) else r
+        for i, c in enumerate(cells):
+            if isinstance(c, tuple) and 'class="l"' in c[1]:
+                lcols.add(i)
+                if grow < 0: grow = i
+    for i, h in enumerate(headers):
+        name = h[0] if isinstance(h, tuple) else h
+        attrs = (' ' + h[1]) if isinstance(h, tuple) else ''
+        if name == '':
+            name = '비고'; attrs += ' data-nosort'
+        if i == grow:
+            attrs += ' class="grow"'
+        elif i in lcols:
+            attrs += ' class="fit"'
+        th += f'\t\t\t<th{attrs}>{name}</th>\n'; names.append(name)
     tr = ''
     for r in rows:
         attrs = ''

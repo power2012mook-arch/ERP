@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>프로젝트 상세 - 이지워크 ERP</title>
 <link rel="stylesheet" href="../assets/tabler-icons/tabler-icons.min.css">
-<link rel="stylesheet" href="../assets/css/reset.css?v=202612151825">
-<link rel="stylesheet" href="../assets/css/common.css?v=202612151825">
-<link rel="stylesheet" href="../assets/css/layout.css?v=202612151825">
-<link rel="stylesheet" href="../assets/css/module.css?v=202612151825">
+<link rel="stylesheet" href="../assets/css/reset.css?v=202612151837">
+<link rel="stylesheet" href="../assets/css/common.css?v=202612151837">
+<link rel="stylesheet" href="../assets/css/layout.css?v=202612151837">
+<link rel="stylesheet" href="../assets/css/module.css?v=202612151837">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -159,7 +159,7 @@
 			<th>단계</th>
 			<th>담당</th>
 			<th>계산서</th>
-			<th></th>
+			<th data-nosort>비고</th>
 		</tr></thead>
 		<tbody>
 		<tr>
@@ -170,7 +170,7 @@
 			<td data-th="단계"><span class="badge blue">디자인</span></td>
 			<td data-th="담당">김기태</td>
 			<td data-th="계산서">2 / 3건</td>
-			<td data-th=""><a href="#" class="btn-white mini" >상세</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >상세</a></td>
 		</tr>
 		<tr>
 			<td data-th="건">1</td>
@@ -180,7 +180,7 @@
 			<td data-th="단계"><span class="badge green">완료</span></td>
 			<td data-th="담당">유양희</td>
 			<td data-th="계산서">3 / 3건</td>
-			<td data-th=""><a href="#" class="btn-white mini" >상세</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >상세</a></td>
 		</tr>
 		</tbody>
 	</table>
@@ -189,13 +189,13 @@
 	<div class="tab-con" id="v-sb">
 	<table class="list-table">
 		<thead><tr>
-			<th>페이지</th>
+			<th class="grow">페이지</th>
 			<th>종류</th>
 			<th>내용 · 구성</th>
-			<th>참고</th>
+			<th class="fit">참고</th>
 			<th>상태</th>
 			<th>담당</th>
-			<th></th>
+			<th data-nosort>비고</th>
 		</tr></thead>
 		<tbody>
 		<tr>
@@ -205,7 +205,7 @@
 			<td data-th="참고" class="l"><a href="#" class="fc-main fs-xs">https://example-academy.com</a></td>
 			<td data-th="상태"><span class="badge blue">시안 2차</span></td>
 			<td data-th="담당">김기태</td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-sb">편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" data-pop="#pop-sb">편집</a></td>
 		</tr>
 		<tr>
 			<td data-th="페이지" class="l"><i class="ti ti-grip-vertical fc-gray"></i> <b>학원소개</b></td>
@@ -214,7 +214,7 @@
 			<td data-th="참고" class="l"></td>
 			<td data-th="상태"></td>
 			<td data-th="담당"></td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-sb">편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" data-pop="#pop-sb">편집</a></td>
 		</tr>
 		<tr>
 			<td data-th="페이지" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>인사말</b></td>
@@ -223,7 +223,7 @@
 			<td data-th="참고" class="l"></td>
 			<td data-th="상태"><span class="badge orange">원고 대기</span></td>
 			<td data-th="담당">유양희</td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-sb">편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" data-pop="#pop-sb">편집</a></td>
 		</tr>
 		<tr>
 			<td data-th="페이지" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>시설안내</b></td>
@@ -232,7 +232,7 @@
 			<td data-th="참고" class="l"></td>
 			<td data-th="상태"><span class="badge green">확정</span></td>
 			<td data-th="담당">유양희</td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-sb">편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" data-pop="#pop-sb">편집</a></td>
 		</tr>
 		<tr>
 			<td data-th="페이지" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>오시는길</b></td>
@@ -241,7 +241,7 @@
 			<td data-th="참고" class="l"></td>
 			<td data-th="상태"><span class="badge green">확정</span></td>
 			<td data-th="담당">유양희</td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-sb">편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" data-pop="#pop-sb">편집</a></td>
 		</tr>
 		<tr>
 			<td data-th="페이지" class="l"><i class="ti ti-grip-vertical fc-gray"></i> <b>교육과정</b></td>
@@ -250,7 +250,7 @@
 			<td data-th="참고" class="l"></td>
 			<td data-th="상태"></td>
 			<td data-th="담당"></td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-sb">편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" data-pop="#pop-sb">편집</a></td>
 		</tr>
 		<tr>
 			<td data-th="페이지" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>과정 소개</b></td>
@@ -259,7 +259,7 @@
 			<td data-th="참고" class="l"><a href="#" class="fc-main fs-xs">sncook.or.kr 과정소개 참고</a></td>
 			<td data-th="상태"><span class="badge green">확정</span></td>
 			<td data-th="담당">유양희</td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-sb">편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" data-pop="#pop-sb">편집</a></td>
 		</tr>
 		<tr>
 			<td data-th="페이지" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>강사진</b></td>
@@ -268,7 +268,7 @@
 			<td data-th="참고" class="l"></td>
 			<td data-th="상태"><span class="badge green">확정</span></td>
 			<td data-th="담당">김기태</td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-sb">편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" data-pop="#pop-sb">편집</a></td>
 		</tr>
 		<tr>
 			<td data-th="페이지" class="l"><i class="ti ti-grip-vertical fc-gray"></i> <b>수강신청</b></td>
@@ -277,7 +277,7 @@
 			<td data-th="참고" class="l"></td>
 			<td data-th="상태"><span class="badge green">확정</span></td>
 			<td data-th="담당">묵</td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-sb">편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" data-pop="#pop-sb">편집</a></td>
 		</tr>
 		<tr>
 			<td data-th="페이지" class="l"><i class="ti ti-grip-vertical fc-gray"></i> <b>커뮤니티</b></td>
@@ -286,7 +286,7 @@
 			<td data-th="참고" class="l"></td>
 			<td data-th="상태"></td>
 			<td data-th="담당"></td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-sb">편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" data-pop="#pop-sb">편집</a></td>
 		</tr>
 		<tr>
 			<td data-th="페이지" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>공지사항</b></td>
@@ -295,7 +295,7 @@
 			<td data-th="참고" class="l"></td>
 			<td data-th="상태"><span class="badge green">확정</span></td>
 			<td data-th="담당">묵</td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-sb">편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" data-pop="#pop-sb">편집</a></td>
 		</tr>
 		<tr>
 			<td data-th="페이지" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>수강후기</b></td>
@@ -304,7 +304,7 @@
 			<td data-th="참고" class="l"></td>
 			<td data-th="상태"><span class="badge gray">검토중</span></td>
 			<td data-th="담당">묵</td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-sb">편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" data-pop="#pop-sb">편집</a></td>
 		</tr>
 		</tbody>
 	</table>
@@ -319,7 +319,7 @@
 			<th>잔여</th>
 			<th>금액</th>
 			<th>상태</th>
-			<th></th>
+			<th data-nosort>비고</th>
 		</tr></thead>
 		<tbody>
 		<tr>
@@ -329,7 +329,7 @@
 			<td data-th="잔여">352일</td>
 			<td data-th="금액">132,000/년</td>
 			<td data-th="상태"><span class="badge green">이용중</span></td>
-			<td data-th=""><a href="#" class="btn-white mini" >FTP</a> <a href="service_estimate_form.html" class="btn-white mini" >견적</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >FTP</a> <a href="service_estimate_form.html" class="btn-white mini" >견적</a></td>
 		</tr>
 		<tr>
 			<td data-th="서비스"><span class="badge blue">도메인</span></td>
@@ -338,7 +338,7 @@
 			<td data-th="잔여">352일</td>
 			<td data-th="금액">22,000/년</td>
 			<td data-th="상태"><span class="badge green">이용중</span></td>
-			<td data-th=""><a href="service_estimate_form.html" class="btn-white mini" >견적</a></td>
+			<td data-th="비고"><a href="service_estimate_form.html" class="btn-white mini" >견적</a></td>
 		</tr>
 		<tr>
 			<td data-th="서비스"><span class="badge blue">도메인</span></td>
@@ -347,7 +347,7 @@
 			<td data-th="잔여">-</td>
 			<td data-th="금액">-</td>
 			<td data-th="상태"><span class="badge gray">고객 관리</span></td>
-			<td data-th=""></td>
+			<td data-th="비고"></td>
 		</tr>
 		<tr>
 			<td data-th="서비스"><span class="badge line">SSL</span></td>
@@ -356,7 +356,7 @@
 			<td data-th="잔여">352일</td>
 			<td data-th="금액">110,000/년</td>
 			<td data-th="상태"><span class="badge green">이용중</span></td>
-			<td data-th=""><a href="ssl_list.html" class="btn-white mini" >재발급</a></td>
+			<td data-th="비고"><a href="ssl_list.html" class="btn-white mini" >재발급</a></td>
 		</tr>
 		<tr>
 			<td data-th="서비스"><span class="badge line">SSL</span></td>
@@ -365,7 +365,7 @@
 			<td data-th="잔여">-</td>
 			<td data-th="금액">0</td>
 			<td data-th="상태"><span class="badge green">이용중</span></td>
-			<td data-th=""></td>
+			<td data-th="비고"></td>
 		</tr>
 		<tr>
 			<td data-th="서비스"><span class="badge line">앱</span></td>
@@ -374,7 +374,7 @@
 			<td data-th="잔여">352일</td>
 			<td data-th="금액">440,000/년</td>
 			<td data-th="상태"><span class="badge green">이용중</span></td>
-			<td data-th=""><a href="service_estimate_form.html" class="btn-white mini" >견적</a></td>
+			<td data-th="비고"><a href="service_estimate_form.html" class="btn-white mini" >견적</a></td>
 		</tr>
 		<tr>
 			<td data-th="서비스"><span class="badge orange">유지보수</span></td>
@@ -383,7 +383,7 @@
 			<td data-th="잔여">-</td>
 			<td data-th="금액">-</td>
 			<td data-th="상태"><span class="badge gray">미계약</span></td>
-			<td data-th=""><a href="maintenance_list.html" class="btn-navy mini" >계약 등록</a></td>
+			<td data-th="비고"><a href="maintenance_list.html" class="btn-navy mini" >계약 등록</a></td>
 		</tr>
 		</tbody>
 	</table>
@@ -472,12 +472,12 @@
 	<div class="tab-con" id="v-file">
 	<table class="list-table">
 		<thead><tr>
-			<th>파일명</th>
+			<th class="grow">파일명</th>
 			<th>구분</th>
 			<th>용량</th>
 			<th>등록자</th>
 			<th>등록일</th>
-			<th></th>
+			<th data-nosort>비고</th>
 		</tr></thead>
 		<tbody>
 		<tr>
@@ -486,7 +486,7 @@
 			<td data-th="용량">1.2MB</td>
 			<td data-th="등록자">유양희</td>
 			<td data-th="등록일">2026-11-20</td>
-			<td data-th=""><a href="#" class="btn-white mini" >다운</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >다운</a></td>
 		</tr>
 		<tr>
 			<td data-th="파일명" class="l">기획안_v3.hwp</td>
@@ -494,7 +494,7 @@
 			<td data-th="용량">3.4MB</td>
 			<td data-th="등록자">유양희</td>
 			<td data-th="등록일">2026-11-28</td>
-			<td data-th=""><a href="#" class="btn-white mini" >다운</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >다운</a></td>
 		</tr>
 		<tr>
 			<td data-th="파일명" class="l">main_v2.jpg</td>
@@ -502,7 +502,7 @@
 			<td data-th="용량">2.1MB</td>
 			<td data-th="등록자">김기태</td>
 			<td data-th="등록일">2026-12-12</td>
-			<td data-th=""><a href="#" class="btn-white mini" >다운</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >다운</a></td>
 		</tr>
 		</tbody>
 	</table>
@@ -513,8 +513,8 @@
 		<div class="box-body nopad">
 	<table class="list-table">
 		<thead><tr>
-			<th>번호</th>
-			<th>프로젝트</th>
+			<th class="grow">번호</th>
+			<th class="fit">프로젝트</th>
 			<th>구분</th>
 			<th>기간</th>
 			<th>금액</th>
@@ -555,7 +555,7 @@
 	<table class="list-table">
 		<thead><tr>
 			<th>일자</th>
-			<th>내용</th>
+			<th class="grow">내용</th>
 			<th>금액</th>
 			<th>출처</th>
 			<th>계산서</th>
@@ -601,7 +601,7 @@
 		<thead><tr>
 			<th>일자</th>
 			<th>구분</th>
-			<th>내용</th>
+			<th class="grow">내용</th>
 			<th>처리</th>
 		</tr></thead>
 		<tbody>
@@ -633,7 +633,7 @@
 		<thead><tr>
 			<th>일시</th>
 			<th>구분</th>
-			<th>내용</th>
+			<th class="grow">내용</th>
 			<th>처리자</th>
 		</tr></thead>
 		<tbody>
@@ -813,6 +813,6 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>취소</button><button type="button" class="btn-main">발송</button></div>
 	</div>
 </div>
-<script src="../assets/js/ui.js?v=202612151825"></script>
+<script src="../assets/js/ui.js?v=202612151837"></script>
 </body>
 </html>

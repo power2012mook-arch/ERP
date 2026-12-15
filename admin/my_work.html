@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>나의 업무 - 이지워크 ERP</title>
 <link rel="stylesheet" href="../assets/tabler-icons/tabler-icons.min.css">
-<link rel="stylesheet" href="../assets/css/reset.css?v=202612151825">
-<link rel="stylesheet" href="../assets/css/common.css?v=202612151825">
-<link rel="stylesheet" href="../assets/css/layout.css?v=202612151825">
-<link rel="stylesheet" href="../assets/css/module.css?v=202612151825">
+<link rel="stylesheet" href="../assets/css/reset.css?v=202612151837">
+<link rel="stylesheet" href="../assets/css/common.css?v=202612151837">
+<link rel="stylesheet" href="../assets/css/layout.css?v=202612151837">
+<link rel="stylesheet" href="../assets/css/module.css?v=202612151837">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -125,10 +125,10 @@
 	<table class="list-table">
 		<thead><tr>
 			<th>구분</th>
-			<th>내용</th>
+			<th class="grow">내용</th>
 			<th>요청자</th>
 			<th>요청일</th>
-			<th></th>
+			<th data-nosort>비고</th>
 		</tr></thead>
 		<tbody>
 		<tr>
@@ -136,14 +136,14 @@
 			<td data-th="내용" class="l">12/24 연차 (묵)</td>
 			<td data-th="요청자">묵</td>
 			<td data-th="요청일">12-12</td>
-			<td data-th=""><a href="#" class="btn-green mini" >승인</a> <a href="#" class="btn-red-line mini" >반려</a></td>
+			<td data-th="비고"><a href="#" class="btn-green mini" >승인</a> <a href="#" class="btn-red-line mini" >반려</a></td>
 		</tr>
 		<tr>
 			<td data-th="구분"><span class="badge orange">지출</span></td>
 			<td data-th="내용" class="l">서버 SSD 추가 (380,000원)</td>
 			<td data-th="요청자">묵</td>
 			<td data-th="요청일">12-11</td>
-			<td data-th=""><a href="#" class="btn-green mini" >승인</a> <a href="#" class="btn-red-line mini" >반려</a></td>
+			<td data-th="비고"><a href="#" class="btn-green mini" >승인</a> <a href="#" class="btn-red-line mini" >반려</a></td>
 		</tr>
 		</tbody>
 	</table>
@@ -155,10 +155,10 @@
 	<table class="list-table">
 		<thead><tr>
 			<th>업체</th>
-			<th>제목</th>
+			<th class="grow">제목</th>
 			<th>기한</th>
 			<th>상태</th>
-			<th></th>
+			<th data-nosort>비고</th>
 		</tr></thead>
 		<tbody>
 		<tr>
@@ -166,28 +166,28 @@
 			<td data-th="제목" class="l">게시판 첨부 오류</td>
 			<td data-th="기한" class="fc-red fw-b">D-1</td>
 			<td data-th="상태"><span class="badge blue">작업중</span></td>
-			<td data-th=""><a href="as_view.html" class="btn-navy mini" >처리</a></td>
+			<td data-th="비고"><a href="as_view.html" class="btn-navy mini" >처리</a></td>
 		</tr>
 		<tr>
 			<td data-th="업체">케미코무역</td>
 			<td data-th="제목" class="l">메인 배너 교체</td>
 			<td data-th="기한">D-3</td>
 			<td data-th="상태"><span class="badge blue">작업중</span></td>
-			<td data-th=""><a href="as_view.html" class="btn-navy mini" >처리</a></td>
+			<td data-th="비고"><a href="as_view.html" class="btn-navy mini" >처리</a></td>
 		</tr>
 		<tr>
 			<td data-th="업체">ABC산업</td>
 			<td data-th="제목" class="l">회사소개 문구</td>
 			<td data-th="기한">오늘</td>
 			<td data-th="상태"><span class="badge red">신규</span></td>
-			<td data-th=""><a href="as_view.html" class="btn-navy mini" >처리</a></td>
+			<td data-th="비고"><a href="as_view.html" class="btn-navy mini" >처리</a></td>
 		</tr>
 		<tr>
 			<td data-th="업체">새하늘병원</td>
 			<td data-th="제목" class="l">진료시간 변경</td>
 			<td data-th="기한">-</td>
 			<td data-th="상태"><span class="badge orange">고객확인</span></td>
-			<td data-th=""><a href="as_view.html" class="btn-navy mini" >처리</a></td>
+			<td data-th="비고"><a href="as_view.html" class="btn-navy mini" >처리</a></td>
 		</tr>
 		</tbody>
 	</table>
@@ -200,8 +200,8 @@
 	<table class="list-table">
 		<thead><tr>
 			<th>일자</th>
-			<th>프로젝트</th>
-			<th>업무</th>
+			<th class="grow">프로젝트</th>
+			<th class="fit">업무</th>
 			<th>시간</th>
 			<th>진행</th>
 		</tr></thead>
@@ -336,6 +336,6 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
 	</div>
 </div>
-<script src="../assets/js/ui.js?v=202612151825"></script>
+<script src="../assets/js/ui.js?v=202612151837"></script>
 </body>
 </html>

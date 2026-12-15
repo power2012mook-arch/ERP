@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>메뉴·콘텐츠 관리 - 이지워크 ERP</title>
 <link rel="stylesheet" href="../assets/tabler-icons/tabler-icons.min.css">
-<link rel="stylesheet" href="../assets/css/reset.css?v=202612151825">
-<link rel="stylesheet" href="../assets/css/common.css?v=202612151825">
-<link rel="stylesheet" href="../assets/css/layout.css?v=202612151825">
-<link rel="stylesheet" href="../assets/css/module.css?v=202612151825">
+<link rel="stylesheet" href="../assets/css/reset.css?v=202612151837">
+<link rel="stylesheet" href="../assets/css/common.css?v=202612151837">
+<link rel="stylesheet" href="../assets/css/layout.css?v=202612151837">
+<link rel="stylesheet" href="../assets/css/module.css?v=202612151837">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -140,13 +140,13 @@
 		<div class="box-body nopad">
 	<table class="list-table">
 		<thead><tr>
-			<th>메뉴명 / 영문</th>
+			<th class="grow">메뉴명 / 영문</th>
 			<th>슬러그 (URL)</th>
 			<th>종류</th>
 			<th>내용 · 대상</th>
 			<th>사용</th>
 			<th>노출</th>
-			<th></th>
+			<th data-nosort>비고</th>
 		</tr></thead>
 		<tbody>
 		<tr>
@@ -156,7 +156,7 @@
 			<td data-th="내용 · 대상" class="l fs-xs">-</td>
 			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th="노출"><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> M</label></div></td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a></td>
 		</tr>
 		<tr>
 			<td data-th="메뉴명 / 영문" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>인사말</b><span class="sub">Greeting</span></td>
@@ -165,7 +165,7 @@
 			<td data-th="내용 · 대상" class="l fs-xs">HTML 편집 · 이미지 3</td>
 			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th="노출"><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> M</label></div></td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a> <a href="#" class="btn-navy mini" data-pop="#pop-menu">내용</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a> <a href="#" class="btn-navy mini" data-pop="#pop-menu">내용</a></td>
 		</tr>
 		<tr>
 			<td data-th="메뉴명 / 영문" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>연혁</b><span class="sub">History</span></td>
@@ -174,7 +174,7 @@
 			<td data-th="내용 · 대상" class="l fs-xs">회사 정보 > 연혁</td>
 			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th="노출"><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> M</label></div></td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a></td>
 		</tr>
 		<tr>
 			<td data-th="메뉴명 / 영문" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>오시는길</b><span class="sub">Location</span></td>
@@ -183,7 +183,7 @@
 			<td data-th="내용 · 대상" class="l fs-xs">지점·연락처 자동 + 지도</td>
 			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th="노출"><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> M</label></div></td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a> <a href="#" class="btn-navy mini" data-pop="#pop-menu">내용</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a> <a href="#" class="btn-navy mini" data-pop="#pop-menu">내용</a></td>
 		</tr>
 		<tr>
 			<td data-th="메뉴명 / 영문" class="l"><i class="ti ti-grip-vertical fc-gray"></i> <b>서비스</b><span class="sub">Service</span></td>
@@ -192,7 +192,7 @@
 			<td data-th="내용 · 대상" class="l fs-xs">-</td>
 			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th="노출"><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> M</label></div></td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a></td>
 		</tr>
 		<tr>
 			<td data-th="메뉴명 / 영문" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>홈페이지 제작</b><span class="sub">Web</span></td>
@@ -201,7 +201,7 @@
 			<td data-th="내용 · 대상" class="l fs-xs">HTML 편집</td>
 			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th="노출"><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> M</label></div></td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a> <a href="#" class="btn-navy mini" data-pop="#pop-menu">내용</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a> <a href="#" class="btn-navy mini" data-pop="#pop-menu">내용</a></td>
 		</tr>
 		<tr>
 			<td data-th="메뉴명 / 영문" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>이지워크 ERP</b><span class="sub">EasyWork</span></td>
@@ -210,7 +210,7 @@
 			<td data-th="내용 · 대상" class="l fs-xs">https://easywork.kr (새창)</td>
 			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th="노출"><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> M</label></div></td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a></td>
 		</tr>
 		<tr>
 			<td data-th="메뉴명 / 영문" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>요금표</b><span class="sub">Pricing</span></td>
@@ -219,7 +219,7 @@
 			<td data-th="내용 · 대상" class="l fs-xs">서버관리 요금표 (고객 노출)</td>
 			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th="노출"><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> M</label></div></td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a></td>
 		</tr>
 		<tr>
 			<td data-th="메뉴명 / 영문" class="l"><i class="ti ti-grip-vertical fc-gray"></i> <b>포트폴리오</b><span class="sub">Portfolio</span></td>
@@ -228,7 +228,7 @@
 			<td data-th="내용 · 대상" class="l fs-xs">제안관리 포트폴리오</td>
 			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th="노출"><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> M</label></div></td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a></td>
 		</tr>
 		<tr>
 			<td data-th="메뉴명 / 영문" class="l"><i class="ti ti-grip-vertical fc-gray"></i> <b>고객센터</b><span class="sub">Support</span></td>
@@ -237,7 +237,7 @@
 			<td data-th="내용 · 대상" class="l fs-xs">-</td>
 			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th="노출"><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> M</label></div></td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a></td>
 		</tr>
 		<tr>
 			<td data-th="메뉴명 / 영문" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>공지사항</b><span class="sub">Notice</span></td>
@@ -246,7 +246,7 @@
 			<td data-th="내용 · 대상" class="l fs-xs">notice · basic · 관리자 쓰기</td>
 			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th="노출"><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> M</label></div></td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a> <a href="#" class="btn-navy mini" data-pop="#pop-menu">내용</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a> <a href="#" class="btn-navy mini" data-pop="#pop-menu">내용</a></td>
 		</tr>
 		<tr>
 			<td data-th="메뉴명 / 영문" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>FAQ</b><span class="sub">FAQ</span></td>
@@ -255,7 +255,7 @@
 			<td data-th="내용 · 대상" class="l fs-xs">faq · custom-faq</td>
 			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th="노출"><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> M</label></div></td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a> <a href="#" class="btn-navy mini" data-pop="#pop-menu">내용</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a> <a href="#" class="btn-navy mini" data-pop="#pop-menu">내용</a></td>
 		</tr>
 		<tr>
 			<td data-th="메뉴명 / 영문" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>견적문의</b><span class="sub">Contact</span></td>
@@ -264,7 +264,7 @@
 			<td data-th="내용 · 대상" class="l fs-xs">견적문의 폼 → ERP 견적관리</td>
 			<td data-th="사용"><input type="checkbox" checked></td>
 			<td data-th="노출"><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> M</label></div></td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a> <a href="#" class="btn-navy mini" data-pop="#pop-menu">내용</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a> <a href="#" class="btn-navy mini" data-pop="#pop-menu">내용</a></td>
 		</tr>
 		<tr>
 			<td data-th="메뉴명 / 영문" class="l">&nbsp;&nbsp;&nbsp;&nbsp;└ <b>원격지원</b><span class="sub">Remote</span></td>
@@ -273,7 +273,7 @@
 			<td data-th="내용 · 대상" class="l fs-xs">skin/program/remote/</td>
 			<td data-th="사용"><input type="checkbox"></td>
 			<td data-th="노출"><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> M</label></div></td>
-			<td data-th=""><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" data-pop="#pop-menu">편집</a></td>
 		</tr>
 		</tbody>
 	</table>
@@ -436,20 +436,20 @@
 			<th>코드</th>
 			<th>파일</th>
 			<th>대체 텍스트</th>
-			<th></th>
+			<th data-nosort>비고</th>
 		</tr></thead>
 		<tbody>
 		<tr>
 			<td data-th="코드"><input type="text" name="" value="ceo" class="xs" placeholder=""></td>
 			<td data-th="파일"><div class="filebox"><input type="text" class="upload-name" readonly value="ceo.jpg"><label class="btn-white mini" for="mi1">파일</label><input type="file" id="mi1"></div></td>
 			<td data-th="대체 텍스트"><input type="text" name="" value="대표 사진" class="md" placeholder=""></td>
-			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		<tr>
 			<td data-th="코드"><input type="text" name="" value="office" class="xs" placeholder=""></td>
 			<td data-th="파일"><div class="filebox"><input type="text" class="upload-name" readonly><label class="btn-white mini" for="mi2">파일</label><input type="file" id="mi2"></div></td>
 			<td data-th="대체 텍스트"><input type="text" name="" value="" class="md" placeholder=""></td>
-			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		</tbody>
 	</table>
@@ -527,6 +527,6 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main">저장</button></div>
 	</div>
 </div>
-<script src="../assets/js/ui.js?v=202612151825"></script>
+<script src="../assets/js/ui.js?v=202612151837"></script>
 </body>
 </html>

@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>직원 관리 - 이지워크 ERP</title>
 <link rel="stylesheet" href="../assets/tabler-icons/tabler-icons.min.css">
-<link rel="stylesheet" href="../assets/css/reset.css?v=202612151825">
-<link rel="stylesheet" href="../assets/css/common.css?v=202612151825">
-<link rel="stylesheet" href="../assets/css/layout.css?v=202612151825">
-<link rel="stylesheet" href="../assets/css/module.css?v=202612151825">
+<link rel="stylesheet" href="../assets/css/reset.css?v=202612151837">
+<link rel="stylesheet" href="../assets/css/common.css?v=202612151837">
+<link rel="stylesheet" href="../assets/css/layout.css?v=202612151837">
+<link rel="stylesheet" href="../assets/css/module.css?v=202612151837">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -156,7 +156,7 @@
 	<table class="list-table">
 		<thead><tr>
 			<th>순서</th>
-			<th>이름</th>
+			<th class="grow">이름</th>
 			<th>아이디</th>
 			<th>부서</th>
 			<th>직급</th>
@@ -164,7 +164,7 @@
 			<th>입사일</th>
 			<th>권한</th>
 			<th>상태</th>
-			<th></th>
+			<th data-nosort>비고</th>
 		</tr></thead>
 		<tbody>
 		<tr>
@@ -177,7 +177,7 @@
 			<td data-th="입사일">2010-01-01</td>
 			<td data-th="권한"><span class="badge red">최고관리자</span></td>
 			<td data-th="상태"><span class="badge green">재직</span></td>
-			<td data-th=""><a href="config_staff_form.html" class="btn-white mini" >수정</a></td>
+			<td data-th="비고"><a href="config_staff_form.html" class="btn-white mini" >수정</a></td>
 		</tr>
 		<tr>
 			<td data-th="순서"><input type="text" name="" value="3" class="xs" placeholder=""></td>
@@ -189,7 +189,7 @@
 			<td data-th="입사일">2023-03-02</td>
 			<td data-th="권한"><span class="badge navy">관리자</span></td>
 			<td data-th="상태"><span class="badge green">재직</span></td>
-			<td data-th=""><a href="config_staff_form.html" class="btn-white mini" >수정</a></td>
+			<td data-th="비고"><a href="config_staff_form.html" class="btn-white mini" >수정</a></td>
 		</tr>
 		<tr>
 			<td data-th="순서"><input type="text" name="" value="2" class="xs" placeholder=""></td>
@@ -201,7 +201,7 @@
 			<td data-th="입사일">2019-05-01</td>
 			<td data-th="권한"><span class="badge navy">관리자</span></td>
 			<td data-th="상태"><span class="badge green">재직</span></td>
-			<td data-th=""><a href="config_staff_form.html" class="btn-white mini" >수정</a></td>
+			<td data-th="비고"><a href="config_staff_form.html" class="btn-white mini" >수정</a></td>
 		</tr>
 		</tbody>
 	</table>
@@ -312,6 +312,6 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
 	</div>
 </div>
-<script src="../assets/js/ui.js?v=202612151825"></script>
+<script src="../assets/js/ui.js?v=202612151837"></script>
 </body>
 </html>

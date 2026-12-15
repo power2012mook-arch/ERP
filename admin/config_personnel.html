@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>인사·연차 설정 - 이지워크 ERP</title>
 <link rel="stylesheet" href="../assets/tabler-icons/tabler-icons.min.css">
-<link rel="stylesheet" href="../assets/css/reset.css?v=202612151825">
-<link rel="stylesheet" href="../assets/css/common.css?v=202612151825">
-<link rel="stylesheet" href="../assets/css/layout.css?v=202612151825">
-<link rel="stylesheet" href="../assets/css/module.css?v=202612151825">
+<link rel="stylesheet" href="../assets/css/reset.css?v=202612151837">
+<link rel="stylesheet" href="../assets/css/common.css?v=202612151837">
+<link rel="stylesheet" href="../assets/css/layout.css?v=202612151837">
+<link rel="stylesheet" href="../assets/css/module.css?v=202612151837">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -173,7 +173,7 @@
 			<th>날짜</th>
 			<th>매년 반복</th>
 			<th>메모</th>
-			<th></th>
+			<th data-nosort>비고</th>
 		</tr></thead>
 		<tbody>
 		<tr>
@@ -181,21 +181,21 @@
 			<td data-th="날짜"><input type="text" name="" value="2026-05-29" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
 			<td data-th="매년 반복"><input type="checkbox" checked></td>
 			<td data-th="메모"><input type="text" name="" value="전사 휴무" class="md" placeholder=""></td>
-			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		<tr>
 			<td data-th="휴일명"><input type="text" name="" value="연말 휴무" class="md" placeholder=""></td>
 			<td data-th="날짜"><input type="text" name="" value="2026-12-31" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
 			<td data-th="매년 반복"><input type="checkbox" checked></td>
 			<td data-th="메모"><input type="text" name="" value="" class="md" placeholder=""></td>
-			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		<tr>
 			<td data-th="휴일명"><input type="text" name="" value="워크숍" class="md" placeholder=""></td>
 			<td data-th="날짜"><input type="text" name="" value="2026-10-16" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td>
 			<td data-th="매년 반복"><input type="checkbox"></td>
 			<td data-th="메모"><input type="text" name="" value="제주" class="md" placeholder=""></td>
-			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		</tbody>
 	</table>
@@ -211,7 +211,7 @@
 			<th>연차 차감</th>
 			<th>결재</th>
 			<th>사용</th>
-			<th></th>
+			<th data-nosort>비고</th>
 		</tr></thead>
 		<tbody>
 		<tr>
@@ -222,7 +222,7 @@
 			<td data-th="연차 차감"><input type="checkbox" checked></td>
 			<td data-th="결재"><select name="" class="sm"><option>팀장 → 대표</option><option>대표</option><option>없음</option></select></td>
 			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		<tr>
 			<td data-th="휴가 구분"><select name="" class="sm"><option>연차휴가</option><option>유급휴가</option><option>무급휴가</option><option>연차휴가</option><option>특별근무</option></select></td>
@@ -232,7 +232,7 @@
 			<td data-th="연차 차감"><input type="checkbox" checked></td>
 			<td data-th="결재"><select name="" class="sm"><option>팀장 → 대표</option><option>대표</option><option>없음</option></select></td>
 			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		<tr>
 			<td data-th="휴가 구분"><select name="" class="sm"><option>유급휴가</option><option>유급휴가</option><option>무급휴가</option><option>연차휴가</option><option>특별근무</option></select></td>
@@ -242,7 +242,7 @@
 			<td data-th="연차 차감"><input type="checkbox"></td>
 			<td data-th="결재"><select name="" class="sm"><option>팀장 → 대표</option><option>대표</option><option>없음</option></select></td>
 			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		<tr>
 			<td data-th="휴가 구분"><select name="" class="sm"><option>유급휴가</option><option>유급휴가</option><option>무급휴가</option><option>연차휴가</option><option>특별근무</option></select></td>
@@ -252,7 +252,7 @@
 			<td data-th="연차 차감"><input type="checkbox"></td>
 			<td data-th="결재"><select name="" class="sm"><option>팀장 → 대표</option><option>대표</option><option>없음</option></select></td>
 			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		<tr>
 			<td data-th="휴가 구분"><select name="" class="sm"><option>유급휴가</option><option>유급휴가</option><option>무급휴가</option><option>연차휴가</option><option>특별근무</option></select></td>
@@ -262,7 +262,7 @@
 			<td data-th="연차 차감"><input type="checkbox"></td>
 			<td data-th="결재"><select name="" class="sm"><option>팀장 → 대표</option><option>대표</option><option>없음</option></select></td>
 			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		<tr>
 			<td data-th="휴가 구분"><select name="" class="sm"><option>유급휴가</option><option>유급휴가</option><option>무급휴가</option><option>연차휴가</option><option>특별근무</option></select></td>
@@ -272,7 +272,7 @@
 			<td data-th="연차 차감"><input type="checkbox"></td>
 			<td data-th="결재"><select name="" class="sm"><option>팀장 → 대표</option><option>대표</option><option>없음</option></select></td>
 			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		<tr>
 			<td data-th="휴가 구분"><select name="" class="sm"><option>무급휴가</option><option>유급휴가</option><option>무급휴가</option><option>연차휴가</option><option>특별근무</option></select></td>
@@ -282,7 +282,7 @@
 			<td data-th="연차 차감"><input type="checkbox"></td>
 			<td data-th="결재"><select name="" class="sm"><option>팀장 → 대표</option><option>대표</option><option>없음</option></select></td>
 			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		<tr>
 			<td data-th="휴가 구분"><select name="" class="sm"><option>무급휴가</option><option>유급휴가</option><option>무급휴가</option><option>연차휴가</option><option>특별근무</option></select></td>
@@ -292,7 +292,7 @@
 			<td data-th="연차 차감"><input type="checkbox"></td>
 			<td data-th="결재"><select name="" class="sm"><option>팀장 → 대표</option><option>대표</option><option>없음</option></select></td>
 			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		<tr>
 			<td data-th="휴가 구분"><select name="" class="sm"><option>특별근무</option><option>유급휴가</option><option>무급휴가</option><option>연차휴가</option><option>특별근무</option></select></td>
@@ -302,7 +302,7 @@
 			<td data-th="연차 차감"><input type="checkbox"></td>
 			<td data-th="결재"><select name="" class="sm"><option>팀장 → 대표</option><option>대표</option><option>없음</option></select></td>
 			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		<tr>
 			<td data-th="휴가 구분"><select name="" class="sm"><option>특별근무</option><option>유급휴가</option><option>무급휴가</option><option>연차휴가</option><option>특별근무</option></select></td>
@@ -312,7 +312,7 @@
 			<td data-th="연차 차감"><input type="checkbox"></td>
 			<td data-th="결재"><select name="" class="sm"><option>팀장 → 대표</option><option>대표</option><option>없음</option></select></td>
 			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th=""><a href="#" class="btn-red-line mini" >삭제</a></td>
+			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
 		</tr>
 		</tbody>
 	</table>
@@ -464,6 +464,6 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
 	</div>
 </div>
-<script src="../assets/js/ui.js?v=202612151825"></script>
+<script src="../assets/js/ui.js?v=202612151837"></script>
 </body>
 </html>
