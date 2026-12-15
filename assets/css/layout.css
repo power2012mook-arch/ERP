@@ -16,7 +16,8 @@ body.pop-open{overflow:hidden;}
 
 #header .gnb{flex:1;display:flex;align-items:stretch;margin-left:10px;min-width:0;}
 #header .gnb > li{flex:0 0 auto;}
-#header .gnb > li > a{display:flex;align-items:center;height:var(--header-h);padding:0 10px;color:#ccc;font-size:14px;font-weight:300;white-space:nowrap;}
+#header .gnb > li > a{display:flex;align-items:center;height:var(--header-h);padding:0 15px;color:#ccc;font-size:16px;font-weight:400;white-space:nowrap;}
+@media (min-width:1000px) and (max-width:1750px){#header .gnb > li > a{padding:0 10px;font-size:14px;}}
 #header .gnb > li.on > a{color:#fff;font-weight:700;}
 #header .gnb > li.config > a{color:#999;}
 #header .gnb > li.sep{width:1px;background:var(--navy-line);margin:30px 5px;}
