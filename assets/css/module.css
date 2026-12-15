@@ -36,8 +36,10 @@
 /* ------------------------------------------------------------
    box : 흰 카드 (제목줄 + 내용)
    ------------------------------------------------------------ */
-.box{background:#fff;border:1px solid var(--line);border-bottom:0;margin-bottom:0;}
+/* 선 규칙 : 선은 박스가 긋고(하단 1px), 박스 안 표는 마지막 행 선을 긋지 않는다 → 어디서나 1px */
+.box{background:#fff;border:1px solid var(--line);margin-bottom:0;}
 .box + .box,form > .box + .box{border-top:0;}
+.box-body > .form-table tr:last-child > th,.box-body > .form-table tr:last-child > td,.box-body > .list-table tbody tr:last-child > td,.box-body > form > .form-table tr:last-child > th,.box-body > form > .form-table tr:last-child > td,.box-body > form > .list-table tbody tr:last-child > td{border-bottom:0;}
 .box-head + .box-body > .form-table,.box-head + .box-body > .list-table,.box-head + .box-body > form > .form-table,.box-head + .box-body > form > .list-table{border-top:0;}
 .box-head{display:flex;align-items:center;justify-content:space-between;gap:var(--gap);padding:0 20px;min-height:50px;border-bottom:1px solid var(--line);background:var(--light);}
 .box-head h3{font-size:var(--fs-md);font-weight:700;color:var(--black);padding-left:10px;border-left:3px solid var(--navy);line-height:1.2;}
@@ -86,6 +88,8 @@
 .list-table{width:100%;font-size:var(--fs-md);border-top:1px solid var(--line);}
 .list-table th{height:50px;padding:0 8px;background:linear-gradient(180deg,#f9f9f9 0,#f1f1f1 100%);border-bottom:1px solid var(--line);border-right:1px solid var(--line);font-size:var(--fs-sm);color:var(--dark);font-weight:400;text-align:center;white-space:nowrap;}
 .list-table th:last-child{border-right:0;}
+.list-table th{width:1%;}
+.list-table th.grow{width:auto;}
 .list-table th[data-sort]{cursor:pointer;}
 .list-table th[data-sort]:after{content:"";display:inline-block;width:0;height:0;margin-left:5px;vertical-align:middle;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #c5c5c5;}
 .list-table th.asc:after{border-top:0;border-bottom:5px solid var(--dark);}
@@ -94,6 +98,7 @@
 .list-table td:last-child{border-right:0;}
 .list-table tbody tr:nth-child(odd) td{background:var(--light2);}
 .list-table td.l{text-align:left;white-space:normal;}
+.list-table td.l .sub{white-space:normal;}
 .list-table td.r{text-align:right;}
 .list-table td .sub{display:block;white-space:nowrap;font-size:var(--fs-xs);color:var(--gray);}
 .list-table td a.tit{font-weight:700;color:var(--dark);}
@@ -106,7 +111,7 @@
 .list-table td input,.list-table td select{height:30px;}
 .list-table td input.full,.list-table td select.full{width:100%;min-width:120px;}
 .list-table td .svc{display:flex;flex-wrap:wrap;gap:2px;width:150px;}
-.list-table td .svc .badge{min-width:0;font-size:10px;padding:0 4px;line-height:16px;}
+.list-table td .svc .badge{width:auto;min-width:0;font-size:10px;padding:0 4px;line-height:16px;}
 .list-btn{display:flex;align-items:center;justify-content:space-between;gap:var(--gap);padding:20px 30px;}
 .list-btn .left,.list-btn .right{display:flex;gap:6px;align-items:center;}
 .list-paging{display:flex;justify-content:center;gap:5px;padding:10px 0 30px;}

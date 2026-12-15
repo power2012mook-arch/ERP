@@ -413,7 +413,7 @@
 
 	/* ---------- 목록 정렬 : th 클릭 → 오름차순 ↔ 내림차순 (클라이언트 정렬) ---------- */
 	$$('.list-table thead th').forEach(function(th){
-		if(th.querySelector('input') || !th.textContent.trim()) return;
+		if(th.querySelector('input') || !th.textContent.trim() || th.hasAttribute('data-nosort')) return;
 		th.setAttribute('data-sort', '');
 	});
 	document.addEventListener('click', function(e){

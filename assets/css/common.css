@@ -94,7 +94,7 @@ body.help-on .help{display:block;}
 /* ------------------------------------------------------------
    배지 (상태 라벨)
    ------------------------------------------------------------ */
-.badge{display:inline-block;min-width:44px;padding:0 8px;line-height:22px;font-size:var(--fs-xs);text-align:center;color:#fff;background:var(--gray);white-space:nowrap;}
+.badge{display:inline-block;width:70px;padding:0 6px;line-height:22px;font-size:var(--fs-xs);text-align:center;color:#fff;background:var(--gray);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;}
 .badge.gray{background:var(--gray-light);}
 .badge.blue{background:var(--main);}
 .badge.green{background:var(--green);}
