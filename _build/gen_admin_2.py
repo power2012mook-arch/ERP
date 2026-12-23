@@ -361,7 +361,7 @@ body = '<form data-demo data-autosave>\n' + box('문의 접수', form_table([
     ('미응답 알림', '<div class="inline"><span>접수 후</span>' + inp('', '24', 'xs') + '<span>시간 안에 상담 기록이 없으면 담당자에게 알림</span></div>'),
 ])) + box('견적서', form_table([
     ('기본 유효기간', '<div class="inline">' + inp('', '30', 'xs') + '<span>일</span></div>'),
-    ('기본 구성', '<div class="chk-group"><label><input type="checkbox" checked> 간단 견적서</label><label><input type="checkbox"> 상세 제안서</label><label><input type="checkbox"> 회사소개서</label></div>'),
+    ('기본 템플릿', '<div class="inline">' + sel(['간단 견적서', '상세 견적서', '회사소개서'], 'md') + btn('템플릿 관리', 'btn-white small', 'proposal_template.html') + '<span>견적서 새로 만들 때 미리 선택되는 템플릿</span></div>'),
     ('종료 처리', '<div class="inline"><span>마지막 상담 후</span>' + inp('', '90', 'xs') + '<span>일 지나면 자동 종료 (목록에서 숨김)</span></div>'),
 ])) + '</form>\n'
 page('inquiry_config.html', '견적 설정', 'inquiry', body)
