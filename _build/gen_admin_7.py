@@ -120,6 +120,18 @@ send = form_table([
     ('문자 내용', '<textarea style="height:50px">[이지워크] 제안서 {제안서 링크}</textarea>'),
     ('제안서 링크', '<span class="readonly">https://erp.easywork.kr/p/aB3kZ9 (발송 시 생성 · 열람 시 수신 기록 · 유효 30일)</span>'),
 ])
+SECS = ['회사소개', '현 사이트 진단', '기획·디자인·프로그램 제안', '메뉴 구성·금액', '서버·부가', '최종 금액', '레퍼런스(포트폴리오)', '연혁·납품사례', '문의 폼']
+TEMPLATES = [  # (코드, 이름, 용도, 포함 섹션)
+    ('tpl_quote', '간단 견적서', '견적', ['메뉴 구성·금액', '최종 금액', '문의 폼']),
+    ('tpl_quote_full', '상세 견적서', '견적', ['회사소개', '메뉴 구성·금액', '서버·부가', '최종 금액', '레퍼런스(포트폴리오)', '문의 폼']),
+    ('tpl_web_renew', '홈페이지 리뉴얼 제안서', '제안', SECS),
+    ('tpl_web_new', '홈페이지 제작 제안서', '제안', [x for x in SECS if x != '현 사이트 진단']),
+    ('tpl_shop', '쇼핑몰 구축 제안서', '제안', SECS),
+    ('tpl_hospital', '병원 홈페이지 제안서', '제안', SECS),
+    ('tpl_erp', 'ERP 도입 제안서', '제안', [x for x in SECS if x != '메뉴 구성·금액']),
+    ('tpl_company', '회사소개서', '공용', ['회사소개', '레퍼런스(포트폴리오)', '연혁·납품사례']),
+]
+
 def doc_compose(mode):
     """문서 구성 = 템플릿 선택 (버튼) → 포함 섹션 체크가 따라옴"""
     full = mode == 'proposal'
@@ -201,17 +213,6 @@ body += box('홍보 발송 목록', inner, '타겟 그룹에 같은 제안서(HT
 page('proposal_promo.html', '홍보 발송', 'estimate', body, actions=btn('홍보 등록', 'btn-main', attrs='data-pop="#pop-promo"'), extra_pop=pop)
 
 # ---------------- 템플릿 (= 섹션 구성 + 기본 문구 + 발송 문구) ----------------
-SECS = ['회사소개', '현 사이트 진단', '기획·디자인·프로그램 제안', '메뉴 구성·금액', '서버·부가', '최종 금액', '레퍼런스(포트폴리오)', '연혁·납품사례', '문의 폼']
-TEMPLATES = [  # (코드, 이름, 용도, 포함 섹션)
-    ('tpl_quote', '간단 견적서', '견적', ['메뉴 구성·금액', '최종 금액', '문의 폼']),
-    ('tpl_quote_full', '상세 견적서', '견적', ['회사소개', '메뉴 구성·금액', '서버·부가', '최종 금액', '레퍼런스(포트폴리오)', '문의 폼']),
-    ('tpl_web_renew', '홈페이지 리뉴얼 제안서', '제안', SECS),
-    ('tpl_web_new', '홈페이지 제작 제안서', '제안', [x for x in SECS if x != '현 사이트 진단']),
-    ('tpl_shop', '쇼핑몰 구축 제안서', '제안', SECS),
-    ('tpl_hospital', '병원 홈페이지 제안서', '제안', SECS),
-    ('tpl_erp', 'ERP 도입 제안서', '제안', [x for x in SECS if x != '메뉴 구성·금액']),
-    ('tpl_company', '회사소개서', '공용', ['회사소개', '레퍼런스(포트폴리오)', '연혁·납품사례']),
-]
 rows = [[badge('사용', 'green'), badge(u, 'navy' if u == '제안' else ('blue' if u == '견적' else 'line')), (n, 'class="l"'), (' · '.join(sc), 'class="l"'), f'{len(sc)}개', btn('수정', 'btn-white mini', attrs='data-pop="#pop-tpl"') + ' ' + btn('복사', 'btn-white mini')] for c, n, u, sc in TEMPLATES]
 inner = table(['상태', '용도', '템플릿명', '포함 섹션 (순서대로)', '섹션 수', '관리'], rows) + list_btn(btn('+ 템플릿 추가', 'btn-white small', attrs='data-pop="#pop-tpl"'), '')
 sec_rows = ''.join(f'<li><i class="ti ti-grip-vertical fc-gray"></i><label><input type="checkbox" checked> {n}</label></li>' for n in SECS) + '<li class="add">' + btn('+ 자유 섹션 추가 (제목 + 내용)', 'btn-white small') + '</li>'

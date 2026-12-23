@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>템플릿 - 이지워크 ERP</title>
 
-<link rel="stylesheet" href="../assets/css/reset.css?v=202612232006">
-<link rel="stylesheet" href="../assets/css/common.css?v=202612232006">
-<link rel="stylesheet" href="../assets/css/layout.css?v=202612232006">
-<link rel="stylesheet" href="../assets/css/module.css?v=202612232006">
+<link rel="stylesheet" href="../assets/css/reset.css?v=202612232011">
+<link rel="stylesheet" href="../assets/css/common.css?v=202612232011">
+<link rel="stylesheet" href="../assets/css/layout.css?v=202612232011">
+<link rel="stylesheet" href="../assets/css/module.css?v=202612232011">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -115,7 +115,6 @@
 		</ul>
 		<b>자료</b>
 		<ul>
-			<li class="on"><a href="proposal_template.html">템플릿</a></li>
 			<li><a href="portfolio_list.html">포트폴리오</a></li>
 			<li><a href="company_profile.html">회사 정보</a></li>
 		</ul>
@@ -126,6 +125,7 @@
 		<b>설정</b>
 		<ul>
 			<li><a href="proposal_config.html">제안 설정</a></li>
+			<li class="on"><a href="proposal_template.html">템플릿</a></li>
 		</ul>
 	</div>
 </aside>
@@ -133,89 +133,81 @@
 <main id="content">
 	<div class="page-head"><h2>템플릿<small></small></h2><div class="actions"><a href="#" class="btn-main" data-pop="#pop-tpl">템플릿 추가</a></div></div>
 	<div class="box">
-		<div class="box-head"><h3>제안서 템플릿</h3><div class="inline"></div></div>
+		<div class="box-head"><h3>견적서·제안서 템플릿</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
 	<table class="list-table">
 		<thead><tr>
 			<th>상태</th>
-			<th>코드</th>
+			<th>용도</th>
 			<th class="grow">템플릿명</th>
-			<th>대상 업종</th>
-			<th>구성</th>
-			<th>사용</th>
-			<th>수정일</th>
+			<th class="fit">포함 섹션 (순서대로)</th>
+			<th>섹션 수</th>
 			<th>관리</th>
 		</tr></thead>
 		<tbody>
 		<tr>
 			<td data-th="상태"><span class="badge green">사용</span></td>
-			<td data-th="코드">tpl_web_new</td>
-			<td data-th="템플릿명" class="l">홈페이지 제작 제안서</td>
-			<td data-th="대상 업종">제조·일반</td>
-			<td data-th="구성">기획·디자인·프로그램 기본 문구 + 메뉴 템플릿</td>
-			<td data-th="사용">18회</td>
-			<td data-th="수정일">12-01</td>
+			<td data-th="용도"><span class="badge blue">견적</span></td>
+			<td data-th="템플릿명" class="l">간단 견적서</td>
+			<td data-th="포함 섹션 (순서대로)" class="l">메뉴 구성·금액 · 최종 금액 · 문의 폼</td>
+			<td data-th="섹션 수">3개</td>
 			<td data-th="관리"><a href="#" class="btn-white mini" data-pop="#pop-tpl">수정</a> <a href="#" class="btn-white mini" >복사</a></td>
 		</tr>
 		<tr>
 			<td data-th="상태"><span class="badge green">사용</span></td>
-			<td data-th="코드">tpl_web_renew</td>
+			<td data-th="용도"><span class="badge blue">견적</span></td>
+			<td data-th="템플릿명" class="l">상세 견적서</td>
+			<td data-th="포함 섹션 (순서대로)" class="l">회사소개 · 메뉴 구성·금액 · 서버·부가 · 최종 금액 · 레퍼런스(포트폴리오) · 문의 폼</td>
+			<td data-th="섹션 수">6개</td>
+			<td data-th="관리"><a href="#" class="btn-white mini" data-pop="#pop-tpl">수정</a> <a href="#" class="btn-white mini" >복사</a></td>
+		</tr>
+		<tr>
+			<td data-th="상태"><span class="badge green">사용</span></td>
+			<td data-th="용도"><span class="badge navy">제안</span></td>
 			<td data-th="템플릿명" class="l">홈페이지 리뉴얼 제안서</td>
-			<td data-th="대상 업종">전 업종</td>
-			<td data-th="구성">현 사이트 문제점 섹션 포함</td>
-			<td data-th="사용">41회</td>
-			<td data-th="수정일">11-20</td>
+			<td data-th="포함 섹션 (순서대로)" class="l">회사소개 · 현 사이트 진단 · 기획·디자인·프로그램 제안 · 메뉴 구성·금액 · 서버·부가 · 최종 금액 · 레퍼런스(포트폴리오) · 연혁·납품사례 · 문의 폼</td>
+			<td data-th="섹션 수">9개</td>
 			<td data-th="관리"><a href="#" class="btn-white mini" data-pop="#pop-tpl">수정</a> <a href="#" class="btn-white mini" >복사</a></td>
 		</tr>
 		<tr>
 			<td data-th="상태"><span class="badge green">사용</span></td>
-			<td data-th="코드">tpl_shop</td>
+			<td data-th="용도"><span class="badge navy">제안</span></td>
+			<td data-th="템플릿명" class="l">홈페이지 제작 제안서</td>
+			<td data-th="포함 섹션 (순서대로)" class="l">회사소개 · 기획·디자인·프로그램 제안 · 메뉴 구성·금액 · 서버·부가 · 최종 금액 · 레퍼런스(포트폴리오) · 연혁·납품사례 · 문의 폼</td>
+			<td data-th="섹션 수">8개</td>
+			<td data-th="관리"><a href="#" class="btn-white mini" data-pop="#pop-tpl">수정</a> <a href="#" class="btn-white mini" >복사</a></td>
+		</tr>
+		<tr>
+			<td data-th="상태"><span class="badge green">사용</span></td>
+			<td data-th="용도"><span class="badge navy">제안</span></td>
 			<td data-th="템플릿명" class="l">쇼핑몰 구축 제안서</td>
-			<td data-th="대상 업종">유통·브랜드</td>
-			<td data-th="구성">PG·배송·재고 섹션</td>
-			<td data-th="사용">9회</td>
-			<td data-th="수정일">10-05</td>
+			<td data-th="포함 섹션 (순서대로)" class="l">회사소개 · 현 사이트 진단 · 기획·디자인·프로그램 제안 · 메뉴 구성·금액 · 서버·부가 · 최종 금액 · 레퍼런스(포트폴리오) · 연혁·납품사례 · 문의 폼</td>
+			<td data-th="섹션 수">9개</td>
 			<td data-th="관리"><a href="#" class="btn-white mini" data-pop="#pop-tpl">수정</a> <a href="#" class="btn-white mini" >복사</a></td>
 		</tr>
 		<tr>
 			<td data-th="상태"><span class="badge green">사용</span></td>
-			<td data-th="코드">tpl_hospital</td>
+			<td data-th="용도"><span class="badge navy">제안</span></td>
 			<td data-th="템플릿명" class="l">병원 홈페이지 제안서</td>
-			<td data-th="대상 업종">병원·의원</td>
-			<td data-th="구성">의료광고 심의 안내 포함</td>
-			<td data-th="사용">14회</td>
-			<td data-th="수정일">11-02</td>
+			<td data-th="포함 섹션 (순서대로)" class="l">회사소개 · 현 사이트 진단 · 기획·디자인·프로그램 제안 · 메뉴 구성·금액 · 서버·부가 · 최종 금액 · 레퍼런스(포트폴리오) · 연혁·납품사례 · 문의 폼</td>
+			<td data-th="섹션 수">9개</td>
 			<td data-th="관리"><a href="#" class="btn-white mini" data-pop="#pop-tpl">수정</a> <a href="#" class="btn-white mini" >복사</a></td>
 		</tr>
 		<tr>
 			<td data-th="상태"><span class="badge green">사용</span></td>
-			<td data-th="코드">tpl_erp</td>
+			<td data-th="용도"><span class="badge navy">제안</span></td>
 			<td data-th="템플릿명" class="l">ERP 도입 제안서</td>
-			<td data-th="대상 업종">기존 고객</td>
-			<td data-th="구성">이지워크 기능표</td>
-			<td data-th="사용">3회</td>
-			<td data-th="수정일">12-10</td>
+			<td data-th="포함 섹션 (순서대로)" class="l">회사소개 · 현 사이트 진단 · 기획·디자인·프로그램 제안 · 서버·부가 · 최종 금액 · 레퍼런스(포트폴리오) · 연혁·납품사례 · 문의 폼</td>
+			<td data-th="섹션 수">8개</td>
 			<td data-th="관리"><a href="#" class="btn-white mini" data-pop="#pop-tpl">수정</a> <a href="#" class="btn-white mini" >복사</a></td>
 		</tr>
 		<tr>
 			<td data-th="상태"><span class="badge green">사용</span></td>
-			<td data-th="코드">tpl_company</td>
+			<td data-th="용도"><span class="badge line">공용</span></td>
 			<td data-th="템플릿명" class="l">회사소개서</td>
-			<td data-th="대상 업종">전 업종</td>
-			<td data-th="구성">회사정보 + 전체 포트폴리오</td>
-			<td data-th="사용">27회</td>
-			<td data-th="수정일">09-15</td>
+			<td data-th="포함 섹션 (순서대로)" class="l">회사소개 · 레퍼런스(포트폴리오) · 연혁·납품사례</td>
+			<td data-th="섹션 수">3개</td>
 			<td data-th="관리"><a href="#" class="btn-white mini" data-pop="#pop-tpl">수정</a> <a href="#" class="btn-white mini" >복사</a></td>
-		</tr>
-		<tr>
-			<td data-th="상태"><span class="badge gray">중지</span></td>
-			<td data-th="코드">tpl_app</td>
-			<td data-th="템플릿명" class="l">앱 개발 제안서</td>
-			<td data-th="대상 업종">-</td>
-			<td data-th="구성"></td>
-			<td data-th="사용">0회</td>
-			<td data-th="수정일">08-01</td>
-			<td data-th="관리"><a href="#" class="btn-white mini" data-pop="#pop-tpl">수정</a></td>
 		</tr>
 		</tbody>
 	</table>
@@ -372,12 +364,22 @@
 		<div class="pop-body">
 <form data-demo><!--tabs-->	<div class="box">
 	<ul class="tab">
-		<li class="on"><a href="#" data-tab="#tp1">기본</a></li>
+		<li class="on"><a href="#" data-tab="#tp0">포함 섹션</a></li>
+		<li><a href="#" data-tab="#tp1">기본</a></li>
 		<li><a href="#" data-tab="#tp2">기본 문구</a></li>
 		<li><a href="#" data-tab="#tp3">메뉴 템플릿</a></li>
 		<li><a href="#" data-tab="#tp4">발송 문구</a></li>
 	</ul>
-<!--tab:tp1:기본-->	<div class="tab-con on" id="tp1">
+<!--tab:tp0:포함 섹션-->	<div class="tab-con on" id="tp0">
+	<table class="form-table">
+		<colgroup><col style="width:160px"><col></colgroup>
+		<tbody>
+		<tr><th>용도</th><td><div class="chk-group"><label><input type="radio" name="tu"> 견적</label><label><input type="radio" name="tu" checked> 제안</label><label><input type="radio" name="tu"> 공용</label></div><span class="help">견적서 작성에는 견적·공용, 제안서 작성에는 제안·공용 템플릿이 버튼으로 나옵니다</span></td></tr>
+		<tr><th>섹션 · 순서</th><td><ul class="sec-order"><li><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><label><input type="checkbox" checked> 회사소개</label></li><li><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><label><input type="checkbox" checked> 현 사이트 진단</label></li><li><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><label><input type="checkbox" checked> 기획·디자인·프로그램 제안</label></li><li><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><label><input type="checkbox" checked> 메뉴 구성·금액</label></li><li><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><label><input type="checkbox" checked> 서버·부가</label></li><li><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><label><input type="checkbox" checked> 최종 금액</label></li><li><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><label><input type="checkbox" checked> 레퍼런스(포트폴리오)</label></li><li><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><label><input type="checkbox" checked> 연혁·납품사례</label></li><li><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><label><input type="checkbox" checked> 문의 폼</label></li><li class="add"><a href="#" class="btn-white small" >+ 자유 섹션 추가 (제목 + 내용)</a></li></ul><span class="help">체크한 섹션만 문서에 나가고, 드래그로 순서를 바꿉니다 · 섹션 종류는 고정, 자유 섹션은 제목+에디터</span></td></tr>
+		</tbody>
+	</table>
+	</div>
+<!--/tab--><!--tab:tp1:기본-->	<div class="tab-con" id="tp1">
 	<table class="form-table col2">
 		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
 		<tbody>
@@ -424,6 +426,6 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main">저장</button></div>
 	</div>
 </div>
-<script src="../assets/js/ui.js?v=202612232006"></script>
+<script src="../assets/js/ui.js?v=202612232011"></script>
 </body>
 </html>
