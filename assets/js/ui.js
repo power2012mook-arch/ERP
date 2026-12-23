@@ -478,4 +478,12 @@
 		};
 		window.addEventListener('scroll', mark); mark();
 	}
+
+	/* ---------- 문서 구성 프리셋 : 버튼 → 섹션 체크 일괄 세팅 ---------- */
+	document.addEventListener('click', function(e){
+		var b = e.target.closest('[data-doc-preset] button'); if(!b) return;
+		var on = b.getAttribute('data-secs').split('|'), box = b.closest('.box');
+		$$('button', b.parentNode).forEach(function(x){ x.classList.toggle('on', x === b); });
+		$$('input[data-sec]', box).forEach(function(c){ c.checked = on.indexOf(c.getAttribute('data-sec')) >= 0; });
+	});
 })();

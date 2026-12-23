@@ -125,9 +125,10 @@ def doc_compose(mode):
     full = mode == 'proposal'
     secs = [('회사소개', True), ('현 사이트 진단', True), ('기획·디자인·프로그램 제안', True), ('메뉴 구성·금액', True), ('서버·부가', True), ('최종 금액', True), ('레퍼런스(포트폴리오)', True), ('연혁·납품사례', True), ('문의 폼', True)]
     simple = {'메뉴 구성·금액', '최종 금액', '문의 폼'}
-    chk = ''.join(f'<label><input type="checkbox"{" checked" if (full or n in simple) else ""}> {n}</label>' for n, _ in secs)
-    presets = '<div class="btn-toggle">' + f'<button type="button"{"" if full else " class=on"}>간단 견적서 (메뉴·금액만)</button>' + f'<button type="button"{" class=on" if full else ""}>상세 제안서 (전체)</button>' + '<button type="button">회사소개서</button></div>'
-    return box('문서 구성', form_table([('구성', presets + '<div class="chk-group mt10">' + chk + '</div><span class="help">체크한 섹션만 HTML·PDF에 나갑니다 · 아래 입력 박스도 체크에 맞춰 열립니다</span>')]), '견적서와 제안서는 같은 문서 — 섹션 구성만 다름')
+    intro = {'회사소개', '레퍼런스(포트폴리오)', '연혁·납품사례'}
+    chk = ''.join(f'<label><input type="checkbox" data-sec="{n}"{" checked" if (full or n in simple) else ""}> {n}</label>' for n, _ in secs)
+    presets = '<div class="btn-toggle" data-doc-preset>' + f'<button type="button"{"" if full else " class=on"} data-secs="{"|".join(simple)}">간단 견적</button>' + f'<button type="button"{" class=on" if full else ""} data-secs="{"|".join(n for n, _ in secs)}">상세 제안</button>' + f'<button type="button" data-secs="{"|".join(intro)}">회사소개</button></div>'
+    return box('문서 구성', form_table([('구성 선택', presets + '<span class="help">버튼은 아래 체크를 한 번에 세팅하는 단축키 · 누른 뒤 섹션을 더하거나 빼면 그게 최종</span>'), ('포함 섹션', '<div class="chk-group">' + chk + '</div><span class="help">체크한 섹션만 HTML·PDF에 나갑니다 · 아래 입력 박스도 체크에 맞춰 열립니다</span>')]), '견적서와 제안서는 같은 문서 — 섹션 구성만 다름')
 
 def build_doc_form(mode):
     inbound = mode == 'estimate'
