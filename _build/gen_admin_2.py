@@ -59,7 +59,7 @@ cmt = '''\t<ul class="comment-list">
 \t</ul>
 \t<form class="comment-write" data-demo><textarea placeholder="상담 메모"></textarea><button type="submit" class="btn-navy">등록</button></form>
 '''
-side = box('견적·제안서 <small>버전</small>', table(['버전', '금액', '변동', '발송', '열람', '상태'], [
+side = box('발송 견적서 <small>버전</small>', table(['버전', '금액', '변동', '발송', '열람', '상태'], [
     [('<b>v3</b>', 'class="l"'), ('4,840,000', 'class="r"'), ('<span class="fc-red">−330,000</span>', 'class="r fs-xs"'), '12-13', badge('열람 2회', 'green'), badge('최신', 'navy')],
     [('v2', 'class="l"'), ('5,170,000', 'class="r"'), ('<span class="fc-main">+770,000</span>', 'class="r fs-xs"'), '12-11', badge('열람 3회', 'green'), badge('대체됨', 'gray')],
     [('v1', 'class="l"'), ('4,400,000', 'class="r"'), '-', '12-09', badge('열람 1회', 'green'), badge('대체됨', 'gray')],
@@ -77,7 +77,7 @@ rows = [
     ['E2026-0085', (f'<a href="estimate_form.html" class="tit">한빛교육그룹 홈페이지</a><span class="sub">I2026-0188</span>', 'class="l"'), '한빛교육그룹', ('8,800,000', 'class="r"'), '유양희', '2026-12-08', badge('계약', 'green'), badge('열람 12-08', 'green'), btn('보기', 'btn-white mini', 'estimate_form.html') + ' ' + btn('PDF', 'btn-white mini')],
 ]
 inner = search_bar([['상태 전체', '작성중', '발송', '열람', '계약', '취소'], ['담당 전체', '유양희', '김기태']], '업체명, 제목') + list_info(88) + table(['번호', '제목 / 연결 문의', '업체', '금액(VAT 포함)', '담당', '작성일', '상태', '열람', '관리'], rows, check=True) + list_btn(btn('선택삭제', 'btn-red-line small'), btn('견적서 작성', 'btn-main small', 'estimate_form.html')) + paging()
-page('estimate_list.html', '견적서', 'inquiry', box('견적·제안서 목록', inner, '문의에 연결된 견적·제안서 — 간단 견적서와 상세 제안서는 같은 문서(섹션 구성만 다름) · 링크 발송·열람 기록·PDF · 계약 시 금액이 프로젝트로 이관'), actions=btn('견적서 작성', 'btn-main', 'estimate_form.html'))
+page('estimate_list.html', '발송 견적서', 'inquiry', box('발송 견적서', inner, '문의에 연결된 견적·제안서 — 간단 견적서와 상세 제안서는 같은 문서(섹션 구성만 다름) · 링크 발송·열람 기록·PDF · 계약 시 금액이 프로젝트로 이관'), actions=btn('견적서 작성', 'btn-main', 'estimate_form.html'))
 
 items = '''\t<table class="list-table">
 \t\t<thead><tr><th style="width:40px">#</th><th>항목</th><th>내용</th><th style="width:80px">수량</th><th style="width:120px">단가</th><th style="width:120px">금액</th><th style="width:50px"></th></tr></thead>

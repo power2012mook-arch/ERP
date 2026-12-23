@@ -165,7 +165,7 @@ def build_doc_form(mode):
     b += '<div class="form-btn">' + btn('목록', 'btn-white', 'estimate_list.html' if inbound else 'proposal_doc_list.html') + '<button type="submit" class="btn-white">임시저장</button>' + btn('미리보기 (HTML)', 'btn-navy', '../proposal/index.html') + btn('PDF', 'btn-white') + '<button type="submit" class="btn-main">발송하기</button></div>\n</form>\n'
     return b
 page('proposal_doc_form.html', '제안서 작성', 'estimate', build_doc_form('proposal'))
-page('estimate_form.html', '견적·제안서 작성', 'inquiry', build_doc_form('estimate'), h2_small='문의에 연결 · 간단 견적서 ↔ 상세 제안서 같은 문서')
+page('estimate_form.html', '견적서 작성', 'inquiry', build_doc_form('estimate'), h2_small='문의에 연결 · 간단 견적서 ↔ 상세 제안서 같은 문서')
 
 # ---------------- 리포트 (수신·조회·공유·문의) ----------------
 vh = '''\t<div class="box">
