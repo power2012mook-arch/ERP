@@ -5,9 +5,52 @@ from gen_common import OUT, FA, VER, badge, steps, os, icons
 NAV = [('home', '홈', 'index.html', 'ti-home'), ('project', '내 프로젝트', 'project_list.html', 'ti-folder-open'), ('request', '요청사항', 'request_list.html', 'ti-tools'), ('service', '서비스·만료', 'service_list.html', 'ti-server'), ('payment', '결제·계산서', 'payment_list.html', 'ti-file-invoice')]
 
 
+LMENU = {
+    'home':    [('홈', 'index.html'), ('알림·공지', 'notice_list.html'), ('내 정보', 'profile.html'), ('이용안내', 'guide.html')],
+    'project': [('내 프로젝트', 'project_list.html'), ('시안·파일', 'project_view.html'), ('일정', 'project_view.html')],
+    'request': [('요청사항', 'request_list.html'), ('수정·AS 요청', 'request_form.html'), ('상담 문의', 'request_form.html')],
+    'service': [('이용 중인 서비스', 'service_list.html'), ('만료·연장', 'service_list.html'), ('요금 안내', 'guide.html')],
+    'payment': [('결제·계산서', 'payment_list.html'), ('입금 계좌', 'payment_list.html'), ('사업자 정보', 'profile.html')],
+}
+INSIGHT = [
+    ('#', 'insight_1.svg', '트렌드', '학원 홈페이지, 이제 \'상담 신청\'보다 \'카톡 상담\'이 먼저', '2026년 학원 사이트 문의의 62%가 카카오 채널로 — 홈페이지에 채널 버튼만 달아도 문의가 늘어납니다', 'news'),
+    ('#', 'insight_2.svg', '보안', '2027년 1월부터 SSL 없는 사이트는 크롬에서 더 크게 경고', '수강 신청 폼이 있는 사이트라면 필수 — 현재 이용 중인 인증서 만료일을 확인해 두세요', 'news'),
+    ('service_list.html', 'insight_3.svg', '이지워크', '수강신청·결제까지 홈페이지에서 — 학원 전용 신청 모듈', '지금 쓰시는 그누보드 사이트에 그대로 붙습니다 · 월 33,000원부터', 'ew'),
+    ('#', 'insight_4.svg', 'AI', '학원 블로그 글, AI로 주 1회 자동 발행하는 곳이 늘었다', '네이버 검색 노출용 콘텐츠를 사람이 다 쓰던 시대는 지났습니다 — 어디까지 맡길지가 관건', 'news'),
+]
+RPANEL = '''<aside id="cl-right">
+	<div class="widget manager">
+		<h3>담당자</h3>
+		<div class="mg"><img src="../assets/img/user.svg" alt=""><div><b>김기태</b><small>디자인·개발 담당</small></div></div>
+		<div class="mg-btn"><a href="tel:010-0000-0000"><i class="ti ti-phone"></i> 전화</a><a href="#"><i class="ti ti-message"></i> 카톡</a><a href="request_form.html"><i class="ti ti-edit"></i> 요청</a></div>
+	</div>
+	<div class="widget expire">
+		<h3>만료 예정</h3>
+		<ul><li><span>호스팅 1G</span><b>D-352</b></li><li><span>hanbit.co.kr</span><b>D-352</b></li><li><span>SSL</span><b>자동 갱신</b></li></ul>
+		<a href="service_list.html" class="more">서비스·만료 보기</a>
+	</div>
+	<div class="widget news">
+		<h3>교육 업계 IT 소식</h3>
+'''
+INSIGHT_HTML = None  # 아래에서 채움
+
 def cpage(fn, title, active, body, h2=None, small='', extra_pop=''):
     gnb = ''.join(f'<li{" class=\"on\"" if k == active else ""}><a href="{h}">{n}</a></li>' for k, n, h, i in NAV)
     tab = ''.join(f'<li{" class=\"on\"" if k == active else ""}><a href="{h}"><i class="ti {i}"></i>{n}</a></li>' for k, n, h, i in NAV)
+    nav_name = dict((k, n) for k, n, h, i in NAV)[active]
+    lm = ''.join(f'<li{" class=\"on\"" if h == fn else ""}><a href="{h}">{n}</a></li>' for n, h in LMENU.get(active, []))
+    lpanel = f'''<aside id="cl-left">
+	<div class="lmenu"><h2>{nav_name}</h2><ul>{lm}</ul></div>
+	<div class="lnotice"><h3>공지·안내 <a href="notice_list.html">전체</a></h3>
+		<ul>
+			<li><a href="notice_view.html"><span class="badge red">공지</span>연말 휴무 안내 (12/25, 1/1)<small>12-10</small></a></li>
+			<li><a href="notice_view.html"><span class="badge gray">안내</span>호스팅 서버 정기 점검 (12/23 23:00~)<small>12-08</small></a></li>
+			<li><a href="notice_view.html"><span class="badge gray">안내</span>세금계산서 발행 일정 안내<small>12-01</small></a></li>
+		</ul>
+	</div>
+</aside>
+'''
+    rpanel = RPANEL + insight(INSIGHT, side=True) + '\t</div>\n</aside>\n'
     html = f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -30,9 +73,11 @@ def cpage(fn, title, active, body, h2=None, small='', extra_pop=''):
 		</ul>
 	</div>
 </header>
-<main id="container">
+<div id="container">
+{lpanel}<main id="cl-main">
 	<div class="page-head"><h2>{h2 or title}<small>{small}</small></h2></div>
 {body}</main>
+{rpanel}</div>
 <footer id="footer">(주)이지워크 고객센터 · 02-000-0000 · 평일 09:00~18:00</footer>
 <nav id="tabbar"><ul>{tab}</ul></nav>
 {extra_pop}<script src="../assets/js/ui.js"></script>
@@ -59,9 +104,9 @@ def cards(items):
     return '\t<ul class="card-list">\n' + ''.join(items) + '\t</ul>\n'
 
 
-def insight(items):
+def insight(items, side=False):
     """IT 소식·상품 카드 : 이미지 배경 위 텍스트. kind='news'|'ew'(이지워크 상품)"""
-    out = '\t<ul class="insight">\n'
+    out = '\t<ul class="insight' + (' side' if side else '') + '">\n'
     for href, img, tag, tit, desc, kind in items:
         cls = ' class="ew"' if kind == 'ew' else ''
         out += f'\t\t<li{cls}><a href="{href}" style="background-image:url(../assets/img/{img})"><span class="tag">{tag}</span><b>{tit}</b><small>{desc}</small></a></li>\n'
@@ -103,6 +148,10 @@ login = f'''<!DOCTYPE html>
 </head>
 <body>
 <div id="login">
+	<div class="login-banner" style="background-image:url(../assets/img/login_bg.svg)">
+		<div class="txt"><span class="tag">EasyWork 고객센터</span><b>홈페이지 운영,<br>여기서 한 번에.</b><small>수정 요청 · 시안 확인 · 호스팅·도메인 만료 · 세금계산서까지<br>이메일 대신 마이페이지에서 처리하세요.</small></div>
+		<ul class="banner-dots"><li class="on"></li><li></li><li></li></ul>
+	</div>
 	<div class="login-box">
 		<h1>EasyWork<span>이지워크 고객센터</span></h1>
 		<form class="login-form" data-demo>
@@ -148,12 +197,8 @@ body += box('공지·안내', cards([
     card('notice_view.html', badge('공지', 'red'), '연말 휴무 안내 (12/25, 1/1)', ['이지워크', '12-10']),
     card('notice_view.html', badge('안내', 'gray'), '호스팅 서버 정기 점검 (12/23 23:00~)', ['이지워크', '12-08']),
 ]), ('전체', 'notice_list.html'))
-body += box('교육 업계 IT 소식', insight([
-    ('#', 'insight_1.svg', '트렌드', '학원 홈페이지, 이제 \'상담 신청\'보다 \'카톡 상담\'이 먼저', '2026년 학원 사이트 문의의 62%가 카카오 채널로 — 홈페이지에 채널 버튼만 달아도 문의가 늘어납니다', 'news'),
-    ('#', 'insight_2.svg', '보안', '2027년 1월부터 SSL 없는 사이트는 크롬에서 더 크게 경고', '수강 신청 폼이 있는 사이트라면 필수 — 현재 이용 중인 인증서 만료일을 확인해 두세요', 'news'),
-    ('service_list.html', 'insight_3.svg', '이지워크', '수강신청·결제까지 홈페이지에서 — 학원 전용 신청 모듈', '지금 쓰시는 그누보드 사이트에 그대로 붙습니다 · 월 33,000원부터', 'ew'),
-    ('#', 'insight_4.svg', 'AI', '학원 블로그 글, AI로 주 1회 자동 발행하는 곳이 늘었다', '네이버 검색 노출용 콘텐츠를 사람이 다 쓰던 시대는 지났습니다 — 어디까지 맡길지가 관건', 'news'),
-]), ('더 보기', 'notice_list.html'))
+body += box('교육 업계 IT 소식', insight(INSIGHT), ('더 보기', 'notice_list.html'))
+body = body.replace('\t<div class="box"><div class="box-head"><h3>공지·안내</h3>', '\t<div class="box m-only"><div class="box-head"><h3>공지·안내</h3>').replace('\t<div class="box"><div class="box-head"><h3>교육 업계 IT 소식</h3>', '\t<div class="box m-only"><div class="box-head"><h3>교육 업계 IT 소식</h3>')
 cpage('index.html', '홈', 'home', body, h2='마이페이지', small='한빛교육그룹')
 
 # 프로젝트 목록
