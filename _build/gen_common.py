@@ -462,7 +462,8 @@ def page(filename, title, active, body, h2=None, h2_small='', actions='', extra_
     html = head(title) + header(active)
     html += '<div id="container">\n' + lpanel(active, filename)
     html += '<!-- #content : 본문 -->\n<main id="content">\n'
-    html += f'\t<div class="page-head"><h2>{h2}<small>{h2_small}</small></h2><div class="actions">{actions}</div></div>\n'
+    ph = 'page-head sticky' if ('view-layout' in body or filename.endswith('_view.html')) else 'page-head'
+    html += f'\t<div class="{ph}"><h2>{h2}<small>{h2_small}</small></h2><div class="actions">{actions}</div></div>\n'
     html += body
     if 'data-comment-box' in body: extra_pop += POP_CMT_TPL
     html += '</main>\n' + RPANEL + '</div>\n' + POP_WIDGET + POP_FAV + extra_pop + FOOT
@@ -511,6 +512,9 @@ def table(headers, rows, check=False, cls='list-table'):
         attrs = ''
         if isinstance(r, dict):
             attrs = ' ' + r.get('attrs', ''); r = r['cells']
+        if 'data-href' not in attrs:
+            hm = re.search(r'<a href="([^"#]+\.html)" class="tit"', ''.join(c[0] if isinstance(c, tuple) else str(c) for c in r))
+            if hm: attrs += f' data-href="{hm.group(1)}"'
         tr += f'\t\t<tr{attrs}>\n'
         if check:
             tr += '\t\t\t<td class="chk-cell"><input type="checkbox" name="chk"></td>\n'
@@ -591,6 +595,13 @@ def list_btn(left='', right=''):
 
 def badge(txt, color='gray'):
     return f'<span class="badge {color}">{txt}</span>'
+
+
+def pick(txt, opts):
+    """목록 단계 배지 : 클릭 시 레이어에서 값 선택. opts: [(이름, 색)]"""
+    color = dict(opts).get(txt, 'gray')
+    data = '|'.join(f'{n}:{c}' for n, c in opts)
+    return f'<span class="badge {color} pick" data-pick="{data}" title="클릭하여 변경">{txt}</span>'
 
 
 def btn(txt, cls='btn-white small', href='#', attrs=''):

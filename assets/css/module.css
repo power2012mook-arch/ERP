@@ -381,3 +381,10 @@
 	.pop .pop-foot{padding:0 15px 15px;}
 	#login .login-box{padding:30px 20px;}
 }
+
+/* ---------- 목록 단계 선택 레이어 (.badge.pick → .pick-menu) ---------- */
+.badge.pick{cursor:pointer;}
+.pick-menu{position:absolute;z-index:200;min-width:120px;padding:5px 0;background:#fff;border:1px solid var(--line);}
+.pick-menu button{display:flex;align-items:center;gap:10px;width:100%;height:30px;padding:0 15px;border:0;background:none;font-size:var(--fs-sm);color:var(--black);text-align:left;cursor:pointer;}
+.pick-menu button.on{background:var(--light);}
+.pick-menu button .badge{width:70px;}

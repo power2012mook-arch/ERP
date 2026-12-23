@@ -290,10 +290,36 @@
 		e.preventDefault(); $$('.btn-toggle button', b.parentNode).forEach(function(x){ x.classList.toggle('on', x === b); });
 	});
 
+	/* ---------- 목록 단계 배지 클릭 → 값 선택 레이어 (.badge.pick[data-pick="이름:색|…"]) ---------- */
+	var pickMenu = null, pickTarget = null;
+	function closePick(){ if(pickMenu){ pickMenu.remove(); pickMenu = null; pickTarget = null; } }
+	document.addEventListener('click', function(e){
+		var b = e.target.closest('.badge.pick');
+		if(!b){ if(!e.target.closest('.pick-menu')) closePick(); return; }
+		e.preventDefault(); e.stopPropagation();
+		if(pickTarget === b){ closePick(); return; }
+		closePick(); pickTarget = b;
+		var m = document.createElement('div'); m.className = 'pick-menu';
+		b.getAttribute('data-pick').split('|').forEach(function(o){
+			var p = o.split(':'), bt = document.createElement('button'); bt.type = 'button';
+			bt.innerHTML = '<span class="badge ' + p[1] + '">' + p[0] + '</span>';
+			if(p[0] === b.textContent.trim()) bt.className = 'on';
+			bt.addEventListener('click', function(){
+				b.className = 'badge ' + p[1] + ' pick'; b.textContent = p[0]; closePick();
+				if(typeof showToast === 'function') showToast(p[0] + ' (으)로 변경 · 자동 저장');
+			});
+			m.appendChild(bt);
+		});
+		document.body.appendChild(m);
+		var r = b.getBoundingClientRect();
+		m.style.left = (r.left + window.scrollX) + 'px'; m.style.top = (r.bottom + window.scrollY + 2) + 'px';
+	});
+	document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closePick(); });
+
 	/* ---------- 행 클릭 → 상세 : tr[data-href] (링크·버튼·입력 클릭은 제외) ---------- */
 	document.addEventListener('click', function(e){
 		var tr = e.target.closest('tr[data-href]'); if(!tr) return;
-		if(e.target.closest('a,button,input,select,label,textarea')) return;
+		if(e.target.closest('a,button,input,select,label,textarea,.badge.pick,.pick-menu')) return;
 		location.href = tr.getAttribute('data-href');
 	});
 

@@ -74,6 +74,7 @@ page('index.html', '대시보드', 'dashboard', body, h2_small='2026-12-13 (일)
 
 # ---------------- 프로젝트 목록 (행 클릭 → 상세) ----------------
 LABELS = {'P2026-0031': plabel('중소성장서비스', '#fff', '#1d4ed8'), 'P2026-0029': plabel('바우처', '#fff', '#15803d'), 'P2026-0027': plabel('정부지원', '#1e2d3b', '#fde68a'), 'P2026-0030': plabel('긴급', '#fff', '#dc2626')}
+STAGES = [('계약', 'gray'), ('기획', 'gray'), ('디자인', 'blue'), ('퍼블리싱', 'orange'), ('개발', 'navy'), ('검수', 'green'), ('완료', 'green'), ('보류', 'red')]
 SVC_COLS = ['host', 'domain', 'ssl', 'app', 'maint', 'pg', 'sms', 'talk']
 SVC = {'web': ('홈페이지', 'navy'), 'domain': ('도메인', 'line'), 'maint': ('유지보수', 'blue'), 'host': ('호스팅', 'line'), 'ssl': ('SSL', 'line'), 'app': ('앱', 'line'), 'pg': ('PG', 'line'), 'sms': ('SMS', 'line'), 'talk': ('알림톡', 'line')}
 def cmt_ico(kind, days=None):
@@ -94,10 +95,10 @@ data = [
 for d in data:
     site = f'<a href="https://{d[2]}" target="_blank" class="fc-main fs-xs">{d[2]}</a>' if d[2] else '<span class="fc-gray fs-xs">사이트 미정</span>'
     rows.append({'attrs': 'data-href="project_view.html"', 'cells': [
-        badge(d[12], d[13]),
+        pick(d[12], STAGES),
         (f'<b>{d[1]}</b><span class="sub">' + site + '</span>', 'class="l"'),
         (f'{d[3]}<span class="sub">{d[5]}' + (f' · {d[6]}' if d[6] else '') + '</span>', 'class="l"'),
-        d[7], (d[8], 'class="r"'), (f'{d[9]}<span class="sub">오픈 {d[10]}</span>', 'class="l"'),
+        d[7], (d[8], 'class="r"'), (f'{d[9]}<span class="sub">{d[10]}</span>', 'class="l"'),
         *[('<b class="fc-main">O</b>' if k in d[11] else '<span class="fc-gray">-</span>') for k in SVC_COLS],
         cmt_ico(*d[14]),
         btn('수정', 'btn-white mini', 'project_form.html'),
