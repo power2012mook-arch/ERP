@@ -22,7 +22,6 @@ GNB2 = [
     ('member',      '회원관리',     'customer_list.html'),
 ]
 GNB3 = [
-    ('notice',      '안내',         'notice_send.html'),
     ('approval',    '결재',         'approval_list.html'),
     ('business',    '지원사업',     'business_list.html'),
     ('tax',         '장부',         'books_list.html'),
@@ -35,7 +34,6 @@ SUBTABS = {
     'sales':       [('견적문의','inquiry_list.html'),('문의 상세','inquiry_view.html'),('발송 견적서','estimate_list.html'),('견적 설정','inquiry_config.html'),('템플릿','proposal_template.html'),('타겟 업체','proposal_list.html'),('제안서','proposal_doc_list.html'),('홍보 발송','proposal_promo.html'),('포트폴리오','portfolio_list.html'),('회사 정보','company_profile.html'),('영업 통계','proposal_stats.html'),('제안 설정','proposal_config.html')],
     'maintenance': [('요청 (AS·수정)','as_list.html'),('정액 계약','maintenance_list.html'),('정액 계약 상세','maintenance_view.html'),('만료 예정','maintenance_expire.html'),('견적·명세서','maintenance_estimate_list.html'),('요금표','maintenance_price.html'),('유지보수 설정','as_config.html')],
     'hosting':     [('호스팅','hosting_list.html'),('호스팅 상세','hosting_view.html'),('도메인','domain_list.html'),('도메인 상세','domain_view.html'),('SSL','ssl_list.html'),('SSL 상세','ssl_view.html'),('앱','app_list.html'),('앱 상세','app_view.html'),('견적·명세서','service_estimate_list.html'),('만료 안내 발송','hosting_notice.html'),('요금표','hosting_price.html'),('서버 설정','server_list.html'),('호스팅 설정','hosting_config.html')],
-    'notice':      [('안내 발송','notice_send.html'),('안내 템플릿','notice_template.html'),('자동 안내 규칙','notice_auto.html'),('발송 이력','notice_log.html')],
     'approval':    [('결재함','approval_list.html'),('기안 작성','approval_form.html'),('기안 보기','approval_view.html'),('양식 관리','approval_template.html'),('결재선 관리','approval_line.html'),('결재 설정','approval_config.html')],
     'member':      [('회원(고객) 목록','customer_list.html'),('회원 등록','customer_form.html'),('회원 상세','customer_view.html'),('협력사','partner_list.html'),('협력사 등록','partner_form.html'),('회원 등급','member_level.html'),('탈퇴·휴면','member_leave.html')],
     'business':    [('지원사업 목록','business_list.html'),('지원사업 등록','business_form.html')],
@@ -50,6 +48,7 @@ SUBTABS = {
 CONFIG_MENU = [
     ('기본', [('기본설정','config_default.html'),('사업자 관리','config_company.html'),('직원 관리','config_staff.html'),('부서 관리','config_dept.html'),('직급 관리','config_rank.html'),('권한 관리','config_auth.html'),('모듈 설정','config_module.html')]),
     ('업무', [('인사·연차 설정','config_personnel.html'),('업무 설정','config_work.html'),('서류 설정','config_doc.html'),('사내게시판 설정','config_board.html')]),
+    ('안내', [('안내 발송','notice_send.html'),('안내 템플릿','notice_template.html'),('자동 안내 규칙','notice_auto.html'),('발송 이력','notice_log.html')]),
     ('연동', [('팝빌 (계산서·알림톡·SMS)','config_tax.html'),('메일 설정','config_sms.html'),('결제 설정','config_pay.html'),('SSL (유서트 API)','config_ssl.html'),('소셜 로그인','config_social.html'),('AI API','config_ai.html'),('공공데이터 API','config_public.html')]),
     ('시스템', [('보안·파일','config_security.html'),('백업','config_backup.html'),('로그','config_log.html'),('시스템 정보','config_system.html')]),
 ]
@@ -301,7 +300,6 @@ MENU_GROUPS = {
     'sales':       [('견적', ['견적문의', '발송 견적서']), ('제안', ['타겟 업체', '제안서', '홍보 발송']), ('자료', ['템플릿', '포트폴리오', '회사 정보']), ('통계', ['영업 통계']), ('설정', ['견적 설정', '제안 설정'])],
     'maintenance': [('유지보수', ['요청 (AS·수정)', '정액 계약', '만료 예정']), ('견적', ['견적·명세서']), ('설정', ['요금표', '유지보수 설정'])],
     'hosting':     [('서버관리', ['호스팅', '도메인', 'SSL', '앱']), ('견적', ['견적·명세서']), ('안내', ['만료 안내 발송']), ('설정', ['요금표', '서버 설정', '호스팅 설정'])],
-    'notice':      [('안내', ['안내 발송', '발송 이력']), ('설정', ['안내 템플릿', '자동 안내 규칙'])],
     'approval':    [('결재', ['결재함']), ('설정', ['양식 관리', '결재선 관리', '결재 설정'])],
     'member':      [('회원', ['회원(고객) 목록']), ('협력사', ['협력사']), ('설정', ['회원 등급', '탈퇴·휴면'])],
     'business':    [('지원사업', ['지원사업 목록'])],

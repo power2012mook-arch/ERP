@@ -21,7 +21,7 @@ right = box('최근 발송', table(['일시', '템플릿', '대상', '채널', '
 right += box('이달 발송', '<div class="box-body"><span class="fs-xs fc-gray">알림톡 312건 · SMS 41건 · 메일 1,204건 · 비용 3,316원 · 팝빌 잔여 42,000P ≈ 알림톡 5,250건 · <a href="config_tax.html" class="fc-main">충전</a></span></div>', nopad=True)
 body = '<form data-demo>\n<div class="grid-side"><div>' + left + '</div><div>' + right + '</div></div><div class="form-btn">' + btn('템플릿 관리', 'btn-white', 'notice_template.html') + '<button type="submit" class="btn-white">테스트 발송 (나에게)</button><button type="submit" class="btn-main">17명에게 발송</button></div>\n</form>\n'
 tgt = popup('pop-target', '발송 대상 17명', table(['회원', '담당자', '대상', '만료일', '알림톡', '메일', '푸시', ''], [['한빛교육그룹', '박지영', 'hanbit.co.kr', '2027-11-30', 'O', 'O', 'O', btn('제외', 'btn-red-line mini')], ['대한학원', '박OO', 'abc-academy.co.kr', '2026-12-20', 'O', 'O', 'X', btn('제외', 'btn-red-line mini')], ['케미코무역', '한OO', '디딤 2번 1G', '2026-12-25', 'O', 'O', 'O', btn('제외', 'btn-red-line mini')]]), foot='<button type="button" class="btn-white" data-pop-close>닫기</button>', size='lg')
-page('notice_send.html', '안내 발송', 'notice', body, extra_pop=tgt)
+page('notice_send.html', '안내 발송', 'config', body, extra_pop=tgt)
 
 # ---------------- 안내 템플릿 ----------------
 rows = [
@@ -38,7 +38,7 @@ rows = [
 ]
 body = box('안내 템플릿', search_bar([['모듈 전체', '공통', '프로젝트', '영업관리', '유지보수', '서버관리', '장부'], ['채널', '알림톡', 'SMS', '메일', '푸시']], '템플릿명') + table(['코드', '템플릿명', '모듈', '채널', '알림톡 심사', '변수', '발송 방식', ''], rows) + list_btn(btn('+ 템플릿 추가', 'btn-main small', attrs='data-pop="#pop-tpl"'), '<span class="fs-xs fc-gray">템플릿 1개 = 채널별 본문 세트 · 알림톡 본문은 팝빌에 심사 요청(며칠) · 모듈이 자기 템플릿을 등록</span>'), '알림톡·SMS·메일·푸시 본문을 한 템플릿으로')
 tpl = popup('pop-tpl', '템플릿 편집 · 호스팅·도메인 만료 안내', form_table([('코드 / 이름', '<div class="inline">' + inp('', 'expire', 'sm') + inp('', '호스팅·도메인 만료 안내', 'md') + '</div>'), ('모듈', sel(['서버관리', '공통', '프로젝트', '장부'], 'sm')), ('사용 변수', '<div class="chk-group">' + ''.join(badge(v, 'line') for v in ['{업체명}', '{담당자}', '{서비스}', '{대상}', '{만료일}', '{남은일}', '{금액}', '{계좌}', '{링크}']) + '</div><span class="help">모듈이 제공하는 변수만 쓸 수 있습니다. {링크}는 마이페이지 단축 URL</span>'), ('알림톡', '<textarea style="height:110px">[이지워크] #{업체명} 고객님, #{서비스}(#{대상}) 이용기간이 #{만료일}에 종료됩니다 …</textarea><div class="inline mt10"><span>팝빌 템플릿 코드</span>' + inp('', 'EW_002', 'sm') + badge('승인', 'green') + btn('팝빌 심사 요청', 'btn-white small') + '</div><span class="help">본문을 바꾸면 재심사 필요 · 승인 전엔 SMS로 대체 발송</span>'), ('SMS', '<textarea style="height:70px">[이지워크] #{업체명} #{서비스} #{만료일} 만료. 연장 #{금액}원 …</textarea>'), ('메일 제목 / 본문', inp('', '[이지워크] #{서비스} 이용기간 만료 안내', 'w100') + '<textarea class="mt10" style="height:90px"></textarea>'), ('푸시 (마이페이지)', inp('', '#{서비스} 만료 D-#{남은일}', 'w100')), ('사용', '<div class="chk-group"><label><input type="checkbox" checked> 사용</label></div>')]), size='lg')
-page('notice_template.html', '안내 템플릿', 'notice', body, extra_pop=tpl)
+page('notice_template.html', '안내 템플릿', 'config', body, extra_pop=tpl)
 
 # ---------------- 자동 안내 규칙 ----------------
 rows = [
@@ -53,7 +53,7 @@ rows = [
     [('결재 요청·결과', 'class="l"'), badge('결재', 'line'), '상신·승인·반려 시 (직원)', '-', CH(1, 0, 0, 1), '즉시', badge('사용', 'green'), btn('편집', 'btn-white mini')],
 ]
 body = '<form data-demo>\n' + box('자동 안내 규칙', table(['이벤트', '모듈', '시점', '템플릿', '채널', '실행', '사용', ''], rows) + list_btn('', '<span class="fs-xs fc-gray">규칙은 모듈이 등록하고 여기서 켜고 끔 · 시점·채널·템플릿만 바꿀 수 있음</span>'), '모듈 이벤트 → 템플릿 → 채널') + box('공통 규칙', form_table([('발송 시간대', '<div class="inline">' + inp('', '09:00', 'sm') + '<span>~</span>' + inp('', '18:00', 'sm') + '<span>· 밖이면 다음 영업일 09:00으로 미룸 (즉시 발송 제외)</span></div>'), ('휴일', '<div class="chk-group"><label><input type="checkbox" checked> 주말·공휴일 자동 발송 안 함 (공공데이터 휴일 기준)</label></div>'), ('중복 방지', '<div class="inline"><span>같은 대상에 같은 템플릿</span>' + inp('', '7', 'sm') + '<span>일 내 재발송 안 함</span></div>'), ('실패 처리', '<div class="chk-group"><label><input type="checkbox" checked> 알림톡 실패 → SMS 대체</label><label><input type="checkbox" checked> 3회 실패 시 담당자 알림</label></div>')])) + '<div class="form-btn"><button type="submit" class="btn-main">저장</button></div>\n</form>\n'
-page('notice_auto.html', '자동 안내 규칙', 'notice', body)
+page('notice_auto.html', '자동 안내 규칙', 'config', body)
 
 # ---------------- 발송 이력 ----------------
 rows = [
@@ -65,4 +65,4 @@ rows = [
     ['12-10 18:00', badge('수동', 'blue'), ('휴무 안내', 'class="l"'), ('전체 회원 312명', 'class="l"'), '메일', '-', badge('성공 309 · 실패 3', 'orange'), '0', '유양희'],
 ]
 body = stats([('이달 알림톡', '312', '건', True), ('SMS·LMS', '41', '건'), ('메일', '1,204', '건'), ('이달 비용', '3,316', '원')]) + box('발송 이력', search_bar([['채널 전체', '알림톡', 'SMS', 'LMS', '메일', '푸시'], ['결과 전체', '성공', '실패', '대체 발송', '열람'], ['구분', '자동', '수동'], ['템플릿 전체', '만료 안내', '계산서 발행', 'AS 완료'], '|', inp(typ='date', cls='sm', val='2026-12-01'), '<span>~</span>', inp(typ='date', cls='sm', val='2026-12-31')], '회원명, 연락처, 내용') + list_info(1557, '비용은 발송 시점 단가로 기록 · 사업자별 집계는 장부 > 매출 현황') + table(['일시', '구분', '템플릿', '수신 회원', '채널', '수신처', '결과', '비용(원)', '발송자'], rows) + list_btn(btn('실패 건 재발송', 'btn-white small'), '') + paging())
-page('notice_log.html', '발송 이력', 'notice', body)
+page('notice_log.html', '발송 이력', 'config', body)

@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>안내 발송 - 이지워크 ERP</title>
 
-<link rel="stylesheet" href="../assets/css/reset.css?v=202612232104">
-<link rel="stylesheet" href="../assets/css/common.css?v=202612232104">
-<link rel="stylesheet" href="../assets/css/layout.css?v=202612232104">
-<link rel="stylesheet" href="../assets/css/module.css?v=202612232104">
+<link rel="stylesheet" href="../assets/css/reset.css?v=202612232105">
+<link rel="stylesheet" href="../assets/css/common.css?v=202612232105">
+<link rel="stylesheet" href="../assets/css/layout.css?v=202612232105">
+<link rel="stylesheet" href="../assets/css/module.css?v=202612232105">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -23,12 +23,11 @@
 		<li class="sep"></li>
 		<li><a href="customer_list.html">회원관리</a></li>
 		<li class="sep"></li>
-		<li class="on"><a href="notice_send.html">안내</a></li>
 		<li><a href="approval_list.html">결재</a></li>
 		<li><a href="business_list.html">지원사업</a></li>
 		<li><a href="books_list.html">장부</a></li>
 		<li><a href="site_default.html">사이트설정</a></li>
-		<li><a href="config_default.html">시스템설정</a></li>
+		<li class="on"><a href="config_default.html">시스템설정</a></li>
 	</ul>
 	<div class="gsearch">
 		<button type="button" class="gs-btn" title="통합검색 ( / )"><svg class="ti ti-search"><use href="../assets/icons/sprite.svg#search"/></svg></button>
@@ -104,16 +103,47 @@
 <!-- #lpanel : 모듈 메뉴 (모듈 페이지에서만) -->
 <aside id="lpanel">
 	<div class="lmenu">
-		<h2><svg class="ti ti-bell bold"><use href="../assets/icons/sprite.svg#bell"/></svg>안내</h2>
+		<h2><svg class="ti ti-settings bold"><use href="../assets/icons/sprite.svg#settings"/></svg>시스템설정</h2>
+		<b>기본</b>
+		<ul>
+			<li><a href="config_default.html">기본설정</a></li>
+			<li><a href="config_company.html">사업자 관리</a></li>
+			<li><a href="config_staff.html">직원 관리</a></li>
+			<li><a href="config_dept.html">부서 관리</a></li>
+			<li><a href="config_rank.html">직급 관리</a></li>
+			<li><a href="config_auth.html">권한 관리</a></li>
+			<li><a href="config_module.html">모듈 설정</a></li>
+		</ul>
+		<b>업무</b>
+		<ul>
+			<li><a href="config_personnel.html">인사·연차 설정</a></li>
+			<li><a href="config_work.html">업무 설정</a></li>
+			<li><a href="config_doc.html">서류 설정</a></li>
+			<li><a href="config_board.html">사내게시판 설정</a></li>
+		</ul>
 		<b>안내</b>
 		<ul>
 			<li class="on"><a href="notice_send.html">안내 발송</a></li>
-			<li><a href="notice_log.html">발송 이력</a></li>
-		</ul>
-		<b>설정</b>
-		<ul>
 			<li><a href="notice_template.html">안내 템플릿</a></li>
 			<li><a href="notice_auto.html">자동 안내 규칙</a></li>
+			<li><a href="notice_log.html">발송 이력</a></li>
+		</ul>
+		<b>연동</b>
+		<ul>
+			<li><a href="config_tax.html">팝빌 (계산서·알림톡·SMS)</a></li>
+			<li><a href="config_sms.html">메일 설정</a></li>
+			<li><a href="config_pay.html">결제 설정</a></li>
+			<li><a href="config_ssl.html">SSL (유서트 API)</a></li>
+			<li><a href="config_social.html">소셜 로그인</a></li>
+			<li><a href="config_ai.html">AI API</a></li>
+			<li><a href="config_public.html">공공데이터 API</a></li>
+		</ul>
+		<b>시스템</b>
+		<ul>
+			<li><a href="config_security.html">보안·파일</a></li>
+			<li><a href="config_backup.html">백업</a></li>
+			<li><a href="config_log.html">로그</a></li>
+			<li><a href="config_system.html">시스템 정보</a></li>
 		</ul>
 	</div>
 </aside>
@@ -394,6 +424,6 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button></div>
 	</div>
 </div>
-<script src="../assets/js/ui.js?v=202612232104"></script>
+<script src="../assets/js/ui.js?v=202612232105"></script>
 </body>
 </html>
