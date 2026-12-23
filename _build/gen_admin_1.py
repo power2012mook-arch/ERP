@@ -245,7 +245,7 @@ sb_pop = popup('pop-sb', '스토리보드 · 페이지 편집', '<form data-demo
 cmt = '''\t<div class="search-bar" style="margin:0 0 10px">''' + sel(['전체', '고객 코멘트', '담당자 코멘트', '시스템(발송·단계)'], 'sm') + sel(['이 프로젝트', '같은 고객 전체 (유지보수·청구 포함)'], 'md') + '''<label class="fs-xs"><input type="checkbox" checked> 비공개 포함</label></div>
 \t<ul class="comment-list">
 \t\t<li class="cus"><span class="who">박지영<small>고객 · 마이페이지</small></span><span>1차 시안 확인했습니다. 색상은 조금 더 진하게 가주세요. ''' + badge('미확인', 'red') + '''</span><span class="date">12-13 09:40 ''' + btn('확인', 'btn-white mini') + '''</span></li>
-\t\t<li><span class="who">김기태<small>디자인 · 공개</small></span><span>2차 시안 업로드했습니다. 메인 비주얼 2안 중 선택 부탁드립니다. <a href="#" class="fc-main">main_v2.jpg</a> <span class="fs-xs fc-gray">· 알림톡 발송됨</span></span><span class="date">12-12 17:20</span></li>
+\t\t<li><span class="who">김기태<small>디자인 · 공개</small></span><span>2차 시안 업로드했습니다. 메인 비주얼 2안 중 선택 부탁드립니다.<div class="cmt-imgs"><a href="../assets/img/main_v2_1.svg" data-lightbox title="main_v2_1.jpg"><img src="../assets/img/main_v2_1.svg" alt=""></a><a href="../assets/img/main_v2_2.svg" data-lightbox title="main_v2_2.jpg"><img src="../assets/img/main_v2_2.svg" alt=""></a></div><ul class="cmt-files"><li><i class="ti ti-file"></i><a href="#" download>기획안_v3.hwp</a><small>3.4MB · 12-12 17:20</small></li></ul> <span class="fs-xs fc-gray">· 알림톡 발송됨</span></span><span class="date">12-12 17:20</span></li>
 \t\t<li class="private"><span class="who">유양희<small>기획 · 비공개</small></span><span>고객 요청 : 서브페이지 인사말에 대표 사진 추가. 사진 파일 받으면 전달하겠습니다.</span><span class="date">12-11 10:05</span></li>
 \t\t<li class="sys"><span class="who">시스템<small>안내</small></span><span>중도금 입금 확인 알림톡 발송 (010-1234-5678)</span><span class="date">12-05 14:31</span></li>
 \t</ul>

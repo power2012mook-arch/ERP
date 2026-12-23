@@ -223,12 +223,28 @@
 	renderFav();
 
 	/* ---------- 코멘트 박스 : 드래그·붙여넣기 첨부, 바이트 수, 발송 버튼 (데모) ---------- */
+	function fmtSize(b){ return b > 1048576 ? (b / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(b / 1024)) + 'KB'; }
+	function cmtNow(){ var d = new Date(), z = function(n){ return (n < 10 ? '0' : '') + n; }; return z(d.getMonth() + 1) + '-' + z(d.getDate()) + ' ' + z(d.getHours()) + ':' + z(d.getMinutes()); }
+	function cmtAttachHtml(items){
+		var imgs = items.filter(function(i){ return i.img; }), files = items.filter(function(i){ return !i.img; }), h = '';
+		if(imgs.length) h += '<div class="cmt-imgs">' + imgs.map(function(i){ return '<a href="' + i.url + '" data-lightbox title="' + i.name + '"><img src="' + i.url + '" alt=""></a>'; }).join('') + '</div>';
+		if(files.length) h += '<ul class="cmt-files">' + files.map(function(i){ return '<li><svg class="ti ti-file"><use href="../assets/icons/sprite.svg#file"/></svg><a href="' + i.url + '" download="' + i.name + '">' + i.name + '</a><small>' + i.size + ' · ' + cmtNow() + '</small></li>'; }).join('') + '</ul>';
+		return h;
+	}
+	/* 이미지 확대 (lightbox) */
+	document.addEventListener('click', function(e){
+		var a = e.target.closest('[data-lightbox]');
+		if(a){ e.preventDefault(); var lb = document.createElement('div'); lb.className = 'lightbox'; lb.innerHTML = '<img src="' + a.getAttribute('href') + '" alt=""><span>' + (a.getAttribute('title') || '') + ' · 클릭하면 닫힘</span>'; document.body.appendChild(lb); return; }
+		var lb2 = e.target.closest('.lightbox'); if(lb2) lb2.remove();
+	});
+	document.addEventListener('keydown', function(e){ if(e.key === 'Escape') $$('.lightbox').forEach(function(x){ x.remove(); }); });
 	function cmtAddFiles(box, files){
 		var ul = box.querySelector('[data-comment-files]');
 		Array.prototype.forEach.call(files, function(f){
 			var li = document.createElement('li');
-			if(/^image\//.test(f.type)){ var img = document.createElement('img'); img.src = URL.createObjectURL(f); li.appendChild(img); }
-			li.insertAdjacentHTML('beforeend', '<b>' + f.name + '</b><small class="fc-gray">' + Math.round(f.size / 1024) + 'KB</small><button type="button" title="제거">×</button>');
+			var url = URL.createObjectURL(f); li.setAttribute('data-url', url); li.setAttribute('data-size', fmtSize(f.size)); li.setAttribute('data-img', /^image\//.test(f.type) ? '1' : '');
+			if(/^image\//.test(f.type)){ var img = document.createElement('img'); img.src = url; li.appendChild(img); }
+			li.insertAdjacentHTML('beforeend', '<b>' + f.name + '</b><small class="fc-gray">' + fmtSize(f.size) + '</small><button type="button" title="제거">×</button>');
 			ul.appendChild(li);
 		});
 	}
@@ -248,9 +264,9 @@
 			var list = box.parentNode.querySelector('.comment-list');
 			if(list){
 				var li = document.createElement('li'); if(kind === 'private') li.className = 'private';
-				var files = $$('.comment-files li b', box).map(function(x){ return ' <a href="#" class="fc-main">' + x.textContent + '</a>'; }).join('');
+				var files = cmtAttachHtml($$('.comment-files li', box).map(function(x){ return {name: x.querySelector('b').textContent, url: x.getAttribute('data-url'), size: x.getAttribute('data-size'), img: x.getAttribute('data-img') === '1'}; }));
 				li.innerHTML = '<span class="who">나<small>' + (kind === 'private' ? '비공개' : '공개') + (kind === 'mail' ? ' · 이메일' : kind === 'talk' ? ' · 알림톡' : kind === 'sms' ? ' · SMS' : '') + '</small></span><span>' + ta.value.replace(/</g, '&lt;').replace(/\n/g, '<br>') + files + '</span><span class="date">방금</span>';
-				list.appendChild(li);
+				list.insertBefore(li, list.firstElementChild);
 			}
 			ta.value = ''; box.querySelector('[data-comment-files]').innerHTML = ''; cnt.textContent = '0 바이트'; showToast(label + ' (데모)');
 		});
