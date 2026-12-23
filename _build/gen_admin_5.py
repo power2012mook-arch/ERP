@@ -96,7 +96,7 @@ for depth, name, en, slug, typ, target, use in [
     (0, '회사소개', 'About', 'company', '폴더', '-', True), (1, '인사말', 'Greeting', 'greeting', '디자인', 'HTML 편집 · 이미지 3', True), (1, '연혁', 'History', 'history', '모듈', '회사 정보 > 연혁', True), (1, '오시는길', 'Location', 'location', '디자인', '지점·연락처 자동 + 지도', True),
     (0, '서비스', 'Service', 'service', '폴더', '-', True), (1, '홈페이지 제작', 'Web', 'web', '디자인', 'HTML 편집', True), (1, '이지워크 ERP', 'EasyWork', 'easywork', '링크', 'https://easywork.kr (새창)', True), (1, '요금표', 'Pricing', 'pricing', '모듈', '서버관리 요금표 (고객 노출)', True),
     (0, '포트폴리오', 'Portfolio', 'portfolio', '모듈', '영업관리 포트폴리오', True),
-    (0, '고객센터', 'Support', 'support', '폴더', '-', True), (1, '공지사항', 'Notice', 'notice', '게시판', 'notice · basic · 관리자 쓰기', True), (1, 'FAQ', 'FAQ', 'faq', '게시판', 'faq · custom-faq', True), (1, '견적문의', 'Contact', 'contact', '문의', '견적문의 폼 → ERP 견적관리', True), (1, '원격지원', 'Remote', 'remote', '프로그램', 'skin/program/remote/', False),
+    (0, '고객센터', 'Support', 'support', '폴더', '-', True), (1, '공지사항', 'Notice', 'notice', '게시판', 'notice · basic · 관리자 쓰기', True), (1, 'FAQ', 'FAQ', 'faq', '게시판', 'faq · custom-faq', True), (1, '견적문의', 'Contact', 'contact', '문의', '견적문의 폼 → ERP 영업관리 견적문의', True), (1, '원격지원', 'Remote', 'remote', '프로그램', 'skin/program/remote/', False),
 ]:
     ind = '&nbsp;&nbsp;&nbsp;&nbsp;└ ' if depth else '<i class="ti ti-grip-vertical fc-gray"></i> '
     menu_rows.append([(f'{ind}<b>{name}</b><span class="sub">{en}</span>', 'class="l"'), f'/{slug}', badge(typ, TC[typ]), (target, 'class="l fs-xs"'), '<input type="checkbox"' + (' checked' if use else '') + '>', btn('편집', 'btn-white mini', attrs='data-pop="#pop-menu"') + (' ' + btn('내용', 'btn-navy mini', attrs='data-pop="#pop-menu"') if typ in ('디자인', '게시판', '문의') else '')])

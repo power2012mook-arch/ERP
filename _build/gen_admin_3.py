@@ -489,8 +489,7 @@ def mod_rows(items):
 HDR = ['순서', '사용', '모듈', '메뉴명', '설명', '버전', '의존', '']
 g1 = table(HDR, mod_rows([
     ('webagency.project', '프로젝트', '홈페이지 제작 단위 · 계약 건 · 호스팅 연결', '1.0.3', True, False, '회원관리'),
-    ('webagency.sales', '영업관리', '견적문의 · 견적서 · 제안서', '1.0.3', True, False, '회원관리'),
-    ('webagency.proposal', '제안관리', '아웃바운드 제안서(특허) · 포트폴리오 · 회사정보', '1.0.1', True, False, 'AI API(선택)'),
+    ('webagency.sales', '영업관리', '견적문의·견적서(인바운드) · 타겟·제안서(아웃바운드) · 포트폴리오·회사정보', '1.1.0', True, False, '회원관리 · AI API(선택)'),
     ('webagency.maintenance', '유지보수', '정액·건별 요청 · 요금표', '1.0.3', True, False, '프로젝트'),
     ('webagency.hosting', '서버관리', '서버·호스팅·도메인·SSL·앱 · 서비스 견적', '1.0.3', True, False, '프로젝트 · 장부'),
 ])) + list_btn(btn('+ 모듈 설치 (zip)', 'btn-white small') + btn('모듈 스토어', 'btn-white small'), '<span class="fs-xs fc-gray">업종별 모듈 — 다른 업종(병원·학원·제조)에 납품할 땐 이 그룹만 교체</span>')
