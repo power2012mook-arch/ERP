@@ -25,7 +25,6 @@ GNB3 = [
     ('notice',      '안내',         'notice_send.html'),
     ('approval',    '결재',         'approval_list.html'),
     ('business',    '지원사업',     'business_list.html'),
-    ('partner',     '협력사',       'partner_list.html'),
     ('tax',         '장부',         'books_list.html'),
     ('site',        '사이트설정',   'site_default.html'),
     ('config',      '시스템설정',   'config_default.html'),
@@ -38,9 +37,8 @@ SUBTABS = {
     'hosting':     [('호스팅','hosting_list.html'),('호스팅 상세','hosting_view.html'),('도메인','domain_list.html'),('도메인 상세','domain_view.html'),('SSL','ssl_list.html'),('SSL 상세','ssl_view.html'),('앱','app_list.html'),('앱 상세','app_view.html'),('견적·명세서','service_estimate_list.html'),('만료 안내 발송','hosting_notice.html'),('요금표','hosting_price.html'),('서버 설정','server_list.html'),('호스팅 설정','hosting_config.html')],
     'notice':      [('안내 발송','notice_send.html'),('안내 템플릿','notice_template.html'),('자동 안내 규칙','notice_auto.html'),('발송 이력','notice_log.html')],
     'approval':    [('결재함','approval_list.html'),('기안 작성','approval_form.html'),('기안 보기','approval_view.html'),('양식 관리','approval_template.html'),('결재선 관리','approval_line.html'),('결재 설정','approval_config.html')],
-    'member':      [('회원(고객) 목록','customer_list.html'),('회원 등록','customer_form.html'),('회원 상세','customer_view.html'),('회원 등급','member_level.html'),('탈퇴·휴면','member_leave.html')],
+    'member':      [('회원(고객) 목록','customer_list.html'),('회원 등록','customer_form.html'),('회원 상세','customer_view.html'),('협력사','partner_list.html'),('협력사 등록','partner_form.html'),('회원 등급','member_level.html'),('탈퇴·휴면','member_leave.html')],
     'business':    [('지원사업 목록','business_list.html'),('지원사업 등록','business_form.html')],
-    'partner':     [('협력사 목록','partner_list.html'),('협력사 등록','partner_form.html')],
     'tax':         [('입금 장부','books_list.html'),('청구 관리','billing_list.html'),('세금계산서 이력','tax_list.html'),('매출 현황','sales_list.html')],
     'site':        [('기본정보','site_default.html'),('메뉴·콘텐츠','site_menu.html'),('게시판 목록','site_board.html')],
     'config':      [],
@@ -287,7 +285,7 @@ FOOT = f'''<script src="../assets/js/ui.js?v={VER}"></script>
 '''
 
 
-MODULE_ICON = {'project':'ti-folder','sales':'ti-send','maintenance':'ti-tool','hosting':'ti-server','member':'ti-users','notice':'ti-bell','approval':'ti-rubber-stamp','business':'ti-building-bank','partner':'ti-affiliate','tax':'ti-wallet','site':'ti-world','config':'ti-settings','board':'ti-clipboard-text','my':'ti-user'}
+MODULE_ICON = {'project':'ti-folder','sales':'ti-send','maintenance':'ti-tool','hosting':'ti-server','member':'ti-users','notice':'ti-bell','approval':'ti-rubber-stamp','business':'ti-building-bank','tax':'ti-wallet','site':'ti-world','config':'ti-settings','board':'ti-clipboard-text','my':'ti-user'}
 PARENT = {'as_view.html': 'as_list.html', 'as_form.html': 'as_list.html', 'estimate_form.html': 'estimate_list.html', 'billing_form.html': 'billing_list.html', 'tax_form.html': 'books_list.html', 'service_estimate_form.html': 'service_estimate_list.html', 'proposal_doc_form.html': 'proposal_doc_list.html', 'proposal_report.html': 'proposal_doc_list.html', 'proposal_form.html': 'proposal_list.html', 'site_board_form.html': 'site_board.html', 'project_form.html': 'project_list.html', 'project_view.html': 'project_list.html', 'inquiry_view.html': 'inquiry_list.html', 'customer_form.html': 'customer_list.html', 'customer_view.html': 'customer_list.html', 'business_form.html': 'business_list.html', 'partner_form.html': 'partner_list.html', 'approval_form.html': 'approval_list.html', 'approval_view.html': 'approval_list.html', 'config_company_form.html': 'config_company.html', 'config_board_form.html': 'config_board.html'}
 
 
@@ -305,9 +303,8 @@ MENU_GROUPS = {
     'hosting':     [('서버관리', ['호스팅', '도메인', 'SSL', '앱']), ('견적', ['견적·명세서']), ('안내', ['만료 안내 발송']), ('설정', ['요금표', '서버 설정', '호스팅 설정'])],
     'notice':      [('안내', ['안내 발송', '발송 이력']), ('설정', ['안내 템플릿', '자동 안내 규칙'])],
     'approval':    [('결재', ['결재함']), ('설정', ['양식 관리', '결재선 관리', '결재 설정'])],
-    'member':      [('회원', ['회원(고객) 목록']), ('설정', ['회원 등급', '탈퇴·휴면'])],
+    'member':      [('회원', ['회원(고객) 목록']), ('협력사', ['협력사']), ('설정', ['회원 등급', '탈퇴·휴면'])],
     'business':    [('지원사업', ['지원사업 목록'])],
-    'partner':     [('협력사', ['협력사 목록'])],
     'tax':         [('장부', ['입금 장부', '청구 관리']), ('계산서·매출', ['세금계산서 이력', '매출 현황'])],
     'board':       [('사내 게시판', ['공지사항', '업무규정', '회사자료', '일정']), ('업무 자료실', ['기획', '디자인', '퍼블리싱', '프로그램', '마케팅', '텍스트'])],
     'my':          [('나의 업무', ['나의 업무', '나의 프로젝트', '나의 메모', '나의 일정'])],

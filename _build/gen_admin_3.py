@@ -466,7 +466,7 @@ inner += list_info(14)
 inner += table(['상태', '회사명', '구분', '담당자', '연락처', '이메일', '협력내용', '외주 건', '최근 거래', '관리'], prow, check=True)
 inner += list_btn(btn('선택삭제', 'btn-red-line small'), btn('협력사 등록', 'btn-main small', 'partner_form.html'))
 inner += paging()
-page('partner_list.html', '협력사', 'partner', stats([('협력사', '14', '곳', True), ('외주 진행중', '3', '건'), ('이달 외주비', '2,400,000', '원'), ('계정 보관', '9', '건')]) + box('협력사 목록', inner, '외주·호스팅·도메인·API·법무 등 거래처 — 거래처 사이트 로그인 계정은 권한 있는 직원만 열람'), actions=btn('협력사 등록', 'btn-main', 'partner_form.html'))
+page('partner_list.html', '협력사', 'member', stats([('협력사', '14', '곳', True), ('외주 진행중', '3', '건'), ('이달 외주비', '2,400,000', '원'), ('계정 보관', '9', '건')]) + box('협력사 목록', inner, '외주·호스팅·도메인·API·법무 등 거래처 — 거래처 사이트 로그인 계정은 권한 있는 직원만 열람'), actions=btn('협력사 등록', 'btn-main', 'partner_form.html'))
 
 acc = table(['사이트·서비스', 'URL', '아이디', '비밀번호', '메모', ''], [
     [inp('', '디딤365 관리콘솔', 'md'), inp('', 'https://my.didim365.com', 'md'), inp('', 'easywork', 'sm'), '<div class="inline">' + inp('', '••••••••', 'sm', '', 'password') + btn('보기', 'btn-white mini') + '</div>', inp('', '서버 결제·트래픽 확인', 'md'), btn('삭제', 'btn-red-line mini')],
@@ -489,7 +489,7 @@ body = '<form data-demo>\n' + tabs([
     ('pt3', '거래·협의 기록', hist),
     ('pt4', '외주 건', table(['일자', '프로젝트', '내용', '금액', '상태', '계산서'], [['12-10', ('<a href="project_view.html">한빛교육그룹 홈페이지</a>', 'class="l"'), ('서브 디자인 5종', 'class="l"'), ('1,500,000', 'class="r"'), badge('진행중', 'blue'), '-'], ['11-05', ('<a href="project_view.html">제이원더 리뉴얼</a>', 'class="l"'), ('메인 시안 2종', 'class="l"'), ('1,000,000', 'class="r"'), badge('완료', 'green'), badge('수취', 'green')]]) + list_btn('', '<span class="fs-xs fc-gray">외주비는 장부 > 매입에 자동 반영</span>')),
 ]) + '<div class="form-btn">' + btn('목록', 'btn-white', 'partner_list.html') + '<button type="submit" class="btn-main">저장</button>' + btn('삭제', 'btn-red-line') + '</div>\n</form>\n'
-page('partner_form.html', '협력사 등록', 'partner', body)
+page('partner_form.html', '협력사 등록', 'member', body)
 
 # ---------------- 모듈 설정 (on/off · 순서 · 메뉴명) ----------------
 def mod_rows(items):
