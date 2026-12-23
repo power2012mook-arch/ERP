@@ -260,7 +260,7 @@ for d in [
 ]:
     rem = f'<b class="fc-red">D-{d[7]}</b>' if 0 < d[7] <= 30 else (f'D-{d[7]}' if d[7] else '-')
     cost = {'1G': '60,000', '500M': '40,000', '3G': '120,000', '비즈니스': '99,000', '프리미엄': '198,000'}.get(d[5], '-')
-    rows.append([(f'<a href="project_view.html" class="tit">{d[0]}</a>', 'class="l"'), (f'<a href="#" class="fc-main">{d[1]}</a>', 'class="l"'), d[2], d[3], d[4], d[5], d[6], rem, (d[8], 'class="r"'), (cost, 'class="r fc-gray"'), badge(d[10], d[9]), btn('견적', 'btn-navy mini', 'service_estimate_form.html') + ' ' + btn('FTP', 'btn-white mini', attrs='data-pop="#pop-ftp"')])
+    rows.append([(f'<a href="hosting_view.html" class="tit">{d[0]}</a>', 'class="l"'), (f'<a href="https://{d[1]}" target="_blank" class="fc-main">{d[1]}</a>', 'class="l"'), d[2], d[3], d[4], d[5], d[6], rem, (d[8], 'class="r"'), (cost, 'class="r fc-gray"'), badge(d[10], d[9]), btn('견적', 'btn-navy mini', 'service_estimate_form.html') + ' ' + btn('FTP', 'btn-white mini', attrs='data-pop="#pop-ftp"')])
 inner = search_bar([['서버 전체', '디딤 1번', '디딤 2번', '카페24', '고객 자체'], ['상태 전체', '이용중', '만료임박(30일)', '만료', '해지'], ['용량 전체', '500M', '1G', '3G', '5G 이상']], '업체명, 도메인, 고객명') + list_info(312, '만료 임박 <b class="fc-red">11</b> · 이달 갱신 매출 <b>2,145,000</b>') + table(['업체명', '웹사이트', '고객명', '휴대전화', '서버', '용량', '기간', '잔여', '판매가(원/년)', '원가', '상태', '관리'], rows, check=True) + list_btn(btn('선택 만료 안내 발송', 'btn-navy small', 'hosting_notice.html') + btn('선택 기간 연장', 'btn-white small', attrs='data-pop="#pop-extend"'), '') + paging()
 ftp = popup('pop-ftp', '접속 정보 · 한빛교육그룹 (hanbit.co.kr)', '<form data-demo>' + form_table([
     ('서버', sel(['디딤 2번', '디딤 1번', '카페24', '고객 자체'], 'sm') + inp('', '/home/hanbit/public_html', 'md', '경로')),
@@ -313,7 +313,7 @@ for d in [
 ]:
     rem = f'<b class="fc-red">D-{d[4]}</b>' if 0 < d[4] <= 30 else (f'D-{d[4]}' if d[4] else '-')
     own = badge('고객 명의', 'line') if d[2] == '고객 자체' or d[0] in ('teumtada.com',) else badge('이지워크 대행', 'navy')
-    rows.append([(f'<a href="#" class="fc-main tit">{d[0]}</a>', 'class="l"'), (f'<a href="project_view.html">{d[1]}</a>', 'class="l"'), d[2], own, d[3], rem, (d[5], 'class="r"'), badge(d[7], d[6]), btn('whois', 'btn-white mini') + ' ' + btn('견적', 'btn-navy mini', 'service_estimate_form.html')])
+    rows.append([(f'<a href="domain_view.html" class="tit">{d[0]}</a>', 'class="l"'), (f'<a href="project_view.html">{d[1]}</a>', 'class="l"'), d[2], own, d[3], rem, (d[5], 'class="r"'), badge(d[7], d[6]), btn('whois', 'btn-white mini') + ' ' + btn('견적', 'btn-navy mini', 'service_estimate_form.html')])
 inner = search_bar([['기관 전체', '가비아', '후이즈', '카페24', '고객 자체'], ['명의 전체', '이지워크 대행', '고객 명의'], ['상태 전체', '이용중', '만료임박', '만료', '자체관리'], ['확장자 전체', '.co.kr', '.kr', '.com', '.net', '.org']], '도메인, 업체명') + list_info(421, '만료 임박 <b class="fc-red">6</b>') + table(['도메인', '업체명', '등록기관', '명의', '기간', '잔여', '판매가(원/년)', '상태', '관리'], rows, check=True) + list_btn(btn('선택 만료 안내 발송', 'btn-navy small', 'hosting_notice.html') + btn('whois 일괄 조회', 'btn-white small'), '') + paging()
 page('domain_list.html', '도메인', 'hosting', stats([('관리 도메인', '421', '개', True), ('가비아', '280', ''), ('후이즈', '72', ''), ('만료 임박 30일', '6', '건')]) + box('도메인 목록', inner, '이지워크 대행 = 우리가 갱신·과금 / 고객 명의 = 만료 안내만 (whois로 만료일 자동 검증)'))
 
@@ -337,10 +337,10 @@ page('hosting_notice.html', '만료 안내 발송', 'hosting', body)
 
 # ---------------- SSL / 앱 ----------------
 rows = [
-    [(f'<a href="project_view.html" class="tit">소망스터드용접</a>', 'class="l"'), (f'<a href="#" class="fc-main">smstud.com</a>', 'class="l"'), '강OO', 'Sectigo DV', '2025-12-28 ~ 2026-12-28', ('D-15', 'class="fc-orange fw-b"'), ('110,000', 'class="r"'), badge('만료임박', 'orange'), btn('갱신', 'btn-navy mini')],
-    [(f'<a href="project_view.html" class="tit">한빛교육그룹</a>', 'class="l"'), (f'<a href="#" class="fc-main">hanbit.co.kr</a>', 'class="l"'), '박지영', "Let's Encrypt", '자동 갱신', '-', ('0', 'class="r"'), badge('이용중', 'green'), ''],
-    [(f'<a href="project_view.html" class="tit">새하늘병원</a>', 'class="l"'), (f'<a href="#" class="fc-main">saehaneul.kr</a>', 'class="l"'), '이OO', 'Sectigo OV', '2026-03-01 ~ 2027-02-28', 'D-77', ('220,000', 'class="r"'), badge('이용중', 'green'), btn('견적', 'btn-navy mini', 'service_estimate_form.html')],
-    [(f'<a href="project_view.html" class="tit">빅하우스</a>', 'class="l"'), (f'<a href="#" class="fc-main">teumtada.com</a>', 'class="l"'), '조OO', '카페24 SSL', '2026-06-01 ~ 2027-05-31', 'D-169', ('99,000', 'class="r"'), badge('이용중', 'green'), btn('견적', 'btn-navy mini', 'service_estimate_form.html')],
+    [(f'<a href="ssl_view.html" class="tit">소망스터드용접</a>', 'class="l"'), (f'<a href="#" class="fc-main">smstud.com</a>', 'class="l"'), '강OO', 'Sectigo DV', '2025-12-28 ~ 2026-12-28', ('D-15', 'class="fc-orange fw-b"'), ('110,000', 'class="r"'), badge('만료임박', 'orange'), btn('갱신', 'btn-navy mini')],
+    [(f'<a href="ssl_view.html" class="tit">한빛교육그룹</a>', 'class="l"'), (f'<a href="#" class="fc-main">hanbit.co.kr</a>', 'class="l"'), '박지영', "Let's Encrypt", '자동 갱신', '-', ('0', 'class="r"'), badge('이용중', 'green'), ''],
+    [(f'<a href="ssl_view.html" class="tit">새하늘병원</a>', 'class="l"'), (f'<a href="#" class="fc-main">saehaneul.kr</a>', 'class="l"'), '이OO', 'Sectigo OV', '2026-03-01 ~ 2027-02-28', 'D-77', ('220,000', 'class="r"'), badge('이용중', 'green'), btn('견적', 'btn-navy mini', 'service_estimate_form.html')],
+    [(f'<a href="ssl_view.html" class="tit">빅하우스</a>', 'class="l"'), (f'<a href="#" class="fc-main">teumtada.com</a>', 'class="l"'), '조OO', '카페24 SSL', '2026-06-01 ~ 2027-05-31', 'D-169', ('99,000', 'class="r"'), badge('이용중', 'green'), btn('견적', 'btn-navy mini', 'service_estimate_form.html')],
 ]
 inner = search_bar([['종류 전체', "Let's Encrypt", 'Sectigo DV', 'Sectigo OV', '카페24 SSL'], ['상태 전체', '이용중', '만료임박', '만료']], '업체명, 도메인') + list_info(164) + table(['업체명', '도메인', '고객명', '인증서', '기간', '잔여', '금액(원/년)', '상태', '관리'], rows, check=True) + list_btn(btn('선택 안내 발송', 'btn-navy small'), '') + paging()
 ssl_auto = popup('pop-ssl-auto', 'SSL 자동 발급 · chemiko.co.kr (유서트 DV 1년)', '<form data-demo>' + steps(['CSR 생성', '유서트 신청', '도메인 검증', '발급·다운로드', '서버 설치', '완료'], 2) + form_table([
@@ -354,10 +354,95 @@ ssl_auto = popup('pop-ssl-auto', 'SSL 자동 발급 · chemiko.co.kr (유서트 
 ]) + '</form>', foot='<button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-white">중단</button><button type="button" class="btn-main">다음 단계 실행</button>', size='md')
 page('ssl_list.html', 'SSL', 'hosting', stats([('SSL 관리', '164', '건', True), ('유료 인증서', '58', '건'), ('무료(LE)', '106', '건'), ('만료 임박', '3', '건')]) + box('SSL 인증서 목록', inner, '유료는 유서트 파트너 API로 신청~발급 자동 · 도메인 검증은 프로젝트 FTP로 파일 자동 업로드 · 설치는 서버 종류별'), actions=btn('자동 발급', 'btn-main', attrs='data-pop="#pop-ssl-auto"'), extra_pop=ssl_auto)
 rows = [
-    [(f'<a href="project_view.html" class="tit">빅하우스 (틈타다)</a>', 'class="l"'), 'teumtada.com', '조OO', '010-5151-5252', '웹뷰 앱 · 안드로이드+iOS', '2026-06-01 ~ 2027-05-31', 'D-169', ('660,000', 'class="r"'), badge('이용중', 'green'), btn('견적', 'btn-navy mini', 'service_estimate_form.html')],
-    [(f'<a href="project_view.html" class="tit">뷰티닥터</a>', 'class="l"'), 'beautydoctor.kr', '권OO', '010-9191-9292', '웹뷰 앱 · 안드로이드', '2026-09-01 ~ 2027-08-31', 'D-261', ('440,000', 'class="r"'), badge('이용중', 'green'), btn('견적', 'btn-navy mini', 'service_estimate_form.html')],
+    [(f'<a href="app_view.html" class="tit">빅하우스 (틈타다)</a>', 'class="l"'), 'teumtada.com', '조OO', '010-5151-5252', '웹뷰 앱 · 안드로이드+iOS', '2026-06-01 ~ 2027-05-31', 'D-169', ('660,000', 'class="r"'), badge('이용중', 'green'), btn('견적', 'btn-navy mini', 'service_estimate_form.html')],
+    [(f'<a href="app_view.html" class="tit">뷰티닥터</a>', 'class="l"'), 'beautydoctor.kr', '권OO', '010-9191-9292', '웹뷰 앱 · 안드로이드', '2026-09-01 ~ 2027-08-31', 'D-261', ('440,000', 'class="r"'), badge('이용중', 'green'), btn('견적', 'btn-navy mini', 'service_estimate_form.html')],
 ]
 page('app_list.html', '앱', 'hosting', box('앱 목록', search_bar([['종류 전체', '웹뷰 앱', '하이브리드', '네이티브']], '업체명, 도메인') + list_info(7) + table(['업체명', '웹사이트', '고객명', '휴대전화', '구분', '기간', '잔여', '금액', '상태', '관리'], rows, check=True)))
+
+# ---------------- 서비스 상세 (호스팅 / 도메인 / SSL / 앱) : 같은 틀, 기본정보만 다름 ----------------
+def svc_view(fn, title, head_rows, extra_tabs=(), ext_hist=None, notice=None, pop=''):
+    info = form_table(head_rows, col2=True)
+    hist = table(['기간', '구분', '금액', '계산서', '입금', '처리'], ext_hist or [
+        ['2026-12-01 ~ 2027-11-30', '연장 (1년)', ('165,000', 'class="r"'), badge('발행 11-25', 'green'), badge('입금 11-28', 'green'), '김기태'],
+        ['2025-12-01 ~ 2026-11-30', '연장 (1년)', ('150,000', 'class="r"'), badge('발행', 'green'), badge('입금', 'green'), '김기태'],
+        ['2024-12-01 ~ 2025-11-30', '신규', ('150,000', 'class="r"'), badge('발행', 'green'), badge('입금', 'green'), '유양희'],
+    ]) + list_btn('', btn('연장 등록', 'btn-navy small') + btn('견적서', 'btn-white small', 'service_estimate_form.html') + btn('청구', 'btn-white small', 'billing_form.html'))
+    ntc = table(['일시', '구분', '채널', '수신', '내용', '결과'], notice or [
+        ['2026-11-01 09:00', badge('만료 30일', 'navy'), '알림톡 · 메일', '010-1234-5678', ('이용기간 만료 안내 (호스팅+도메인 묶음)', 'class="l"'), badge('열람', 'green')],
+        ['2026-11-28 14:10', badge('입금 확인', 'green'), '알림톡', '010-1234-5678', ('입금 확인 · 연장 완료 안내', 'class="l"'), badge('전송', 'green')],
+        ['2025-11-01 09:00', badge('만료 30일', 'navy'), '알림톡 · 메일', '010-1234-5678', ('이용기간 만료 안내', 'class="l"'), badge('열람', 'green')],
+    ]) + list_btn('', btn('안내 발송', 'btn-white small', 'hosting_notice.html'))
+    cmt = '''\t<ul class="comment-list">
+\t\t<li><span class="who">김기태<small>담당 · 비공개</small></span><span>내년 연장 시 2G로 업그레이드 제안 예정 (용량 85% 사용 중)</span><span class="date">12-10 11:20</span></li>
+\t\t<li class="sys"><span class="who">시스템<small>안내</small></span><span>입금 확인 · 기간 연장 처리 (2027-11-30)</span><span class="date">11-28 14:10</span></li>
+\t</ul>
+\t<form class="comment-write" data-demo></form>
+'''
+    body = tabs([('s-info', '기본정보', info)] + list(extra_tabs) + [('s-hist', '연장·청구 이력', hist), ('s-ntc', '안내 발송 이력', ntc), ('s-cmt', '코멘트 (2)', cmt)])
+    page(fn, title, 'hosting', body, extra_pop=pop)
+
+_fn = lambda edit, lst: btn('수정', 'btn-navy mini', edit) + ' ' + btn('목록', 'btn-white mini', lst)
+_co = '<b class="fs-lg">한빛교육그룹</b> <a href="https://hanbit.co.kr" target="_blank" class="fs-sm fc-main"><i class="ti ti-external-link"></i> hanbit.co.kr</a> <span class="fc-gray fs-xs ml10">프로젝트 <a href="project_view.html" class="fc-main">P2026-0031</a></span>'
+_cus = '<a href="customer_view.html" class="fc-main">박지영</a> · 010-1234-5678 · pjy@hanbit.co.kr'
+_pub = '<div class="chk-group"><label><input type="checkbox" checked> 마이페이지에 기간·만료일 표시</label></div>'
+
+svc_view('hosting_view.html', '호스팅 상세', [
+    ('업체', _co, '기능', _fn('project_form.html', 'hosting_list.html') + ' ' + btn('FTP·DB', 'btn-white mini', attrs='data-pop="#pop-ftp"')),
+    ('상품', badge('호스팅', 'navy') + ' 이지워크 호스팅 1G', '상태', badge('이용중', 'green') + ' D-352'),
+    ('서버', '디딤 2번 · /home/hanbit · PHP 8.1 · 그누보드5', '사용량', '디스크 850MB / 1G (85%) · 트래픽 3.2GB/월'),
+    ('기간', '2026-12-01 ~ 2027-11-30 (1년)', '금액', '165,000 /년 <span class="fc-gray fs-xs">(기본가 132,000 · 계약가)</span> · 원가 60,000'),
+    ('고객', _cus, '담당', '김기태'),
+    ('자동 안내', '만료 30일 전 · 7일 전 알림톡+메일 · 만료 후 7일 정지 안내', '묶음', '도메인 hanbit.co.kr · SSL (LE) 과 같은 날 만료 → 한 통으로'),
+    ('메모', '백업 매일 03:00 · 2027 연장 시 2G 업그레이드 제안', '고객 공개', _pub),
+], extra_tabs=[('s-site', '사이트 정보', form_table([
+    ('FTP', 'ftp.hanbit.co.kr : 21 · hanbit · ' + btn('비밀번호 보기', 'btn-white mini') + ' <span class="fc-gray fs-xs">열람 로그 기록</span>'),
+    ('DB', 'localhost · hanbit_db · hanbit · ' + btn('비밀번호 보기', 'btn-white mini')),
+    ('관리자', '<a href="https://hanbit.co.kr/admin" target="_blank" class="fc-main">hanbit.co.kr/admin</a> · admin · ' + btn('비밀번호 보기', 'btn-white mini')),
+    ('솔루션', '그누보드 5.6 · PHP 8.1 · MariaDB 10.6'),
+    ('백업', '매일 03:00 · 최근 2026-12-23 · 보관 7일 · ' + btn('백업 다운로드', 'btn-white mini')),
+]))], pop=ftp)
+
+svc_view('domain_view.html', '도메인 상세', [
+    ('도메인', '<b class="fs-lg">hanbit.co.kr</b> <span class="fc-gray fs-xs ml10">업체 <a href="hosting_view.html" class="fc-main">한빛교육그룹</a> · 프로젝트 <a href="project_view.html" class="fc-main">P2026-0031</a></span>', '기능', _fn('project_form.html', 'domain_list.html') + ' ' + btn('whois', 'btn-white mini')),
+    ('등록기관', '가비아 · 이지워크 파트너 계정', '명의', badge('이지워크 대행', 'navy') + ' <span class="fc-gray fs-xs">만료·갱신·과금 우리가 처리</span>'),
+    ('기간', '2026-12-01 ~ 2027-11-30 (1년)', '상태', badge('이용중', 'green') + ' D-352'),
+    ('금액', '22,000 /년 · 원가 13,500', '네임서버', 'ns.didim.co.kr · ns2.didim.co.kr'),
+    ('DNS', 'A 1.2.3.4 · MX mail.hanbit.co.kr · TXT (SPF) ' + btn('DNS 편집', 'btn-white mini'), '연결', '호스팅 <a href="hosting_view.html" class="fc-main">디딤 2번 1G</a> · SSL <a href="ssl_view.html" class="fc-main">Let\'s Encrypt</a>'),
+    ('고객', _cus, '담당', '김기태'),
+    ('자동 안내', '만료 30일 전 · 7일 전 · 만료 당일 (도메인은 유예 없이 끊기므로 강조)', '고객 공개', _pub),
+], ext_hist=[
+    ['2026-12-01 ~ 2027-11-30', '연장 (1년)', ('22,000', 'class="r"'), badge('발행 11-25', 'green'), badge('입금 11-28', 'green'), '김기태'],
+    ['2025-12-01 ~ 2026-11-30', '연장 (1년)', ('22,000', 'class="r"'), badge('발행', 'green'), badge('입금', 'green'), '김기태'],
+    ['2021-02-01 ~ 2025-11-30', '이전 등록 (고객 → 이지워크 대행)', ('-', 'class="r"'), '-', '-', '유양희'],
+])
+
+svc_view('ssl_view.html', 'SSL 상세', [
+    ('인증서', '<b class="fs-lg">chemiko.co.kr</b> <span class="fc-gray fs-xs ml10">업체 <a href="hosting_view.html" class="fc-main">케미코무역</a> · 프로젝트 <a href="project_view.html" class="fc-main">P2026-0022</a></span>', '기능', _fn('project_form.html', 'ssl_list.html') + ' ' + btn('재발급', 'btn-white mini', attrs='data-pop="#pop-ssl-auto"')),
+    ('종류', '유서트 DV 1년 · www 포함', '상태', badge('이용중', 'green') + ' D-355'),
+    ('기간', '2026-12-13 ~ 2027-12-13', '금액', '110,000 /년 · 원가 55,000'),
+    ('발급', '주문 UC-2026-88213 · 12-13 14:10 · 파트너 API · 검증 HTTP 파일', '설치', '디딤 2번 공용호스팅 · 관리콘솔 업로드 · 12-13 15:20 김기태'),
+    ('파일', 'chemiko.crt · chain.crt · chemiko.pfx (서류함) ' + btn('다운로드', 'btn-white mini'), '자동 갱신', '<div class="chk-group"><label><input type="checkbox" checked> 만료 30일 전 자동 재발급 → 설치 체크리스트 알림</label></div>'),
+    ('고객', '<a href="customer_view.html" class="fc-main">한OO</a> · 010-1111-2222', '담당', '김기태'),
+    ('메모', '-', '고객 공개', _pub),
+], ext_hist=[
+    ['2026-12-13 ~ 2027-12-13', '신규 발급', ('110,000', 'class="r"'), badge('발행 12-13', 'green'), badge('입금 12-15', 'green'), '김기태'],
+], pop=ssl_auto)
+
+svc_view('app_view.html', '앱 상세', [
+    ('앱', '<b class="fs-lg">틈타다</b> <span class="fc-gray fs-xs ml10">업체 <a href="hosting_view.html" class="fc-main">빅하우스</a> · teumtada.com · 프로젝트 <a href="project_view.html" class="fc-main">P2025-0040</a></span>', '기능', _fn('project_form.html', 'app_list.html')),
+    ('구분', '웹뷰 앱 · 안드로이드 + iOS', '상태', badge('이용중', 'green') + ' D-169'),
+    ('기간', '2026-06-01 ~ 2027-05-31 (1년)', '금액', '660,000 /년 <span class="fc-gray fs-xs">(개발자 계정·심사·OS 대응 포함)</span>'),
+    ('스토어', '구글 플레이 <a href="#" class="fc-main">com.teumtada.app</a> v2.3.1 (12-01) · 앱스토어 <a href="#" class="fc-main">id1234567890</a> v2.3.1 (12-03)', '계정', '구글 개발자 계정 이지워크 · 애플 개발자 계정 고객 명의 (연 129,000 고객 직접 결제)'),
+    ('푸시', 'FCM · 월 발송 1,200건', '최근 심사', '2026-12-03 iOS 승인 · 2026-11-20 iOS 반려 (스크린샷) → 수정 후 재심사'),
+    ('고객', '<a href="customer_view.html" class="fc-main">조OO</a> · 010-5151-5252', '담당', '묵'),
+    ('메모', '2027-03 애플 개발자 계정 갱신 고객 안내 필요', '고객 공개', _pub),
+], ext_hist=[
+    ['2026-06-01 ~ 2027-05-31', '연장 (1년)', ('660,000', 'class="r"'), badge('발행 05-25', 'green'), badge('입금 05-30', 'green'), '묵'],
+    ['2025-06-01 ~ 2026-05-31', '신규 (개발 포함)', ('3,300,000', 'class="r"'), badge('발행', 'green'), badge('입금', 'green'), '묵'],
+], notice=[
+    ['2026-05-01 09:00', badge('만료 30일', 'navy'), '알림톡 · 메일', '010-5151-5252', ('앱 관리 이용기간 만료 안내', 'class="l"'), badge('열람', 'green')],
+    ['2026-11-20 16:00', badge('심사', 'orange'), '알림톡', '010-5151-5252', ('iOS 심사 반려 · 스크린샷 교체 후 재심사 안내', 'class="l"'), badge('전송', 'green')],
+])
 
 # ---------------- 모듈별 설정 ----------------
 def code_table(rows):
