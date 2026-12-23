@@ -180,6 +180,7 @@ FORM_SECS = [
     ('t-maint', '유지보수', maint),
     ('t-tax', '세금계산서', tax),
     ('t-memo', '메모·파일', memo),
+    ('t-open', '고객 공개', form_table([('마이페이지 공개', '<div class="chk-group"><label><input type="checkbox" checked> 진행단계</label><label><input type="checkbox" checked> 일정</label><label><input type="checkbox" checked> 담당자 연락처</label><label><input type="checkbox" checked> 스토리보드</label><label><input type="checkbox" checked> 시안·파일</label><label><input type="checkbox" checked> 코멘트</label><label><input type="checkbox" checked> 결제·청구</label><label><input type="checkbox" checked> 이용서비스·만료일</label></div><span class="help">프로젝트 설정 > 기본값이 기본으로 들어오고, 이 업체만 다르게 하려면 여기서 끄세요.</span>')])),
 ]
 body = '<form data-demo>\n' + ''.join(box(nm, con) for _, nm, con in FORM_SECS) + '\t<div class="form-btn">' + btn('목록', 'btn-white', 'project_list.html') + '<button type="submit" class="btn-main">저장</button></div>\n</form>\n'
 cus_pop = popup('pop-cus', '고객 검색', search_bar([], '업체명, 사업자번호, 담당자, 연락처') + table(['업체명', '담당자', '연락처', '프로젝트', ''], [
