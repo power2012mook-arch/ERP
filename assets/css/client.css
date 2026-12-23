@@ -1,3 +1,4 @@
+.ti{display:inline-block;width:1em;height:1em;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto;}
 @charset "utf-8";
 /* ============================================================
    client.css — 고객 마이페이지 (웹앱형, 모바일 우선)
@@ -29,7 +30,7 @@ body.pop-open{overflow:hidden;}
 .welcome small{color:#b7c3cf;font-size:var(--fs-xs);}
 .welcome .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px;}
 .welcome .quick a{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 5px;background:rgba(255,255,255,.08);font-size:var(--fs-xs);color:#fff;}
-.welcome .quick a i{font-size:20px;}
+.welcome .quick a .ti{font-size:20px;}
 
 /* 통계 */
 .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:10px;}
@@ -108,7 +109,7 @@ input[readonly]{background:var(--light);color:var(--gray);}
 .step-flow span{padding:0 10px;line-height:26px;font-size:11px;background:var(--light);border:1px solid var(--line);color:var(--gray);}
 .step-flow span.done{background:var(--mint);border-color:var(--green);color:var(--green);}
 .step-flow span.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700;}
-.step-flow i{color:var(--line);font-size:10px;}
+.step-flow .ti{color:var(--line);font-size:10px;}
 .tab{display:flex;border-bottom:1px solid var(--line);background:#fff;overflow-x:auto;}
 .tab li{flex:1;}
 .tab li a{display:block;text-align:center;padding:0 10px;line-height:44px;font-size:var(--fs-sm);color:var(--gray);border-bottom:2px solid transparent;margin-bottom:-5px;white-space:nowrap;}
@@ -156,7 +157,7 @@ input[readonly]{background:var(--light);color:var(--gray);}
 #tabbar{position:fixed;left:0;right:0;bottom:0;z-index:var(--z-header);background:#fff;border-top:1px solid var(--line);}
 #tabbar ul{max-width:var(--client-w);margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);}
 #tabbar li a{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 0 5px;font-size:10px;color:var(--gray);}
-#tabbar li a i{font-size:18px;}
+#tabbar li a .ti{font-size:18px;}
 #tabbar li.on a{color:var(--main);font-weight:700;}
 
 /* 로그인 */
@@ -183,7 +184,16 @@ input[readonly]{background:var(--light);color:var(--gray);}
 	#container{padding:25px 15px;}
 	.stat-grid{grid-template-columns:repeat(4,1fr);}
 	.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+	.insight{grid-template-columns:1fr 1fr;}
 	.welcome .quick{grid-template-columns:repeat(6,1fr);}
 	.form-btn{grid-template-columns:repeat(2,200px);justify-content:center;}
 	.info-list li{grid-template-columns:140px 1fr;}
 }
+
+/* ---------- IT 소식 · 이지워크 상품 카드 (이미지 배경) ---------- */
+.insight{display:grid;grid-template-columns:1fr;gap:10px;padding:15px;}
+.insight li a{display:flex;flex-direction:column;justify-content:flex-end;gap:5px;min-height:180px;padding:15px;background-size:cover;background-position:center;color:#fff;}
+.insight li a .tag{align-self:flex-start;padding:0 8px;line-height:20px;font-size:11px;background:rgba(255,255,255,.2);}
+.insight li a b{font-size:15px;line-height:1.4;}
+.insight li a small{font-size:12px;line-height:1.5;opacity:.85;}
+.insight li.ew a .tag{background:#fff;color:var(--navy);}

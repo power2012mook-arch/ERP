@@ -59,6 +59,15 @@ def cards(items):
     return '\t<ul class="card-list">\n' + ''.join(items) + '\t</ul>\n'
 
 
+def insight(items):
+    """IT 소식·상품 카드 : 이미지 배경 위 텍스트. kind='news'|'ew'(이지워크 상품)"""
+    out = '\t<ul class="insight">\n'
+    for href, img, tag, tit, desc, kind in items:
+        cls = ' class="ew"' if kind == 'ew' else ''
+        out += f'\t\t<li{cls}><a href="{href}" style="background-image:url(../assets/img/{img})"><span class="tag">{tag}</span><b>{tit}</b><small>{desc}</small></a></li>\n'
+    return out + '\t</ul>\n'
+
+
 def info(rows):
     return '\t<ul class="info-list">\n' + ''.join(f'\t\t<li><span>{k}</span><div>{v}</div></li>\n' for k, v in rows) + '\t</ul>\n'
 
@@ -139,6 +148,12 @@ body += box('공지·안내', cards([
     card('notice_view.html', badge('공지', 'red'), '연말 휴무 안내 (12/25, 1/1)', ['이지워크', '12-10']),
     card('notice_view.html', badge('안내', 'gray'), '호스팅 서버 정기 점검 (12/23 23:00~)', ['이지워크', '12-08']),
 ]), ('전체', 'notice_list.html'))
+body += box('교육 업계 IT 소식', insight([
+    ('#', 'insight_1.svg', '트렌드', '학원 홈페이지, 이제 \'상담 신청\'보다 \'카톡 상담\'이 먼저', '2026년 학원 사이트 문의의 62%가 카카오 채널로 — 홈페이지에 채널 버튼만 달아도 문의가 늘어납니다', 'news'),
+    ('#', 'insight_2.svg', '보안', '2027년 1월부터 SSL 없는 사이트는 크롬에서 더 크게 경고', '수강 신청 폼이 있는 사이트라면 필수 — 현재 이용 중인 인증서 만료일을 확인해 두세요', 'news'),
+    ('service_list.html', 'insight_3.svg', '이지워크', '수강신청·결제까지 홈페이지에서 — 학원 전용 신청 모듈', '지금 쓰시는 그누보드 사이트에 그대로 붙습니다 · 월 33,000원부터', 'ew'),
+    ('#', 'insight_4.svg', 'AI', '학원 블로그 글, AI로 주 1회 자동 발행하는 곳이 늘었다', '네이버 검색 노출용 콘텐츠를 사람이 다 쓰던 시대는 지났습니다 — 어디까지 맡길지가 관건', 'news'),
+]), ('더 보기', 'notice_list.html'))
 cpage('index.html', '홈', 'home', body, h2='마이페이지', small='한빛교육그룹')
 
 # 프로젝트 목록
