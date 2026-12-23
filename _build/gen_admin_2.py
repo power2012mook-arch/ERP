@@ -344,3 +344,37 @@ body = '<form data-demo>\n' + box('정액 유지보수', table(['코드', '상�
 body += box('건별 단가 (정액 계약 없는 고객)', table(['코드', '작업', '기준', '단가 (VAT 포함)', '사용', '고객 노출', ''], [[inp('', c, 'sm'), inp('', n, 'md'), inp('', b, 'md'), '<div class="inline">' + inp('', pr, 'sm', '미입력') + '<span>원</span></div>', '<input type="checkbox" checked>', '<input type="checkbox" checked>', btn('삭제', 'btn-red-line mini')] for c, n, b, pr, pt in [('as_text', '텍스트 수정', '페이지당', '', ''), ('as_image', '이미지·배너 교체', '건당', '', ''), ('as_page', '페이지 추가', '1페이지', '', ''), ('as_board', '게시판 추가·설정', '1개', '', ''), ('as_func', '기능 수정·추가', '견적', '0', ''), ('as_seo', '검색등록·기본 SEO 세팅', '1회', '', ''), ('as_edu', '관리자 교육', '시간당', '', ''), ('as_error', '장애 처리 (계약 없음)', '건당', '', '')]]) + list_btn(btn('+ 작업 추가', 'btn-white small'), '<span class="fs-xs fc-gray">"견적"은 단가 0 → 요청 처리 시 금액 직접 입력 · 무료로 해줄 때는 요청에서 「무료 처리」 선택</span>'))
 body += '<div class="form-btn"><button type="submit" class="btn-main">저장</button></div>\n</form>\n'
 page('maintenance_price.html', '유지보수 요금표', 'maintenance', body)
+
+
+# ---- 모듈별 설정 (좌측 메뉴 하단 '설정' 그룹) ----
+_sw = lambda on=True: '<label class="switch"><input type="checkbox"' + (' checked' if on else '') + '><i></i></label>'
+body = '<form data-demo data-autosave>\n' + box('문의 접수', form_table([
+    ('문의 구분', '<div class="inline">' + inp('', '홈페이지', 'sm') + inp('', '쇼핑몰', 'sm') + inp('', 'ERP·솔루션', 'sm') + inp('', '앱', 'sm') + inp('', '기타', 'sm') + btn('+ 추가', 'btn-white small') + '</div>'),
+    ('유입 경로', '<div class="inline">' + inp('', '홈페이지 폼', 'sm') + inp('', '전화', 'sm') + inp('', '소개', 'sm') + inp('', '네이버', 'sm') + inp('', '정부지원', 'sm') + btn('+ 추가', 'btn-white small') + '</div>'),
+    ('예산 구간', '<div class="inline">' + inp('', '100만 이하', 'sm') + inp('', '100~300만', 'sm') + inp('', '300~500만', 'sm') + inp('', '500만 이상', 'sm') + inp('', '미정', 'sm') + '</div>'),
+    ('기본 담당자', '<div class="inline">' + sel(['유양희', '김기태', '묵', '순환 배정'], 'sm') + '<span>홈페이지 폼 접수 시 자동 배정</span></div>'),
+])) + box('알림', form_table([
+    ('접수 알림', '<div class="chk-group"><label><input type="checkbox" checked> 담당자 이메일</label><label><input type="checkbox" checked> 담당자 알림톡</label><label><input type="checkbox"> 대표 알림톡</label></div>'),
+    ('고객 자동 회신', '<div class="inline">' + _sw() + sel(['접수 확인 (기본)', '접수 확인 + 담당자 소개'], 'md') + btn('템플릿 편집', 'btn-white small', 'notice_template.html') + '</div>'),
+    ('미응답 알림', '<div class="inline"><span>접수 후</span>' + inp('', '24', 'xs') + '<span>시간 안에 상담 기록이 없으면 담당자에게 알림</span></div>'),
+])) + box('견적서', form_table([
+    ('기본 유효기간', '<div class="inline">' + inp('', '30', 'xs') + '<span>일</span></div>'),
+    ('기본 구성', '<div class="chk-group"><label><input type="checkbox" checked> 간단 견적서</label><label><input type="checkbox"> 상세 제안서</label><label><input type="checkbox"> 회사소개서</label></div>'),
+    ('종료 처리', '<div class="inline"><span>마지막 상담 후</span>' + inp('', '90', 'xs') + '<span>일 지나면 자동 종료 (목록에서 숨김)</span></div>'),
+])) + '</form>\n'
+page('inquiry_config.html', '견적 설정', 'inquiry', body)
+
+body = '<form data-demo data-autosave>\n' + box('서버·호스팅', form_table([
+    ('기본 서버', '<div class="inline">' + sel(['디딤 2번', '디딤 1번', '카페24'], 'sm') + '<span>신규 호스팅 등록 시 기본 선택</span></div>'),
+    ('기본 용량', sel(['1G', '2G', '3G', '5G', '10G'], 'xs')),
+    ('FTP 정보 열람', '<div class="chk-group"><label><input type="radio" name="ftp" checked> 관리자 + 담당자</label><label><input type="radio" name="ftp"> 관리자만</label></div><span class="help">열람 기록은 시스템설정 > 로그에 남습니다</span>'),
+])) + box('만료 안내', form_table([
+    ('안내 시점', '<div class="chk-group"><label><input type="checkbox" checked> 30일 전</label><label><input type="checkbox" checked> 7일 전</label><label><input type="checkbox" checked> 당일</label><label><input type="checkbox"> 만료 후 7일</label></div>'),
+    ('안내 채널', '<div class="chk-group"><label><input type="checkbox" checked> 이메일</label><label><input type="checkbox" checked> 알림톡</label><label><input type="checkbox"> SMS</label></div>'),
+    ('템플릿', '<div class="inline">' + sel(['호스팅 만료 안내 (기본)', '도메인 만료 안내', 'SSL 만료 안내'], 'md') + btn('편집', 'btn-white small', 'notice_template.html') + '</div>'),
+    ('미납 시 처리', '<div class="inline"><span>만료 후</span>' + inp('', '15', 'xs') + '<span>일 지나면 담당자에게 중지 검토 알림 (자동 중지는 하지 않음)</span></div>'),
+])) + box('SSL', form_table([
+    ('자동 발급', '<div class="inline">' + _sw() + '<span>유서트 파트너 API 사용 · 키는 시스템설정 > 연동 > SSL</span></div>'),
+    ('기본 상품', sel(['DV 1년', 'DV 2년', 'OV 1년'], 'sm')),
+])) + '</form>\n'
+page('hosting_config.html', '서버 설정', 'hosting', body)

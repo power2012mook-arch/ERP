@@ -270,3 +270,23 @@ body += '<div class="grid-2">' + box('월별', m) + box('담당별', s) + '</div
 page('proposal_stats.html', '영업 통계', 'estimate', body)
 
 print('gen_admin_7 done')
+
+
+# ---- 제안 설정 ----
+_sw = lambda on=True: '<label class="switch"><input type="checkbox"' + (' checked' if on else '') + '><i></i></label>'
+body = '<form data-demo data-autosave>\n' + box('발신 정보', form_table([
+    ('발신자명', inp('', '(주)이지워크 제안팀', 'md')),
+    ('회신 이메일', inp('', 'proposal@easywork.kr', 'md')),
+    ('발신 번호 (알림톡·SMS)', inp('', '02-000-0000', 'sm') + '<span class="help">팝빌에 등록된 번호만 사용 가능</span>'),
+])) + box('제안서', form_table([
+    ('기본 템플릿', '<div class="inline">' + sel(['홈페이지 리뉴얼 제안', '쇼핑몰 구축 제안', 'ERP 도입 제안'], 'md') + btn('템플릿 관리', 'btn-white small', 'proposal_template.html') + '</div>'),
+    ('열람 링크 유효기간', '<div class="inline">' + inp('', '30', 'xs') + '<span>일 · 지나면 "기간 만료" 안내 페이지</span></div>'),
+    ('열람 알림', '<div class="chk-group"><label><input type="checkbox" checked> 첫 열람 시 담당자 알림톡</label><label><input type="checkbox"> 재열람도 알림</label></div>'),
+    ('PDF', '<div class="chk-group"><label><input type="checkbox" checked> 다운로드 허용</label><label><input type="checkbox" checked> 워터마크 (수신 업체명)</label></div>'),
+    ('AI 작성', '<div class="inline">' + _sw() + sel(['Claude', 'GPT', 'Gemini'], 'sm') + '<span>키는 시스템설정 > 연동 > AI API</span></div>'),
+])) + box('홍보 발송', form_table([
+    ('일 발송 한도', '<div class="inline">' + inp('', '200', 'xs') + '<span>건 · 스팸 신고 방지</span></div>'),
+    ('수신 거부 처리', '<div class="chk-group"><label><input type="checkbox" checked> 메일 하단 수신거부 링크</label><label><input type="checkbox" checked> 거부 업체는 타겟 목록에서 자동 제외</label></div>'),
+    ('재발송 간격', '<div class="inline"><span>같은 업체에</span>' + inp('', '30', 'xs') + '<span>일 안에 재발송 금지</span></div>'),
+])) + '</form>\n'
+page('proposal_config.html', '제안 설정', 'estimate', body)
