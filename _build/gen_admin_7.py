@@ -26,7 +26,7 @@ inner += list_btn(btn('선택삭제', 'btn-red-line small'), btn('제안서 작�
 inner += paging()
 body = stats([('이달 발송', '11', '건', True), ('수신(열람)', '6', '건'), ('공유', '4', '회'), ('문의 전환', '2', '건')])
 body += box('제안서 목록', inner, '제안서는 파일이 아니라 DB 내용으로 만든 HTML 페이지 — 링크로 발송, 열람 시 수신 기록, PDF 다운로드 가능')
-page('proposal_doc_list.html', '제안서', 'estimate', body, actions=btn('제안서 작성', 'btn-main', 'proposal_doc_form.html'))
+page('proposal_doc_list.html', '제안서', 'sales', body, actions=btn('제안서 작성', 'btn-main', 'proposal_doc_form.html'))
 
 # ---------------- 제안서 작성 ----------------
 gen_info = form_table([
@@ -147,7 +147,7 @@ def build_doc_form(mode):
     inbound = mode == 'estimate'
     head = form_table([
         ('문서번호', '<span class="readonly">' + ('E2026-0088' if inbound else 'PR2026-0031') + ' (자동)</span>', '작성일', inp(typ='date', cls='sm', val='2026-12-13')),
-        ('연결', '<div class="inline">' + (inp('', 'I2026-0192 · 케미코무역 홈페이지 제작 문의', 'md') + btn('문의 검색', 'btn-white small') if inbound else inp('', '니즈앤 (P2026-0015)', 'md') + btn('타겟 검색', 'btn-white small')) + '</div><span class="help">' + ('견적관리 문의에서 열면 자동 연결 · 고객·연락처·요구사항이 아래에 채워짐' if inbound else '제안관리 타겟에서 열면 자동 연결') + '</span>', '담당', sel(['유양희', '김기태'])),
+        ('연결', '<div class="inline">' + (inp('', 'I2026-0192 · 케미코무역 홈페이지 제작 문의', 'md') + btn('문의 검색', 'btn-white small') if inbound else inp('', '니즈앤 (P2026-0015)', 'md') + btn('타겟 검색', 'btn-white small')) + '</div><span class="help">' + ('견적문의에서 열면 자동 연결 · 고객·연락처·요구사항이 아래에 채워짐' if inbound else '타겟 업체에서 열면 자동 연결') + '</span>', '담당', sel(['유양희', '김기태'])),
         ('수신', '<div class="inline">' + inp('', '한OO' if inbound else '', 'sm', '담당자') + inp('', 'chemiko@naver.com' if inbound else 'info@neezn.com', 'md', '이메일') + inp('', '010-1111-2222' if inbound else '', 'sm', '휴대전화') + '</div>'),
         ('제목', '<div class="inline">' + inp('', '케미코무역 홈페이지 제작 견적·제안서' if inbound else '니즈앤 글로벌 콘텐츠 세일즈 · 굿즈 · 커머스 3종 사이트 제안', 'lg') + ai_btn() + '</div>', '템플릿', sel(['홈페이지 제작 제안서', '홈페이지 리뉴얼 제안서', '쇼핑몰 구축 제안서', 'ERP 도입 제안서', '회사소개서'], 'md') + ' ' + btn('불러오기', 'btn-white small')),
         ('버전', ('<b>v4</b> <span class="fs-xs fc-gray">· v3(4,840,000 · 12-13 발송 · 열람 2회) 복사본 — 발송하면 v3는 "대체됨"</span>' if inbound else '<b>v1</b>') + '<div class="inline mt10">' + inp('', '', 'lg', '변경 사항 메모 (예: 게시판 1개 추가, 호스팅 1년 무상)') + '</div>', '유효기간', inp(typ='date', cls='sm', val='2027-01-12')),
@@ -164,8 +164,8 @@ def build_doc_form(mode):
     b += box('발송', send)
     b += '<div class="form-btn">' + btn('목록', 'btn-white', 'estimate_list.html' if inbound else 'proposal_doc_list.html') + '<button type="submit" class="btn-white">임시저장</button>' + btn('미리보기 (HTML)', 'btn-navy', '../proposal/index.html') + btn('PDF', 'btn-white') + '<button type="submit" class="btn-main">발송하기</button></div>\n</form>\n'
     return b
-page('proposal_doc_form.html', '제안서 작성', 'estimate', build_doc_form('proposal'))
-page('estimate_form.html', '견적서 작성', 'inquiry', build_doc_form('estimate'), h2_small='문의에 연결 · 간단 견적서 ↔ 상세 제안서 같은 문서')
+page('proposal_doc_form.html', '제안서 작성', 'sales', build_doc_form('proposal'))
+page('estimate_form.html', '견적서 작성', 'sales', build_doc_form('estimate'), h2_small='문의에 연결 · 간단 견적서 ↔ 상세 제안서 같은 문서')
 
 # ---------------- 리포트 (수신·조회·공유·문의) ----------------
 vh = '''\t<div class="box">
@@ -182,12 +182,12 @@ left += box('공유 기록 <small>총 2회</small>', table(['일시', '방식', 
 left += box('문의 <small>1건</small>', '''\t<ul class="comment-list">
 \t\t<li><span class="who">박OO<small>제안서 문의 폼</small></span><span>제품 DB를 엑셀로 일괄 등록할 수 있나요? 300개 정도 됩니다. 미팅 가능한 날짜 알려주세요.</span><span class="date">12-12 11:08</span></li>
 \t</ul>
-\t<div class="list-btn"><div class="left">''' + btn('견적관리로 전환', 'btn-navy small', 'inquiry_view.html') + btn('답변 메일', 'btn-white small') + '''</div></div>
+\t<div class="list-btn"><div class="left">''' + btn('견적으로 전환', 'btn-navy small', 'inquiry_view.html') + btn('답변 메일', 'btn-white small') + '''</div></div>
 ''')
 side = box('요약', form_table([('진행', badge('발송완료', 'blue')), ('수신', badge('수신완료', 'green') + ' 12-10 14:40'), ('조회 / 공유 / 문의', '<b>7</b> / <b>2</b> / <b class="fc-red">1</b>'), ('PDF 다운로드', '2회'), ('링크 유효', '~2027-01-09'), ('타겟', '<a href="proposal_form.html" class="fc-main">대한금속 (P2026-0012)</a>')]))
 side += box('처리', '<div style="padding:12px 16px;display:grid;gap:6px">' + btn('제안서 보기', 'btn-white', '../proposal/index.html') + btn('제안서 재발송', 'btn-navy') + btn('수정', 'btn-white', 'proposal_doc_form.html') + btn('링크 만료', 'btn-red-line') + '</div>', nopad=True)
 body = vh + '<div class="grid-side">\n<div>\n' + left + '</div>\n<div>\n' + side + '</div>\n</div>\n'
-page('proposal_report.html', '제안서 리포트', 'estimate', body)
+page('proposal_report.html', '제안서 리포트', 'sales', body)
 
 # ---------------- 홍보 발송 (타겟 그룹 일괄) ----------------
 rows = [
@@ -210,7 +210,7 @@ pop = popup('pop-promo', '홍보 등록', '<form data-demo>' + form_table([
 ], col2=True) + '</form>', foot='<button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-white">임시저장</button><button type="button" class="btn-main">보내기</button>', size='md')
 body = stats([('홍보 캠페인', '12', '건', True), ('이달 발송', '2', '건'), ('누적 수신처', '640', '곳'), ('문의 전환율', '3.2', '%')])
 body += box('홍보 발송 목록', inner, '타겟 그룹에 같은 제안서(HTML)를 일괄 발송 — 수신처마다 개별 링크라 누가 열었는지 각각 기록')
-page('proposal_promo.html', '홍보 발송', 'estimate', body, actions=btn('홍보 등록', 'btn-main', attrs='data-pop="#pop-promo"'), extra_pop=pop)
+page('proposal_promo.html', '홍보 발송', 'sales', body, actions=btn('홍보 등록', 'btn-main', attrs='data-pop="#pop-promo"'), extra_pop=pop)
 
 # ---------------- 템플릿 (= 섹션 구성 + 기본 문구 + 발송 문구) ----------------
 rows = [[badge('사용', 'green'), badge(u, 'navy' if u == '제안' else ('blue' if u == '견적' else 'line')), (n, 'class="l"'), (' · '.join(sc), 'class="l"'), f'{len(sc)}개', btn('수정', 'btn-white mini', attrs='data-pop="#pop-tpl"') + ' ' + btn('복사', 'btn-white mini')] for c, n, u, sc in TEMPLATES]
@@ -224,7 +224,7 @@ pop = popup('pop-tpl', '템플릿 · 홈페이지 리뉴얼 제안서', '<form d
     ('tp4', '발송 문구', form_table([('메일 제목', inp('', '[이지워크] {업체명} 홈페이지 리뉴얼 제안서', 'lg')), ('메일 내용', '<textarea style="height:80px">안녕하세요, {업체명} {담당자명}님. …\n{제안서 링크}</textarea>'), ('알림톡', '<textarea style="height:50px">[이지워크] {업체명}님께 제안서를 보내드립니다. {제안서 링크}</textarea>'), ('문자', '<textarea style="height:40px">[이지워크] 제안서 {제안서 링크}</textarea>')])),
 ]) + '</form>', size='lg')
 body = box('견적서·제안서 템플릿', inner, '템플릿 = 포함 섹션 + 기본 문구 + 메뉴 템플릿 + 발송 문구 · 작성 화면의 구성 버튼이 이 목록입니다') + box('치환자', table(['치환자', '내용', '출처'], [['{업체명} {담당자명} {담당자이메일}', '타겟 업체 정보', '제안 업체'], ['{진단 요약} {현재사이트}', '현 사이트 상태', '제안 업체'], ['{회사명} {대표자} {설립연도} {납품건수}', '회사 정보', '회사 정보'], ['{제안서 링크} {PDF 링크}', '발송 시 생성', '시스템'], ['{최종금액} {개발기간}', '제안서 입력값', '제안서']]))
-page('proposal_template.html', '템플릿', 'estimate', body, extra_pop=pop)
+page('proposal_template.html', '템플릿', 'sales', body, extra_pop=pop)
 
 # ---------------- 포트폴리오 (레퍼런스) ----------------
 pf = [('호랑이굴 엔터테인먼트', '엔터·콘텐츠', 'horangigul.co.kr', '엔터, 아티스트, 영상', '2026-12', 6, True), ('제이원더', '방송 제작', 'jwonder.co.kr', '방송, 콘텐츠, 리뉴얼', '2026-11', 4, True), ('위매드', '드라마 제작', 'wemadenter.com', '드라마, 제작사', '2026-11', 3, True), ('하일카논', '브랜드·쇼핑몰', 'heilkanon.com', '화장품, 쇼핑몰, 브랜드', '2026-10', 9, True), ('넥스필 유럽', '영문 사이트', 'nexfileu.com', '영문, 제조, 필름', '2026-12', 5, True), ('새하늘병원', '병원', 'saehaneul.kr', '병원, 진료안내', '2026-09', 11, True), ('상록호텔조리직업전문학교', '교육', 'sncook.or.kr', '학교, 교육, 과정소개', '2026-08', 7, True), ('소망스터드용접', '제조', 'smstud.com', '제조, 용접, 복구', '2026-09', 2, False)]
@@ -245,7 +245,7 @@ pop = popup('pop-pf', '포트폴리오 등록', '<form data-demo>' + form_table(
 ], col2=True) + '</form>', size='md')
 body = stats([('포트폴리오', '142', '건', True), ('홈페이지 노출', '118', '건'), ('업종', '14', '종'), ('이달 추가', '4', '건')])
 body += box('포트폴리오 (레퍼런스)', inner, '제안서의 "레퍼런스 제안"과 이지워크 홈페이지 포트폴리오가 같은 DB')
-page('portfolio_list.html', '포트폴리오', 'estimate', body, actions=btn('포트폴리오 등록', 'btn-main', attrs='data-pop="#pop-pf"'), extra_pop=pop)
+page('portfolio_list.html', '포트폴리오', 'sales', body, actions=btn('포트폴리오 등록', 'btn-main', attrs='data-pop="#pop-pf"'), extra_pop=pop)
 
 # ---------------- 회사 정보 (제안서 머리에 들어가는 우리 회사) ----------------
 t1 = form_table([
@@ -263,7 +263,7 @@ t3 = form_table([('조직', '<textarea style="height:80px">대표 1 · 기획/�
 t4 = table(['연도', '고객사', '내용', '업종', '노출', ''], [[inp('', y, 'sm'), inp('', c, 'md'), inp('', d, 'lg'), sel(['병원', '교육', '제조', '엔터·콘텐츠', '공공·협회'], 'sm'), '<input type="checkbox" checked>', btn('삭제', 'btn-red-line mini')] for y, c, d in [('2026', '국립예술단체연합회', '홈페이지 + 공연일정 시스템 · 연간 유지보수'), ('2026', '한국드라마제작사협회', '협회 홈페이지 · 회원사 관리'), ('2025', '새하늘병원', '병원 홈페이지 · 진료예약'), ('2025', '상록호텔조리직업전문학교', '학교 홈페이지 · 입학상담')]]) + list_btn(btn('+ 납품사례 추가', 'btn-white small') + btn('프로젝트에서 가져오기', 'btn-white small', 'project_list.html'), '')
 t5 = table(['구분', '명칭', '발급기관', '일자', '파일', '노출', ''], [[sel(['인증', '수상', '특허', '등록'], 'sm'), inp('', n, 'md'), inp('', o, 'md'), inp(typ='date', cls='sm', val=d), btn('첨부', 'btn-white mini'), '<input type="checkbox" checked>', btn('삭제', 'btn-red-line mini')] for n, o, d in [('제안관리 시스템 특허', '특허청', '2023-01-01'), ('소프트웨어사업자 신고', '한국소프트웨어산업협회', '2015-03-01'), ('벤처기업 확인', '벤처기업협회', '2022-06-01')]]) + list_btn(btn('+ 추가', 'btn-white small'), '')
 body = '<form data-demo>\n' + tabs([('ci1', '기업정보', t1), ('ci2', '연혁', t2), ('ci3', '조직현황', t3), ('ci4', '납품사례', t4), ('ci5', '인증·특허', t5)]) + '<div class="form-btn">' + btn('제안서에서 보기', 'btn-white', '../proposal/index.html') + '<button type="submit" class="btn-main">저장</button></div>\n</form>\n'
-page('company_profile.html', '회사 정보', 'estimate', body, h2_small='제안서·회사소개서 머리에 자동으로 들어가는 우리 회사 정보')
+page('company_profile.html', '회사 정보', 'sales', body, h2_small='제안서·회사소개서 머리에 자동으로 들어가는 우리 회사 정보')
 
 # ---------------- 영업 통계 ----------------
 m = table(['월', '타겟 등록', '제안 발송', '홍보 발송처', '수신(열람)', '열람률', '공유', '문의', '견적 전환', '전환율'], [
@@ -275,7 +275,7 @@ i = table(['업종', '타겟', '발송', '열람률', '문의', '전환'], [['�
 body = '<form class="search-bar" data-demo>' + sel(['기간 올해', '최근 3개월', '최근 6개월', '2025'], 'sm') + sel(['담당 전체', '유양희', '김기태'], 'sm') + '<button type="submit" class="btn-navy small">조회</button>' + '</form>'
 body += stats([('올해 제안 발송', '53', '건', True), ('열람률', '57', '%'), ('문의 전환', '9', '건'), ('견적 전환', '5', '건')])
 body += '<div class="grid-2">' + box('월별', m) + box('담당별', s) + '</div><div class="grid-2">' + box('제안서 종류별', t, '어떤 제안서가 먹히는지') + box('업종별', i, '다음 타겟 발굴 우선순위') + '</div>'
-page('proposal_stats.html', '영업 통계', 'estimate', body)
+page('proposal_stats.html', '영업 통계', 'sales', body)
 
 print('gen_admin_7 done')
 
@@ -297,4 +297,4 @@ body = '<form data-demo data-autosave>\n' + box('발신 정보', form_table([
     ('수신 거부 처리', '<div class="chk-group"><label><input type="checkbox" checked> 메일 하단 수신거부 링크</label><label><input type="checkbox" checked> 거부 업체는 타겟 목록에서 자동 제외</label></div>'),
     ('재발송 간격', '<div class="inline"><span>같은 업체에</span>' + inp('', '30', 'xs') + '<span>일 안에 재발송 금지</span></div>'),
 ])) + '</form>\n'
-page('proposal_config.html', '제안 설정', 'estimate', body)
+page('proposal_config.html', '제안 설정', 'sales', body)

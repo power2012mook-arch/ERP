@@ -31,12 +31,12 @@ rows = [
     ['design_check', ('시안 확인 요청', 'class="l"'), badge('프로젝트', 'line'), CH(1, 0, 0, 1), badge('EW_005 승인', 'green'), '{업체명} {프로젝트} {링크}', '수동', btn('편집', 'btn-white mini', attrs='data-pop="#pop-tpl"')],
     ['as_done', ('AS 처리 완료 안내', 'class="l"'), badge('유지보수', 'line'), CH(1, 0, 0, 1), badge('EW_004 심사중', 'orange'), '{업체명} {제목} {링크}', '완료 시 자동', btn('편집', 'btn-white mini', attrs='data-pop="#pop-tpl"')],
     ['balance', ('잔금 입금 요청', 'class="l"'), badge('프로젝트', 'line'), CH(1, 1, 1, 0), badge('EW_007 승인', 'green'), '{업체명} {금액} {계좌}', '수동', btn('편집', 'btn-white mini', attrs='data-pop="#pop-tpl"')],
-    ['inquiry_rcv', ('견적문의 접수 안내', 'class="l"'), badge('견적관리', 'line'), CH(1, 1, 1, 0), badge('EW_001 승인', 'green'), '{고객명} {문의번호}', '접수 시 자동', btn('편집', 'btn-white mini', attrs='data-pop="#pop-tpl"')],
+    ['inquiry_rcv', ('견적문의 접수 안내', 'class="l"'), badge('영업관리', 'line'), CH(1, 1, 1, 0), badge('EW_001 승인', 'green'), '{고객명} {문의번호}', '접수 시 자동', btn('편집', 'btn-white mini', attrs='data-pop="#pop-tpl"')],
     ['sign_req', ('계약서 서명 요청', 'class="l"'), badge('공통', 'line'), CH(1, 1, 1, 0), badge('EW_008 승인', 'green'), '{이름} {문서명} {링크} {만료}', '서명 요청 시', btn('편집', 'btn-white mini', attrs='data-pop="#pop-tpl"')],
     ['maint_notice', ('서버 점검 안내', 'class="l"'), badge('공통', 'line'), CH(0, 0, 1, 1), badge('-', 'gray'), '{일시} {내용}', '수동', btn('편집', 'btn-white mini', attrs='data-pop="#pop-tpl"')],
     ['holiday', ('휴무 안내', 'class="l"'), badge('공통', 'line'), CH(0, 0, 1, 1), badge('-', 'gray'), '{기간}', '수동', btn('편집', 'btn-white mini', attrs='data-pop="#pop-tpl"')],
 ]
-body = box('안내 템플릿', search_bar([['모듈 전체', '공통', '프로젝트', '견적관리', '유지보수', '서버관리', '장부'], ['채널', '알림톡', 'SMS', '메일', '푸시']], '템플릿명') + table(['코드', '템플릿명', '모듈', '채널', '알림톡 심사', '변수', '발송 방식', ''], rows) + list_btn(btn('+ 템플릿 추가', 'btn-main small', attrs='data-pop="#pop-tpl"'), '<span class="fs-xs fc-gray">템플릿 1개 = 채널별 본문 세트 · 알림톡 본문은 팝빌에 심사 요청(며칠) · 모듈이 자기 템플릿을 등록</span>'), '알림톡·SMS·메일·푸시 본문을 한 템플릿으로')
+body = box('안내 템플릿', search_bar([['모듈 전체', '공통', '프로젝트', '영업관리', '유지보수', '서버관리', '장부'], ['채널', '알림톡', 'SMS', '메일', '푸시']], '템플릿명') + table(['코드', '템플릿명', '모듈', '채널', '알림톡 심사', '변수', '발송 방식', ''], rows) + list_btn(btn('+ 템플릿 추가', 'btn-main small', attrs='data-pop="#pop-tpl"'), '<span class="fs-xs fc-gray">템플릿 1개 = 채널별 본문 세트 · 알림톡 본문은 팝빌에 심사 요청(며칠) · 모듈이 자기 템플릿을 등록</span>'), '알림톡·SMS·메일·푸시 본문을 한 템플릿으로')
 tpl = popup('pop-tpl', '템플릿 편집 · 호스팅·도메인 만료 안내', form_table([('코드 / 이름', '<div class="inline">' + inp('', 'expire', 'sm') + inp('', '호스팅·도메인 만료 안내', 'md') + '</div>'), ('모듈', sel(['서버관리', '공통', '프로젝트', '장부'], 'sm')), ('사용 변수', '<div class="chk-group">' + ''.join(badge(v, 'line') for v in ['{업체명}', '{담당자}', '{서비스}', '{대상}', '{만료일}', '{남은일}', '{금액}', '{계좌}', '{링크}']) + '</div><span class="help">모듈이 제공하는 변수만 쓸 수 있습니다. {링크}는 마이페이지 단축 URL</span>'), ('알림톡', '<textarea style="height:110px">[이지워크] #{업체명} 고객님, #{서비스}(#{대상}) 이용기간이 #{만료일}에 종료됩니다 …</textarea><div class="inline mt10"><span>팝빌 템플릿 코드</span>' + inp('', 'EW_002', 'sm') + badge('승인', 'green') + btn('팝빌 심사 요청', 'btn-white small') + '</div><span class="help">본문을 바꾸면 재심사 필요 · 승인 전엔 SMS로 대체 발송</span>'), ('SMS', '<textarea style="height:70px">[이지워크] #{업체명} #{서비스} #{만료일} 만료. 연장 #{금액}원 …</textarea>'), ('메일 제목 / 본문', inp('', '[이지워크] #{서비스} 이용기간 만료 안내', 'w100') + '<textarea class="mt10" style="height:90px"></textarea>'), ('푸시 (마이페이지)', inp('', '#{서비스} 만료 D-#{남은일}', 'w100')), ('사용', '<div class="chk-group"><label><input type="checkbox" checked> 사용</label></div>')]), size='lg')
 page('notice_template.html', '안내 템플릿', 'notice', body, extra_pop=tpl)
 
@@ -48,7 +48,7 @@ rows = [
     [('입금 확인', 'class="l"'), badge('장부', 'line'), '자동 매칭 직후', '입금 확인 안내', CH(1, 0, 1, 1), '즉시', badge('사용', 'green'), btn('편집', 'btn-white mini')],
     [('미수금 독촉', 'class="l"'), badge('장부', 'line'), '발행 후 15일 · 30일 미입금', '잔금 입금 요청', CH(1, 1, 1, 0), '매일 10:00', badge('사용', 'green'), btn('편집', 'btn-white mini')],
     [('AS 접수·배정·완료', 'class="l"'), badge('유지보수', 'line'), '상태 변경 시', 'AS 처리 완료 안내 외', CH(1, 0, 0, 1), '즉시', badge('사용', 'green'), btn('편집', 'btn-white mini')],
-    [('견적문의 접수', 'class="l"'), badge('견적관리', 'line'), '접수 직후', '견적문의 접수 안내', CH(1, 1, 1, 0), '즉시', badge('사용', 'green'), btn('편집', 'btn-white mini')],
+    [('견적문의 접수', 'class="l"'), badge('영업관리', 'line'), '접수 직후', '견적문의 접수 안내', CH(1, 1, 1, 0), '즉시', badge('사용', 'green'), btn('편집', 'btn-white mini')],
     [('계약서 서명 요청·완료', 'class="l"'), badge('공통', 'line'), '요청 시 · 완료 시 · 만료 24h 전', '계약서 서명 요청', CH(1, 1, 1, 0), '즉시', badge('사용', 'green'), btn('편집', 'btn-white mini')],
     [('결재 요청·결과', 'class="l"'), badge('결재', 'line'), '상신·승인·반려 시 (직원)', '-', CH(1, 0, 0, 1), '즉시', badge('사용', 'green'), btn('편집', 'btn-white mini')],
 ]

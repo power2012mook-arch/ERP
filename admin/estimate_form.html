@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>견적서 작성 - 이지워크 ERP</title>
 
-<link rel="stylesheet" href="../assets/css/reset.css?v=202612232026">
-<link rel="stylesheet" href="../assets/css/common.css?v=202612232026">
-<link rel="stylesheet" href="../assets/css/layout.css?v=202612232026">
-<link rel="stylesheet" href="../assets/css/module.css?v=202612232026">
+<link rel="stylesheet" href="../assets/css/reset.css?v=202612232030">
+<link rel="stylesheet" href="../assets/css/common.css?v=202612232030">
+<link rel="stylesheet" href="../assets/css/layout.css?v=202612232030">
+<link rel="stylesheet" href="../assets/css/module.css?v=202612232030">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -17,8 +17,7 @@
 	<a href="index.html" class="logo">EasyWork<span>이지워크 ERP</span></a>
 	<ul class="gnb">
 		<li><a href="project_list.html">프로젝트</a></li>
-		<li class="on"><a href="inquiry_list.html">견적관리</a></li>
-		<li><a href="proposal_list.html">제안관리</a></li>
+		<li class="on"><a href="inquiry_list.html">영업관리</a></li>
 		<li><a href="as_list.html">유지보수</a></li>
 		<li><a href="hosting_list.html">서버관리</a></li>
 		<li class="sep"></li>
@@ -106,16 +105,32 @@
 <!-- #lpanel : 모듈 메뉴 (모듈 페이지에서만) -->
 <aside id="lpanel">
 	<div class="lmenu">
-		<h2><svg class="ti ti-mail bold"><use href="../assets/icons/sprite.svg#mail"/></svg>견적관리</h2>
-		<b>견적관리</b>
+		<h2><svg class="ti ti-send bold"><use href="../assets/icons/sprite.svg#send"/></svg>영업관리</h2>
+		<b>견적</b>
 		<ul>
 			<li><a href="inquiry_list.html">견적문의</a></li>
 			<li class="on"><a href="estimate_list.html">발송 견적서</a></li>
 		</ul>
+		<b>제안</b>
+		<ul>
+			<li><a href="proposal_list.html">타겟 업체</a></li>
+			<li><a href="proposal_doc_list.html">제안서</a></li>
+			<li><a href="proposal_promo.html">홍보 발송</a></li>
+		</ul>
+		<b>자료</b>
+		<ul>
+			<li><a href="proposal_template.html">템플릿</a></li>
+			<li><a href="portfolio_list.html">포트폴리오</a></li>
+			<li><a href="company_profile.html">회사 정보</a></li>
+		</ul>
+		<b>통계</b>
+		<ul>
+			<li><a href="proposal_stats.html">영업 통계</a></li>
+		</ul>
 		<b>설정</b>
 		<ul>
 			<li><a href="inquiry_config.html">견적 설정</a></li>
-			<li><a href="proposal_template.html">템플릿</a></li>
+			<li><a href="proposal_config.html">제안 설정</a></li>
 		</ul>
 	</div>
 </aside>
@@ -130,7 +145,7 @@
 		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
 		<tbody>
 		<tr><th>문서번호</th><td><span class="readonly">E2026-0088 (자동)</span></td><th>작성일</th><td><input type="text" name="" value="2026-12-13" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td></tr>
-		<tr><th>연결</th><td><div class="inline"><input type="text" name="" value="I2026-0192 · 케미코무역 홈페이지 제작 문의" class="md" placeholder=""><a href="#" class="btn-white small" >문의 검색</a></div><span class="help">견적관리 문의에서 열면 자동 연결 · 고객·연락처·요구사항이 아래에 채워짐</span></td><th>담당</th><td><select name="" class="sm"><option>유양희</option><option>김기태</option></select></td></tr>
+		<tr><th>연결</th><td><div class="inline"><input type="text" name="" value="I2026-0192 · 케미코무역 홈페이지 제작 문의" class="md" placeholder=""><a href="#" class="btn-white small" >문의 검색</a></div><span class="help">견적문의에서 열면 자동 연결 · 고객·연락처·요구사항이 아래에 채워짐</span></td><th>담당</th><td><select name="" class="sm"><option>유양희</option><option>김기태</option></select></td></tr>
 		<tr><th>수신</th><td colspan="3"><div class="inline"><input type="text" name="" value="한OO" class="sm" placeholder="담당자"><input type="text" name="" value="chemiko@naver.com" class="md" placeholder="이메일"><input type="text" name="" value="010-1111-2222" class="sm" placeholder="휴대전화"></div></td></tr>
 		<tr><th>제목</th><td><div class="inline"><input type="text" name="" value="케미코무역 홈페이지 제작 견적·제안서" class="lg" placeholder=""><a href="#" class="btn-navy mini" ><svg class="ti ti-wand"><use href="../assets/icons/sprite.svg#wand"/></svg> AI 초안</a></div></td><th>템플릿</th><td><select name="" class="md"><option>홈페이지 제작 제안서</option><option>홈페이지 리뉴얼 제안서</option><option>쇼핑몰 구축 제안서</option><option>ERP 도입 제안서</option><option>회사소개서</option></select> <a href="#" class="btn-white small" >불러오기</a></td></tr>
 		<tr><th>버전</th><td><b>v4</b> <span class="fs-xs fc-gray">· v3(4,840,000 · 12-13 발송 · 열람 2회) 복사본 — 발송하면 v3는 "대체됨"</span><div class="inline mt10"><input type="text" name="" value="" class="lg" placeholder="변경 사항 메모 (예: 게시판 1개 추가, 호스팅 1년 무상)"></div></td><th>유효기간</th><td><input type="text" name="" value="2027-01-12" class="sm date" placeholder="YYYY-MM-DD" data-date autocomplete="off"></td></tr>
@@ -471,6 +486,6 @@ https://example-goods.kr</textarea></td></tr>
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
 	</div>
 </div>
-<script src="../assets/js/ui.js?v=202612232026"></script>
+<script src="../assets/js/ui.js?v=202612232030"></script>
 </body>
 </html>

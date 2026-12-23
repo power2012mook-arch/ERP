@@ -14,8 +14,7 @@ def icons(html):
 
 GNB = [
     ('project',     '프로젝트',     'project_list.html'),
-    ('inquiry',     '견적관리',     'inquiry_list.html'),
-    ('estimate',    '제안관리',     'proposal_list.html'),
+    ('sales',       '영업관리',     'inquiry_list.html'),
     ('maintenance', '유지보수',     'as_list.html'),
     ('hosting',     '서버관리',     'hosting_list.html'),
 ]
@@ -34,8 +33,7 @@ GNB3 = [
 
 SUBTABS = {
     'project':     [('프로젝트 목록','project_list.html'),('신규등록','project_form.html'),('프로젝트 상세','project_view.html'),('일정표','project_schedule.html'),('진행단계','project_config.html'),('구분','project_config_kind.html'),('라벨','project_config_label.html'),('기본값','project_config_default.html')],
-    'inquiry':     [('견적문의','inquiry_list.html'),('문의 상세','inquiry_view.html'),('발송 견적서','estimate_list.html'),('견적 설정','inquiry_config.html'),('템플릿','proposal_template.html')],
-    'estimate':    [('타겟 업체','proposal_list.html'),('제안서','proposal_doc_list.html'),('홍보 발송','proposal_promo.html'),('템플릿','proposal_template.html'),('포트폴리오','portfolio_list.html'),('회사 정보','company_profile.html'),('영업 통계','proposal_stats.html'),('제안 설정','proposal_config.html')],
+    'sales':       [('견적문의','inquiry_list.html'),('문의 상세','inquiry_view.html'),('발송 견적서','estimate_list.html'),('견적 설정','inquiry_config.html'),('템플릿','proposal_template.html'),('타겟 업체','proposal_list.html'),('제안서','proposal_doc_list.html'),('홍보 발송','proposal_promo.html'),('포트폴리오','portfolio_list.html'),('회사 정보','company_profile.html'),('영업 통계','proposal_stats.html'),('제안 설정','proposal_config.html')],
     'maintenance': [('요청 (AS·수정)','as_list.html'),('정액 계약','maintenance_list.html'),('만료 예정','maintenance_expire.html'),('견적·명세서','maintenance_estimate_list.html'),('요금표','maintenance_price.html'),('유지보수 설정','as_config.html')],
     'hosting':     [('서버','server_list.html'),('호스팅','hosting_list.html'),('도메인','domain_list.html'),('SSL','ssl_list.html'),('앱','app_list.html'),('견적·명세서','service_estimate_list.html'),('요금표','hosting_price.html'),('만료 안내 발송','notice_send.html'),('서버 설정','hosting_config.html')],
     'notice':      [('안내 발송','notice_send.html'),('안내 템플릿','notice_template.html'),('자동 안내 규칙','notice_auto.html'),('발송 이력','notice_log.html')],
@@ -289,7 +287,7 @@ FOOT = f'''<script src="../assets/js/ui.js?v={VER}"></script>
 '''
 
 
-MODULE_ICON = {'project':'ti-folder','inquiry':'ti-mail','estimate':'ti-send','maintenance':'ti-tool','hosting':'ti-server','member':'ti-users','notice':'ti-bell','approval':'ti-rubber-stamp','business':'ti-building-bank','partner':'ti-affiliate','tax':'ti-wallet','site':'ti-world','config':'ti-settings','board':'ti-clipboard-text','my':'ti-user'}
+MODULE_ICON = {'project':'ti-folder','sales':'ti-send','maintenance':'ti-tool','hosting':'ti-server','member':'ti-users','notice':'ti-bell','approval':'ti-rubber-stamp','business':'ti-building-bank','partner':'ti-affiliate','tax':'ti-wallet','site':'ti-world','config':'ti-settings','board':'ti-clipboard-text','my':'ti-user'}
 PARENT = {'as_view.html': 'as_list.html', 'as_form.html': 'as_list.html', 'estimate_form.html': 'estimate_list.html', 'billing_form.html': 'billing_list.html', 'tax_form.html': 'books_list.html', 'service_estimate_form.html': 'service_estimate_list.html', 'proposal_doc_form.html': 'proposal_doc_list.html', 'proposal_report.html': 'proposal_doc_list.html', 'proposal_form.html': 'proposal_list.html', 'site_board_form.html': 'site_board.html', 'project_form.html': 'project_list.html', 'project_view.html': 'project_list.html', 'inquiry_view.html': 'inquiry_list.html', 'customer_form.html': 'customer_list.html', 'customer_view.html': 'customer_list.html', 'business_form.html': 'business_list.html', 'partner_form.html': 'partner_list.html', 'approval_form.html': 'approval_list.html', 'approval_view.html': 'approval_list.html', 'config_company_form.html': 'config_company.html', 'config_board_form.html': 'config_board.html'}
 
 
@@ -302,8 +300,7 @@ SITE_MENU = [
 
 MENU_GROUPS = {
     'project':     [('프로젝트', ['프로젝트 목록']), ('일정표', ['일정표']), ('설정', ['진행단계', '구분', '라벨', '기본값'])],
-    'inquiry':     [('견적관리', ['견적문의', '발송 견적서']), ('설정', ['견적 설정', '템플릿'])],
-    'estimate':    [('제안', ['타겟 업체', '제안서', '홍보 발송']), ('자료', ['포트폴리오', '회사 정보']), ('통계', ['영업 통계']), ('설정', ['제안 설정', '템플릿'])],
+    'sales':       [('견적', ['견적문의', '발송 견적서']), ('제안', ['타겟 업체', '제안서', '홍보 발송']), ('자료', ['템플릿', '포트폴리오', '회사 정보']), ('통계', ['영업 통계']), ('설정', ['견적 설정', '제안 설정'])],
     'maintenance': [('유지보수', ['요청 (AS·수정)', '정액 계약', '만료 예정']), ('견적', ['견적·명세서']), ('설정', ['요금표', '유지보수 설정'])],
     'hosting':     [('서버관리', ['서버', '호스팅', '도메인', 'SSL', '앱']), ('견적', ['견적·명세서']), ('안내', ['만료 안내 발송']), ('설정', ['요금표', '서버 설정'])],
     'notice':      [('안내', ['안내 발송', '발송 이력']), ('설정', ['안내 템플릿', '자동 안내 규칙'])],

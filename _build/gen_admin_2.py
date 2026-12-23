@@ -28,7 +28,7 @@ inner += list_info(188, '이달 접수 <b>9</b>건 · 전환율 <b>33%</b>')
 inner += table(hdr, inquiry_rows(), check=True)
 inner += list_btn(btn('선택삭제', 'btn-red-line small'), btn('문의 직접 등록', 'btn-main small', 'inquiry_view.html'))
 inner += paging()
-page('inquiry_list.html', '견적문의', 'inquiry', stats([('이달 접수', '9', '건'), ('상담중', '4', '건'), ('견적 발송', '3', '건'), ('계약 전환', '3', '건', True)]) + box('견적문의 목록', inner, '홈페이지 문의폼·전화로 들어온 인바운드 문의 — 구분(홈페이지·쇼핑몰·ERP·앱)은 체크로 필터'), actions=btn('문의 등록', 'btn-main', 'inquiry_view.html'))
+page('inquiry_list.html', '견적문의', 'sales', stats([('이달 접수', '9', '건'), ('상담중', '4', '건'), ('견적 발송', '3', '건'), ('계약 전환', '3', '건', True)]) + box('견적문의 목록', inner, '홈페이지 문의폼·전화로 들어온 인바운드 문의 — 구분(홈페이지·쇼핑몰·ERP·앱)은 체크로 필터'), actions=btn('문의 등록', 'btn-main', 'inquiry_view.html'))
 
 # 견적문의 상세
 vh = '''\t<div class="box">
@@ -67,17 +67,17 @@ side = box('발송 견적서 <small>버전</small>', table(['버전', '금액', 
 side += box('첨부파일', '<ul style="padding:12px 16px" class="fs-sm"><li><a href="#" class="fc-main"><i class="ti ti-paperclip"></i> 회사소개서.pdf</a> <small class="fc-gray">2.1MB</small></li><li class="mt10"><a href="#" class="fc-main"><i class="ti ti-paperclip"></i> 참고사이트.txt</a> <small class="fc-gray">1KB</small></li></ul>', nopad=True)
 side += box('빠른 처리', '<div style="padding:12px 16px;display:grid;gap:6px">' + btn('견적서 작성', 'btn-main', 'estimate_form.html') + btn('프로젝트로 전환', 'btn-navy', 'project_form.html') + btn('회원(고객) 등록', 'btn-white', 'customer_form.html') + btn('상담 안내 발송', 'btn-white', 'notice_send.html') + '</div>', nopad=True)
 body = vh + '<form data-demo>\n<div class="grid-side">\n<div>\n' + box('문의 정보', left) + box('상담 이력', cmt) + '</div>\n<div>\n' + side + '</div>\n</div>\n<div class="form-btn">' + btn('목록', 'btn-white', 'inquiry_list.html') + '<button type="submit" class="btn-main">저장</button>' + btn('삭제', 'btn-red-line') + '</div>\n</form>\n'
-page('inquiry_view.html', '문의 상세', 'inquiry', body)
+page('inquiry_view.html', '문의 상세', 'sales', body)
 
 # ---------------- 견적서 ----------------
 rows = [
     ['E2026-0088', (f'<a href="estimate_form.html" class="tit">케미코무역 홈페이지 제작</a> ' + badge('v3', 'navy') + '<span class="sub">I2026-0192 · v1 4,400,000 → v2 5,170,000 → v3</span>', 'class="l"'), '케미코무역', ('4,840,000', 'class="r"'), '유양희', '2026-12-13', badge('발송', 'blue'), badge('열람 12-13', 'green'), btn('수정', 'btn-white mini', 'estimate_form.html') + ' ' + btn('PDF', 'btn-white mini')],
     ['E2026-0087', (f'<a href="estimate_form.html" class="tit">덕산종합개발 쇼핑몰 리뉴얼</a><span class="sub">I2026-0191</span>', 'class="l"'), '덕산종합개발', ('7,700,000', 'class="r"'), '유양희', '2026-12-11', badge('발송', 'blue'), badge('열람 12-12', 'green'), btn('수정', 'btn-white mini', 'estimate_form.html') + ' ' + btn('PDF', 'btn-white mini')],
-    ['E2026-0086', (f'<a href="estimate_form.html" class="tit">니즈앤 3종 사이트</a><span class="sub">P2026-0012 (제안관리에서 전환)</span>', 'class="l"'), '니즈앤', ('18,700,000', 'class="r"'), '유양희', '2026-12-07', badge('발송', 'blue'), badge('미열람', 'orange'), btn('수정', 'btn-white mini', 'estimate_form.html') + ' ' + btn('PDF', 'btn-white mini')],
+    ['E2026-0086', (f'<a href="estimate_form.html" class="tit">니즈앤 3종 사이트</a><span class="sub">P2026-0012 (제안에서 전환)</span>', 'class="l"'), '니즈앤', ('18,700,000', 'class="r"'), '유양희', '2026-12-07', badge('발송', 'blue'), badge('미열람', 'orange'), btn('수정', 'btn-white mini', 'estimate_form.html') + ' ' + btn('PDF', 'btn-white mini')],
     ['E2026-0085', (f'<a href="estimate_form.html" class="tit">한빛교육그룹 홈페이지</a><span class="sub">I2026-0188</span>', 'class="l"'), '한빛교육그룹', ('8,800,000', 'class="r"'), '유양희', '2026-12-08', badge('계약', 'green'), badge('열람 12-08', 'green'), btn('보기', 'btn-white mini', 'estimate_form.html') + ' ' + btn('PDF', 'btn-white mini')],
 ]
 inner = search_bar([['상태 전체', '작성중', '발송', '열람', '계약', '취소'], ['담당 전체', '유양희', '김기태']], '업체명, 제목') + list_info(88) + table(['번호', '제목 / 연결 문의', '업체', '금액(VAT 포함)', '담당', '작성일', '상태', '열람', '관리'], rows, check=True) + list_btn(btn('선택삭제', 'btn-red-line small'), btn('견적서 작성', 'btn-main small', 'estimate_form.html')) + paging()
-page('estimate_list.html', '발송 견적서', 'inquiry', box('발송 견적서', inner, '문의에 연결된 견적·제안서 — 간단 견적서와 상세 제안서는 같은 문서(섹션 구성만 다름) · 링크 발송·열람 기록·PDF · 계약 시 금액이 프로젝트로 이관'), actions=btn('견적서 작성', 'btn-main', 'estimate_form.html'))
+page('estimate_list.html', '발송 견적서', 'sales', box('발송 견적서', inner, '문의에 연결된 견적·제안서 — 간단 견적서와 상세 제안서는 같은 문서(섹션 구성만 다름) · 링크 발송·열람 기록·PDF · 계약 시 금액이 프로젝트로 이관'), actions=btn('견적서 작성', 'btn-main', 'estimate_form.html'))
 
 items = '''\t<table class="list-table">
 \t\t<thead><tr><th style="width:40px">#</th><th>항목</th><th>내용</th><th style="width:80px">수량</th><th style="width:120px">단가</th><th style="width:120px">금액</th><th style="width:50px"></th></tr></thead>
@@ -100,13 +100,13 @@ prow = [
     ('P2026-0012', '대한금속', '제조', 'daehanmetal.co.kr', '메일', '2026-11-28', '미팅', '12-10 방문 미팅 완료', '제안서 보완 후 재발송', '유양희'),
     ('P2026-0011', '그린에너지텍', '태양광', 'greenet.kr', '전화', '2026-11-20', '보류', '내년 예산 확정 후 연락 요청', '2027-02 재접촉', '김기태'),
 ]
-rows = [[badge(r[6], pst[r[6]]), r[0], (f'<a href="proposal_form.html" class="tit">{r[1]}</a><span class="sub">{r[3]}</span>', 'class="l"'), r[2], badge(r[4], 'line'), r[5], (r[7], 'class="l"'), (r[8], 'class="l"'), r[9], (btn('견적관리로', 'btn-navy mini', 'inquiry_view.html') if r[6] in ('회신', '미팅') else btn('이력', 'btn-white mini', 'proposal_form.html'))] for r in prow]
+rows = [[badge(r[6], pst[r[6]]), r[0], (f'<a href="proposal_form.html" class="tit">{r[1]}</a><span class="sub">{r[3]}</span>', 'class="l"'), r[2], badge(r[4], 'line'), r[5], (r[7], 'class="l"'), (r[8], 'class="l"'), r[9], (btn('견적문의로', 'btn-navy mini', 'inquiry_view.html') if r[6] in ('회신', '미팅') else btn('이력', 'btn-white mini', 'proposal_form.html'))] for r in prow]
 inner = search_bar([['상태 전체'] + list(pst), ['채널 전체', '메일', '전화', '방문', '소개'], ['업종 전체', '제조', '병원', '물류', '교육', '콘텐츠 유통'], ['담당 전체', '유양희', '김기태']], '업체명, 사이트, 메모')
 inner += list_info(42, '이달 발송 <b>11</b>건 · 회신 <b>3</b>건 · 견적 전환 <b>1</b>건')
 inner += table(['상태', '번호', '업체명 / 사이트', '업종', '채널', '최근 접촉', '최근 메모', '다음 액션', '담당', '관리'], rows, check=True)
 inner += list_btn(btn('선택삭제', 'btn-red-line small') + btn('선택 → 타겟 그룹 저장', 'btn-white small'), btn('타겟 업체 등록', 'btn-main small', 'proposal_form.html'))
 inner += paging()
-page('proposal_list.html', '타겟 업체', 'estimate', stats([('발굴 업체', '42', '곳'), ('이달 제안 발송', '11', '건'), ('회신', '3', '건'), ('견적 전환', '1', '건', True)]) + box('타겟 업체 목록', inner, '접점 없는 업체를 발굴해 등록 → 업체에 맞춘 제안서(HTML) 발송 → 회신 오면 「견적관리로」 전환 · 타겟 그룹으로 묶으면 홍보 일괄 발송'), actions=btn('제안 업체 등록', 'btn-main', 'proposal_form.html'))
+page('proposal_list.html', '타겟 업체', 'sales', stats([('발굴 업체', '42', '곳'), ('이달 제안 발송', '11', '건'), ('회신', '3', '건'), ('견적 전환', '1', '건', True)]) + box('타겟 업체 목록', inner, '접점 없는 업체를 발굴해 등록 → 업체에 맞춘 제안서(HTML) 발송 → 회신 오면 「견적문의로」 전환 · 타겟 그룹으로 묶으면 홍보 일괄 발송'), actions=btn('제안 업체 등록', 'btn-main', 'proposal_form.html'))
 
 # 제안 업체 등록·상세
 pbasic = form_table([
@@ -127,9 +127,9 @@ plog = '''\t<ul class="comment-list">
 \t<form class="comment-write" data-demo>''' + sel(['메일', '전화', '방문', '기타'], 'sm') + '''<textarea placeholder="접촉 내용"></textarea><button type="submit" class="btn-navy">등록</button></form>
 '''
 pside = box('제안서', '<div style="padding:12px 16px;display:grid;gap:6px">' + btn('이 업체용 제안서 작성', 'btn-main', 'proposal_doc_form.html') + '</div>' + table(['번호', '발송', '수신', '조회', '문의', ''], [['PR2026-0031', '-', badge('임시저장', 'gray'), '-', '-', btn('수정', 'btn-white mini', 'proposal_doc_form.html')], ['PR2026-0022', '12-02', badge('수신완료', 'green'), '5', '1', btn('리포트', 'btn-navy mini', 'proposal_report.html')]]), 'DB 내용으로 HTML 제안서 생성 → 링크 발송 → 열람 시 수신 기록', nopad=True)
-pside += box('빠른 처리', '<div style="padding:12px 16px;display:grid;gap:6px">' + btn('견적관리로 전환', 'btn-navy', 'inquiry_view.html') + btn('회원(고객) 등록', 'btn-white', 'customer_form.html') + '</div>', nopad=True)
+pside += box('빠른 처리', '<div style="padding:12px 16px;display:grid;gap:6px">' + btn('견적으로 전환', 'btn-navy', 'inquiry_view.html') + btn('회원(고객) 등록', 'btn-white', 'customer_form.html') + '</div>', nopad=True)
 body = '<form data-demo>\n<div class="grid-side">\n<div>\n' + box('업체 정보', pbasic) + box('접촉 이력', plog) + '</div>\n<div>\n' + pside + '</div>\n</div>\n<div class="form-btn">' + btn('목록', 'btn-white', 'proposal_list.html') + '<button type="submit" class="btn-main">저장</button>' + btn('삭제', 'btn-red-line') + '</div>\n</form>\n'
-page('proposal_form.html', '타겟 상세', 'estimate', body)
+page('proposal_form.html', '타겟 상세', 'sales', body)
 
 # ---------------- AS·수정요청 ----------------
 rows = [
@@ -364,7 +364,7 @@ body = '<form data-demo data-autosave>\n' + box('문의 접수', form_table([
     ('기본 템플릿', '<div class="inline">' + sel(['간단 견적서', '상세 견적서', '회사소개서'], 'md') + btn('템플릿 관리', 'btn-white small', 'proposal_template.html') + '<span>견적서 새로 만들 때 미리 선택되는 템플릿</span></div>'),
     ('종료 처리', '<div class="inline"><span>마지막 상담 후</span>' + inp('', '90', 'xs') + '<span>일 지나면 자동 종료 (목록에서 숨김)</span></div>'),
 ])) + '</form>\n'
-page('inquiry_config.html', '견적 설정', 'inquiry', body)
+page('inquiry_config.html', '견적 설정', 'sales', body)
 
 body = '<form data-demo data-autosave>\n' + box('서버·호스팅', form_table([
     ('기본 서버', '<div class="inline">' + sel(['디딤 2번', '디딤 1번', '카페24'], 'sm') + '<span>신규 호스팅 등록 시 기본 선택</span></div>'),
