@@ -316,6 +316,9 @@
 	});
 	document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closePick(); });
 
+	/* ---------- 회원 등록 : + 사업자 추가 ---------- */
+	$$('[data-biz-add]').forEach(function(b){ b.addEventListener('click', function(e){ e.preventDefault(); var x = document.querySelector('[data-biz-extra]'); if(x){ x.hidden = false; b.hidden = true; } }); });
+
 	/* ---------- 행 클릭 → 상세 : tr[data-href] (링크·버튼·입력 클릭은 제외) ---------- */
 	document.addEventListener('click', function(e){
 		var tr = e.target.closest('tr[data-href]'); if(!tr) return;

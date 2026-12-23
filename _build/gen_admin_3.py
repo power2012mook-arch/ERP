@@ -24,14 +24,21 @@ acc = form_table([
     ('마이페이지', '<div class="chk-group"><label><input type="checkbox" checked> 사용</label><label><input type="checkbox" checked> 요청 등록 허용</label><label><input type="checkbox"> 결제 허용</label></div>', '포인트', '<div class="inline">' + inp('', '120', 'sm') + '<span>P</span></div>'),
     ('메모', '<textarea style="height:70px"></textarea>'),
 ], col2=True)
-biz = '''\t<table class="list-table">
-\t\t<thead><tr><th>#</th><th>사업자명</th><th>사업자번호</th><th>대표자</th><th>업태 / 종목</th><th>계산서 이메일</th><th>주소</th><th>기본</th><th></th></tr></thead>
-\t\t<tbody>
-\t\t<tr><td data-th="#">1</td><td data-th="사업자명">''' + inp('', '한빛교육(주)', 'md') + '''</td><td data-th="사업자번호">''' + inp('', '123-45-67890', 'sm') + '''</td><td data-th="대표자">''' + inp('', '박대표', 'sm') + '''</td><td data-th="업태 / 종목"><div class="inline">''' + inp('', '교육서비스', 'sm') + inp('', '학원', 'sm') + '''</div></td><td data-th="계산서 이메일">''' + inp('', 'tax@hanbit.co.kr', 'md') + '''</td><td data-th="주소"><div class="inline">''' + inp('', '서울시 강남구 테헤란로 123, 4층', 'lg') + btn('검색', 'btn-white mini') + '''</div></td><td data-th="기본"><input type="radio" name="bz" checked></td><td>''' + btn('삭제', 'btn-red-line mini') + '''</td></tr>
-\t\t<tr><td data-th="#">2</td><td data-th="사업자명">''' + inp('', '한빛어학원', 'md') + '''</td><td data-th="사업자번호">''' + inp('', '234-56-78901', 'sm') + '''</td><td data-th="대표자">''' + inp('', '박대표', 'sm') + '''</td><td data-th="업태 / 종목"><div class="inline">''' + inp('', '교육서비스', 'sm') + inp('', '어학원', 'sm') + '''</div></td><td data-th="계산서 이메일">''' + inp('', 'tax@hanbit.co.kr', 'md') + '''</td><td data-th="주소"><div class="inline">''' + inp('', '서울시 서초구 서초대로 45', 'lg') + btn('검색', 'btn-white mini') + '''</div></td><td data-th="기본"><input type="radio" name="bz"></td><td>''' + btn('삭제', 'btn-red-line mini') + '''</td></tr>
-\t\t</tbody>
-\t</table>
-\t<div class="list-btn"><div class="left">''' + btn('+ 사업자 추가', 'btn-white small') + '''</div><div class="right"><span class="fs-xs fc-gray">세금계산서는 사업자 단위로 발행됩니다</span></div></div>
+biz = form_table([
+    ('사업자명', inp('', '한빛교육(주)', 'md'), '사업자번호', '<div class="inline">' + inp('', '123-45-67890', 'sm') + btn('국세청 조회', 'btn-white mini') + '</div>'),
+    ('대표자', inp('', '박대표', 'sm'), '업태 / 종목', '<div class="inline">' + inp('', '교육서비스', 'sm') + inp('', '학원', 'sm') + '</div>'),
+    ('계산서 이메일', '<div class="inline">' + inp('', 'tax@hanbit.co.kr', 'md') + '<span class="fc-gray fs-xs">세금계산서 발행 시 수신</span></div>', '계산서 담당', '<div class="inline">' + inp('', '박지영', 'sm') + inp('', '010-1234-5678', 'sm') + '</div>'),
+    ('주소', '<div class="inline">' + inp('', '06234', 'sm') + btn('우편번호', 'btn-white mini') + inp('', '서울시 강남구 테헤란로 123', 'lg') + inp('', '4층', 'md') + '</div>'),
+    ('사업자등록증', '<div class="filebox"><input type="text" class="upload-name" readonly value="사업자등록증_한빛교육.pdf"><label class="btn-white mini" for="bizf">파일</label><input type="file" id="bizf"></div>', '발행 방식', sel(['전자세금계산서 (홈택스)', '현금영수증', '없음 (개인)'], 'md')),
+]) + '''\t<div class="biz-extra" data-biz-extra hidden>
+''' + form_table([
+    ('사업자명', inp('', '', 'md'), '사업자번호', '<div class="inline">' + inp('', '', 'sm') + btn('국세청 조회', 'btn-white mini') + '</div>'),
+    ('대표자', inp('', '', 'sm'), '업태 / 종목', '<div class="inline">' + inp('', '', 'sm') + inp('', '', 'sm') + '</div>'),
+    ('계산서 이메일', inp('', '', 'md'), '계산서 담당', '<div class="inline">' + inp('', '', 'sm') + inp('', '', 'sm') + '</div>'),
+    ('주소', '<div class="inline">' + inp('', '', 'sm') + btn('우편번호', 'btn-white mini') + inp('', '', 'lg') + inp('', '', 'md') + '</div>'),
+    ('용도', '<div class="inline">' + inp('', '', 'md', '예) 어학원 분원 · 특정 프로젝트 계산서용') + btn('이 사업자 삭제', 'btn-red-line mini') + '</div>'),
+]) + '''\t</div>
+\t<div class="list-btn"><div class="left">''' + btn('+ 사업자 추가', 'btn-white small', attrs='data-biz-add') + '''</div><div class="right"><span class="fs-xs fc-gray">계열사·분원처럼 계산서를 다른 사업자로 끊어야 할 때만 추가 · 프로젝트·청구에서 사업자 선택</span></div></div>
 '''
 contacts = table(['이름', '역할', '휴대전화', '이메일', '알림 수신', ''], [
     [inp('', '박지영', 'sm'), sel(['대표 담당', '기술 담당', '세금계산서 담당', '결제 담당']), inp('', '010-1234-5678', 'sm'), inp('', 'pjy@hanbit.co.kr', 'md'), '<div class="chk-group"><label><input type="checkbox" checked> 알림톡</label><label><input type="checkbox" checked> 이메일</label></div>', btn('삭제', 'btn-red-line mini')],
@@ -42,7 +49,7 @@ docs = table(['사업자', '종류', '제목', '파일', '발급일', '유효기
     [sel(['한빛교육(주)', '한빛어학원'], 'sm'), sel(['중소기업확인서', '사업자등록증', '법인등기부등본', '통장사본', '4대보험 가입자명부', '재무제표', '납세증명서', '직접 입력'], 'md'), inp('', '중소기업확인서 2026', 'md'), '<a href="#" class="fc-main">중소기업확인서_2026.pdf</a>', inp(typ='date', cls='sm', val='2026-04-01'), inp(typ='date', cls='sm', val='2027-03-31'), badge('유효', 'green'), inp('', 'AI바우처 제출용', 'sm'), btn('삭제', 'btn-red-line mini')],
     [sel(['한빛교육(주)', '한빛어학원'], 'sm'), sel(['4대보험 가입자명부', '사업자등록증', '법인등기부등본', '통장사본', '재무제표', '중소기업확인서', '납세증명서', '직접 입력'], 'md'), inp('', '4대보험 명부 10월', 'md'), '<a href="#" class="fc-main">4대보험_202610.pdf</a>', inp(typ='date', cls='sm', val='2026-10-08'), inp(typ='date', cls='sm', val='2026-11-08'), badge('만료', 'red'), inp('', '', 'sm'), btn('삭제', 'btn-red-line mini')],
 ]) + list_btn(btn('+ 서류 추가', 'btn-white small') + '<div class="filebox" style="width:320px"><input type="text" class="upload-name" readonly placeholder="파일 선택 후 행이 추가됩니다"><label class="btn-navy small" for="f10">파일 선택</label><input type="file" id="f10" multiple></div>', btn('선택 서류 zip', 'btn-white small') + '<span class="fs-xs fc-gray">고객 마이페이지에서 고객이 직접 올린 서류도 여기에 쌓입니다</span>')
-body = '<form data-demo>\n' + tabs([('c-acc', '회원 계정', acc), ('c-biz', '사업자 (2)', biz), ('c-con', '담당자 (2)', contacts), ('c-doc', '서류함 (3)', docs)]) + '<div class="form-btn">' + btn('목록', 'btn-white', 'customer_list.html') + '<button type="submit" class="btn-main">저장</button></div>\n</form>\n'
+body = '<form data-demo>\n' + tabs([('c-acc', '회원 계정', acc), ('c-biz', '사업자 · 세금계산서', biz), ('c-con', '담당자', contacts), ('c-doc', '서류함', docs)]) + '<div class="form-btn">' + btn('목록', 'btn-white', 'customer_list.html') + '<button type="submit" class="btn-main">저장</button></div>\n</form>\n'
 page('customer_form.html', '회원 등록', 'member', body, h2_small='한빛교육그룹 수정')
 
 vh = '''\t<div class="box">
@@ -60,6 +67,12 @@ body += tabs([
         ['P2025-0210', ('한빛어학원 홈페이지', 'class="l"'), '홈페이지', badge('완료', 'green'), ('5,500,000', 'class="r"'), '2025-09-01', btn('상세', 'btn-white mini', 'project_view.html')],
         ['P2024-0098', ('온라인 강의 신청 시스템', 'class="l"'), 'ERP·솔루션', badge('완료', 'green'), ('12,000,000', 'class="r"'), '2024-06-15', btn('상세', 'btn-white mini', 'project_view.html')],
     ])),
+    ('cv-contact', '사업자 · 담당자', form_table([
+        ('사업자', '<b>한빛교육(주)</b> · 123-45-67890 · 대표 박대표 · 교육서비스 / 학원', '발행 방식', '전자세금계산서 (홈택스)'),
+        ('계산서 이메일', 'tax@hanbit.co.kr', '계산서 담당', '박지영 · 010-1234-5678'),
+        ('주소', '(06234) 서울시 강남구 테헤란로 123, 4층', '사업자등록증', '<a href="#" class="fc-main"><i class="ti ti-file"></i> 사업자등록증_한빛교육.pdf</a>'),
+        ('대표 담당', '박지영 · 010-1234-5678 · pjy@hanbit.co.kr · 알림톡/이메일', '기술 담당', '이기술 · 010-2323-4545 · it@hanbit.co.kr · 이메일'),
+    ], col2=True) + list_btn('', btn('수정', 'btn-white small', 'customer_form.html'))),
     ('cv-svc', '이용 서비스', table(['서비스', '프로젝트', '내용', '기간', '잔여', '금액', '상태'], [
         [badge('호스팅', 'navy'), '한빛교육그룹 홈페이지', '디딤 2번 1G', '2026-12-01 ~ 2027-11-30', 'D-352', '165,000', badge('이용중', 'green')],
         [badge('도메인', 'blue'), '한빛교육그룹 홈페이지', 'hanbit.co.kr', '2026-12-01 ~ 2027-11-30', 'D-352', '22,000', badge('이용중', 'green')],
@@ -75,7 +88,6 @@ body += tabs([
         ['12-02', ('메인 팝업 교체', 'class="l"'), '이미지', '김기태', badge('완료', 'green')],
     ])),
     ('cv-cmt', '코멘트 (4)', '<p class="notice-box info" style="margin:12px 16px">직원 내부용 기록입니다. 회원(고객)에게는 보이지 않습니다. 전화·방문·협의 내용을 남겨두면 담당자가 바뀌어도 이어집니다.</p><form class="comment-write" data-demo style="grid-template-columns:120px 1fr auto"><select class="sm"><option>전화</option><option>방문</option><option>이메일</option><option>카카오톡</option><option>메모</option><option>주의</option></select><textarea placeholder="코멘트 (예: 12/13 전화 — 내년 2월 리뉴얼 예산 검토 중, 3월 초 다시 연락)"></textarea><div><button type="submit" class="btn-navy block">등록</button><div class="filebox mt10"><input type="text" class="upload-name" readonly placeholder="첨부"><label class="btn-white small" for="cc1">파일</label><input type="file" id="cc1"></div></div></form><ul class="comment-list"><li><span class="who">유양희<small>' + badge('주의', 'red') + '</small></span><span><b>계산서 메일은 반드시 tax@ 로.</b> 대표 메일로 보내면 못 받는다고 두 번 항의. (2026-11-20)</span><span class="date">11-20 15:10</span></li><li><span class="who">김기태<small>' + badge('전화', 'line') + '</small></span><span>2차 시안 색상 피드백 — 네이비 톤 선호, 사진은 자체 촬영본 제공 예정(12/18).</span><span class="date">12-12 17:30</span></li><li><span class="who">유양희<small>' + badge('방문', 'line') + '</small></span><span>계약 미팅. 내년 어학원 사이트도 같이 리뉴얼 희망 — 1월에 견적 요청 예정. 담당자 박지영 과장, 결정권자는 박대표.</span><span class="date">11-20 14:00</span></li><li><span class="who">유양희<small>' + badge('메모', 'line') + '</small></span><span>장기 고객(2023~). 결제 빠름. 호스팅 갱신은 매년 12월 초 알림만 보내면 바로 입금.</span><span class="date">2025-12-05</span></li></ul><div class="list-btn"><div class="left"></div><div class="right"><span class="fs-xs fc-gray">"주의" 구분은 목록과 상세 상단에 빨간 표시 · 결제·프로젝트 이력과 별개로 사람이 적는 기록</span></div></div>'),
-    ('cv-contact', '담당자·사업자', form_table([('대표 담당', '박지영 · 010-1234-5678 · pjy@hanbit.co.kr · 알림톡/이메일'), ('기술 담당', '이기술 · 010-2323-4545 · it@hanbit.co.kr · 이메일'), ('사업자 1 (기본)', '한빛교육(주) · 123-45-67890 · 박대표 · 교육서비스/학원 · tax@hanbit.co.kr'), ('사업자 2', '한빛어학원 · 234-56-78901 · 박대표 · 교육서비스/어학원')])),
     ('cv-log', '활동 로그', table(['일시', '구분', '내용'], [['12-12 09:10', badge('로그인', 'gray'), ('마이페이지 로그인 (121.x.x.x)', 'class="l"')], ['12-10 14:20', badge('요청', 'blue'), ('AS 요청 등록 R2026-0405', 'class="l"')], ['12-05 11:00', badge('입금', 'green'), ('중도금 입금 확인', 'class="l"')]])),
 ])
 page('customer_view.html', '회원 상세', 'member', body, actions=btn('안내 발송', 'btn-white') + btn('마이페이지로 로그인', 'btn-white', '../client/index.html') + btn('수정', 'btn-navy', 'customer_form.html') + btn('목록', 'btn-white', 'customer_list.html'))

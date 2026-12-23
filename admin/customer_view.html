@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>회원 상세 - 이지워크 ERP</title>
 
-<link rel="stylesheet" href="../assets/css/reset.css?v=202612232100">
-<link rel="stylesheet" href="../assets/css/common.css?v=202612232100">
-<link rel="stylesheet" href="../assets/css/layout.css?v=202612232100">
-<link rel="stylesheet" href="../assets/css/module.css?v=202612232100">
+<link rel="stylesheet" href="../assets/css/reset.css?v=202612232103">
+<link rel="stylesheet" href="../assets/css/common.css?v=202612232103">
+<link rel="stylesheet" href="../assets/css/layout.css?v=202612232103">
+<link rel="stylesheet" href="../assets/css/module.css?v=202612232103">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -130,11 +130,11 @@
 	<div class="box">
 	<ul class="tab">
 		<li class="on"><a href="#" data-tab="#cv-proj">프로젝트 (6)</a></li>
+		<li><a href="#" data-tab="#cv-contact">사업자 · 담당자</a></li>
 		<li><a href="#" data-tab="#cv-svc">이용 서비스</a></li>
 		<li><a href="#" data-tab="#cv-tax">계산서·입금</a></li>
 		<li><a href="#" data-tab="#cv-as">AS·요청 (12)</a></li>
 		<li><a href="#" data-tab="#cv-cmt">코멘트 (4)</a></li>
-		<li><a href="#" data-tab="#cv-contact">담당자·사업자</a></li>
 		<li><a href="#" data-tab="#cv-log">활동 로그</a></li>
 	</ul>
 	<div class="tab-con on" id="cv-proj">
@@ -178,6 +178,18 @@
 		</tr>
 		</tbody>
 	</table>
+	</div>
+	<div class="tab-con" id="cv-contact">
+	<table class="form-table col2">
+		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
+		<tbody>
+		<tr><th>사업자</th><td><b>한빛교육(주)</b> · 123-45-67890 · 대표 박대표 · 교육서비스 / 학원</td><th>발행 방식</th><td>전자세금계산서 (홈택스)</td></tr>
+		<tr><th>계산서 이메일</th><td>tax@hanbit.co.kr</td><th>계산서 담당</th><td>박지영 · 010-1234-5678</td></tr>
+		<tr><th>주소</th><td>(06234) 서울시 강남구 테헤란로 123, 4층</td><th>사업자등록증</th><td><a href="#" class="fc-main"><svg class="ti ti-file"><use href="../assets/icons/sprite.svg#file"/></svg> 사업자등록증_한빛교육.pdf</a></td></tr>
+		<tr><th>대표 담당</th><td>박지영 · 010-1234-5678 · pjy@hanbit.co.kr · 알림톡/이메일</td><th>기술 담당</th><td>이기술 · 010-2323-4545 · it@hanbit.co.kr · 이메일</td></tr>
+		</tbody>
+	</table>
+		<div class="list-btn"><div class="left"></div><div class="right"><a href="customer_form.html" class="btn-white small" >수정</a></div></div>
 	</div>
 	<div class="tab-con" id="cv-svc">
 	<table class="list-table">
@@ -292,17 +304,6 @@
 	</div>
 	<div class="tab-con" id="cv-cmt">
 <p class="notice-box info" style="margin:12px 16px">직원 내부용 기록입니다. 회원(고객)에게는 보이지 않습니다. 전화·방문·협의 내용을 남겨두면 담당자가 바뀌어도 이어집니다.</p><form class="comment-write" data-demo style="grid-template-columns:120px 1fr auto"><select class="sm"><option>전화</option><option>방문</option><option>이메일</option><option>카카오톡</option><option>메모</option><option>주의</option></select><textarea placeholder="코멘트 (예: 12/13 전화 — 내년 2월 리뉴얼 예산 검토 중, 3월 초 다시 연락)"></textarea><div><button type="submit" class="btn-navy block">등록</button><div class="filebox mt10"><input type="text" class="upload-name" readonly placeholder="첨부"><label class="btn-white small" for="cc1">파일</label><input type="file" id="cc1"></div></div></form><ul class="comment-list"><li><span class="who">유양희<small><span class="badge red">주의</span></small></span><span><b>계산서 메일은 반드시 tax@ 로.</b> 대표 메일로 보내면 못 받는다고 두 번 항의. (2026-11-20)</span><span class="date">11-20 15:10</span></li><li><span class="who">김기태<small><span class="badge line">전화</span></small></span><span>2차 시안 색상 피드백 — 네이비 톤 선호, 사진은 자체 촬영본 제공 예정(12/18).</span><span class="date">12-12 17:30</span></li><li><span class="who">유양희<small><span class="badge line">방문</span></small></span><span>계약 미팅. 내년 어학원 사이트도 같이 리뉴얼 희망 — 1월에 견적 요청 예정. 담당자 박지영 과장, 결정권자는 박대표.</span><span class="date">11-20 14:00</span></li><li><span class="who">유양희<small><span class="badge line">메모</span></small></span><span>장기 고객(2023~). 결제 빠름. 호스팅 갱신은 매년 12월 초 알림만 보내면 바로 입금.</span><span class="date">2025-12-05</span></li></ul><div class="list-btn"><div class="left"></div><div class="right"><span class="fs-xs fc-gray">"주의" 구분은 목록과 상세 상단에 빨간 표시 · 결제·프로젝트 이력과 별개로 사람이 적는 기록</span></div></div>	</div>
-	<div class="tab-con" id="cv-contact">
-	<table class="form-table">
-		<colgroup><col style="width:160px"><col></colgroup>
-		<tbody>
-		<tr><th>대표 담당</th><td>박지영 · 010-1234-5678 · pjy@hanbit.co.kr · 알림톡/이메일</td></tr>
-		<tr><th>기술 담당</th><td>이기술 · 010-2323-4545 · it@hanbit.co.kr · 이메일</td></tr>
-		<tr><th>사업자 1 (기본)</th><td>한빛교육(주) · 123-45-67890 · 박대표 · 교육서비스/학원 · tax@hanbit.co.kr</td></tr>
-		<tr><th>사업자 2</th><td>한빛어학원 · 234-56-78901 · 박대표 · 교육서비스/어학원</td></tr>
-		</tbody>
-	</table>
-	</div>
 	<div class="tab-con" id="cv-log">
 	<table class="list-table">
 		<thead><tr>
@@ -435,6 +436,6 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
 	</div>
 </div>
-<script src="../assets/js/ui.js?v=202612232100"></script>
+<script src="../assets/js/ui.js?v=202612232103"></script>
 </body>
 </html>
