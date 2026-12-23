@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>프로젝트 설정 - 이지워크 ERP</title>
+<title>프로젝트 설정 · 진행단계 - 이지워크 ERP</title>
 
-<link rel="stylesheet" href="../assets/css/reset.css?v=202612231944">
-<link rel="stylesheet" href="../assets/css/common.css?v=202612231944">
-<link rel="stylesheet" href="../assets/css/layout.css?v=202612231944">
-<link rel="stylesheet" href="../assets/css/module.css?v=202612231944">
+<link rel="stylesheet" href="../assets/css/reset.css?v=202612231946">
+<link rel="stylesheet" href="../assets/css/common.css?v=202612231946">
+<link rel="stylesheet" href="../assets/css/layout.css?v=202612231946">
+<link rel="stylesheet" href="../assets/css/module.css?v=202612231946">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -117,16 +117,18 @@
 		</ul>
 		<b>설정</b>
 		<ul>
-			<li class="on"><a href="project_config.html">프로젝트 설정</a></li>
+			<li class="on"><a href="project_config.html">진행단계</a></li>
+			<li><a href="project_config_kind.html">구분</a></li>
+			<li><a href="project_config_label.html">라벨</a></li>
+			<li><a href="project_config_default.html">기본값</a></li>
 		</ul>
 	</div>
 </aside>
 <!-- #content : 본문 -->
 <main id="content">
-	<div class="page-head"><h2>프로젝트 설정<small></small></h2><div class="actions"><a href="#" class="btn-main" >단계 추가</a><a href="#" class="btn-main" >구분 추가</a><a href="#" class="btn-main" >라벨 추가</a></div></div>
+	<div class="page-head"><h2>프로젝트 설정 · 진행단계<small></small></h2><div class="actions"><a href="#" class="btn-main" >단계 추가</a></div></div>
 <form data-demo>
 	<div class="box">
-		<div class="box-head"><h3>진행단계</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
 	<table class="list-table">
 		<thead><tr>
@@ -205,161 +207,6 @@
 		</tbody>
 	</table>
 		<p class="note">순서대로 진행 흐름(스텝)에 표시 · 색상은 목록 배지</p>
-		</div>
-	</div>
-	<div class="box">
-		<div class="box-head"><h3>구분</h3><div class="inline"></div></div>
-		<div class="box-body nopad">
-	<table class="list-table">
-		<thead><tr>
-			<th>순서</th>
-			<th>코드</th>
-			<th class="grow">이름</th>
-			<th>색상</th>
-			<th>사용</th>
-			<th data-nosort>비고</th>
-		</tr></thead>
-		<tbody>
-		<tr>
-			<td data-th="순서"><div class="inline"><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><input type="text" name="" value="1" class="sm" placeholder=""></div></td>
-			<td data-th="코드"><input type="text" name="" value="web" class="sm" placeholder=""></td>
-			<td data-th="이름" class="l"><input type="text" name="" value="홈페이지" class="md" placeholder=""></td>
-			<td data-th="색상"><span class="badge line">홈페이지</span></td>
-			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
-		</tr>
-		<tr>
-			<td data-th="순서"><div class="inline"><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><input type="text" name="" value="2" class="sm" placeholder=""></div></td>
-			<td data-th="코드"><input type="text" name="" value="shop" class="sm" placeholder=""></td>
-			<td data-th="이름" class="l"><input type="text" name="" value="쇼핑몰" class="md" placeholder=""></td>
-			<td data-th="색상"><span class="badge line">쇼핑몰</span></td>
-			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
-		</tr>
-		<tr>
-			<td data-th="순서"><div class="inline"><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><input type="text" name="" value="3" class="sm" placeholder=""></div></td>
-			<td data-th="코드"><input type="text" name="" value="erp" class="sm" placeholder=""></td>
-			<td data-th="이름" class="l"><input type="text" name="" value="ERP·솔루션" class="md" placeholder=""></td>
-			<td data-th="색상"><span class="badge line">ERP·솔루션</span></td>
-			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
-		</tr>
-		<tr>
-			<td data-th="순서"><div class="inline"><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><input type="text" name="" value="4" class="sm" placeholder=""></div></td>
-			<td data-th="코드"><input type="text" name="" value="app" class="sm" placeholder=""></td>
-			<td data-th="이름" class="l"><input type="text" name="" value="앱" class="md" placeholder=""></td>
-			<td data-th="색상"><span class="badge line">앱</span></td>
-			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
-		</tr>
-		<tr>
-			<td data-th="순서"><div class="inline"><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><input type="text" name="" value="5" class="sm" placeholder=""></div></td>
-			<td data-th="코드"><input type="text" name="" value="maint" class="sm" placeholder=""></td>
-			<td data-th="이름" class="l"><input type="text" name="" value="유지보수" class="md" placeholder=""></td>
-			<td data-th="색상"><span class="badge line">유지보수</span></td>
-			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
-		</tr>
-		<tr>
-			<td data-th="순서"><div class="inline"><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><input type="text" name="" value="6" class="sm" placeholder=""></div></td>
-			<td data-th="코드"><input type="text" name="" value="etc" class="sm" placeholder=""></td>
-			<td data-th="이름" class="l"><input type="text" name="" value="기타" class="md" placeholder=""></td>
-			<td data-th="색상"><span class="badge line">기타</span></td>
-			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
-		</tr>
-		</tbody>
-	</table>
-		</div>
-	</div>
-	<div class="box">
-		<div class="box-head"><h3>라벨 (프로젝트명 옆 아이콘)</h3><div class="inline"></div></div>
-		<div class="box-body nopad">
-	<table class="list-table">
-		<thead><tr>
-			<th>순서</th>
-			<th>코드</th>
-			<th class="grow">아이콘명</th>
-			<th>글자색</th>
-			<th>배경색</th>
-			<th>이미지</th>
-			<th>미리보기</th>
-			<th>사용</th>
-			<th data-nosort>비고</th>
-		</tr></thead>
-		<tbody>
-		<tr>
-			<td data-th="순서"><div class="inline"><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><input type="text" name="" value="1" class="sm" placeholder=""></div></td>
-			<td data-th="코드"><input type="text" name="" value="sme_growth" class="sm" placeholder=""></td>
-			<td data-th="아이콘명" class="l"><input type="text" name="" value="중소성장서비스" class="md" placeholder=""></td>
-			<td data-th="글자색"><div class="inline"><input type="color" value="#ffffff"><input type="text" name="" value="#ffffff" class="sm" placeholder=""></div></td>
-			<td data-th="배경색"><div class="inline"><input type="color" value="#1d4ed8"><input type="text" name="" value="#1d4ed8" class="sm" placeholder=""></div></td>
-			<td data-th="이미지"><div class="filebox"><input type="text" class="upload-name" readonly value=""><label class="btn-white mini" for="lb-sme_growth">선택</label><input type="file" id="lb-sme_growth"></div></td>
-			<td data-th="미리보기"><span class="plabel" style="color:#ffffff;background:#1d4ed8">중소성장서비스</span></td>
-			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
-		</tr>
-		<tr>
-			<td data-th="순서"><div class="inline"><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><input type="text" name="" value="2" class="sm" placeholder=""></div></td>
-			<td data-th="코드"><input type="text" name="" value="voucher" class="sm" placeholder=""></td>
-			<td data-th="아이콘명" class="l"><input type="text" name="" value="바우처" class="md" placeholder=""></td>
-			<td data-th="글자색"><div class="inline"><input type="color" value="#ffffff"><input type="text" name="" value="#ffffff" class="sm" placeholder=""></div></td>
-			<td data-th="배경색"><div class="inline"><input type="color" value="#15803d"><input type="text" name="" value="#15803d" class="sm" placeholder=""></div></td>
-			<td data-th="이미지"><div class="filebox"><input type="text" class="upload-name" readonly value=""><label class="btn-white mini" for="lb-voucher">선택</label><input type="file" id="lb-voucher"></div></td>
-			<td data-th="미리보기"><span class="plabel" style="color:#ffffff;background:#15803d">바우처</span></td>
-			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
-		</tr>
-		<tr>
-			<td data-th="순서"><div class="inline"><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><input type="text" name="" value="3" class="sm" placeholder=""></div></td>
-			<td data-th="코드"><input type="text" name="" value="gov" class="sm" placeholder=""></td>
-			<td data-th="아이콘명" class="l"><input type="text" name="" value="정부지원" class="md" placeholder=""></td>
-			<td data-th="글자색"><div class="inline"><input type="color" value="#1e2d3b"><input type="text" name="" value="#1e2d3b" class="sm" placeholder=""></div></td>
-			<td data-th="배경색"><div class="inline"><input type="color" value="#fde68a"><input type="text" name="" value="#fde68a" class="sm" placeholder=""></div></td>
-			<td data-th="이미지"><div class="filebox"><input type="text" class="upload-name" readonly value=""><label class="btn-white mini" for="lb-gov">선택</label><input type="file" id="lb-gov"></div></td>
-			<td data-th="미리보기"><span class="plabel" style="color:#1e2d3b;background:#fde68a">정부지원</span></td>
-			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
-		</tr>
-		<tr>
-			<td data-th="순서"><div class="inline"><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><input type="text" name="" value="4" class="sm" placeholder=""></div></td>
-			<td data-th="코드"><input type="text" name="" value="urgent" class="sm" placeholder=""></td>
-			<td data-th="아이콘명" class="l"><input type="text" name="" value="긴급" class="md" placeholder=""></td>
-			<td data-th="글자색"><div class="inline"><input type="color" value="#ffffff"><input type="text" name="" value="#ffffff" class="sm" placeholder=""></div></td>
-			<td data-th="배경색"><div class="inline"><input type="color" value="#dc2626"><input type="text" name="" value="#dc2626" class="sm" placeholder=""></div></td>
-			<td data-th="이미지"><div class="filebox"><input type="text" class="upload-name" readonly value=""><label class="btn-white mini" for="lb-urgent">선택</label><input type="file" id="lb-urgent"></div></td>
-			<td data-th="미리보기"><span class="plabel" style="color:#ffffff;background:#dc2626">긴급</span></td>
-			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
-		</tr>
-		<tr>
-			<td data-th="순서"><div class="inline"><svg class="ti ti-grip-vertical fc-gray"><use href="../assets/icons/sprite.svg#grip-vertical"/></svg><input type="text" name="" value="5" class="sm" placeholder=""></div></td>
-			<td data-th="코드"><input type="text" name="" value="partner" class="sm" placeholder=""></td>
-			<td data-th="아이콘명" class="l"><input type="text" name="" value="협력사 외주" class="md" placeholder=""></td>
-			<td data-th="글자색"><div class="inline"><input type="color" value="#1e2d3b"><input type="text" name="" value="#1e2d3b" class="sm" placeholder=""></div></td>
-			<td data-th="배경색"><div class="inline"><input type="color" value="#e5e7eb"><input type="text" name="" value="#e5e7eb" class="sm" placeholder=""></div></td>
-			<td data-th="이미지"><div class="filebox"><input type="text" class="upload-name" readonly value="partner.png"><label class="btn-white mini" for="lb-partner">선택</label><input type="file" id="lb-partner"></div></td>
-			<td data-th="미리보기"><span class="plabel" style="color:#1e2d3b;background:#e5e7eb">협력사 외주</span></td>
-			<td data-th="사용"><input type="checkbox" checked></td>
-			<td data-th="비고"><a href="#" class="btn-red-line mini" >삭제</a></td>
-		</tr>
-		</tbody>
-	</table>
-		<p class="note">이미지를 넣으면 글자 대신 이미지 아이콘 · 프로젝트 등록에서 여러 개 선택 가능 · 목록·상세·마이페이지 프로젝트명 옆에 표시</p>
-		</div>
-	</div>
-	<div class="box">
-		<div class="box-head"><h3>기본값</h3><div class="inline"></div></div>
-		<div class="box-body nopad">
-	<table class="form-table">
-		<colgroup><col style="width:160px"><col></colgroup>
-		<tbody>
-		<tr><th>기본 부가세</th><td><div class="chk-group"><label><input type="radio" name="v" checked> 별도</label><label><input type="radio" name="v"> 포함</label></div></td></tr>
-		<tr><th>기본 결제 조건</th><td><input type="text" name="" value="계약금 30% / 중도금 30% / 잔금 40%" class="lg" placeholder=""></td></tr>
-		<tr><th>프로젝트 번호 형식</th><td><div class="inline"><input type="text" name="" value="P{YYYY}-{0000}" class="md" placeholder=""><span>→ P2026-0031</span></div></td></tr>
-		<tr><th>고객 공개 기본</th><td><div class="chk-group"><label><input type="checkbox" checked> 진행단계</label><label><input type="checkbox" checked> 일정</label><label><input type="checkbox"> 담당자 연락처</label><label><input type="checkbox" checked> 시안·파일</label></div><span class="help">마이페이지에 기본으로 보여줄 항목. 프로젝트별로 바꿀 수 있습니다.</span></td></tr>
-		</tbody>
-	</table>
 		</div>
 	</div>
 <div class="form-btn"><button type="submit" class="btn-main">저장</button></div>
@@ -469,6 +316,6 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
 	</div>
 </div>
-<script src="../assets/js/ui.js?v=202612231944"></script>
+<script src="../assets/js/ui.js?v=202612231946"></script>
 </body>
 </html>

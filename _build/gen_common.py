@@ -33,7 +33,7 @@ GNB3 = [
 ]
 
 SUBTABS = {
-    'project':     [('프로젝트 목록','project_list.html'),('신규등록','project_form.html'),('프로젝트 상세','project_view.html'),('일정표','project_schedule.html'),('프로젝트 설정','project_config.html')],
+    'project':     [('프로젝트 목록','project_list.html'),('신규등록','project_form.html'),('프로젝트 상세','project_view.html'),('일정표','project_schedule.html'),('진행단계','project_config.html'),('구분','project_config_kind.html'),('라벨','project_config_label.html'),('기본값','project_config_default.html')],
     'inquiry':     [('견적문의','inquiry_list.html'),('문의 상세','inquiry_view.html'),('견적·제안서','estimate_list.html'),('견적 설정','inquiry_config.html')],
     'estimate':    [('타겟 업체','proposal_list.html'),('제안서','proposal_doc_list.html'),('홍보 발송','proposal_promo.html'),('템플릿','proposal_template.html'),('포트폴리오','portfolio_list.html'),('회사 정보','company_profile.html'),('영업 통계','proposal_stats.html'),('제안 설정','proposal_config.html')],
     'maintenance': [('요청 (AS·수정)','as_list.html'),('정액 계약','maintenance_list.html'),('만료 예정','maintenance_expire.html'),('견적·명세서','maintenance_estimate_list.html'),('요금표','maintenance_price.html'),('유지보수 설정','as_config.html')],
@@ -301,7 +301,7 @@ SITE_MENU = [
 
 
 MENU_GROUPS = {
-    'project':     [('프로젝트', ['프로젝트 목록']), ('일정표', ['일정표']), ('설정', ['프로젝트 설정'])],
+    'project':     [('프로젝트', ['프로젝트 목록']), ('일정표', ['일정표']), ('설정', ['진행단계', '구분', '라벨', '기본값'])],
     'inquiry':     [('견적관리', ['견적문의', '견적·제안서']), ('설정', ['견적 설정'])],
     'estimate':    [('제안', ['타겟 업체', '제안서', '홍보 발송']), ('자료', ['템플릿', '포트폴리오', '회사 정보']), ('통계', ['영업 통계']), ('설정', ['제안 설정'])],
     'maintenance': [('유지보수', ['요청 (AS·수정)', '정액 계약', '만료 예정']), ('견적', ['견적·명세서']), ('설정', ['요금표', '유지보수 설정'])],
