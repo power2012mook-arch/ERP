@@ -353,7 +353,7 @@ POP_CMT_TPL = """<div class="pop" id="pop-cmt-tpl">
 	<div class="pop-box">
 		<div class="pop-head"><h3>자주 쓰는 메시지</h3><button type="button" class="pop-close">&times;</button></div>
 		<div class="pop-body nopad">
-			<div class="search-bar"><select class="sm"><option>전체</option><option>프로젝트</option><option>유지보수</option><option>견적</option><option>안내</option></select><input type="text" class="grow" placeholder="메시지 검색"><button type="button" class="btn-navy">검색</button></div>
+			<div class="search-bar"><select class="sm"><option>모듈 전체</option><option>공통</option><option>프로젝트</option><option>영업관리</option><option>유지보수</option><option>서버관리</option><option>회원관리</option><option>장부</option></select><input type="text" class="grow" placeholder="메시지 검색"><button type="button" class="btn-navy">검색</button></div>
 			<ul class="tpl-list">
 				<li data-tpl="1차 시안을 업로드했습니다. 마이페이지에서 확인 후 의견 남겨주세요."><b>시안 확인 요청</b><span>1차 시안을 업로드했습니다. 마이페이지에서 확인 후 의견 남겨주세요.</span><button type="button" class="btn-main small">선택</button></li>
 				<li data-tpl="원고(회사소개·제품 사진·연혁)를 마이페이지 파일함에 올려주시면 작업을 이어가겠습니다."><b>원고 요청</b><span>원고(회사소개·제품 사진·연혁)를 마이페이지 파일함에 올려주시면 작업을 이어가겠습니다.</span><button type="button" class="btn-main small">선택</button></li>
