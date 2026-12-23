@@ -121,14 +121,15 @@ send = form_table([
     ('제안서 링크', '<span class="readonly">https://erp.easywork.kr/p/aB3kZ9 (발송 시 생성 · 열람 시 수신 기록 · 유효 30일)</span>'),
 ])
 def doc_compose(mode):
-    """문서 구성 체크 — 간단 견적이면 메뉴·금액만, 제안서면 전부"""
+    """문서 구성 = 템플릿 선택 (버튼) → 포함 섹션 체크가 따라옴"""
     full = mode == 'proposal'
-    secs = [('회사소개', True), ('현 사이트 진단', True), ('기획·디자인·프로그램 제안', True), ('메뉴 구성·금액', True), ('서버·부가', True), ('최종 금액', True), ('레퍼런스(포트폴리오)', True), ('연혁·납품사례', True), ('문의 폼', True)]
-    simple = {'메뉴 구성·금액', '최종 금액', '문의 폼'}
-    intro = {'회사소개', '레퍼런스(포트폴리오)', '연혁·납품사례'}
-    chk = ''.join(f'<label><input type="checkbox" data-sec="{n}"{" checked" if (full or n in simple) else ""}> {n}</label>' for n, _ in secs)
-    presets = '<div class="btn-toggle" data-doc-preset>' + f'<button type="button"{"" if full else " class=on"} data-secs="{"|".join(simple)}">간단 견적</button>' + f'<button type="button"{" class=on" if full else ""} data-secs="{"|".join(n for n, _ in secs)}">상세 제안</button>' + f'<button type="button" data-secs="{"|".join(intro)}">회사소개</button></div>'
-    return box('문서 구성', form_table([('구성 선택', presets + '<span class="help">버튼은 아래 체크를 한 번에 세팅하는 단축키 · 누른 뒤 섹션을 더하거나 빼면 그게 최종</span>'), ('포함 섹션', '<div class="chk-group">' + chk + '</div><span class="help">체크한 섹션만 HTML·PDF에 나갑니다 · 아래 입력 박스도 체크에 맞춰 열립니다</span>')]), '견적서와 제안서는 같은 문서 — 섹션 구성만 다름')
+    secs = [(n, True) for n in SECS]
+    use = ('제안', '공용') if full else ('견적', '공용')
+    tpls = [t for t in TEMPLATES if t[2] in use]
+    cur = tpls[0]
+    chk = ''.join(f'<label><input type="checkbox" data-sec="{n}"{" checked" if n in cur[3] else ""}> {n}</label>' for n, _ in secs)
+    presets = '<div class="btn-toggle" data-doc-preset>' + ''.join(f'<button type="button"{" class=on" if t is cur else ""} data-secs="{"|".join(t[3])}">{t[1]}</button>' for t in tpls) + '</div>' + btn('템플릿 관리', 'btn-white small ml10', 'proposal_template.html')
+    return box('문서 구성', form_table([('템플릿', '<div class="inline">' + presets + '</div><span class="help">템플릿을 고르면 포함 섹션·기본 문구가 채워집니다 · 아래에서 섹션을 더하거나 빼면 이 문서에만 적용</span>'), ('포함 섹션', '<div class="chk-group">' + chk + '</div><span class="help">체크한 섹션만 HTML·PDF에 나갑니다 · 아래 입력 박스도 체크에 맞춰 열립니다</span>')]), '견적서와 제안서는 같은 문서 — 섹션 구성만 다름')
 
 def build_doc_form(mode):
     inbound = mode == 'estimate'
@@ -199,24 +200,29 @@ body = stats([('홍보 캠페인', '12', '건', True), ('이달 발송', '2', '�
 body += box('홍보 발송 목록', inner, '타겟 그룹에 같은 제안서(HTML)를 일괄 발송 — 수신처마다 개별 링크라 누가 열었는지 각각 기록')
 page('proposal_promo.html', '홍보 발송', 'estimate', body, actions=btn('홍보 등록', 'btn-main', attrs='data-pop="#pop-promo"'), extra_pop=pop)
 
-# ---------------- 템플릿 ----------------
-rows = [
-    [badge('사용', 'green'), 'tpl_web_new', ('홈페이지 제작 제안서', 'class="l"'), '제조·일반', '기획·디자인·프로그램 기본 문구 + 메뉴 템플릿', '18회', '12-01', btn('수정', 'btn-white mini', attrs='data-pop="#pop-tpl"') + ' ' + btn('복사', 'btn-white mini')],
-    [badge('사용', 'green'), 'tpl_web_renew', ('홈페이지 리뉴얼 제안서', 'class="l"'), '전 업종', '현 사이트 문제점 섹션 포함', '41회', '11-20', btn('수정', 'btn-white mini', attrs='data-pop="#pop-tpl"') + ' ' + btn('복사', 'btn-white mini')],
-    [badge('사용', 'green'), 'tpl_shop', ('쇼핑몰 구축 제안서', 'class="l"'), '유통·브랜드', 'PG·배송·재고 섹션', '9회', '10-05', btn('수정', 'btn-white mini', attrs='data-pop="#pop-tpl"') + ' ' + btn('복사', 'btn-white mini')],
-    [badge('사용', 'green'), 'tpl_hospital', ('병원 홈페이지 제안서', 'class="l"'), '병원·의원', '의료광고 심의 안내 포함', '14회', '11-02', btn('수정', 'btn-white mini', attrs='data-pop="#pop-tpl"') + ' ' + btn('복사', 'btn-white mini')],
-    [badge('사용', 'green'), 'tpl_erp', ('ERP 도입 제안서', 'class="l"'), '기존 고객', '이지워크 기능표', '3회', '12-10', btn('수정', 'btn-white mini', attrs='data-pop="#pop-tpl"') + ' ' + btn('복사', 'btn-white mini')],
-    [badge('사용', 'green'), 'tpl_company', ('회사소개서', 'class="l"'), '전 업종', '회사정보 + 전체 포트폴리오', '27회', '09-15', btn('수정', 'btn-white mini', attrs='data-pop="#pop-tpl"') + ' ' + btn('복사', 'btn-white mini')],
-    [badge('중지', 'gray'), 'tpl_app', ('앱 개발 제안서', 'class="l"'), '-', '', '0회', '08-01', btn('수정', 'btn-white mini', attrs='data-pop="#pop-tpl"')],
+# ---------------- 템플릿 (= 섹션 구성 + 기본 문구 + 발송 문구) ----------------
+SECS = ['회사소개', '현 사이트 진단', '기획·디자인·프로그램 제안', '메뉴 구성·금액', '서버·부가', '최종 금액', '레퍼런스(포트폴리오)', '연혁·납품사례', '문의 폼']
+TEMPLATES = [  # (코드, 이름, 용도, 포함 섹션)
+    ('tpl_quote', '간단 견적서', '견적', ['메뉴 구성·금액', '최종 금액', '문의 폼']),
+    ('tpl_quote_full', '상세 견적서', '견적', ['회사소개', '메뉴 구성·금액', '서버·부가', '최종 금액', '레퍼런스(포트폴리오)', '문의 폼']),
+    ('tpl_web_renew', '홈페이지 리뉴얼 제안서', '제안', SECS),
+    ('tpl_web_new', '홈페이지 제작 제안서', '제안', [x for x in SECS if x != '현 사이트 진단']),
+    ('tpl_shop', '쇼핑몰 구축 제안서', '제안', SECS),
+    ('tpl_hospital', '병원 홈페이지 제안서', '제안', SECS),
+    ('tpl_erp', 'ERP 도입 제안서', '제안', [x for x in SECS if x != '메뉴 구성·금액']),
+    ('tpl_company', '회사소개서', '공용', ['회사소개', '레퍼런스(포트폴리오)', '연혁·납품사례']),
 ]
-inner = table(['상태', '코드', '템플릿명', '대상 업종', '구성', '사용', '수정일', '관리'], rows) + list_btn(btn('+ 템플릿 추가', 'btn-white small', attrs='data-pop="#pop-tpl"'), '')
+rows = [[badge('사용', 'green'), badge(u, 'navy' if u == '제안' else ('blue' if u == '견적' else 'line')), (n, 'class="l"'), (' · '.join(sc), 'class="l"'), f'{len(sc)}개', btn('수정', 'btn-white mini', attrs='data-pop="#pop-tpl"') + ' ' + btn('복사', 'btn-white mini')] for c, n, u, sc in TEMPLATES]
+inner = table(['상태', '용도', '템플릿명', '포함 섹션 (순서대로)', '섹션 수', '관리'], rows) + list_btn(btn('+ 템플릿 추가', 'btn-white small', attrs='data-pop="#pop-tpl"'), '')
+sec_rows = ''.join(f'<li><i class="ti ti-grip-vertical fc-gray"></i><label><input type="checkbox" checked> {n}</label></li>' for n in SECS) + '<li class="add">' + btn('+ 자유 섹션 추가 (제목 + 내용)', 'btn-white small') + '</li>'
 pop = popup('pop-tpl', '템플릿 · 홈페이지 리뉴얼 제안서', '<form data-demo>' + tabs([
+    ('tp0', '포함 섹션', form_table([('용도', '<div class="chk-group"><label><input type="radio" name="tu"> 견적</label><label><input type="radio" name="tu" checked> 제안</label><label><input type="radio" name="tu"> 공용</label></div><span class="help">견적서 작성에는 견적·공용, 제안서 작성에는 제안·공용 템플릿이 버튼으로 나옵니다</span>'), ('섹션 · 순서', '<ul class="sec-order">' + sec_rows + '</ul><span class="help">체크한 섹션만 문서에 나가고, 드래그로 순서를 바꿉니다 · 섹션 종류는 고정, 자유 섹션은 제목+에디터</span>')])),
     ('tp1', '기본', form_table([('코드', inp('', 'tpl_web_renew', 'sm'), '템플릿명', inp('', '홈페이지 리뉴얼 제안서', 'md')), ('대상 업종', '<div class="chk-group"><label><input type="checkbox" checked> 전 업종</label><label><input type="checkbox"> 제조</label><label><input type="checkbox"> 병원</label><label><input type="checkbox"> 교육</label><label><input type="checkbox"> 유통</label></div>', '사용', '<div class="chk-group"><label><input type="checkbox" checked> 사용</label></div>'), ('섹션 구성', '<div class="chk-group"><label><input type="checkbox" checked> 회사소개</label><label><input type="checkbox" checked> 현 사이트 진단</label><label><input type="checkbox" checked> 기획·디자인·프로그램 제안</label><label><input type="checkbox" checked> 메뉴 구성·금액</label><label><input type="checkbox" checked> 서버·부가</label><label><input type="checkbox" checked> 포트폴리오</label><label><input type="checkbox" checked> 연혁·납품사례</label><label><input type="checkbox" checked> 문의 폼</label></div>')], col2=True)),
     ('tp2', '기본 문구', form_table([('기획', '<textarea style="height:70px">현재 사이트는 {진단 요약}. {업체명}의 {업종} 특성에 맞춰 …</textarea>'), ('디자인', '<textarea style="height:70px">…</textarea>'), ('프로그램', '<textarea style="height:70px">이지워크 CMS 기반 …</textarea>'), ('AI 지시문', '<textarea style="height:70px">타겟 업체의 업종·현 사이트 상태·요구사항과 회사정보, 선택된 레퍼런스를 참고해 각 섹션을 존댓말 3~5문장으로 작성. 과장 금지, 숫자는 입력값만 사용.</textarea>')])),
     ('tp3', '메뉴 템플릿', '<textarea style="height:160px;font-family:monospace">회사소개\n- 인사말\n- 연혁\n- 오시는길\n제품소개 | | 프로그램 | | 카테고리·검색\n고객지원\n- 공지사항 | | 프로그램\n- 문의하기 | | 프로그램</textarea>'),
     ('tp4', '발송 문구', form_table([('메일 제목', inp('', '[이지워크] {업체명} 홈페이지 리뉴얼 제안서', 'lg')), ('메일 내용', '<textarea style="height:80px">안녕하세요, {업체명} {담당자명}님. …\n{제안서 링크}</textarea>'), ('알림톡', '<textarea style="height:50px">[이지워크] {업체명}님께 제안서를 보내드립니다. {제안서 링크}</textarea>'), ('문자', '<textarea style="height:40px">[이지워크] 제안서 {제안서 링크}</textarea>')])),
 ]) + '</form>', size='lg')
-body = box('제안서 템플릿', inner, '템플릿 = 섹션 구성 + 기본 문구 + 메뉴 템플릿 + 발송 문구 · 치환자 {업체명} {담당자명} {제안서 링크}') + box('치환자', table(['치환자', '내용', '출처'], [['{업체명} {담당자명} {담당자이메일}', '타겟 업체 정보', '제안 업체'], ['{진단 요약} {현재사이트}', '현 사이트 상태', '제안 업체'], ['{회사명} {대표자} {설립연도} {납품건수}', '회사 정보', '회사 정보'], ['{제안서 링크} {PDF 링크}', '발송 시 생성', '시스템'], ['{최종금액} {개발기간}', '제안서 입력값', '제안서']]))
+body = box('견적서·제안서 템플릿', inner, '템플릿 = 포함 섹션 + 기본 문구 + 메뉴 템플릿 + 발송 문구 · 작성 화면의 구성 버튼이 이 목록입니다') + box('치환자', table(['치환자', '내용', '출처'], [['{업체명} {담당자명} {담당자이메일}', '타겟 업체 정보', '제안 업체'], ['{진단 요약} {현재사이트}', '현 사이트 상태', '제안 업체'], ['{회사명} {대표자} {설립연도} {납품건수}', '회사 정보', '회사 정보'], ['{제안서 링크} {PDF 링크}', '발송 시 생성', '시스템'], ['{최종금액} {개발기간}', '제안서 입력값', '제안서']]))
 page('proposal_template.html', '템플릿', 'estimate', body, extra_pop=pop)
 
 # ---------------- 포트폴리오 (레퍼런스) ----------------

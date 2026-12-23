@@ -314,6 +314,11 @@
 .type-pick .pv-webzine i:first-child{grid-row:span 3;}
 .type-pick .pv-custom i{display:flex;align-items:center;justify-content:center;font-family:monospace;color:var(--main);font-weight:700;}
 
+/* 전용 : 템플릿 섹션 순서 */
+.sec-order li{display:flex;align-items:center;gap:10px;padding:5px 10px;border:1px solid var(--line);margin-bottom:5px;background:#fff;font-size:var(--fs-md);}
+.sec-order li .ti-grip-vertical{cursor:grab;}
+.sec-order li.add{border:0;padding:5px 0;}
+
 /* 전용 : 지도 미리보기 */
 .map-pv .map-dummy{height:400px;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--light);border:1px solid var(--line);color:var(--gray);line-height:1.8;}
 
