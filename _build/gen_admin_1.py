@@ -210,7 +210,7 @@ svc = table(['서비스', '내용', '기간', '잔여', '금액', '상태', ''],
     [badge('SSL', 'line'), "hanbit.com · Let's Encrypt", '자동 갱신', '-', '0', badge('이용중', 'green'), ''],
     [badge('앱', 'line'), '한빛교육 앱 · 안드로이드+iOS', '2026-12-01 ~ 2027-11-30', '352일', '440,000/년', badge('이용중', 'green'), btn('견적', 'btn-white mini', 'service_estimate_form.html')],
     [badge('유지보수', 'orange'), '-', '-', '-', '-', badge('미계약', 'gray'), btn('계약 등록', 'btn-navy mini', 'maintenance_list.html')],
-])
+], check=True) + list_btn(btn('선택 항목 견적서', 'btn-navy small', 'service_estimate_form.html') + btn('선택 항목 거래명세서', 'btn-white small', 'service_estimate_form.html') + btn('선택 만료 안내', 'btn-white small', 'hosting_notice.html'), '<span class="fs-xs fc-gray">호스팅·도메인·SSL을 체크해서 견적서 1장으로 · 금액은 요금표 기본가, 계약가가 있으면 계약가</span>')
 sch = table(['단계', '예정', '완료', '담당', '상태'], [
     ['기획', '2026-11-30', '2026-11-28', '유양희', badge('완료', 'green')],
     ['디자인', '2026-12-20', '-', '김기태', badge('진행중', 'blue')],

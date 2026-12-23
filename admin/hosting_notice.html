@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>만료 안내 발송 - 이지워크 ERP</title>
 
-<link rel="stylesheet" href="../assets/css/reset.css?v=202612232034">
-<link rel="stylesheet" href="../assets/css/common.css?v=202612232034">
-<link rel="stylesheet" href="../assets/css/layout.css?v=202612232034">
-<link rel="stylesheet" href="../assets/css/module.css?v=202612232034">
+<link rel="stylesheet" href="../assets/css/reset.css?v=202612232053">
+<link rel="stylesheet" href="../assets/css/common.css?v=202612232053">
+<link rel="stylesheet" href="../assets/css/layout.css?v=202612232053">
+<link rel="stylesheet" href="../assets/css/module.css?v=202612232053">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -108,7 +108,6 @@
 		<h2><svg class="ti ti-server bold"><use href="../assets/icons/sprite.svg#server"/></svg>서버관리</h2>
 		<b>서버관리</b>
 		<ul>
-			<li><a href="server_list.html">서버</a></li>
 			<li><a href="hosting_list.html">호스팅</a></li>
 			<li><a href="domain_list.html">도메인</a></li>
 			<li><a href="ssl_list.html">SSL</a></li>
@@ -120,12 +119,13 @@
 		</ul>
 		<b>안내</b>
 		<ul>
-			<li><a href="notice_send.html">만료 안내 발송</a></li>
+			<li class="on"><a href="hosting_notice.html">만료 안내 발송</a></li>
 		</ul>
 		<b>설정</b>
 		<ul>
 			<li><a href="hosting_price.html">요금표</a></li>
-			<li><a href="hosting_config.html">서버 설정</a></li>
+			<li><a href="server_list.html">서버 설정</a></li>
+			<li><a href="hosting_config.html">호스팅 설정</a></li>
 		</ul>
 	</div>
 </aside>
@@ -138,27 +138,27 @@
 	<table class="form-table">
 		<colgroup><col style="width:160px"><col></colgroup>
 		<tbody>
-		<tr><th>대상</th><td><div class="chk-group"><label><input type="checkbox" checked> 호스팅</label><label><input type="checkbox" checked> 도메인</label><label><input type="checkbox"> SSL</label><label><input type="checkbox"> 유지보수</label></div></td></tr>
-		<tr><th>만료 기준</th><td><div class="inline"><select name="" class="sm"><option>30일 이내</option><option>15일 이내</option><option>7일 이내</option><option>이미 만료</option></select><span>→ 대상 <b class="fc-main">17</b>건</span></div></td></tr>
-		<tr><th>템플릿</th><td><select name="" class="md"><option>호스팅·도메인 만료 안내 (기본)</option><option>만료 임박 2차 안내</option><option>만료 후 안내</option></select></td></tr>
+		<tr><th>대상</th><td><div class="chk-group"><label><input type="checkbox" checked> 호스팅</label><label><input type="checkbox" checked> 도메인</label><label><input type="checkbox" checked> SSL</label><label><input type="checkbox"> 유지보수</label></div></td></tr>
+		<tr><th>만료 기준</th><td><div class="inline"><select name="" class="sm"><option>30일 이내</option><option>15일 이내</option><option>7일 이내</option><option>이미 만료</option></select><span>→ 업체 <b class="fc-main">11</b>곳 · 항목 <b class="fc-main">17</b>건</span></div></td></tr>
+		<tr><th>묶음</th><td><div class="chk-group"><label><input type="checkbox" checked> 같은 업체의 호스팅·도메인·SSL은 한 통으로 묶어 발송 (항목별 금액 + 합계)</label></div></td></tr>
+		<tr><th>템플릿</th><td><select name="" class="md"><option>이용기간 만료 안내 (기본)</option><option>만료 임박 2차 안내</option><option>만료 후 안내</option></select></td></tr>
 		<tr><th>채널</th><td><div class="chk-group"><label><input type="checkbox" checked> 이메일</label><label><input type="checkbox" checked> 알림톡</label><label><input type="checkbox"> SMS (알림톡 실패 시)</label></div></td></tr>
-		<tr><th>미리보기</th><td><div class="notice-box">[이지워크] #{업체명} 고객님, #{서비스}(#{대상}) 이용기간이 #{만료일}에 종료됩니다. 연장을 원하시면 아래 계좌로 #{금액}원을 입금해 주세요. 국민은행 000-000-000000 (주)이지워크</div></td></tr>
+		<tr><th>미리보기</th><td><div class="notice-box">[이지워크] #{업체명} 고객님, 아래 서비스 이용기간이 곧 종료됩니다.<br>#{항목표 : 호스팅 디딤 2번 1G · 2026-12-25 · 165,000원 / 도메인 chemiko.co.kr · 2026-12-25 · 22,000원}<br>합계 #{합계}원 (VAT 포함) · 연장을 원하시면 국민은행 000-000-000000 (주)이지워크 로 입금해 주세요. 상세: #{마이페이지 링크}</div></td></tr>
 		</tbody>
 	</table>
 		</div>
 	</div>
 	<div class="box">
-		<div class="box-head"><h3>발송 대상</h3><div class="inline"></div></div>
+		<div class="box-head"><h3>발송 대상 (업체 단위)</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
 	<table class="list-table">
 		<thead><tr>
 			<th style="width:36px"><input type="checkbox" data-chk-all="chk"></th>
-			<th>구분</th>
 			<th class="grow">업체명</th>
-			<th>대상</th>
-			<th>만료일</th>
+			<th class="fit">포함 항목</th>
+			<th>가장 빠른 만료</th>
 			<th>잔여</th>
-			<th>금액</th>
+			<th>합계</th>
 			<th>이메일</th>
 			<th>휴대전화</th>
 			<th>최근 발송</th>
@@ -166,55 +166,52 @@
 		<tbody>
 		<tr>
 			<td class="chk-cell"><input type="checkbox" name="chk"></td>
-			<td data-th="구분"><span class="badge blue">도메인</span></td>
 			<td data-th="업체명" class="l">대한학원</td>
-			<td data-th="대상">abc-academy.co.kr</td>
-			<td data-th="만료일">2026-12-20</td>
+			<td data-th="포함 항목" class="l"><ul class="item-list"><li><span class="badge blue">도메인</span><span>abc-academy.co.kr · 12-20 · 22,000</span></li></ul></td>
+			<td data-th="가장 빠른 만료">2026-12-20</td>
 			<td data-th="잔여" class="fc-red fw-b">D-7</td>
-			<td data-th="금액">22,000</td>
+			<td data-th="합계" class="r">22,000</td>
 			<td data-th="이메일">park@abc.com</td>
 			<td data-th="휴대전화">010-4444-5555</td>
 			<td data-th="최근 발송">12-06 (30일 전)</td>
 		</tr>
 		<tr>
 			<td class="chk-cell"><input type="checkbox" name="chk"></td>
-			<td data-th="구분"><span class="badge navy">호스팅</span></td>
 			<td data-th="업체명" class="l">케미코무역</td>
-			<td data-th="대상">디딤 2번 1G</td>
-			<td data-th="만료일">2026-12-25</td>
+			<td data-th="포함 항목" class="l"><ul class="item-list"><li><span class="badge navy">호스팅</span><span>디딤 2번 1G · 12-25 · 165,000</span></li><li><span class="badge blue">도메인</span><span>chemiko.co.kr · 12-25 · 22,000</span></li><li><span class="badge line">SSL</span><span>chemiko.co.kr DV · 12-25 · 110,000</span></li></ul></td>
+			<td data-th="가장 빠른 만료">2026-12-25</td>
 			<td data-th="잔여" class="fc-orange fw-b">D-12</td>
-			<td data-th="금액">165,000</td>
+			<td data-th="합계" class="r">297,000</td>
 			<td data-th="이메일">chemiko@naver.com</td>
 			<td data-th="휴대전화">010-1111-2222</td>
 			<td data-th="최근 발송">-</td>
 		</tr>
 		<tr>
 			<td class="chk-cell"><input type="checkbox" name="chk"></td>
-			<td data-th="구분"><span class="badge blue">도메인</span></td>
-			<td data-th="업체명" class="l">케미코무역</td>
-			<td data-th="대상">chemiko.co.kr</td>
-			<td data-th="만료일">2026-12-25</td>
-			<td data-th="잔여" class="fc-orange fw-b">D-12</td>
-			<td data-th="금액">22,000</td>
-			<td data-th="이메일">chemiko@naver.com</td>
-			<td data-th="휴대전화">010-1111-2222</td>
-			<td data-th="최근 발송">-</td>
-		</tr>
-		<tr>
-			<td class="chk-cell"><input type="checkbox" name="chk"></td>
-			<td data-th="구분"><span class="badge navy">호스팅</span></td>
 			<td data-th="업체명" class="l">새하늘병원</td>
-			<td data-th="대상">디딤 2번 3G</td>
-			<td data-th="만료일">2027-01-09</td>
+			<td data-th="포함 항목" class="l"><ul class="item-list"><li><span class="badge navy">호스팅</span><span>디딤 2번 3G · 01-09 · 330,000</span></li><li><span class="badge blue">도메인</span><span>saehaneul.kr · 01-09 · 22,000</span></li></ul></td>
+			<td data-th="가장 빠른 만료">2027-01-09</td>
 			<td data-th="잔여">D-27</td>
-			<td data-th="금액">330,000</td>
+			<td data-th="합계" class="r">352,000</td>
 			<td data-th="이메일">info@saehaneul.kr</td>
 			<td data-th="휴대전화">010-6666-7777</td>
+			<td data-th="최근 발송">-</td>
+		</tr>
+		<tr>
+			<td class="chk-cell"><input type="checkbox" name="chk"></td>
+			<td data-th="업체명" class="l">위매드</td>
+			<td data-th="포함 항목" class="l"><ul class="item-list"><li><span class="badge navy">호스팅</span><span>카페24 비즈니스 · 01-15 · 198,000</span></li></ul></td>
+			<td data-th="가장 빠른 만료">2027-01-15</td>
+			<td data-th="잔여">D-33</td>
+			<td data-th="합계" class="r">198,000</td>
+			<td data-th="이메일">wemad@wemadenter.com</td>
+			<td data-th="휴대전화">010-9999-0000</td>
 			<td data-th="최근 발송">-</td>
 		</tr>
 		</tbody>
 	</table>
 		<div class="list-btn"><div class="left"></div><div class="right"><a href="#" class="btn-main small" >선택 발송</a></div></div>
+		<p class="note">업체 1곳 = 안내 1통 · 항목이 여러 개면 표로 묶여 나감 · 발송 결과는 각 항목의 "최근 발송"에 기록</p>
 		</div>
 	</div>
 </main>
@@ -322,6 +319,6 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
 	</div>
 </div>
-<script src="../assets/js/ui.js?v=202612232034"></script>
+<script src="../assets/js/ui.js?v=202612232053"></script>
 </body>
 </html>
