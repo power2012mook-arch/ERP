@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>프로젝트 - 이지워크 ERP</title>
 
-<link rel="stylesheet" href="../assets/css/reset.css?v=202612250101">
-<link rel="stylesheet" href="../assets/css/common.css?v=202612250101">
-<link rel="stylesheet" href="../assets/css/layout.css?v=202612250101">
-<link rel="stylesheet" href="../assets/css/module.css?v=202612250101">
+<link rel="stylesheet" href="../assets/css/reset.css?v=202612250138">
+<link rel="stylesheet" href="../assets/css/common.css?v=202612250138">
+<link rel="stylesheet" href="../assets/css/layout.css?v=202612250138">
+<link rel="stylesheet" href="../assets/css/module.css?v=202612250138">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -128,6 +128,7 @@
 		<form class="search-bar" data-demo>
 			<select class="sm"><option>진행단계 전체</option><option>계약</option><option>기획</option><option>디자인</option><option>퍼블리싱</option><option>개발</option><option>검수</option><option>완료</option><option>보류</option></select>
 			<select class="sm"><option>담당자 전체</option><option>김기태</option><option>묵</option><option>유양희</option></select>
+			<select class="sm"><option>건강 전체</option><option>양호</option><option>주의</option><option>위험</option></select>
 			<select class="sm"><option>구분 전체</option><option>홈페이지</option><option>쇼핑몰</option><option>ERP·솔루션</option><option>앱</option><option>이전·호스팅만</option></select>
 			<select class="sm"><option>이용서비스</option><option>유지보수 정액</option><option>호스팅</option><option>SSL</option><option>앱</option><option>PG</option><option>SMS</option><option>알림톡</option></select>
 			<select class="sm"><option>코멘트</option><option>고객 코멘트 미확인</option><option>7일 이상 코멘트 없음</option></select>
@@ -156,6 +157,7 @@
 			<th class="oc" data-nosort>PG</th>
 			<th class="oc" data-nosort>SMS</th>
 			<th class="oc" data-nosort>알림톡</th>
+			<th>건강</th>
 			<th>코멘트</th>
 			<th data-nosort>비고</th>
 		</tr></thead>
@@ -176,6 +178,7 @@
 			<td data-th="PG"><span class="fc-gray">-</span></td>
 			<td data-th="SMS"><span class="fc-gray">-</span></td>
 			<td data-th="알림톡"><b class="fc-main">O</b></td>
+			<td data-th="건강"><span class="health green" title="PHP 8.1 · SSL 정상 · 백업 오늘 · 만료 D-352"><i></i>양호</span></td>
 			<td data-th="코멘트"><span class="comment-ico new" title="고객 코멘트 (미확인)"><svg class="ti ti-message-circle-2"><use href="../assets/icons/sprite.svg#message-circle-2"/></svg></span></td>
 			<td data-th="비고"><a href="project_form.html" class="btn-white mini" >수정</a></td>
 		</tr>
@@ -195,6 +198,7 @@
 			<td data-th="PG"><b class="fc-main">O</b></td>
 			<td data-th="SMS"><span class="fc-gray">-</span></td>
 			<td data-th="알림톡"><span class="fc-gray">-</span></td>
+			<td data-th="건강"><span class="health orange" title="SSL 만료 D-20 · 백업 2일 지연"><i></i>주의</span></td>
 			<td data-th="코멘트"><span class="comment-ico" title="담당자 코멘트"><svg class="ti ti-message-circle"><use href="../assets/icons/sprite.svg#message-circle"/></svg><small>3일전</small></span></td>
 			<td data-th="비고"><a href="project_form.html" class="btn-white mini" >수정</a></td>
 		</tr>
@@ -214,6 +218,7 @@
 			<td data-th="PG"><span class="fc-gray">-</span></td>
 			<td data-th="SMS"><span class="fc-gray">-</span></td>
 			<td data-th="알림톡"><span class="fc-gray">-</span></td>
+			<td data-th="건강"><span class="health orange" title="백업 2일 지연 · 외부 저장 없음"><i></i>주의</span></td>
 			<td data-th="코멘트"><span class="comment-ico" title="담당자 코멘트"><svg class="ti ti-message-circle"><use href="../assets/icons/sprite.svg#message-circle"/></svg><small>12일전</small></span></td>
 			<td data-th="비고"><a href="project_form.html" class="btn-white mini" >수정</a></td>
 		</tr>
@@ -233,6 +238,7 @@
 			<td data-th="PG"><span class="fc-gray">-</span></td>
 			<td data-th="SMS"><span class="fc-gray">-</span></td>
 			<td data-th="알림톡"><span class="fc-gray">-</span></td>
+			<td data-th="건강"><span class="health green" title="신규"><i></i>양호</span></td>
 			<td data-th="코멘트"><span class="comment-ico" style="opacity:.3"><svg class="ti ti-message-circle"><use href="../assets/icons/sprite.svg#message-circle"/></svg></span></td>
 			<td data-th="비고"><a href="project_form.html" class="btn-white mini" >수정</a></td>
 		</tr>
@@ -252,6 +258,7 @@
 			<td data-th="PG"><span class="fc-gray">-</span></td>
 			<td data-th="SMS"><b class="fc-main">O</b></td>
 			<td data-th="알림톡"><span class="fc-gray">-</span></td>
+			<td data-th="건강"><span class="health red" title="PHP 7.3 (EOL) · 백업 실패 · 마지막 수정 8개월 전"><i></i>위험</span></td>
 			<td data-th="코멘트"><span class="comment-ico new" title="고객 코멘트 (미확인)"><svg class="ti ti-message-circle-2"><use href="../assets/icons/sprite.svg#message-circle-2"/></svg></span></td>
 			<td data-th="비고"><a href="project_form.html" class="btn-white mini" >수정</a></td>
 		</tr>
@@ -271,6 +278,7 @@
 			<td data-th="PG"><span class="fc-gray">-</span></td>
 			<td data-th="SMS"><span class="fc-gray">-</span></td>
 			<td data-th="알림톡"><span class="fc-gray">-</span></td>
+			<td data-th="건강"><span class="health green" title="정상"><i></i>양호</span></td>
 			<td data-th="코멘트"><span class="comment-ico" title="담당자 코멘트"><svg class="ti ti-message-circle"><use href="../assets/icons/sprite.svg#message-circle"/></svg><small>55일전</small></span></td>
 			<td data-th="비고"><a href="project_form.html" class="btn-white mini" >수정</a></td>
 		</tr>
@@ -290,6 +298,7 @@
 			<td data-th="PG"><span class="fc-gray">-</span></td>
 			<td data-th="SMS"><span class="fc-gray">-</span></td>
 			<td data-th="알림톡"><span class="fc-gray">-</span></td>
+			<td data-th="건강"><span class="health green" title="정상"><i></i>양호</span></td>
 			<td data-th="코멘트"><span class="comment-ico" title="담당자 코멘트"><svg class="ti ti-message-circle"><use href="../assets/icons/sprite.svg#message-circle"/></svg><small>1일전</small></span></td>
 			<td data-th="비고"><a href="project_form.html" class="btn-white mini" >수정</a></td>
 		</tr>
@@ -309,6 +318,7 @@
 			<td data-th="PG"><span class="fc-gray">-</span></td>
 			<td data-th="SMS"><span class="fc-gray">-</span></td>
 			<td data-th="알림톡"><span class="fc-gray">-</span></td>
+			<td data-th="건강"><span class="health red" title="PHP 5.6 · SSL 없음 · 마지막 수정 2년 전 → 리뉴얼 제안"><i></i>위험</span></td>
 			<td data-th="코멘트"><span class="comment-ico" style="opacity:.3"><svg class="ti ti-message-circle"><use href="../assets/icons/sprite.svg#message-circle"/></svg></span></td>
 			<td data-th="비고"><a href="project_form.html" class="btn-white mini" >수정</a></td>
 		</tr>
@@ -441,6 +451,6 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main">등록 · 발송</button></div>
 	</div>
 </div>
-<script src="../assets/js/ui.js?v=202612250101"></script>
+<script src="../assets/js/ui.js?v=202612250138"></script>
 </body>
 </html>

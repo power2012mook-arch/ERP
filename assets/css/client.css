@@ -255,3 +255,9 @@ input[readonly]{background:var(--light);color:var(--gray);}
 .biz-ocr .drop span{font-size:11px;color:var(--gray);}
 .biz-ocr .ocr-status{display:flex;align-items:center;gap:5px;margin-top:5px;font-size:11px;color:var(--green);}
 input.ocr-filled{background:#fff8dc;}
+
+/* 직접 관리 (셀프 서비스) */
+.self-tip{display:flex;align-items:flex-start;gap:10px;padding:10px 15px;margin-bottom:10px;background:#fff;border:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--dark);}
+.self-tip .ti{font-size:18px;color:var(--main);margin-top:2px;}
+.self-act{display:flex;gap:5px;margin-top:10px;}
+.card-list .self-act a{display:inline-block;padding:0 10px;line-height:22px;}

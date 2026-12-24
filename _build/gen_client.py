@@ -2,11 +2,12 @@
 """고객 마이페이지 (client/) — 웹앱형"""
 from gen_common import OUT, FA, VER, badge, steps, os, icons
 
-NAV = [('home', '홈', 'index.html', 'ti-home'), ('project', '내 프로젝트', 'project_list.html', 'ti-folder-open'), ('request', '요청사항', 'request_list.html', 'ti-tools'), ('service', '서비스·만료', 'service_list.html', 'ti-server'), ('payment', '결제·계산서', 'payment_list.html', 'ti-file-invoice')]
+NAV = [('home', '홈', 'index.html', 'ti-home'), ('project', '내 프로젝트', 'project_list.html', 'ti-folder-open'), ('request', '요청사항', 'request_list.html', 'ti-tools'), ('self', '직접 관리', 'self_popup.html', 'ti-edit'), ('service', '서비스·만료', 'service_list.html', 'ti-server'), ('payment', '결제·계산서', 'payment_list.html', 'ti-file-invoice')]
 
 
 LMENU = {
     'home':    [('홈', 'index.html'), ('알림·공지', 'notice_list.html'), ('내 정보', 'profile.html'), ('이용안내', 'guide.html')],
+    'self':    [('팝업 관리', 'self_popup.html'), ('배너 관리', 'self_banner.html'), ('공지 등록', 'self_notice.html'), ('담당자 변경', 'self_contact.html')],
     'project': [('내 프로젝트', 'project_list.html'), ('시안·파일', 'project_view.html'), ('일정', 'project_view.html')],
     'request': [('요청사항', 'request_list.html'), ('수정·AS 요청', 'request_form.html'), ('상담 문의', 'request_form.html')],
     'service': [('이용 중인 서비스', 'service_list.html'), ('만료·연장', 'service_list.html'), ('요금 안내', 'guide.html')],
@@ -97,7 +98,8 @@ def box(title, inner, right='', nopad=True):
 def card(href, top_left, tit, subs, right_b='', right_s='', extra=''):
     sub = ''.join(f'<span>{s}</span>' for s in subs)
     right = f'<div class="card-right"><b>{right_b}</b><small>{right_s}</small></div>' if right_b or right_s else ''
-    return f'\t\t<li><a href="{href}"><div class="card-top"><div>{top_left}</div>{right}</div><div class="card-tit">{tit}</div><div class="card-sub">{sub}</div>{extra}</a></li>\n'
+    tag_o, tag_c = (f'<a href="{href}">', '</a>') if href else ('<div class="card">', '</div>')
+    return f'\t\t<li>{tag_o}<div class="card-top"><div>{top_left}</div>{right}</div><div class="card-tit">{tit}</div><div class="card-sub">{sub}</div>{extra}{tag_c}</li>\n'
 
 
 def cards(items):
@@ -177,7 +179,7 @@ body = '''\t<div class="welcome"><b>한빛교육그룹 박지영님, 안녕하�
 \t\t\t<a href="project_view.html"><i class="ti ti-photo"></i>시안 확인</a>
 \t\t\t<a href="service_list.html"><i class="ti ti-refresh"></i>기간 연장</a>
 \t\t\t<a href="payment_list.html"><i class="ti ti-file-invoice"></i>계산서</a>
-\t\t\t<a href="guide.html"><i class="ti ti-help-circle"></i>이용안내</a>
+\t\t\t<a href="self_popup.html"><i class="ti ti-layout"></i>팝업·배너</a>
 \t\t\t<a href="profile.html"><i class="ti ti-user"></i>내 정보</a>
 \t\t</div>
 \t</div>
@@ -313,6 +315,48 @@ body += '<div class="box"><div class="box-head"><h3>담당자</h3></div>' + form
 body += '<div class="box"><div class="box-head"><h3>사업자 · 세금계산서</h3><a href="#" data-pop="#pop-biz">사업자 추가</a></div>' + info([('기본 사업자', '한빛교육(주) · 123-45-67890'), ('대표자', '박대표'), ('계산서 이메일', inp('tax@hanbit.co.kr', typ='email')), ('추가 사업자', '한빛어학원 · 234-56-78901')]) + '</div>\n'
 body += '<div class="form-btn col2"><a href="login.html" class="btn-white">로그아웃</a><button type="submit" class="btn-main">저장</button></div>\n</form>\n'
 cpage('profile.html', '내 정보', 'home', body, extra_pop=popup('pop-biz', '사업자 추가', '<div data-biz-scope><div class="biz-ocr" data-biz-ocr><label for="cf2" class="drop"><i class="ti ti-upload"></i><b>사업자등록증을 올리면 자동 입력</b><span>사진·PDF</span></label><input type="file" id="cf2" accept="image/*,.pdf" hidden><div class="ocr-status" hidden><i class="ti ti-check"></i><span></span></div></div><ul class="form-list"><li><label class="tit">사업자명</label><input type="text" name="biz_name"></li><li><label class="tit">사업자번호</label><input type="text" name="biz_no" placeholder="000-00-00000"></li><li><label class="tit">대표자</label><input type="text" name="biz_ceo"></li><li><label class="tit">업태 / 종목</label><input type="text" name="biz_type"></li><li><label class="tit">주소</label><input type="text" name="biz_addr1"></li><li><label class="tit">계산서 이메일</label>' + inp('', 'tax@') + '</li></ul></div><ul class="form-list" hidden></ul>', '<button type="button" class="btn-white" data-pop-close>취소</button><button type="button" class="btn-main">등록</button>'))
+
+# ================= 직접 관리 (셀프 서비스) =================
+def _self_head(txt):
+    return '<div class="self-tip"><i class="ti ti-info-circle"></i>' + txt + '</div>'
+
+# 팝업
+body = _self_head('저장하면 홈페이지에 바로 반영됩니다 · 이미지는 1200px 이하 권장 · 잘못 올렸으면 "끄기"로 즉시 내릴 수 있어요')
+body += '<div class="box"><div class="box-head"><h3>현재 팝업</h3><a href="#" data-pop="#pop-self-popup">+ 새 팝업</a></div>' + cards([
+    card('', badge('노출 중', 'green'), '겨울방학 특강 안내', ['12-15 ~ 01-10', 'PC+모바일', '클릭 48'], '', '', '<div class="self-act"><a href="#" class="btn-white mini" data-pop="#pop-self-popup">수정</a><a href="#" class="btn-white mini">끄기</a></div>'),
+    card('', badge('예약', 'gray'), '신년 휴무 안내', ['12-30 ~ 01-02', 'PC+모바일'], '', '', '<div class="self-act"><a href="#" class="btn-white mini" data-pop="#pop-self-popup">수정</a><a href="#" class="btn-white mini">삭제</a></div>'),
+    card('', badge('종료', 'line'), '11월 설명회', ['11-01 ~ 11-20', '클릭 213'], '', '', '<div class="self-act"><a href="#" class="btn-white mini">다시 쓰기</a></div>'),
+]) + '</div>\n'
+pop_popup = popup('pop-self-popup', '팝업', '<ul class="form-list"><li><label class="tit">제목</label>' + inp('겨울방학 특강 안내') + '</li><li><label class="tit">이미지</label><div class="filebox"><input type="text" class="upload-name" readonly value="popup_winter.jpg"><label class="btn-white" for="sp-f">선택</label><input type="file" id="sp-f"></div></li><li><label class="tit">링크 (선택)</label>' + inp('https://hanbit.co.kr/winter', 'https://') + '</li><li><label class="tit">기간</label><div class="inline">' + inp('2026-12-15', typ='date') + '<span>~</span>' + inp('2027-01-10', typ='date') + '</div></li><li><label class="tit">노출</label><div class="chk-group"><label><input type="checkbox" checked> PC</label><label><input type="checkbox" checked> 모바일</label><label><input type="checkbox" checked> "오늘 하루 보지 않기"</label></div></li></ul>', foot='<button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main">저장 · 바로 반영</button>')
+cpage('self_popup.html', '팝업 관리', 'self', body, small='홈페이지 팝업을 직접 올리고 내립니다', extra_pop=pop_popup)
+
+# 배너
+body = _self_head('메인 상단 배너 · 순서는 드래그 · 이미지 교체만 하면 됩니다 (크기·위치는 디자인 그대로)')
+body += '<div class="box"><div class="box-head"><h3>메인 배너 (3/5)</h3><a href="#" data-pop="#pop-self-banner">+ 배너 추가</a></div>' + cards([
+    card('', badge('1', 'navy'), '2027 신입생 모집', ['PC 1920×600', '모바일 750×900', '12-01 등록'], '', '', '<div class="self-act"><a href="#" class="btn-white mini" data-pop="#pop-self-banner">이미지 교체</a><a href="#" class="btn-white mini">끄기</a></div>'),
+    card('', badge('2', 'navy'), '겨울방학 특강', ['PC 1920×600', '모바일 750×900', '12-15 등록'], '', '', '<div class="self-act"><a href="#" class="btn-white mini" data-pop="#pop-self-banner">이미지 교체</a><a href="#" class="btn-white mini">끄기</a></div>'),
+    card('', badge('3', 'navy'), '학원 소개 영상', ['PC 1920×600', '유튜브 링크', '10-02 등록'], '', '', '<div class="self-act"><a href="#" class="btn-white mini" data-pop="#pop-self-banner">이미지 교체</a><a href="#" class="btn-white mini">끄기</a></div>'),
+]) + '</div>\n'
+pop_banner = popup('pop-self-banner', '배너', '<ul class="form-list"><li><label class="tit">배너명</label>' + inp('2027 신입생 모집') + '</li><li><label class="tit">PC 이미지</label><div class="filebox"><input type="text" class="upload-name" readonly value="banner_2027_pc.jpg"><label class="btn-white" for="sb-f1">선택</label><input type="file" id="sb-f1"></div><small class="fc-gray">1920×600 권장 · 다른 크기는 자동 맞춤</small></li><li><label class="tit">모바일 이미지</label><div class="filebox"><input type="text" class="upload-name" readonly value="banner_2027_m.jpg"><label class="btn-white" for="sb-f2">선택</label><input type="file" id="sb-f2"></div><small class="fc-gray">비우면 PC 이미지 사용</small></li><li><label class="tit">링크 (선택)</label>' + inp('', 'https://') + '</li></ul>', foot='<button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main">저장 · 바로 반영</button>')
+cpage('self_banner.html', '배너 관리', 'self', body, small='메인 배너 이미지를 직접 교체합니다', extra_pop=pop_banner)
+
+# 공지
+body = _self_head('홈페이지 공지사항 게시판에 올라갑니다 · 사진·파일 첨부 가능 · 올린 글은 여기서 수정·삭제')
+body += '<div class="box"><div class="box-head"><h3>공지사항</h3><a href="#" data-pop="#pop-self-notice">+ 글쓰기</a></div>' + cards([
+    card('', badge('공지', 'red'), '겨울방학 특강 수강 신청 안내', ['12-15', '조회 312'], '', '', '<div class="self-act"><a href="#" class="btn-white mini" data-pop="#pop-self-notice">수정</a><a href="#" class="btn-white mini">삭제</a></div>'),
+    card('', badge('일반', 'gray'), '12월 학사 일정', ['12-01', '조회 188'], '', '', '<div class="self-act"><a href="#" class="btn-white mini">수정</a><a href="#" class="btn-white mini">삭제</a></div>'),
+    card('', badge('일반', 'gray'), '11월 설명회 후기', ['11-22', '조회 97'], '', '', '<div class="self-act"><a href="#" class="btn-white mini">수정</a><a href="#" class="btn-white mini">삭제</a></div>'),
+]) + '</div>\n'
+pop_notice = popup('pop-self-notice', '공지 글쓰기', '<ul class="form-list"><li><label class="tit">구분</label>' + sel(['공지', '일반', '이벤트']) + '</li><li><label class="tit">제목</label>' + inp('') + '</li><li><label class="tit">내용</label><textarea style="height:160px" placeholder="내용을 입력하세요. 사진은 아래 첨부에서 올리면 본문 끝에 붙습니다."></textarea></li><li><label class="tit">첨부</label><div class="filebox"><input type="text" class="upload-name" readonly><label class="btn-white" for="sn-f">선택</label><input type="file" id="sn-f" multiple></div></li><li><label class="tit">상단 고정</label><div class="chk-group"><label><input type="checkbox"> 목록 맨 위에 고정</label></div></li></ul>', foot='<button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main">등록</button>')
+cpage('self_notice.html', '공지 등록', 'self', body, small='홈페이지 공지사항을 직접 씁니다', extra_pop=pop_notice)
+
+# 담당자 변경
+body = _self_head('담당자가 바뀌면 여기서 바꿔 주세요 · 안내 알림톡·메일·마이페이지 로그인이 새 담당자에게 갑니다')
+body += '<form data-demo><div class="box"><div class="box-head"><h3>현재 담당자</h3></div>' + form([('대표 담당', inp('박지영')), ('휴대전화', inp('010-1234-5678', typ='tel')), ('이메일', inp('pjy@hanbit.co.kr', typ='email')), ('받는 안내', '<div class="chk-group"><label><input type="checkbox" checked> 알림톡</label><label><input type="checkbox" checked> 이메일</label><label><input type="checkbox"> SMS</label></div>')]) + '</div>\n'
+body += '<div class="box"><div class="box-head"><h3>세금계산서 담당 <small>다르면 입력</small></h3></div>' + form([('이름', inp('박지영')), ('이메일', inp('tax@hanbit.co.kr', typ='email'))]) + '</div>\n'
+body += '<div class="box"><div class="box-head"><h3>담당자 인수인계</h3></div>' + form([('새 담당자', inp('', '이름')), ('휴대전화', inp('', '010-', typ='tel')), ('이메일', inp('', '', typ='email')), ('처리', '<div class="chk-group" style="flex-direction:column;align-items:flex-start"><label><input type="checkbox" checked> 새 담당자에게 마이페이지 초대 메일 발송</label><label><input type="checkbox" checked> 기존 담당자 로그인은 7일 후 해제</label><label><input type="checkbox"> 기존 담당자도 계속 안내 받기</label></div>')]) + '</div>\n'
+body += '<div class="form-btn"><button type="submit" class="btn-main">저장</button></div></form>\n'
+cpage('self_contact.html', '담당자 변경', 'self', body, small='안내를 받을 사람을 바꿉니다')
 
 # 이용안내
 body = '<div class="box"><ul class="tab"><li class="on"><a href="#" data-tab="#g-1">관리자 접속</a></li><li><a href="#" data-tab="#g-2">FTP·메일</a></li><li><a href="#" data-tab="#g-3">자주 묻는 질문</a></li></ul>\n'

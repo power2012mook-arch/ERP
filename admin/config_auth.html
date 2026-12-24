@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>권한 관리 - 이지워크 ERP</title>
 
-<link rel="stylesheet" href="../assets/css/reset.css?v=202612250102">
-<link rel="stylesheet" href="../assets/css/common.css?v=202612250102">
-<link rel="stylesheet" href="../assets/css/layout.css?v=202612250102">
-<link rel="stylesheet" href="../assets/css/module.css?v=202612250102">
+<link rel="stylesheet" href="../assets/css/reset.css?v=202612250138">
+<link rel="stylesheet" href="../assets/css/common.css?v=202612250138">
+<link rel="stylesheet" href="../assets/css/layout.css?v=202612250138">
+<link rel="stylesheet" href="../assets/css/module.css?v=202612250138">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -113,6 +113,7 @@
 			<li><a href="config_rank.html">직급 관리</a></li>
 			<li class="on"><a href="config_auth.html">권한 관리</a></li>
 			<li><a href="config_module.html">모듈 설정</a></li>
+			<li><a href="config_industry.html">업종 프리셋</a></li>
 		</ul>
 		<b>업무</b>
 		<ul>
@@ -141,8 +142,8 @@
 		<b>시스템</b>
 		<ul>
 			<li><a href="config_security.html">보안·파일</a></li>
-			<li><a href="config_backup.html">백업</a></li>
-			<li><a href="config_log.html">로그</a></li>
+			<li><a href="config_backup.html">ERP 자체 백업</a></li>
+			<li><a href="config_log.html">변경 이력·로그</a></li>
 			<li><a href="config_system.html">시스템 정보</a></li>
 		</ul>
 	</div>
@@ -236,6 +237,124 @@
 		</tbody>
 	</table>
 		<p class="note">직원 등록 시 역할을 고르면 이 값이 기본으로 들어가고, 직원별로 개별 조정할 수 있습니다 · 모듈 목록은 설치된 모듈이 자동 등록</p>
+		</div>
+	</div>
+	<div class="box">
+		<div class="box-head"><h3>직원별 권한 <small>역할 기본값 + 개별 조정 결과</small></h3><div class="inline"></div></div>
+		<div class="box-body nopad">
+	<table class="list-table">
+		<thead><tr>
+			<th class="grow">직원</th>
+			<th>프로젝트</th>
+			<th>영업관리</th>
+			<th>유지보수</th>
+			<th>서버관리</th>
+			<th>회원관리</th>
+			<th>결재</th>
+			<th>지원사업</th>
+			<th>장부</th>
+			<th>사이트설정</th>
+			<th>시스템설정</th>
+			<th data-nosort>비고</th>
+		</tr></thead>
+		<tbody>
+		<tr>
+			<td data-th="직원" class="l"><b>유양희</b><span class="sub">대표 · 최고관리자</span></td>
+			<td data-th="프로젝트"><span class="badge navy">전체</span></td>
+			<td data-th="영업관리"><span class="badge navy">전체</span></td>
+			<td data-th="유지보수"><span class="badge navy">전체</span></td>
+			<td data-th="서버관리"><span class="badge navy">전체</span></td>
+			<td data-th="회원관리"><span class="badge navy">전체</span></td>
+			<td data-th="결재"><span class="badge navy">전체</span></td>
+			<td data-th="지원사업"><span class="badge navy">전체</span></td>
+			<td data-th="장부"><span class="badge navy">전체</span></td>
+			<td data-th="사이트설정"><span class="badge navy">전체</span></td>
+			<td data-th="시스템설정"><span class="badge navy">전체</span></td>
+			<td data-th="비고"><a href="config_staff_form.html" class="btn-white mini" >조정</a></td>
+		</tr>
+		<tr>
+			<td data-th="직원" class="l"><b>김기태</b><span class="sub">디자인·개발 · 관리자</span></td>
+			<td data-th="프로젝트"><span class="badge navy">전체</span></td>
+			<td data-th="영업관리"><span class="badge navy">전체</span></td>
+			<td data-th="유지보수"><span class="badge navy">전체</span></td>
+			<td data-th="서버관리"><span class="badge navy">전체</span></td>
+			<td data-th="회원관리"><span class="badge navy">전체</span></td>
+			<td data-th="결재"><span class="badge gray">읽기</span></td>
+			<td data-th="지원사업"><span class="badge gray">읽기</span></td>
+			<td data-th="장부"><span class="badge gray">읽기</span></td>
+			<td data-th="사이트설정"><span class="badge navy">전체</span></td>
+			<td data-th="시스템설정"><span class="badge line">없음</span></td>
+			<td data-th="비고"><a href="config_staff_form.html" class="btn-white mini" >조정</a></td>
+		</tr>
+		<tr>
+			<td data-th="직원" class="l"><b>묵</b><span class="sub">개발 · 관리자</span></td>
+			<td data-th="프로젝트"><span class="badge blue">담당</span></td>
+			<td data-th="영업관리"><span class="badge gray">읽기</span></td>
+			<td data-th="유지보수"><span class="badge navy">전체</span></td>
+			<td data-th="서버관리"><span class="badge navy">전체</span></td>
+			<td data-th="회원관리"><span class="badge gray">읽기</span></td>
+			<td data-th="결재"><span class="badge gray">읽기</span></td>
+			<td data-th="지원사업"><span class="badge line">없음</span></td>
+			<td data-th="장부"><span class="badge line">없음</span></td>
+			<td data-th="사이트설정"><span class="badge navy">전체</span></td>
+			<td data-th="시스템설정"><span class="badge line">없음</span></td>
+			<td data-th="비고"><a href="config_staff_form.html" class="btn-white mini" >조정</a></td>
+		</tr>
+		<tr>
+			<td data-th="직원" class="l"><b>디자인 오브 (외주)</b><span class="sub">협력사 계정</span></td>
+			<td data-th="프로젝트"><span class="badge blue">담당</span></td>
+			<td data-th="영업관리"><span class="badge line">없음</span></td>
+			<td data-th="유지보수"><span class="badge blue">담당</span></td>
+			<td data-th="서버관리"><span class="badge line">없음</span></td>
+			<td data-th="회원관리"><span class="badge line">없음</span></td>
+			<td data-th="결재"><span class="badge line">없음</span></td>
+			<td data-th="지원사업"><span class="badge line">없음</span></td>
+			<td data-th="장부"><span class="badge line">없음</span></td>
+			<td data-th="사이트설정"><span class="badge line">없음</span></td>
+			<td data-th="시스템설정"><span class="badge line">없음</span></td>
+			<td data-th="비고"><a href="config_staff_form.html" class="btn-white mini" >조정</a></td>
+		</tr>
+		</tbody>
+	</table>
+		<p class="note">전체 = 보기·수정·삭제 · 담당 = 본인 담당 건만 · 읽기 = 보기만 · 조정은 직원 등록의 권한 탭에서</p>
+		</div>
+	</div>
+	<div class="box">
+		<div class="box-head"><h3>외부(협력사) 계정 범위</h3><div class="inline"></div></div>
+		<div class="box-body nopad">
+	<table class="list-table">
+		<thead><tr>
+			<th class="grow">협력사</th>
+			<th>계정</th>
+			<th class="fit">열린 프로젝트</th>
+			<th class="fit">볼 수 있는 것</th>
+			<th>기간</th>
+			<th>상태</th>
+			<th data-nosort>비고</th>
+		</tr></thead>
+		<tbody>
+		<tr>
+			<td data-th="협력사" class="l">디자인 오브</td>
+			<td data-th="계정">ob@design-ob.kr</td>
+			<td data-th="열린 프로젝트" class="l">한빛교육그룹 홈페이지 · 새하늘병원</td>
+			<td data-th="볼 수 있는 것" class="l">스토리보드 · 시안 파일 · 코멘트(공개만)</td>
+			<td data-th="기간">~ 2027-01-31</td>
+			<td data-th="상태"><span class="badge green">사용</span></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >범위 수정</a></td>
+		</tr>
+		<tr>
+			<td data-th="협력사" class="l">영상공방</td>
+			<td data-th="계정">video@gongbang.kr</td>
+			<td data-th="열린 프로젝트" class="l">빅하우스 (틈타다)</td>
+			<td data-th="볼 수 있는 것" class="l">파일 · 코멘트(공개만)</td>
+			<td data-th="기간">~ 2026-12-31</td>
+			<td data-th="상태"><span class="badge orange">만료 예정</span></td>
+			<td data-th="비고"><a href="#" class="btn-white mini" >범위 수정</a></td>
+		</tr>
+		</tbody>
+	</table>
+		<div class="list-btn"><div class="left"><a href="partner_form.html" class="btn-white small" >+ 외부 계정</a></div><div class="right"></div></div>
+		<p class="note">외부 계정은 금액·고객 연락처·계정정보(FTP 등)를 절대 볼 수 없음 · 기간 만료 시 자동 잠금 · 열람은 개인정보 열람 로그에 기록</p>
 		</div>
 	</div>
 	<div class="box">
@@ -389,6 +508,6 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
 	</div>
 </div>
-<script src="../assets/js/ui.js?v=202612250102"></script>
+<script src="../assets/js/ui.js?v=202612250138"></script>
 </body>
 </html>

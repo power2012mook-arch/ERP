@@ -127,4 +127,7 @@
   <path d="M16 19h6" />
   <path d="M19 16v6" /></symbol><symbol id="device-floppy" viewBox="0 0 24 24"><path d="M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2" />
   <path d="M10 14a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
-  <path d="M14 4l0 4l-6 0l0 -4" /></symbol></svg>
+  <path d="M14 4l0 4l-6 0l0 -4" /></symbol><symbol id="layout" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M4 6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v1a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2l0 -1" />
+  <path d="M4 15a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2l0 -3" />
+  <path d="M14 6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2l0 -12" /></symbol></svg>

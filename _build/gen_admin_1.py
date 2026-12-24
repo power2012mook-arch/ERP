@@ -92,6 +92,7 @@ data = [
     ('P2026-0025', '넥스필', 'nexfileu.com', '송OO', '우수', '010-9999-0000', '', '묵', '7,700,000', '2026-10-15', '2026-12-22', ['web', 'host', 'domain', 'app', 'maint'], '개발', 'navy', ('staff', 1), '영문 원고 대기'),
     ('P2026-0024', '소망스터드용접', 'smstud.com', '강OO', '일반', '010-1212-3434', '', '김기태', '2,750,000', '2026-08-20', '2026-10-30', ['web', 'host', 'domain', 'ssl'], '완료', 'green', ('none',), ''),
 ]
+HL = {'P2026-0031': ('g', 'PHP 8.1 · SSL 정상 · 백업 오늘 · 만료 D-352'), 'P2026-0030': ('y', 'SSL 만료 D-20 · 백업 2일 지연'), 'P2026-0029': ('y', '백업 2일 지연 · 외부 저장 없음'), 'P2026-0028': ('g', '신규'), 'P2026-0027': ('r', 'PHP 7.3 (EOL) · 백업 실패 · 마지막 수정 8개월 전'), 'P2026-0026': ('g', '정상'), 'P2026-0025': ('g', '정상'), 'P2026-0024': ('r', 'PHP 5.6 · SSL 없음 · 마지막 수정 2년 전 → 리뉴얼 제안')}
 for d in data:
     site = f'<a href="https://{d[2]}" target="_blank" class="fc-main fs-xs">{d[2]}</a>' if d[2] else '<span class="fc-gray fs-xs">사이트 미정</span>'
     rows.append({'attrs': 'data-href="project_view.html"', 'cells': [
@@ -100,12 +101,13 @@ for d in data:
         (f'{d[3]}<span class="sub">{d[5]}' + (f' · {d[6]}' if d[6] else '') + '</span>', 'class="l"'),
         d[7], (d[8], 'class="r"'), (f'{d[9]}<span class="sub">{d[10]}</span>', 'class="l"'),
         *[('<b class="fc-main">O</b>' if k in d[11] else '<span class="fc-gray">-</span>') for k in SVC_COLS],
+        health(*HL[d[0]]),
         cmt_ico(*d[14]),
         btn('수정', 'btn-white mini', 'project_form.html'),
     ]})
-inner = search_bar([['진행단계 전체', '계약', '기획', '디자인', '퍼블리싱', '개발', '검수', '완료', '보류'], ['담당자 전체', '김기태', '묵', '유양희'], ['구분 전체', '홈페이지', '쇼핑몰', 'ERP·솔루션', '앱', '이전·호스팅만'], ['이용서비스', '유지보수 정액', '호스팅', 'SSL', '앱', 'PG', 'SMS', '알림톡'], ['코멘트', '고객 코멘트 미확인', '7일 이상 코멘트 없음'], '|', inp(typ='date', cls='sm'), '<span>~</span>', inp(typ='date', cls='sm')], '업체명, 도메인, 고객명, 연락처')
+inner = search_bar([['진행단계 전체', '계약', '기획', '디자인', '퍼블리싱', '개발', '검수', '완료', '보류'], ['담당자 전체', '김기태', '묵', '유양희'], ['건강 전체', '양호', '주의', '위험'], ['구분 전체', '홈페이지', '쇼핑몰', 'ERP·솔루션', '앱', '이전·호스팅만'], ['이용서비스', '유지보수 정액', '호스팅', 'SSL', '앱', 'PG', 'SMS', '알림톡'], ['코멘트', '고객 코멘트 미확인', '7일 이상 코멘트 없음'], '|', inp(typ='date', cls='sm'), '<span>~</span>', inp(typ='date', cls='sm')], '업체명, 도메인, 고객명, 연락처')
 inner += list_info(286, '<span class="fs-xs fc-gray">제목 클릭 → 정렬 · 행 클릭 → 상세</span>')
-inner += table(['단계', '업체명 / 사이트', '고객명 / 연락처', '담당', '계약금액', '계약일 / 오픈일'] + [(n, 'class="oc" data-nosort') for n in ['호스팅', '도메인', 'SSL', '앱', '유지보수', 'PG', 'SMS', '알림톡']] + ['코멘트', ''], rows, check=True)
+inner += table(['단계', '업체명 / 사이트', '고객명 / 연락처', '담당', '계약금액', '계약일 / 오픈일'] + [(n, 'class="oc" data-nosort') for n in ['호스팅', '도메인', 'SSL', '앱', '유지보수', 'PG', 'SMS', '알림톡']] + ['건강', '코멘트', ''], rows, check=True)
 inner += list_btn('<div class="inline">' + btn('선택삭제', 'btn-red-line small') + '' + sel(['일괄변경', '계약', '기획', '디자인', '퍼블리싱', '개발', '검수', '완료', '보류'], 'md') + btn('적용', 'btn-white small') + btn('선택코멘트', 'btn-navy small', attrs='data-pop="#pop-bulk-cmt"') + '</div>', btn('신규 프로젝트', 'btn-main small', 'project_form.html'))
 inner += paging()
 bulk_cmt = popup('pop-bulk-cmt', '선택코멘트 · 프로젝트 3건', '<form data-demo>' + form_table([
@@ -195,6 +197,7 @@ page('project_form.html', '프로젝트 등록', 'project', body, h2_small='P202
 summary = ''
 info = form_table([
     ('프로젝트명', '<b class="fs-lg">한빛교육그룹</b> <a href="https://hanbit.co.kr" target="_blank" class="fs-sm fc-main"><i class="ti ti-external-link"></i> hanbit.co.kr</a> <span class="fc-gray fs-xs ml10">P2026-0031 · 등록 2026-11-20 · 담당 김기태</span>', '기능', btn('수정', 'btn-navy small', 'project_form.html') + btn('호스팅 수정', 'btn-white small', 'hosting_list.html') + btn('목록', 'btn-white small', 'project_list.html')),
+    ('건강도', health('g', '') + ' <span class="fs-xs fc-gray">PHP 8.1 · SSL 정상(D-352) · 백업 오늘 03:02 · 외부 저장 O · 마지막 수정 12-10</span> ' + btn('타겟 업체로', 'btn-white mini', 'target_list.html'), '백업', '12-24 03:02 · 850MB · 디딤+S3 ' + badge('정상', 'green')),
     ('진행단계', steps(['계약', '기획', '디자인', '퍼블리싱', '개발', '검수', '완료'], 2)),
     ('고객사', '<a href="customer_view.html" class="fc-main">한빛교육그룹</a> · 한빛교육(주) 123-45-67890', '이메일', 'pjy@hanbit.co.kr (대표) · tax@hanbit.co.kr (세금계산서)'),
     ('구분', '홈페이지 · 반응형 · 회원제 · 지도 API', '견적문의', '<a href="inquiry_view.html" class="fc-main">I2026-0188</a>'),

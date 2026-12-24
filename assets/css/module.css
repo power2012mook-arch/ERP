@@ -406,3 +406,11 @@
 .lightbox{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.8);cursor:zoom-out;}
 .lightbox img{max-width:90vw;max-height:90vh;background:#fff;}
 .lightbox span{position:absolute;left:0;right:0;bottom:20px;text-align:center;color:#fff;font-size:var(--fs-sm);}
+
+/* ---------- 고객 건강도 신호등 ---------- */
+.health{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-xs);white-space:nowrap;cursor:help;}
+.health i{width:10px;height:10px;border-radius:50%;background:var(--gray-light);}
+.health.green i{background:var(--green);}
+.health.orange i{background:var(--orange);}
+.health.red i{background:var(--red);}
+.list-table tr.hl td{background:#fffbea;}
