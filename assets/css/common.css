@@ -172,3 +172,15 @@ tr[data-href]{cursor:pointer;}
 	input.sm,select.sm,input.md,select.md,input.lg,select.lg{width:100%;}
 	.tab li a{padding:0 10px;}
 }
+
+/* ---------- 사업자등록증 OCR 자동 입력 ---------- */
+.biz-ocr{padding:10px 20px;border-bottom:1px solid var(--line);background:var(--light2);}
+.biz-ocr .drop{display:flex;align-items:center;gap:10px;padding:10px 15px;border:1px dashed var(--line);background:#fff;cursor:pointer;color:var(--dark);}
+.biz-ocr .drop.over{border-color:var(--main);background:#eef4fc;}
+.biz-ocr .drop .ti{font-size:20px;color:var(--main);}
+.biz-ocr .drop b{font-size:var(--fs-sm);}
+.biz-ocr .drop span{font-size:var(--fs-xs);color:var(--gray);}
+.biz-ocr .ocr-status{display:flex;align-items:center;gap:5px;margin-top:5px;font-size:var(--fs-xs);color:var(--green);}
+.biz-ocr .ocr-status .ti{color:var(--green);}
+input.ocr-filled{background:#fff8dc;}
+.form-table td .biz-ocr{padding:0;border:0;background:none;}

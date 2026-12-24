@@ -611,6 +611,15 @@ def inp(name='', val='', cls='', ph='', typ='text'):
     return f'<input type="{typ}" name="{name}" value="{val}"{c} placeholder="{ph}"{extra}>'
 
 
+def biz_ocr(fid='bizocr'):
+    """사업자등록증 업로드 → OCR 자동 입력 줄. 같은 폼(또는 data-biz-scope) 안의 input[name=biz_*] 을 채움"""
+    return ('<div class="biz-ocr" data-biz-ocr>'
+            f'<label for="{fid}" class="drop"><i class="ti ti-upload"></i><b>사업자등록증을 올리면 자동 입력</b><span>사진·PDF 드래그 또는 클릭 · 사업자명·번호·대표자·업태/종목·주소</span></label>'
+            f'<input type="file" id="{fid}" accept="image/*,.pdf" hidden>'
+            '<div class="ocr-status" hidden><i class="ti ti-check"></i><span></span></div>'
+            '</div>')
+
+
 def sel(opts, cls='sm', name=''):
     return f'<select name="{name}" class="{cls}">' + ''.join(f'<option>{o}</option>' for o in opts) + '</select>'
 

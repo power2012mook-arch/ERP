@@ -245,3 +245,13 @@ input[readonly]{background:var(--light);color:var(--gray);}
 .insight li a b{font-size:15px;line-height:1.4;}
 .insight li a small{font-size:12px;line-height:1.5;opacity:.85;}
 .insight li.ew a .tag{background:#fff;color:var(--navy);}
+
+/* 사업자등록증 OCR (마이페이지) */
+.biz-ocr{padding:0 0 10px;}
+.biz-ocr .drop{display:flex;align-items:center;gap:10px;padding:10px 15px;border:1px dashed var(--line);background:#fff;cursor:pointer;color:var(--dark);}
+.biz-ocr .drop.over{border-color:var(--main);}
+.biz-ocr .drop .ti{font-size:20px;color:var(--main);}
+.biz-ocr .drop b{display:block;font-size:13px;}
+.biz-ocr .drop span{font-size:11px;color:var(--gray);}
+.biz-ocr .ocr-status{display:flex;align-items:center;gap:5px;margin-top:5px;font-size:11px;color:var(--green);}
+input.ocr-filled{background:#fff8dc;}

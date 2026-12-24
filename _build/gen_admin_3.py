@@ -24,20 +24,20 @@ acc = form_table([
     ('마이페이지', '<div class="chk-group"><label><input type="checkbox" checked> 사용</label><label><input type="checkbox" checked> 요청 등록 허용</label><label><input type="checkbox"> 결제 허용</label></div>', '포인트', '<div class="inline">' + inp('', '120', 'sm') + '<span>P</span></div>'),
     ('메모', '<textarea style="height:70px"></textarea>'),
 ], col2=True)
-biz = form_table([
-    ('사업자명', inp('', '한빛교육(주)', 'md'), '사업자번호', '<div class="inline">' + inp('', '123-45-67890', 'sm') + btn('국세청 조회', 'btn-white mini') + '</div>'),
-    ('대표자', inp('', '박대표', 'sm'), '업태 / 종목', '<div class="inline">' + inp('', '교육서비스', 'sm') + inp('', '학원', 'sm') + '</div>'),
-    ('계산서 이메일', '<div class="inline">' + inp('', 'tax@hanbit.co.kr', 'md') + '<span class="fc-gray fs-xs">세금계산서 발행 시 수신</span></div>', '계산서 담당', '<div class="inline">' + inp('', '박지영', 'sm') + inp('', '010-1234-5678', 'sm') + '</div>'),
-    ('주소', '<div class="inline">' + inp('', '06234', 'sm') + btn('우편번호', 'btn-white mini') + inp('', '서울시 강남구 테헤란로 123', 'lg') + inp('', '4층', 'md') + '</div>'),
+biz = biz_ocr('bizocr1') + form_table([
+    ('사업자명', inp('biz_name', '한빛교육(주)', 'md'), '사업자번호', '<div class="inline">' + inp('biz_no', '123-45-67890', 'sm') + btn('국세청 조회', 'btn-white mini') + '</div>'),
+    ('대표자', inp('biz_ceo', '박대표', 'sm'), '업태 / 종목', '<div class="inline">' + inp('biz_type', '교육서비스', 'sm') + inp('biz_item', '학원', 'sm') + '</div>'),
+    ('계산서 이메일', '<div class="inline">' + inp('biz_email', 'tax@hanbit.co.kr', 'md') + '<span class="fc-gray fs-xs">세금계산서 발행 시 수신</span></div>', '계산서 담당', '<div class="inline">' + inp('biz_tax_name', '박지영', 'sm') + inp('biz_tax_tel', '010-1234-5678', 'sm') + '</div>'),
+    ('주소', '<div class="inline">' + inp('biz_zip', '06234', 'sm') + btn('우편번호', 'btn-white mini') + inp('biz_addr1', '서울시 강남구 테헤란로 123', 'lg') + inp('biz_addr2', '4층', 'md') + '</div>'),
     ('사업자등록증', '<div class="filebox"><input type="text" class="upload-name" readonly value="사업자등록증_한빛교육.pdf"><label class="btn-white mini" for="bizf">파일</label><input type="file" id="bizf"></div>', '발행 방식', sel(['전자세금계산서 (홈택스)', '현금영수증', '없음 (개인)'], 'md')),
-]) + '''\t<div class="biz-extra" data-biz-extra hidden>
-''' + form_table([
-    ('사업자명', inp('', '', 'md'), '사업자번호', '<div class="inline">' + inp('', '', 'sm') + btn('국세청 조회', 'btn-white mini') + '</div>'),
-    ('대표자', inp('', '', 'sm'), '업태 / 종목', '<div class="inline">' + inp('', '', 'sm') + inp('', '', 'sm') + '</div>'),
-    ('계산서 이메일', inp('', '', 'md'), '계산서 담당', '<div class="inline">' + inp('', '', 'sm') + inp('', '', 'sm') + '</div>'),
-    ('주소', '<div class="inline">' + inp('', '', 'sm') + btn('우편번호', 'btn-white mini') + inp('', '', 'lg') + inp('', '', 'md') + '</div>'),
+], col2=True) + '''\t<div class="biz-extra" data-biz-extra data-biz-scope hidden>
+''' + biz_ocr('bizocr2') + form_table([
+    ('사업자명', inp('biz_name', '', 'md'), '사업자번호', '<div class="inline">' + inp('biz_no', '', 'sm') + btn('국세청 조회', 'btn-white mini') + '</div>'),
+    ('대표자', inp('biz_ceo', '', 'sm'), '업태 / 종목', '<div class="inline">' + inp('biz_type', '', 'sm') + inp('biz_item', '', 'sm') + '</div>'),
+    ('계산서 이메일', inp('biz_email', '', 'md'), '계산서 담당', '<div class="inline">' + inp('biz_tax_name', '', 'sm') + inp('biz_tax_tel', '', 'sm') + '</div>'),
+    ('주소', '<div class="inline">' + inp('biz_zip', '', 'sm') + btn('우편번호', 'btn-white mini') + inp('biz_addr1', '', 'lg') + inp('biz_addr2', '', 'md') + '</div>'),
     ('용도', '<div class="inline">' + inp('', '', 'md', '예) 어학원 분원 · 특정 프로젝트 계산서용') + btn('이 사업자 삭제', 'btn-red-line mini') + '</div>'),
-]) + '''\t</div>
+], col2=True) + '''\t</div>
 \t<div class="list-btn"><div class="left">''' + btn('+ 사업자 추가', 'btn-white small', attrs='data-biz-add') + '''</div><div class="right"><span class="fs-xs fc-gray">계열사·분원처럼 계산서를 다른 사업자로 끊어야 할 때만 추가 · 프로젝트·청구에서 사업자 선택</span></div></div>
 '''
 contacts = table(['이름', '역할', '휴대전화', '이메일', '알림 수신', ''], [
@@ -236,14 +236,14 @@ config_page('config_company.html', '사업자 관리', box('사업자 목록', t
     [inp('', '1', 'xs'), ('<a href="config_company_form.html" class="tit">(주)이지워크</a>', 'class="l"'), '123-45-67890', '유양희', badge('본사', 'navy'), badge('팝빌 연동', 'green'), '<input type="radio" name="dft" checked>', badge('사용', 'green'), btn('수정', 'btn-white mini', 'config_company_form.html')],
     [inp('', '2', 'xs'), ('<a href="config_company_form.html" class="tit">이지워크 디자인</a><span class="sub">개인사업자</span>', 'class="l"'), '234-56-78901', '유양희', badge('별도 법인', 'line'), badge('미연동', 'gray'), '<input type="radio" name="dft">', badge('사용', 'green'), btn('수정', 'btn-white mini', 'config_company_form.html')],
 ]) + list_btn(btn('+ 사업자 등록', 'btn-main small', 'config_company_form.html'), '<span class="fs-xs fc-gray">1설치 = 1고객사, 설치 안에서 다중 사업자 지원 · 직원·매출·계산서는 사업자별로 분리됩니다</span>')))
-config_page('config_company_form.html', '사업자 등록', '<form data-demo>\n' + box('사업자 정보', form_table([
-    ('사업자명<span class="req">*</span>', inp('', '(주)이지워크', 'md'), '사업자번호<span class="req">*</span>', inp('', '123-45-67890', 'sm')),
+config_page('config_company_form.html', '사업자 등록', '<form data-demo>\n' + box('사업자 정보', biz_ocr('bizocr-co') + form_table([
+    ('사업자명<span class="req">*</span>', inp('biz_name', '(주)이지워크', 'md'), '사업자번호<span class="req">*</span>', inp('biz_no', '123-45-67890', 'sm')),
     ('법인번호', inp('', '110111-1234567', 'sm') + '<span class="help">법인만 · 개인사업자는 비움 (지원사업·계약서·전자서명 서류에 사용)</span>', '법인 구분', sel(['주식회사', '유한회사', '개인사업자', '비영리법인', '기타'], 'sm')),
-    ('대표자<span class="req">*</span>', inp('', '유양희', 'sm'), '구분', '<select name="co_type" class="sm"><option value="head">본사</option><option value="branch">지점</option><option value="affiliate">별도 법인</option></select>'),
+    ('대표자<span class="req">*</span>', inp('biz_ceo', '유양희', 'sm'), '구분', '<select name="co_type" class="sm"><option value="head">본사</option><option value="branch">지점</option><option value="affiliate">별도 법인</option></select>'),
     ('상위 사업자', sel(['없음 (본사)', '(주)이지워크'], 'md') + '<span class="help">지점·별도 법인일 때 소속 본사</span>', '법인 구분', sel(['법인', '개인'])),
-    ('업태 / 종목', '<div class="inline">' + inp('', '서비스', 'sm') + inp('', '소프트웨어 개발, 웹호스팅', 'md') + '</div>', '개업일', inp(typ='date', cls='sm', val='2010-01-01')),
+    ('업태 / 종목', '<div class="inline">' + inp('biz_type', '서비스', 'sm') + inp('biz_item', '소프트웨어 개발, 웹호스팅', 'md') + '</div>', '개업일', inp(typ='date', cls='sm', val='2010-01-01')),
     ('전화 / 팩스', '<div class="inline">' + inp('', '02-000-0000', 'sm') + inp('', '02-000-0001', 'sm') + '</div>', '대외 이메일', inp('', 'info@easywork.kr', 'md') + '<span class="help">견적서·계산서·안내문에 표시</span>'),
-    ('주소', '<div class="inline">' + inp('', '08507', 'sm', '우편번호') + btn('주소 검색', 'btn-white small') + '</div><div class="inline mt10">' + inp('', '서울시 금천구 가산디지털1로 168', 'lg') + inp('', '우림라이온스밸리 A-1311', 'md') + '</div>'),
+    ('주소', '<div class="inline">' + inp('biz_zip', '08507', 'sm', '우편번호') + btn('주소 검색', 'btn-white small') + '</div><div class="inline mt10">' + inp('biz_addr1', '서울시 금천구 가산디지털1로 168', 'lg') + inp('biz_addr2', '우림라이온스밸리 A-1311', 'md') + '</div>'),
     ('사업자등록증', '<div class="filebox"><input type="text" class="upload-name" readonly value="사업자등록증_이지워크.pdf"><label class="btn-white" for="f7">파일 선택</label><input type="file" id="f7"></div>', '직인 이미지', '<div class="filebox"><input type="text" class="upload-name" readonly placeholder="견적서·계산서 출력용 (PNG)"><label class="btn-white" for="f8">파일 선택</label><input type="file" id="f8"></div>'),
 ], col2=True)) + box('연동 (사업자별 값)', form_table([
     ('팝빌 세금계산서', '<div class="inline">' + sel(['팝빌 연동회원 등록됨', '미등록 → 등록 요청', '외부 발행 (이력만)', '발행 안 함'], 'md') + inp('', 'easywork_tax', 'sm', '팝빌 담당자 ID') + btn('연동 확인', 'btn-white small') + '</div><span class="help">LinkID·SecretKey는 설정 > 팝빌 연동의 공통 계정을 씁니다. 사업자는 팝빌 연동회원으로 추가만 하면 됩니다.</span>'),
@@ -475,11 +475,12 @@ acc = table(['사이트·서비스', 'URL', '아이디', '비밀번호', '메모
 hist = '\t<ul class="comment-list">\n\t\t<li><span class="who">유양희<small>외주</small></span><span>한빛교육 서브 디자인 5종 의뢰 — 1,500,000원, 12/20 납품</span><span class="date">12-10</span></li>\n\t\t<li><span class="who">김기태<small>메모</small></span><span>연말 단가 인상 요청 있었음 (10%) — 내년 1월 재협의</span><span class="date">11-28</span></li>\n\t</ul>\n\t<form class="comment-write" data-demo><textarea placeholder="거래·협의 기록"></textarea><button type="submit" class="btn-navy">등록</button></form>\n'
 body = '<form data-demo>\n' + tabs([
     ('pt1', '기본 정보', form_table([
-        ('회사명<span class="req">*</span>', inp('', '디자인 오브', 'md'), '구분', sel(['디자인', '개발', '영상·촬영', '호스팅', '도메인', 'API', '법무·세무', '기타'])),
+        ('사업자등록증', biz_ocr('bizocr-pt')),
+        ('회사명<span class="req">*</span>', inp('biz_name', '디자인 오브', 'md'), '구분', sel(['디자인', '개발', '영상·촬영', '호스팅', '도메인', 'API', '법무·세무', '기타'])),
         ('연락처', inp('', '010-2222-0000', 'sm'), '담당자', inp('', '박OO', 'sm')),
-        ('이메일', inp('', 'ob@design-ob.kr', 'md'), '사업자번호', inp('', '', 'sm')),
+        ('이메일', inp('', 'ob@design-ob.kr', 'md'), '사업자번호', '<div class="inline">' + inp('biz_no', '', 'sm') + inp('biz_ceo', '', 'sm', '대표자') + '</div>'),
         ('홈페이지', inp('', 'https://design-ob.kr', 'md'), '상태', sel(['사용', '중지'])),
-        ('주소', inp('', '', 'lg')),
+        ('주소', inp('biz_addr1', '', 'lg')),
         ('협력내용', '<textarea style="height:90px">메인·서브 디자인 시안 외주. 단가: 메인 500,000 / 서브 템플릿 1종 200,000. 납기 보통 7일.</textarea>'),
         ('계좌', '<div class="inline">' + sel(['은행', '국민', '신한', '우리', '하나', '농협'], 'sm') + inp('', '', 'md', '계좌번호') + inp('', '', 'sm', '예금주') + '</div>', '세금계산서', '<div class="chk-group"><label><input type="radio" name="tx" checked> 수취(매입)</label><label><input type="radio" name="tx"> 원천징수</label></div>'),
         ('서류함', '<div class="filebox"><input type="text" class="upload-name" readonly value="사업자등록증.pdf, 계약서.pdf"><label class="btn-white" for="pt-f">파일 선택</label><input type="file" id="pt-f" multiple></div>'),

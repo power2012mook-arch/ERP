@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>회원 등록 - 이지워크 ERP</title>
 
-<link rel="stylesheet" href="../assets/css/reset.css?v=202612232109">
-<link rel="stylesheet" href="../assets/css/common.css?v=202612232109">
-<link rel="stylesheet" href="../assets/css/layout.css?v=202612232109">
-<link rel="stylesheet" href="../assets/css/module.css?v=202612232109">
+<link rel="stylesheet" href="../assets/css/reset.css?v=202612250102">
+<link rel="stylesheet" href="../assets/css/common.css?v=202612250102">
+<link rel="stylesheet" href="../assets/css/layout.css?v=202612250102">
+<link rel="stylesheet" href="../assets/css/module.css?v=202612250102">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -143,25 +143,25 @@
 	<div class="box">
 		<div class="box-head"><h3>사업자 · 세금계산서</h3><div class="inline"></div></div>
 		<div class="box-body nopad">
-	<table class="form-table">
-		<colgroup><col style="width:160px"><col></colgroup>
+<div class="biz-ocr" data-biz-ocr><label for="bizocr1" class="drop"><svg class="ti ti-upload"><use href="../assets/icons/sprite.svg#upload"/></svg><b>사업자등록증을 올리면 자동 입력</b><span>사진·PDF 드래그 또는 클릭 · 사업자명·번호·대표자·업태/종목·주소</span></label><input type="file" id="bizocr1" accept="image/*,.pdf" hidden><div class="ocr-status" hidden><svg class="ti ti-check"><use href="../assets/icons/sprite.svg#check"/></svg><span></span></div></div>	<table class="form-table col2">
+		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
 		<tbody>
-		<tr><th>사업자명</th><td><input type="text" name="" value="한빛교육(주)" class="md" placeholder=""></td></tr>
-		<tr><th>대표자</th><td><input type="text" name="" value="박대표" class="sm" placeholder=""></td></tr>
-		<tr><th>계산서 이메일</th><td><div class="inline"><input type="text" name="" value="tax@hanbit.co.kr" class="md" placeholder=""><span class="fc-gray fs-xs">세금계산서 발행 시 수신</span></div></td></tr>
-		<tr><th>주소</th><td><div class="inline"><input type="text" name="" value="06234" class="sm" placeholder=""><a href="#" class="btn-white mini" >우편번호</a><input type="text" name="" value="서울시 강남구 테헤란로 123" class="lg" placeholder=""><input type="text" name="" value="4층" class="md" placeholder=""></div></td></tr>
-		<tr><th>사업자등록증</th><td><div class="filebox"><input type="text" class="upload-name" readonly value="사업자등록증_한빛교육.pdf"><label class="btn-white mini" for="bizf">파일</label><input type="file" id="bizf"></div></td></tr>
+		<tr><th>사업자명</th><td><input type="text" name="biz_name" value="한빛교육(주)" class="md" placeholder=""></td><th>사업자번호</th><td><div class="inline"><input type="text" name="biz_no" value="123-45-67890" class="sm" placeholder=""><a href="#" class="btn-white mini" >국세청 조회</a></div></td></tr>
+		<tr><th>대표자</th><td><input type="text" name="biz_ceo" value="박대표" class="sm" placeholder=""></td><th>업태 / 종목</th><td><div class="inline"><input type="text" name="biz_type" value="교육서비스" class="sm" placeholder=""><input type="text" name="biz_item" value="학원" class="sm" placeholder=""></div></td></tr>
+		<tr><th>계산서 이메일</th><td><div class="inline"><input type="text" name="biz_email" value="tax@hanbit.co.kr" class="md" placeholder=""><span class="fc-gray fs-xs">세금계산서 발행 시 수신</span></div></td><th>계산서 담당</th><td><div class="inline"><input type="text" name="biz_tax_name" value="박지영" class="sm" placeholder=""><input type="text" name="biz_tax_tel" value="010-1234-5678" class="sm" placeholder=""></div></td></tr>
+		<tr><th>주소</th><td colspan="3"><div class="inline"><input type="text" name="biz_zip" value="06234" class="sm" placeholder=""><a href="#" class="btn-white mini" >우편번호</a><input type="text" name="biz_addr1" value="서울시 강남구 테헤란로 123" class="lg" placeholder=""><input type="text" name="biz_addr2" value="4층" class="md" placeholder=""></div></td></tr>
+		<tr><th>사업자등록증</th><td><div class="filebox"><input type="text" class="upload-name" readonly value="사업자등록증_한빛교육.pdf"><label class="btn-white mini" for="bizf">파일</label><input type="file" id="bizf"></div></td><th>발행 방식</th><td><select name="" class="md"><option>전자세금계산서 (홈택스)</option><option>현금영수증</option><option>없음 (개인)</option></select></td></tr>
 		</tbody>
 	</table>
-	<div class="biz-extra" data-biz-extra hidden>
-	<table class="form-table">
-		<colgroup><col style="width:160px"><col></colgroup>
+	<div class="biz-extra" data-biz-extra data-biz-scope hidden>
+<div class="biz-ocr" data-biz-ocr><label for="bizocr2" class="drop"><svg class="ti ti-upload"><use href="../assets/icons/sprite.svg#upload"/></svg><b>사업자등록증을 올리면 자동 입력</b><span>사진·PDF 드래그 또는 클릭 · 사업자명·번호·대표자·업태/종목·주소</span></label><input type="file" id="bizocr2" accept="image/*,.pdf" hidden><div class="ocr-status" hidden><svg class="ti ti-check"><use href="../assets/icons/sprite.svg#check"/></svg><span></span></div></div>	<table class="form-table col2">
+		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
 		<tbody>
-		<tr><th>사업자명</th><td><input type="text" name="" value="" class="md" placeholder=""></td></tr>
-		<tr><th>대표자</th><td><input type="text" name="" value="" class="sm" placeholder=""></td></tr>
-		<tr><th>계산서 이메일</th><td><input type="text" name="" value="" class="md" placeholder=""></td></tr>
-		<tr><th>주소</th><td><div class="inline"><input type="text" name="" value="" class="sm" placeholder=""><a href="#" class="btn-white mini" >우편번호</a><input type="text" name="" value="" class="lg" placeholder=""><input type="text" name="" value="" class="md" placeholder=""></div></td></tr>
-		<tr><th>용도</th><td><div class="inline"><input type="text" name="" value="" class="md" placeholder="예) 어학원 분원 · 특정 프로젝트 계산서용"><a href="#" class="btn-red-line mini" >이 사업자 삭제</a></div></td></tr>
+		<tr><th>사업자명</th><td><input type="text" name="biz_name" value="" class="md" placeholder=""></td><th>사업자번호</th><td><div class="inline"><input type="text" name="biz_no" value="" class="sm" placeholder=""><a href="#" class="btn-white mini" >국세청 조회</a></div></td></tr>
+		<tr><th>대표자</th><td><input type="text" name="biz_ceo" value="" class="sm" placeholder=""></td><th>업태 / 종목</th><td><div class="inline"><input type="text" name="biz_type" value="" class="sm" placeholder=""><input type="text" name="biz_item" value="" class="sm" placeholder=""></div></td></tr>
+		<tr><th>계산서 이메일</th><td><input type="text" name="biz_email" value="" class="md" placeholder=""></td><th>계산서 담당</th><td><div class="inline"><input type="text" name="biz_tax_name" value="" class="sm" placeholder=""><input type="text" name="biz_tax_tel" value="" class="sm" placeholder=""></div></td></tr>
+		<tr><th>주소</th><td colspan="3"><div class="inline"><input type="text" name="biz_zip" value="" class="sm" placeholder=""><a href="#" class="btn-white mini" >우편번호</a><input type="text" name="biz_addr1" value="" class="lg" placeholder=""><input type="text" name="biz_addr2" value="" class="md" placeholder=""></div></td></tr>
+		<tr><th>용도</th><td colspan="3"><div class="inline"><input type="text" name="" value="" class="md" placeholder="예) 어학원 분원 · 특정 프로젝트 계산서용"><a href="#" class="btn-red-line mini" >이 사업자 삭제</a></div></td></tr>
 		</tbody>
 	</table>
 	</div>
@@ -363,6 +363,6 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-pop-close>닫기</button><button type="button" class="btn-main" data-fav-save>저장</button></div>
 	</div>
 </div>
-<script src="../assets/js/ui.js?v=202612232109"></script>
+<script src="../assets/js/ui.js?v=202612250102"></script>
 </body>
 </html>

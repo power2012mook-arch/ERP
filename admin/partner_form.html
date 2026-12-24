@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>협력사 등록 - 이지워크 ERP</title>
 
-<link rel="stylesheet" href="../assets/css/reset.css?v=202612232109">
-<link rel="stylesheet" href="../assets/css/common.css?v=202612232109">
-<link rel="stylesheet" href="../assets/css/layout.css?v=202612232109">
-<link rel="stylesheet" href="../assets/css/module.css?v=202612232109">
+<link rel="stylesheet" href="../assets/css/reset.css?v=202612250102">
+<link rel="stylesheet" href="../assets/css/common.css?v=202612250102">
+<link rel="stylesheet" href="../assets/css/layout.css?v=202612250102">
+<link rel="stylesheet" href="../assets/css/module.css?v=202612250102">
 </head>
 <body>
 <!-- #header : 로고 | 사업별 모듈 메뉴 + 설정 | 알림·커뮤니티·게시판·프로필 -->
@@ -131,11 +131,12 @@
 	<table class="form-table col2">
 		<colgroup><col style="width:140px"><col><col style="width:140px"><col></colgroup>
 		<tbody>
-		<tr><th>회사명<span class="req">*</span></th><td><input type="text" name="" value="디자인 오브" class="md" placeholder=""></td><th>구분</th><td><select name="" class="sm"><option>디자인</option><option>개발</option><option>영상·촬영</option><option>호스팅</option><option>도메인</option><option>API</option><option>법무·세무</option><option>기타</option></select></td></tr>
+		<tr><th>사업자등록증</th><td colspan="3"><div class="biz-ocr" data-biz-ocr><label for="bizocr-pt" class="drop"><svg class="ti ti-upload"><use href="../assets/icons/sprite.svg#upload"/></svg><b>사업자등록증을 올리면 자동 입력</b><span>사진·PDF 드래그 또는 클릭 · 사업자명·번호·대표자·업태/종목·주소</span></label><input type="file" id="bizocr-pt" accept="image/*,.pdf" hidden><div class="ocr-status" hidden><svg class="ti ti-check"><use href="../assets/icons/sprite.svg#check"/></svg><span></span></div></div></td></tr>
+		<tr><th>회사명<span class="req">*</span></th><td><input type="text" name="biz_name" value="디자인 오브" class="md" placeholder=""></td><th>구분</th><td><select name="" class="sm"><option>디자인</option><option>개발</option><option>영상·촬영</option><option>호스팅</option><option>도메인</option><option>API</option><option>법무·세무</option><option>기타</option></select></td></tr>
 		<tr><th>연락처</th><td><input type="text" name="" value="010-2222-0000" class="sm" placeholder=""></td><th>담당자</th><td><input type="text" name="" value="박OO" class="sm" placeholder=""></td></tr>
-		<tr><th>이메일</th><td><input type="text" name="" value="ob@design-ob.kr" class="md" placeholder=""></td><th>사업자번호</th><td><input type="text" name="" value="" class="sm" placeholder=""></td></tr>
+		<tr><th>이메일</th><td><input type="text" name="" value="ob@design-ob.kr" class="md" placeholder=""></td><th>사업자번호</th><td><div class="inline"><input type="text" name="biz_no" value="" class="sm" placeholder=""><input type="text" name="biz_ceo" value="" class="sm" placeholder="대표자"></div></td></tr>
 		<tr><th>홈페이지</th><td><input type="text" name="" value="https://design-ob.kr" class="md" placeholder=""></td><th>상태</th><td><select name="" class="sm"><option>사용</option><option>중지</option></select></td></tr>
-		<tr><th>주소</th><td colspan="3"><input type="text" name="" value="" class="lg" placeholder=""></td></tr>
+		<tr><th>주소</th><td colspan="3"><input type="text" name="biz_addr1" value="" class="lg" placeholder=""></td></tr>
 		<tr><th>협력내용</th><td colspan="3"><textarea style="height:90px">메인·서브 디자인 시안 외주. 단가: 메인 500,000 / 서브 템플릿 1종 200,000. 납기 보통 7일.</textarea></td></tr>
 		<tr><th>계좌</th><td><div class="inline"><select name="" class="sm"><option>은행</option><option>국민</option><option>신한</option><option>우리</option><option>하나</option><option>농협</option></select><input type="text" name="" value="" class="md" placeholder="계좌번호"><input type="text" name="" value="" class="sm" placeholder="예금주"></div></td><th>세금계산서</th><td><div class="chk-group"><label><input type="radio" name="tx" checked> 수취(매입)</label><label><input type="radio" name="tx"> 원천징수</label></div></td></tr>
 		<tr><th>서류함</th><td colspan="3"><div class="filebox"><input type="text" class="upload-name" readonly value="사업자등록증.pdf, 계약서.pdf"><label class="btn-white" for="pt-f">파일 선택</label><input type="file" id="pt-f" multiple></div></td></tr>
@@ -364,6 +365,6 @@
 		<div class="pop-foot"><button type="button" class="btn-white" data-tpl-save><svg class="ti ti-device-floppy"><use href="../assets/icons/sprite.svg#device-floppy"/></svg> 지금 입력한 내용을 메시지로 저장</button><a href="notice_template.html" class="btn-white">메시지 관리</a><button type="button" class="btn-navy" data-pop-close>닫기</button></div>
 	</div>
 </div>
-<script src="../assets/js/ui.js?v=202612232109"></script>
+<script src="../assets/js/ui.js?v=202612250102"></script>
 </body>
 </html>

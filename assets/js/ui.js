@@ -332,6 +332,34 @@
 	});
 	document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closePick(); });
 
+	/* ---------- 사업자등록증 OCR : [data-biz-ocr] 에 파일 → 같은 scope 의 input[name=biz_*] 자동 입력 (데모: 샘플값) ---------- */
+	var OCR_DEMO = {name: '(주)한빛교육', no: '123-45-67890', ceo: '박대표', type: '교육서비스', item: '학원, 온라인교육', zip: '06234', addr1: '서울특별시 강남구 테헤란로 123', addr2: '4층 (역삼동, 한빛빌딩)', email: 'tax@hanbit.co.kr'};
+	$$('[data-biz-ocr]').forEach(function(w){
+		var drop = w.querySelector('.drop'), file = w.querySelector('input[type=file]'), st = w.querySelector('.ocr-status');
+		var scope = w.closest('[data-biz-scope]') || w.closest('form') || document;
+		function run(f){
+			if(!f) return;
+			if(st){ st.hidden = false; st.querySelector('span').textContent = '판독 중… ' + f.name; }
+			setTimeout(function(){
+				var n = 0;
+				Object.keys(OCR_DEMO).forEach(function(k){
+					var el = scope.querySelector('input[name="biz_' + k + '"]'); if(!el) return;
+					el.value = OCR_DEMO[k]; el.classList.add('ocr-filled'); n++;
+					el.addEventListener('input', function(){ el.classList.remove('ocr-filled'); }, {once: true});
+				});
+				if(st) st.querySelector('span').textContent = '판독 완료 · ' + n + '개 항목 입력 · 국세청 조회: 계속사업자 (일치) · 노란 칸은 확인 후 저장';
+				var up = scope.querySelector('.filebox .upload-name'); if(up && !up.value) up.value = f.name;
+				if(typeof showToast === 'function') showToast('사업자등록증 판독 완료');
+			}, 900);
+		}
+		if(file) file.addEventListener('change', function(){ run(file.files[0]); });
+		if(drop){
+			['dragenter', 'dragover'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add('over'); }); });
+			['dragleave', 'drop'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove('over'); }); });
+			drop.addEventListener('drop', function(e){ run(e.dataTransfer.files[0]); });
+		}
+	});
+
 	/* ---------- 회원 등록 : + 사업자 추가 ---------- */
 	$$('[data-biz-add]').forEach(function(b){ b.addEventListener('click', function(e){ e.preventDefault(); var x = document.querySelector('[data-biz-extra]'); if(x){ x.hidden = false; b.hidden = true; } }); });
 
